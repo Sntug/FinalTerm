@@ -46,3 +46,7 @@
 /data/gold/annotations_*.csv text eol=lf
 /data/processed/mxh_cv_trend/nlp/** -text
 /outputs/trend/nlp/inputs/*.jsonl text eol=lf
+/data/gold/adjudicated.csv text eol=lf
+/src/nlp/*.py text eol=lf
+/outputs/trend/pre_h7_review/** text eol=lf
+/config/a_trend_dictionary_v3.json text eol=lf

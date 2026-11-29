@@ -1,0 +1,74 @@
+{
+  "status": "dev_ID_mapping_applied_pending_G00095_review_and_freeze",
+  "base_commit": "680ee5b36a21800d389539ede53f42d4141709a6",
+  "files_sha256_LF": {
+    ".gitattributes": "12ab6e43c4493f7d7b5cb11a1d386d6cd67fe0dd436384d187fa5aadd15a12d0",
+    "data/gold/adjudicated.csv": "214071675f3f4a63ec43464d86eebe54728fd9e90192cca7595bf3cae2a23d3a",
+    "quality/checks/test_a6_audit.py": "5b2ab48d1d2c574e2588928713bd6ff19c0c4fb214b916763d608669705e18eb",
+    "src/audit/checks.py": "87c70110137703e8254b8f500c3aa2998c588eb1cb3ac7e96d9f099e855b6aa8",
+    "src/nlp/pipeline.py": "7956eea708883ea4be94f200dcb0ed342d026e85db09cf11b08b1a53c56eaf97",
+    "src/nlp/rules.py": "1d5ad76a9a1947cb554f3fba768c7659f9ab524cea2bd50c94e4d72d47aac40b",
+    "src/nlp/v3_terms.py": "692a76f2ed76ac976afada7f6e16c14f323e178f008ff99bbed951469ac81353",
+    "src/nlp/v3_review.py": "0b215520dc8a033196c0309be3506bc0acfef3f41631b1d97af915554d2ed655",
+    "src/nlp/test_v3_terms.py": "9724ce426a838110ae04ca4fb1afb198538df9161d794881b416d9887435b24f",
+    "outputs/trend/pre_h7_review/dev_id_changes.csv": "b8b1f07d3b3d5b18a372529b2231da521aa7de3f7e6f0d8396a32484f5ed55a0",
+    "outputs/trend/pre_h7_review/adjudicated_v3_ids.proposed.csv": "214071675f3f4a63ec43464d86eebe54728fd9e90192cca7595bf3cae2a23d3a",
+    "outputs/trend/pre_h7_review/v3/a_trend_dictionary_v3.draft.json": "80048b6cc603551dc37c3713e46a88a06eb6ce288f1f0d15f6cc1f79229dce78",
+    "outputs/trend/pre_h7_review/v3/summary.json": "533164838ef072e86fd47b4f2ad1d375673ed8455e5f992a0a8aa568d3f123a9",
+    "outputs/trend/pre_h7_review/v3/review_119.csv": "64af5ae7be85b5337384236cf404aad6987f0e8ba7a87a15876394329c393b77",
+    "data/gold/annotations_A.csv": "d974e185511d6edd1d2c627084b2cf946b5aa757bec6be2fd198495e4ff3febe",
+    "outputs/trend/pre_h7_review/v3/g00095_recount.csv": "a849ec8b0d86f9eac0d654d81a8c0a3fb2e586a10b4d1edcb0b5a14c197bcc11"
+  },
+  "adjudicated_rows": 249,
+  "adjudicated_papers": 25,
+  "exact_name_or_alias": 21,
+  "unchanged_without_ID": 159,
+  "v3_papers": 1650,
+  "v3_gold_overlap": 0,
+  "v3_decisions": {
+    "merge-into-existing": 43,
+    "accept": 62,
+    "reject": 14
+  },
+  "original_agreement": {
+    "NER_kappa": {
+      "n": 300,
+      "observed_agreement": 0.6233333333333333,
+      "chance_agreement": 0.35234444444444446,
+      "kappa": 0.41841513836229816
+    },
+    "span_F1": 0.7679671457905544,
+    "relation_kappa_shared_spans": {
+      "n": 187,
+      "observed_agreement": 0.946524064171123,
+      "chance_agreement": 0.3397580714346993,
+      "kappa": 0.919005544005544
+    },
+    "candidate_list_sha256": "b2d5fdf645b2fbeb331f833919b595239b2cf9788d669aa2340314376836508f",
+    "scope": "300-span post-annotation union; no NONE-NONE; boundary differences create two candidates"
+  },
+  "tests": {
+    "command": "PYTHONPATH=\".:quality/checks\" python -B -m unittest src.nlp.test_v3_terms src.nlp.test_h7_inputs quality.checks.test_a4_nlp quality.checks.test_b5_method quality.checks.test_a6_audit",
+    "count": 55,
+    "result": "passed"
+  },
+  "required_input_for_recount": {
+    "prereview_sha256": "fa4cea7a0175c7c7f182cee91dcdc6e3c36ed7e9cd85d9860f849657623b3846",
+    "argument": "--prereview PATH_TO_ORIGINAL_PREREVIEW_CSV"
+  },
+  "previous_review_commit": "a2763728a146aed440a7527e87f7efed750e0a68",
+  "ID_mapping_source_adjudicated_sha256": "ea4852d65c683a6c995acb4bdb3855b53d56643a2fedbc9182fc58ac545f1ca6",
+  "approved_ID_changes": 34,
+  "family_mapping_approved": 13,
+  "unique_RE_keys_with_ID": 37,
+  "annotations_A_original_sha256": "d974e185511d6edd1d2c627084b2cf946b5aa757bec6be2fd198495e4ff3febe",
+  "G00095": {
+    "definition": "Train on adversarially perturbed examples to improve robustness.",
+    "previous_supported_papers": 9,
+    "supported_papers": 5,
+    "excluded_papers": 4,
+    "denominator": 1650,
+    "review_table": "outputs/trend/pre_h7_review/v3/g00095_recount.csv",
+    "status": "recount_pending_B_review"
+  }
+}

@@ -228,7 +228,9 @@ def graph_checks(data, manifest, findings):
                     validate_nlp_evidence(ev, texts[ev["text_version_id"]])
                     p = papers[e["src"]]
                     prefix = {"STUDIES_TASK":"a4-task-", "EVALUATED_ON":"a4-dataset-", "USES_METHOD":"b5-method-"}[typ]
-                    if ev["evidence_id"] != evidence_id(ev) or ev["paper_id"] != e["src"] or ev["text_version_id"] not in (p["title_text_version_id"], p["abstract_text_version_id"]) or not ev["rule_id"].startswith(prefix) or not ev["rule_version"] or ev["source_url"] != sources[ev["source_record_id"]]["url"]:
+                    label = {"STUDIES_TASK": "task", "EVALUATED_ON": "dataset", "USES_METHOD": "method"}[typ]
+                    prefixes = (prefix, f"v3-{label}-", f"slm-{label}-") if manifest["project_id"] == "mxh_cv_trend" else (prefix,)
+                    if ev["evidence_id"] != evidence_id(ev) or ev["paper_id"] != e["src"] or ev["text_version_id"] not in (p["title_text_version_id"], p["abstract_text_version_id"]) or not ev["rule_id"].startswith(prefixes) or not ev["rule_version"] or ev["source_url"] != sources[ev["source_record_id"]]["url"]:
                         raise ValueError("NLP evidence identity, rule, selected field or source differs")
                     if manifest.get("rule_versions", {}).get(ev["rule_id"]) != ev["rule_version"]:
                         raise ValueError("NLP evidence rule version differs from the audited manifest")

@@ -270,5 +270,29 @@ class FailureTest(unittest.TestCase):
                 summarize(root, "config/a6.json")
 
 
+
+class TrendRulePrefixTest(unittest.TestCase):
+    def test_v3_rules_are_scoped_to_project_label_and_manifest_version(self):
+        for project, rule, manifest_version, accepted in [
+            ("mxh_cv_trend", "v3-method-adapter-insertion", "1.0.0", True),
+            ("mxh_cv_trend", "slm-method-use", "1.0.0", True),
+            ("mxh_cv_700", "v3-method-adapter-insertion", "1.0.0", False),
+            ("mxh_cv_trend", "v3-task-current", "1.0.0", False),
+            ("mxh_cv_trend", "v3-method-adapter-insertion", "different", False)]:
+            with self.subTest(project=project, rule=rule, version=manifest_version), temporary_workspace() as root:
+                data, manifest, _ = graph_fixture(root)
+                edge, ev, _ = add_nlp(data, manifest, text="We use the method.", typ="USES_METHOD")
+                ev["rule_id"] = rule
+                ev["evidence_id"] = evidence_id(ev)
+                edge["evidence_ids"] = [ev["evidence_id"]]
+                manifest["project_id"] = project
+                manifest["rule_versions"] = {rule: manifest_version}
+                for row in data["nodes.csv"] + data["edges.csv"]:
+                    row["project_id"] = project
+                findings = Findings()
+                graph_checks(data, manifest, findings)
+                binding_errors = [r for r in findings.rows.values() if r["check_id"] == "nlp_binding_or_offset"]
+                self.assertEqual(bool(binding_errors), not accepted)
+
 if __name__ == "__main__":
     unittest.main()
