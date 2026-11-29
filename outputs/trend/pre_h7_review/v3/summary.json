@@ -1,0 +1,31 @@
+{
+  "status": "draft",
+  "pool": {
+    "CVPR2024": 330,
+    "CVPR2025": 330,
+    "CVPR2026": 330,
+    "ICCV2023": 330,
+    "ICCV2025": 330
+  },
+  "papers": 1650,
+  "gold_overlap": 0,
+  "gold_papers": 100,
+  "prereview_sha256": "fa4cea7a0175c7c7f182cee91dcdc6e3c36ed7e9cd85d9860f849657623b3846",
+  "gold_sha256": "2b47626335e9c3c990574e7a496ea8af7113eb00115bfb8d163a67734e21f3d8",
+  "inputs_sha256": "a18311d8c469e1d39cc6435f4881527c7b8d839d9f72a24de1884afd96e0b554",
+  "decisions": {
+    "merge-into-existing": 43,
+    "accept": 62,
+    "reject": 14
+  },
+  "review_rows_for_B": 19,
+  "decision_changes": 2,
+  "evidence_rows": 5752,
+  "optical_flow_short_papers": 5,
+  "rule_file_sha256": {
+    "src/nlp/rules.py": "1d5ad76a9a1947cb554f3fba768c7659f9ab524cea2bd50c94e4d72d47aac40b",
+    "src/nlp/v3_terms.py": "139e68e5e7557f4f9cfb59b3827eccc1bd369ced91a952700ae93eb46d38afdb",
+    "src/nlp/v3_review.py": "cd11dc7ab220d3cf7fbb03336818655ccf9e9003cab8efb37eed455c113b785b"
+  },
+  "dictionary_sha256": "80048b6cc603551dc37c3713e46a88a06eb6ce288f1f0d15f6cc1f79229dce78"
+}

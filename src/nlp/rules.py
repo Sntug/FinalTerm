@@ -7,6 +7,7 @@ import spacy
 from spacy.matcher import Matcher, PhraseMatcher
 
 from src.collect.common import REPO_ROOT
+from .v3_terms import imagenet_resolution, term_reason
 
 RULE_VERSION = "1.0.0"
 RULE_IDS = ("a4-task-title", "a4-task-current", "a4-dataset-evaluate", "a4-dataset-experiments")
@@ -71,7 +72,8 @@ class Extractor:
                                            words("experiments evaluations results evaluation")],
                                           [words("experiments evaluations results"), {"LOWER": "on"}]])
 
-    def candidates(self, text, field):
+    def mentions(self, text):
+        """Yield the longest non-overlapping dictionary matches with exact offsets."""
         doc = self.nlp(text)
         matches = sorted(set(self.phrases(doc)), key=lambda m: (-(m[2] - m[1]), m[1], m[0]))
         occupied, selected = set(), []
@@ -82,26 +84,45 @@ class Extractor:
             selected.append((self.nlp.vocab.strings[match_id], start, end))
         for entity_id, start, end in sorted(selected, key=lambda m: (m[1], m[2], m[0])):
             mention, entity = doc[start:end], self.entities[entity_id]
-            sent = mention.sent
-            rule, reason = self.decide(sent, mention, entity, field)
-            yield Candidate(entity_id, sent.start_char, sent.end_char, rule, reason)
+            yield mention, entity
 
-    def decide(self, sent, mention, entity, field):
+    def unsupported_dataset_suffix(self, entity, suffix):
+        if self.dictionary.get("version") == "v3" and entity["id"] == "dataset:imagenet" and imagenet_resolution(suffix):
+            return False
+        return bool(re.match(r"\s*(?:[-–]\s*)?(?:v\d|\d|val\d|test\d|mini\b)", suffix, re.I))
+
+    def meaning_error(self, mention, entity, paper_context=None):
+        exact = entity.get("case_sensitive_aliases", [])
+        if any(mention.text.lower() == a.lower() for a in exact) and mention.text not in exact:
+            return "ambiguous_alias_case"
+        if entity["label"] == "Dataset":
+            # Do not match a family inside a different compound: Tiny-ImageNet,
+            # COCO-Stuff, ImageNet-C and CIFAR10-LT are separate benchmarks.
+            source = mention.doc.text
+            before = source[mention.start_char - 1:mention.start_char] if mention.start_char else ""
+            after = source[mention.end_char:mention.end_char + 1]
+            if before in ("-", "–", "_") or after in ("-", "–", "_"):
+                return "unmapped_dataset_version_or_subset"
+        if self.dictionary.get("version") == "v3":
+            if entity["label"] == "Dataset" and self.unsupported_dataset_suffix(entity, mention.doc.text[mention.end_char:mention.sent.end_char]):
+                return "unmapped_dataset_version_or_subset"
+            return term_reason(mention, entity["id"], paper_context)
+        return None
+
+    def candidates(self, text, field, paper_context=None):
+        for mention, entity in self.mentions(text):
+            sent = mention.sent
+            rule, reason = self.decide(sent, mention, entity, field, paper_context)
+            yield Candidate(entity["id"], sent.start_char, sent.end_char, rule, reason)
+
+    def decide(self, sent, mention, entity, field, paper_context=None):
         if field not in ("title", "abstract"):
             return None, "unsupported_section"
         low = sent.text.lower()
         tokens = {t.lower_ for t in sent}
-        exact = entity.get("case_sensitive_aliases", [])
-        if any(mention.text.lower() == a.lower() for a in exact) and mention.text not in exact:
-            return None, "ambiguous_alias_case"
-        if entity["label"] == "Dataset":
-            # Do not match a family inside a different compound: Tiny-ImageNet,
-            # COCO-Stuff, ImageNet-C and CIFAR10-LT are separate benchmarks.
-            source = sent.doc.text
-            before = source[mention.start_char - 1:mention.start_char] if mention.start_char else ""
-            after = source[mention.end_char:mention.end_char + 1]
-            if before in ("-", "–", "_") or after in ("-", "–", "_"):
-                return None, "unmapped_dataset_version_or_subset"
+        reason = self.meaning_error(mention, entity, paper_context)
+        if reason:
+            return None, reason
         # Deliberately abstain for mixed claims too: do not transfer a baseline/pretrain role.
         if tokens & {"not", "n't", "never", "neither", "without", "cannot", "unable", "no"}:
             return None, "negated_or_mixed_claim"
@@ -113,6 +134,12 @@ class Extractor:
             return None, "training_or_mixed_roles"
         if re.search(r"\b(for example|such as|e\.g\.|applications? (?:include|including|in|like)|can be (?:used|applied))\b", low):
             return None, "application_example"
+        if self.dictionary.get("version") == "v3" and field == "abstract":
+            prefix = sent.doc.text[sent.start_char:mention.start_char].lower()
+            if entity["id"] == "method:adapter" and re.search(r"\bwe (?:insert|attach|integrate|incorporate) (?:[\w-]+ ){0,4}$", prefix):
+                return "v3-method-adapter-insertion", None
+            if entity["id"] == "task:optical-flow-estimation" and re.search(r"\bwe (?:estimate|predict|calculate) (?:[\w-]+ ){0,3}$", prefix):
+                return "v3-task-flow-estimation", None
         if entity["label"] == "Method":
             if field == "title":
                 return "b5-method-title", None
@@ -138,8 +165,8 @@ class Extractor:
                 return "a4-task-current", None
             return None, "no_current_task_claim"
         # A known generic alias followed by an unknown version/subset must not be collapsed.
-        tail = sent.doc[mention.end:min(mention.end + 3, sent.end)].text
-        if re.match(r"\s*(?:[-–]\s*)?(?:v\d|\d|val\d|test\d|mini\b)", tail, re.I):
+        suffix = sent.doc.text[mention.end_char:sent.end_char]
+        if self.unsupported_dataset_suffix(entity, suffix):
             return None, "unmapped_dataset_version_or_subset"
         prepositions = {"on", "using", "over", "across"}
         result_words = {"show", "shows", "demonstrate", "demonstrates", "reveal", "reveals", "confirm", "confirms", "validate", "validates"}

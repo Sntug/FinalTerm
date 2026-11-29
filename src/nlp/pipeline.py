@@ -38,6 +38,7 @@ def extract(original, extractor, project_id="mxh_cv_700"):
             review(paper, "status", "paper_not_accepted_core_main")
             continue
         counts["papers_processed"] += 1
+        verified_texts = {}
         for field in ("title", "abstract"):
             if paper[field] is None and paper[field + "_text_version_id"] is None:
                 counts["missing_fields"] += 1
@@ -48,8 +49,13 @@ def extract(original, extractor, project_id="mxh_cv_700"):
                 review(paper, field, "invalid_text_binding: " + str(exc))
                 counts["invalid_fields"] += 1
                 continue
+            verified_texts[field] = text
+        paper_context = None
+        if extractor.dictionary.get("version") == "v3":
+            paper_context = "\n".join(t["normalized_text"] for t in verified_texts.values())
+        for field, text in verified_texts.items():
             counts["fields_processed"] += 1
-            for c in extractor.candidates(text["normalized_text"], field):
+            for c in extractor.candidates(text["normalized_text"], field, paper_context):
                 counts["candidate_mentions"] += 1
                 ent, source = extractor.entities[c.entity_id], sources[text["source_record_id"]]
                 ev = dict(evidence_kind="nlp", paper_id=paper["paper_id"], source_record_id=source["source_record_id"],
