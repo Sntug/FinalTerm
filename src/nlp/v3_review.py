@@ -87,6 +87,7 @@ NOTES = {
     "G00058": "Bỏ PET đứng riêng vì trùng Part-wise Encoding Transformer.",
     "G00059": "Pruning ngắn cần ngữ cảnh cắt tỉa mạng. Loại tỉa dữ liệu hoặc token.",
     "G00084": "FLUX/Flux cần ngữ cảnh mô hình sinh ảnh. Loại công cụ augmentation trùng tên.",
+    "G00095": "Chỉ tính huấn luyện chống ví dụ/tấn công/nhiễu đối kháng ở đầu vào. Loại căn phân phối, sinh ảnh và tối ưu fairness. Cần duyệt lại số bài trước đóng băng.",
     "G00096": "Cận dưới trước duyệt là 4 bài. Kiểm ngưỡng bằng tập paper_id sau gộp.",
     "G00098": "Hai bên giữ quyết định loại MLP.",
     "G00100": "Thử alias optical flow cho ID A4. Ngưỡng xét trên bài hỗ trợ alias ngắn; bảo toàn mục A4.",
@@ -290,7 +291,9 @@ def main(prereview, out):
                                 action=rec["review_notes"]))
     for key in GROUP_KEYS.values():
         catalog[key] = [e for e in catalog[key] if e["id"] not in excluded_ids]
-    write_csv(out/"cases_for_B.csv", paper_cases(evidence))
+    cases = paper_cases(evidence)
+    write_csv(out/"cases_for_B.csv", cases)
+    write_csv(out/"g00095_recount.csv", [r for r in cases if r["group_id"] == "G00095"])
     write_csv(out/"review_119.csv", ledger)
     write_csv(out/"review_for_B.csv", changes)
     write_json(out/"a_trend_dictionary_v3.draft.json", catalog)

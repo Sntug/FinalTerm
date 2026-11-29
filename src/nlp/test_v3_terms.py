@@ -17,6 +17,7 @@ class V3TermsTest(unittest.TestCase):
             methods=[item("method:" + key, aliases) for key, aliases in {
                 "segment-anything-model": ["SAM", "Segment Anything Model"],
                 "direct-preference-optimization": ["DPO"],
+                "adversarial-training": ["adversarial training"],
                 "adapter": ["adapter", "adapters"], "flux": ["FLUX", "FLUX.1-dev"],
                 "dino": ["DINO", "DINOv2", "DINOv3"], "network-pruning": ["pruning"],
                 "model-quantization": ["quantization", "Quantization-Aware Training"]}.items()]), model="blank")
@@ -131,3 +132,49 @@ class V3TermsTest(unittest.TestCase):
                          [("method:model-quantization", "b5-method-title")])
         self.check_meaning("We propose SAM, a Spatial Aggregation Module.", False)
         self.check_meaning("We use SAM with our segment-anything backbone.", True)
+
+    def test_sam_segment_verbs_and_parenthesized_definition(self):
+        for text, valid in [
+            ("We use SAM to segment objects.", True),
+            ("SAM segments objects in our images.", True),
+            ("We employ SAM for segmenting images.", True),
+            ("Our Spatial Aggregation Module (SAM) performs segmentation.", False),
+            ("We use a Segment Anything Model (SAM) to segment objects.", True)]:
+            with self.subTest(text=text):
+                mentions = list(self.matcher.mentions(text))
+                self.assertTrue(mentions)
+                for mention, entity in mentions:
+                    self.assertEqual(self.matcher.meaning_error(mention, entity) is None, valid)
+        from quality.checks.test_a4_nlp import fixture
+        from src.nlp.pipeline import extract
+        for text, accepted in [
+            ("We use SAM to segment images.", True),
+            ("We use a Spatial Aggregation Module (SAM) for segmentation.", False)]:
+            with self.subTest(pipeline=text):
+                data, _ = extract(fixture(title="Synthetic sense check", abstract=text),
+                                  self.matcher, "mxh_cv_trend")
+                self.assertEqual(bool(data["edges.csv"]), accepted)
+
+    def test_adversarial_training_requires_input_robustness(self):
+        for text, valid in [
+            ("We use adversarial training with adversarially perturbed inputs.", True),
+            ("We use adversarial training to improve adversarial robustness.", True),
+            ("We use adversarial training with adversarial examples.", True),
+            ("We use adversarial training for matching source and target distributions.", False),
+            ("We use adversarial training to improve generated image quality.", False),
+            ("We use adversarial training to optimize pruning and fairness metrics.", False)]:
+            with self.subTest(text=text):
+                mentions = [(m, e) for m, e in self.matcher.mentions(text)
+                            if e["id"] == "method:adversarial-training"]
+                self.assertEqual(len(mentions), 1)
+                mention, entity = mentions[0]
+                self.assertEqual(self.matcher.meaning_error(mention, entity) is None, valid)
+        from quality.checks.test_a4_nlp import fixture
+        from src.nlp.pipeline import extract
+        for text, accepted in [
+            ("We use adversarial training with adversarial examples.", True),
+            ("We use adversarial training for matching source and target distributions.", False)]:
+            with self.subTest(pipeline=text):
+                data, _ = extract(fixture(title="Synthetic training check", abstract=text),
+                                  self.matcher, "mxh_cv_trend")
+                self.assertEqual(bool(data["edges.csv"]), accepted)

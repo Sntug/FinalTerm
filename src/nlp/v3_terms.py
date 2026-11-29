@@ -17,12 +17,24 @@ def term_reason(mention, entity_id, paper_context=None):
             return "sharpness_aware_in_document"
         if re.search(r"s\s*parse alignment|scene[\s-]*aware feature matching|scene[\s-]*aware.*feature matching", document):
             return "other_sam_expansion"
+        for definition in re.finditer(r"([\w-]+(?:\s+[\w-]+){1,9})\s*\(sam\)", document):
+            if not re.search(r"segment[\s-]+anything", definition[1]):
+                return "other_sam_parenthesized_expansion"
         full_name = re.search(r"segment[\s-]+anything(?:[\s-]+model)?", document)
         own_definition = re.search(r"\b(?:named|called) sam\b|\bwe (?:propose|introduce|present) sam\b", document)
         if own_definition and not full_name:
             return "unrecognized_sam_definition"
-        if not full_name and not re.search(r"segmentation|masks?|vision (?:foundation|experts?)", document):
+        if not full_name and not re.search(r"segmentation|masks?|\bsegment(?:s|ing)?\b|vision (?:foundation|experts?)", document):
             return "unresolved_sam_without_segmentation_context"
+    if entity_id == "method:adversarial-training":
+        robustness = re.search(
+            r"adversarial (?:examples?|attacks?|perturbations?|robustness)|"
+            r"adversarially perturbed|robustness (?:against|to) adversarial|"
+            r"input perturbations?|perturbed inputs?",
+            document,
+        )
+        if not robustness:
+            return "no_adversarial_input_robustness_context"
     if entity_id == "method:direct-preference-optimization" and "dpo" in term:
         if "diverse parameters optimization" in document or "diverse parameter optimization" in document:
             return "diverse_parameters_optimization"
