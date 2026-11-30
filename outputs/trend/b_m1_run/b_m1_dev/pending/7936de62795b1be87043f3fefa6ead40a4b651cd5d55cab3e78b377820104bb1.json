@@ -1,0 +1,16 @@
+{
+  "paper_id": "cvf:CVPR2025:Wang_Continuous_3D_Perception_Model_with_Persistent_State_CVPR_2025",
+  "request_sha256": "6b53ae888932a06a24b98ca8b4da5eff37cd27d3f8b0d72096d6e89b32771e1d",
+  "machine": {
+    "machine_id": "b-m1",
+    "backend_declared": "Metal",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "python": "3.12.7",
+    "spacy": "3.8.18",
+    "ollama_version": "0.40.17",
+    "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "hostname": "Air-cua-Son.fpt"
+  },
+  "protocol_sha256": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab"
+}

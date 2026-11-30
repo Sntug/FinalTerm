@@ -1,0 +1,484 @@
+{
+  "papers": 25,
+  "response_equal": 6,
+  "response_different": 19,
+  "NER": {
+    "tp": 148,
+    "fp": 34,
+    "fn": 101,
+    "gold": 249,
+    "predicted": 182,
+    "precision": 0.8131868131868132,
+    "recall": 0.5943775100401606,
+    "f1": 0.6867749419953596
+  },
+  "RE": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 26,
+    "gold": 37,
+    "predicted": 11,
+    "precision": 1.0,
+    "recall": 0.2972972972972973,
+    "f1": 0.4583333333333333
+  },
+  "A_reference": {
+    "NER": {
+      "tp": 153,
+      "fp": 30,
+      "fn": 96,
+      "gold": 249,
+      "predicted": 183,
+      "precision": 0.8360655737704918,
+      "recall": 0.6144578313253012,
+      "f1": 0.7083333333333334
+    },
+    "RE": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 25,
+      "gold": 37,
+      "predicted": 12,
+      "precision": 1.0,
+      "recall": 0.32432432432432434,
+      "f1": 0.4897959183673469
+    }
+  },
+  "prediction_keys": {
+    "NER_only_M1": 7,
+    "NER_only_A": 8,
+    "RE_only_M1": 0,
+    "RE_only_A": 1
+  },
+  "m1_retried": 2,
+  "a_retried": 1,
+  "machine_comparison": [
+    {
+      "paper_id": "cvf:CVPR2024:Zeng_Make_Pixels_Dance_High-Dynamic_Video_Generation_CVPR_2024",
+      "response_equal": false,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:CVPR2024:Liang_OMG_Towards_Open-vocabulary_Motion_Generation_via_Mixture_of_Controllers_CVPR_2024",
+      "response_equal": false,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:CVPR2024:Fan_Test-Time_Linear_Out-of-Distribution_Detection_CVPR_2024",
+      "response_equal": false,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:CVPR2024:Noohdani_Decompose-and-Compose_A_Compositional_Approach_to_Mitigating_Spurious_Correlation_CVPR_2024",
+      "response_equal": false,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:CVPR2024:Lu_3D_Geometry-Aware_Deformable_Gaussian_Splatting_for_Dynamic_View_Synthesis_CVPR_2024",
+      "response_equal": true,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:CVPR2025:Wang_Continuous_3D_Perception_Model_with_Persistent_State_CVPR_2025",
+      "response_equal": true,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:CVPR2025:Bouniot_From_Alexnet_to_Transformers_Measuring_the_Non-linearity_of_Deep_Neural_CVPR_2025",
+      "response_equal": true,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:CVPR2025:Wang_Mamba-Reg_Vision_Mamba_Also_Needs_Registers_CVPR_2025",
+      "response_equal": true,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:CVPR2025:Liang_Wonderland_Navigating_3D_Scenes_from_a_Single_Image_CVPR_2025",
+      "response_equal": false,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:CVPR2025:Wei_Mono3DVLT_Monocular-Video-Based_3D_Visual_Language_Tracking_CVPR_2025",
+      "response_equal": false,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:CVPR2026:Yang_TAR_Token-Aware_Refinement_for_Fine-grained_Generalized_Category_Discovery_CVPR_2026",
+      "response_equal": false,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:CVPR2026:Katsikas_Your_Dissimilarities_Define_You_Complementary_Learning_Exploiting_Class_Diversities_CVPR_2026",
+      "response_equal": false,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:CVPR2026:Li_RemedyGS_Defend_3D_Gaussian_Splatting_Against_Computation_Cost_Attacks_CVPR_2026",
+      "response_equal": false,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:CVPR2026:Yan_Learning_Cross-View_Object_Correspondence_via_Cycle-Consistent_Mask_Prediction_CVPR_2026",
+      "response_equal": false,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:CVPR2026:Li_Towards_Open_Environments_and_Instructions_General_Vision-Language_Navigation_via_Fast-Slow_CVPR_2026",
+      "response_equal": false,
+      "m1_retried": true,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:ICCV2023:Qin_GlueGen_Plug_and_Play_Multi-modal_Encoders_for_X-to-image_Generation_ICCV_2023",
+      "response_equal": false,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:ICCV2023:Huang_PHRIT_Parametric_Hand_Representation_with_Implicit_Template_ICCV_2023",
+      "response_equal": false,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:ICCV2023:Terekhov_Tangent_Sampson_Error_Fast_Approximate_Two-view_Reprojection_Error_for_Central_ICCV_2023",
+      "response_equal": false,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:ICCV2023:Yu_Talking_Head_Generation_with_Probabilistic_Audio-to-Visual_Diffusion_Priors_ICCV_2023",
+      "response_equal": false,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:ICCV2023:Patashnik_Localizing_Object-Level_Shape_Variations_with_Text-to-Image_Diffusion_Models_ICCV_2023",
+      "response_equal": false,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:ICCV2025:Zhong_AIM_Adaptive_Inference_of_Multi-Modal_LLMs_via_Token_Merging_and_ICCV_2025",
+      "response_equal": false,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:ICCV2025:Xiang_Repurposing_2D_Diffusion_Models_with_Gaussian_Atlas_for_3D_Generation_ICCV_2025",
+      "response_equal": false,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:ICCV2025:Zhu_VGMamba_Attribute-to-Location_Clue_Reasoning_for_Quantity-Agnostic_3D_Visual_Grounding_ICCV_2025",
+      "response_equal": true,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:ICCV2025:Huang_SpectralAR_Spectral_Autoregressive_Visual_Generation_ICCV_2025",
+      "response_equal": false,
+      "m1_retried": false,
+      "a_retried": false,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    },
+    {
+      "paper_id": "cvf:ICCV2025:Zhou_Where_What_Why_Towards_Explainable_Driver_Attention_Prediction_ICCV_2025",
+      "response_equal": true,
+      "m1_retried": true,
+      "a_retried": true,
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      }
+    }
+  ],
+  "policy": "Keep machine provenance; do not tune frozen rules on these results",
+  "note": "src.nlp.slm_shards compare-dev stops with FileNotFoundError when the retry path differs between machines; produced with the same frozen functions, looking up A's final response by A's own attempt key"
+}

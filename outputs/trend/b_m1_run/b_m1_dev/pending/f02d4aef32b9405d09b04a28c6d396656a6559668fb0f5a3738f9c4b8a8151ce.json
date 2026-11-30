@@ -1,0 +1,16 @@
+{
+  "paper_id": "cvf:CVPR2026:Katsikas_Your_Dissimilarities_Define_You_Complementary_Learning_Exploiting_Class_Diversities_CVPR_2026",
+  "request_sha256": "8aa6d44cc3eac5fb8984b6ca35aad90294c6f5e99632a4e0c512f3904c092d7b",
+  "machine": {
+    "machine_id": "b-m1",
+    "backend_declared": "Metal",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "python": "3.12.7",
+    "spacy": "3.8.18",
+    "ollama_version": "0.40.17",
+    "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "hostname": "Air-cua-Son.fpt"
+  },
+  "protocol_sha256": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab"
+}

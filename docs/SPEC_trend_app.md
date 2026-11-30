@@ -2,8 +2,8 @@
 
 | Mục | Giá trị |
 |---|---|
-| Phiên bản | 0.3.2 (chờ A duyệt) |
-| Ngày | 23/11/2026 (v0.3: 20/11) |
+| Phiên bản | 0.4.1 (chờ A duyệt) |
+| Ngày | 30/11/2026 (v0.3: 20/11, v0.3.2: 23/11, v0.4: 30/11) |
 | Tác giả | B (Sntug), có tiếp nhận các đề xuất góp ý cho v0.2 |
 | Người duyệt | A (TienHung229), giảng viên |
 | Mô hình | Agile/Scrum rút gọn cho nhóm 2 người; kế hoạch triển khai ở `docs/PLAN_trend_app.md` |
@@ -30,6 +30,59 @@
 | Đồ thị tri thức + RAG (ưu tiên GraphRAG) | 0,5 | Schema Neo4j, truy xuất đường đi thật, ngữ cảnh đưa vào SLM, câu trả lời có nguồn | §6.2 |
 | Ứng dụng multi-hop + biểu diễn đồ thị | 3,0 | Xu hướng cùng hội nghị, truy vấn hai chiều chủ đề ↔ nhóm, đồ thị con tương tác, embedding đồ thị | §6.3–§7 |
 | Slide / trình bày / báo cáo / trả lời câu hỏi | 4 × 0,5 | Slide, báo cáo chuẩn arXiv, demo 5 phút, bộ câu hỏi dự kiến | §8 |
+
+### 0.1 Yêu cầu bắt buộc của đề bài (bổ sung 30/11)
+
+Đề yêu cầu: (1) mạng xã hội xây bằng kỹ thuật xử lý ngôn ngữ tự nhiên trên bài báo khoa học; (2) tối thiểu 2.000 nút, 5.000 cạnh, 10 loại quan hệ chi tiết; (3) độ chính xác > 90%; (4) ưu tiên mạng chất lượng, nút và cạnh có nghĩa rõ; (5) lưu trong Neo4j, ElasticSearch, OpenSearch, ArangoDB, Dgraph hoặc hệ tương đương, và đánh giá được khả năng chạy các thuật toán của bài cuối kỳ. Mục này chỉ bổ sung: không đổi quyết định, đầu ra hay mốc của các mục H đã xong hoặc đang chạy, không đổi cấu hình NLP đã khóa.
+
+**Nguồn ngưỡng.** Các ngưỡng 2.000 nút, 5.000 cạnh, 10 loại quan hệ và > 90%: yêu cầu của môn học do người dùng cung cấp ngày 30/11; chờ đính kèm tài liệu gốc. `final_term_requirements.md` không chứa các ngưỡng này.
+
+**Bảng đối chiếu (30/11).** Các ô ghi "Bản thử đạt" dựa trên bản thử H8: `outputs/trend/snapshot_check.json` có `locked: false` và phần NLP là H7 giả (fixture), nên chỉ thành "Đạt" sau khi đếm lại trên H8 thật (R1).
+
+| # | Yêu cầu | Hiện trạng | Trạng thái | Bằng chứng | Cách khắc phục rẻ nhất |
+|---|---|---|---|---|---|
+| 1a | Dữ liệu là bài báo khoa học | 1.750 bài main track CVPR/ICCV, 5 kỳ; nguồn CVF Open Access, OpenAlex, arXiv | Đạt | §2.1, §4.1; `outputs/trend/snapshot_check.json` | Không cần |
+| 1b | Mạng dựa trên kỹ thuật NLP | NER hai tầng (từ điển + SLM) và RE tạo STUDIES_TASK, USES_METHOD, EVALUATED_ON có câu bằng chứng. Mạng đồng tác giả đến từ metadata; cạnh NLP chỉ 1,8% số cạnh bản thử | Đạt về thiết kế, dễ bị hỏi; tỷ lệ cạnh NLP chờ xác nhận trên H8 thật | §4.2–4.3; bảng kiểm dưới | Báo cáo tách tầng NLP (Paper–Topic, có bằng chứng) khỏi tầng xã hội (tác giả, tổ chức); nói rõ NLP là thứ nối tầng xã hội với chủ đề (Q1, Q1b, M8–M9). Không đổi dữ liệu |
+| 2a | ≥ 2.000 nút | 9.080 nút (bản thử); ước sau H7 thật khoảng 9.100 | Bản thử đạt; chờ xác nhận trên H8 thật | Neo4j, `snapshot_check.json` | B đếm lại trên H8 khóa (R1) |
+| 2b | ≥ 5.000 cạnh | 39.149 cạnh (bản thử); bỏ hai loại suy diễn vẫn còn 18.213 | Bản thử đạt; chờ xác nhận trên H8 thật | Như trên | Như trên |
+| 2c | ≥ 10 loại quan hệ chi tiết | Đúng 10 loại, mỗi loại có định nghĩa và hướng trong contract v2 | Bản thử đạt (sát ngưỡng); chờ xác nhận trên H8 thật | §4.3; Neo4j `db.relationshipTypes()` | Nếu một loại NLP ra 0 cạnh sau H7 thì còn 9 (rủi ro thấp: dev có 1 cạnh EVALUATED_ON, bản thử có 51). Xem bảng dự phòng dưới |
+| 3 | Độ chính xác > 90% | Trước v0.4 chỉ có mục tiêu nội bộ NER F1 ≥ 0,80 và RE precision ≥ 0,85, chưa có định nghĩa độ chính xác của mạng. Gold test 75 bài chưa gán nhãn | Chưa rõ | §4.4; `data/gold/adjudicated.csv` chỉ có 249 dòng dev | Định nghĩa P_graph ở §4.4; audit phân tầng lớn hơn; gán nhãn tập con 25/75 bài gold test (R0–R5). P_graph > 0,90 chỉ là ước lượng điểm theo cách nhóm diễn giải yêu cầu đề bài, chưa có xác nhận của giảng viên; không có nghĩa đã chứng minh độ chính xác thật > 90% với độ tin cậy 95%. Báo riêng P_graph, P_NLP, NER/RE test và chất lượng nút |
+| 4a | Nút có nghĩa cụ thể | Topic lấy từ từ điển v3 đã duyệt; Author/Institution theo OpenAlex ID. Audit nút A8 chọn theo rủi ro trùng tên: 20/50 đúng, lỗi đều là tách hoặc gộp danh tính | Đạt một phần | D3, D4; `outputs/a8/audit/a6_human_summary.json` | Audit 30 nút ngẫu nhiên (R2–R3); báo rủi ro danh tính trong giới hạn |
+| 4b | Cạnh có nghĩa rõ | Cạnh NLP có `evidence_text` và offset; cạnh suy diễn truy được `paper_ids` | Đạt | §4.3 | Không cần |
+| 5a | Lưu trong CSDL đồ thị | Neo4j Community 2026.10.1; nạp hai lần cùng content hash; đếm lại khớp manifest | Bản thử đạt; chờ xác nhận trên H8 thật | `snapshot_check.json` mục `conditions` | Không cần |
+| 5b | Đánh giá khả năng chạy thuật toán | Trước v0.4 chưa có đoạn nào nói vì sao chọn Neo4j và thuật toán chạy ở đâu | Chưa đạt | — | §4.5 (mới); B đo thời gian chạy trên H8 (R6) |
+
+**Nguồn số.** Số đồ thị là **số đo** trên Neo4j `bolt://127.0.0.1:17687` (truy vấn chỉ đọc ngày 30/11), khớp `recount.neo4j` trong `outputs/trend/snapshot_check.json`: bản thử H8 đủ 5 kỳ, phần NLP là H7 giả từ từ điển cũ A4/B5. Số cạnh NLP sau H7 thật là **ước lượng** từ 25 bài dev của cấu hình đã khóa (`h7-nlp-v1`). Số khái niệm v3 đo trên `outputs/trend/pre_h7_review/v3/a_trend_dictionary_v3.draft.json`.
+
+**Bảng kiểm số nút, cạnh, loại quan hệ.** Cột "H8 khóa" do B điền sau khi khóa (R1).
+
+| Nhãn nút | Bản thử | H8 khóa | Loại cạnh | Nhóm | Bản thử | Tỷ lệ | H8 khóa |
+|---|---:|---:|---|---|---:|---:|---:|
+| Author | 6.555 | | AUTHORED | Metadata | 7.583 | 19,4% | |
+| Paper | 1.750 | | AFFILIATED_WITH | Metadata | 6.831 | 17,4% | |
+| Institution | 660 | | PUBLISHED_IN | Metadata | 1.750 | 4,5% | |
+| Country | 50 | | CITES | Metadata | 693 | 1,8% | |
+| VenueEdition | 5 | | BASED_IN | Metadata | 660 | 1,7% | |
+| Task | 14 | | COAUTHORED_WITH | Suy diễn | 18.798 | 48,0% | |
+| Method | 30 | | COLLABORATED_WITH | Suy diễn | 2.138 | 5,5% | |
+| Dataset | 16 | | STUDIES_TASK | NLP | 204 | 0,5% | |
+| | | | USES_METHOD | NLP | 441 | 1,1% | |
+| | | | EVALUATED_ON | NLP | 51 | 0,1% | |
+| **Tổng (8 nhãn)** | **9.080** | | **Tổng (10 loại)** | | **39.149** | | |
+
+- Theo nhóm: metadata 17.517 cạnh (44,7%), suy diễn 20.936 (53,5%), NLP 696 (1,8%).
+- Sau H7 thật: Task/Method/Dataset lấy từ từ điển v3, tối đa 137 khái niệm (49 Task, 53 Method, 35 Dataset), chỉ khái niệm có cạnh mới thành nút. Ước khoảng 9.020 + (≤ 137) ≈ 9.100 nút.
+- Cạnh NLP: cấu hình khóa ra 12 cạnh trên 25 bài dev (0,48 cạnh/bài), tức khoảng 840 cạnh trên 1.750 bài. Khoảng Poisson 95% cho 12 sự kiện là [6,2; 21,0], tương ứng 430–1.470 cạnh. Tổng cạnh ước khoảng 38.453 + 840 ≈ 39.300.
+
+**Loại quan hệ dự phòng.** Không thêm loại nào (§1.3): mười loại hiện có đều có trong Neo4j và đều có nghĩa. Mọi loại mới đều phải đổi contract (thư mục của A), dựng lại H8 và kiểm lại.
+
+| Ứng viên | Dữ liệu có sẵn | Đánh giá |
+|---|---|---|
+| CO_OCCURS_WITH (Topic–Topic cùng bài) | Cạnh NLP | Rất thưa (khoảng 0,5 cạnh NLP mỗi bài), ít giá trị |
+| WORKS_ON (Author–Topic) | AUTHORED + cạnh NLP | Lặp lại đường đi 2 bước đã có, làm loãng mạng; chỉ tính ở phân tích (Q1b, M8 đã làm) |
+| SAME_AFFILIATION (Author–Author) | AFFILIATED_WITH | Trùng COLLABORATED_WITH và AFFILIATED_WITH, làm loãng mạng |
+| Venue + EDITION_OF (VenueEdition → CVPR/ICCV) | `venue_id` | Có nghĩa nhưng chỉ 5 cạnh, thêm nhãn mới. Phương án ít tốn nhất nếu H7 làm một loại NLP ra 0 cạnh (A sửa contract, B dựng lại H8) |
+| SIMILAR_TO (Topic–Topic từ H12) | `similar_topics.csv` | Đầu ra mô hình, không phải dữ kiện; không đưa vào đồ thị gốc |
 
 ---
 
@@ -106,8 +159,8 @@ Tổng mục tiêu: 1.750 bài, 5 kỳ, **2 hội nghị**, 4 năm.
 | D3 | Một từ điển Task/Method/Dataset `v3` cho mọi kỳ, mở rộng theo §4.2 | 🟡 |
 | D4 | Danh tính tác giả: OpenAlex Author ID; lưu alias, nguồn, ca cần duyệt; kiểm tay các tác giả/tổ chức xuất hiện trong demo | 🟡 |
 | D5 | Giữ 8 nhãn, 10 quan hệ. A kiểm tra khả năng dùng cấu hình project/venue mới (`mxh_cv_trend`, `venue:CVPR:2025:main`) mà không đổi schema; nếu phải đổi contract thì cần ví dụ nhập/xuất, test snapshot cũ, cả A và B duyệt | 🟡 |
-| D6 | Biểu diễn đồ thị gồm hai phần: (a) đồ thị con tương tác có nhãn và hướng cạnh **[Lõi]**; (b) embedding FastRP/Node2Vec dùng để gợi ý top-5 **chủ đề** tương tự **[Lõi, bản tối thiểu]**; gợi ý nhóm tương tự là **[Mở rộng]** | 🟡 ❓ |
-| D7–D8 | Streamlit + Plotly + pyvis + NetworkX + Neo4j. Cypher lấy đường đi thật; CSV/JSON giữ metrics tính sẵn; cả hai dùng chung một snapshot | 🟡 |
+| D6 | Biểu diễn đồ thị gồm hai phần: (a) đồ thị con tương tác có nhãn và hướng cạnh **[Lõi]**; (b) embedding FastRP/Node2Vec dùng để gợi ý top-5 **chủ đề** tương tự **[Lõi, bản tối thiểu]**; gợi ý nhóm tương tự là **[Mở rộng]**. Ghi chú 30/11: H12 dùng FastRP tự cài bằng numpy/scipy (`src/embed`), xem §4.5 | 🟡 ❓ |
+| D7–D8 | Streamlit + Plotly + pyvis + NetworkX + Neo4j. Cypher lấy đường đi thật; CSV/JSON giữ metrics tính sẵn; cả hai dùng chung một snapshot. Ghi chú 30/11: Neo4j đang chạy là bản Community, không có GDS; thuật toán đồ thị chạy bằng NetworkX/SciPy (§4.5) | 🟡 |
 | D9 | Qwen3-8B (8,2 tỷ tham số) qua Ollama, tag `qwen3:8b` (Q4_K_M), **tắt thinking** (`think: false`); dự phòng `qwen3:4b` (Qwen3-4B, 4,0 tỷ), cùng họ nên dùng chung prompt. Pilot chỉ đo RAM, token/giây, % JSON hợp lệ để xác nhận, không chọn lại model | ✅ (23/11) |
 | D10–D11 | GraphRAG local là luồng chính **[Lõi]**. Global search bằng tóm tắt cộng đồng **[Mở rộng ưu tiên 1]**. Vector index **[Mở rộng]** | 🟡 |
 
@@ -157,15 +210,56 @@ Mỗi kỳ xuất: số bài chọn, accepted, có văn bản phân tích đư�
 
 **Tập gold:** 20 abstract mỗi kỳ được giữ lại, chọn theo seed **trước khi mở rộng từ điển**: 5/kỳ làm tập phát triển, 15/kỳ làm tập kiểm tra giữ riêng. Đủ 5 kỳ: 100 bài (25 dev + 75 test); nếu chỉ còn 4 kỳ: 80 bài (20 dev + 60 test). A và B gán nhãn độc lập rồi mới hòa giải; ghi log bất đồng. Phần test chỉ được mở để gán nhãn sau khi từ điển, prompt và cấu hình đã đóng băng; không dùng làm few-shot hay pilot.
 
+**Tập con gold test, chốt 30/11 (R0).** Chỉ chấm 25/75 bài test: 5 bài mỗi kỳ trong các bài `split=test` của `data/gold/gold_set.csv`, chọn theo `selection_rank` nhỏ nhất, hòa thì xét `paper_id`. Lưu danh sách 25 bài và sha256 thành file riêng trước khi xem nhãn hoặc đầu ra test. Giữ nguyên H4 và `gold_set.csv`; 50 bài còn lại vẫn là test giữ riêng, không mở. Báo cáo ghi rõ chỉ chấm 25/75 bài.
+
 | Kiểm tra | Chỉ số nghiệm thu |
 |---|---|
-| NER | P/R/F1 theo loại và số mẫu, so khớp (span, loại); so baseline T1 với cấu hình đã chọn. Mục tiêu nội bộ F1 ≥ 0,80 |
-| RE | P/R/F1 trên bộ (paper ID, loại cạnh, entity ID). Mục tiêu nội bộ precision ≥ 0,85 |
+| NER | P/R/F1 theo loại và số mẫu, so khớp (span, loại); so baseline T1 với cấu hình đã chọn. Mục tiêu nội bộ F1 ≥ 0,80. Dev (cấu hình khóa `h7-nlp-v1`, 25 bài): P = 0,836, R = 0,614, F1 = 0,708 |
+| RE | P/R/F1 trên bộ (paper ID, loại cạnh, entity ID). Mục tiêu nội bộ precision ≥ 0,85. Dev: P = 12/12 (Wilson 95% [0,76; 1,00]), R = 12/37 |
 | Đồng thuận | κ cho quyết định phân loại trên danh sách ứng viên cố định; span-F1 giữa hai người báo riêng |
 | Cạnh trong đồ thị | ≈ 10 cạnh/loại (hoặc tất cả nếu ít hơn), ghi đúng/tổng từng loại; tỷ lệ đúng toàn đồ thị = trung bình có trọng số theo số cạnh thực, kèm cỡ mẫu và độ bất định |
+| Cạnh trong đồ thị, bổ sung 30/11 | Mẫu tối thiểu nâng lên, chốt ở R0 (PLAN Sprint 3b): 15 cạnh mỗi loại metadata/suy diễn, 30 cạnh mỗi loại NLP (hoặc tất cả nếu ít hơn), thêm 20 dòng chấm chéo; khoảng 215 dòng. Ghi đúng/tổng và Wilson 95% từng loại. Cần A viết thêm code trong `src/audit` (`sampling.py` hiện chỉ có một tham số `edges_per_type` và chọn nút theo rủi ro): cỡ mẫu riêng cho nhóm metadata/suy diễn và nhóm NLP; tổng hợp theo số cạnh thật của H8; dòng chấm chéo không tính hai lần. Chỉ kết luận khi đã chấm đủ mẫu và hòa giải bất đồng; không giảm mẫu sau khi đã thấy lỗi |
+| Nút trong đồ thị, bổ sung 30/11 | 30 nút chọn ngẫu nhiên phân tầng: 20 Author, 10 Institution; kiểm danh tính theo nguồn. Đây không phải mẫu đại diện cho mọi loại nút. Báo riêng với mẫu chọn theo rủi ro trùng tên của A8 |
+| **Độ chính xác đồ thị (yêu cầu đề bài > 90%)** | P_graph = Σ_t (N_t/N) · p_t, N_t là số cạnh thật của loại t trên H8, p_t là tỷ lệ đúng trong mẫu loại t. So ước lượng điểm với 0,90 theo cách nhóm diễn giải yêu cầu đề bài, chưa có xác nhận của giảng viên; P_graph > 0,90 không có nghĩa đã chứng minh độ chính xác thật > 90% với độ tin cậy 95%. Wilson 95% chỉ báo theo từng loại cạnh. Σ_t (N_t/N) · L_t (L_t là cận dưới Wilson loại t) nếu báo thì chỉ là chỉ số tham khảo, không phải cận dưới 95% chung. Khoảng tin cậy chung cần phương pháp CI cho mẫu phân tầng, hiện không làm |
 | Toàn vẹn | Không cạnh treo, offset hợp lệ, nạp hai lần cùng content hash, contract verify pass |
 
-Nếu không đạt mục tiêu nội bộ: công bố kết quả, ví dụ lỗi và ảnh hưởng lên nhãn xu hướng. Không chỉnh cấu hình sau khi đã xem kết quả tập kiểm tra.
+**Cách chấm audit.** Cạnh metadata kiểm theo nguồn (CVF, OpenAlex, PDF). Cạnh suy diễn kiểm bằng cách dựng lại từ `paper_ids`. Cạnh NLP kiểm `evidence_text` có thực sự diễn đạt quan hệ đó không. "Không kiểm được" tính là sai.
+
+**Báo cáo trung thực.** Khoảng 98% cạnh là metadata và suy diễn (audit A8: 99/100 đúng), nên P_graph > 0,90 chủ yếu phản ánh phần metadata. Vì vậy luôn báo cạnh nhau, không gộp: P_graph; độ chính xác tầng NLP P_NLP (trung bình có trọng số của ba loại NLP); RE và NER trên tập con 25/75 bài test; chất lượng nút (30 nút ngẫu nhiên). NER gần như chắc không đạt 0,90 (dev F1 0,708, đã là số lạc quan vì chọn cấu hình trên dev). Lý do: cấu hình ưu tiên precision nên recall thấp, từ điển chỉ 137 khái niệm, chỉ dùng abstract. Với 15–30 mẫu mỗi tầng, cận dưới Wilson từng tầng tối đa 0,80–0,89, nên không hứa cận dưới > 0,90.
+
+Nếu không đạt mục tiêu nội bộ: công bố kết quả, ví dụ lỗi và ảnh hưởng lên nhãn xu hướng. Không chỉnh cấu hình sau khi đã xem kết quả tập kiểm tra. Không đổi cấu hình NLP đã khóa (`config/a_slm_inference_v1.json`, `config/a_h7_freeze_v1.json`), luật hậu xử lý hay từ điển v3 để tăng chỉ số. Các điều chỉnh dưới đây chỉ là đề xuất kèm cái giá, **không áp**:
+
+| Điều chỉnh | Lợi | Cái giá |
+|---|---|---|
+| Bật `technical_terms_enabled` hoặc nới luật RE | Tăng recall NER/RE | Mở khóa `a_h7_freeze_v1.json`, chạy lại SLM 1.750 bài (khoảng 9–13 giờ mỗi shard), chấm lại dev; vỡ nguyên tắc không chỉnh sau khi xem kết quả; trễ hạn 03/12 |
+| Lọc cạnh NLP theo độ tin cậy | P_NLP cao hơn | Đổi luật hậu xử lý đã khóa; ít cạnh hơn, x/n của chỉ số xu hướng càng nhỏ |
+| Chấm NER ở mức khái niệm theo bài thay vì span | Số cao hơn | Là đổi thước đo sau khi đã biết kết quả dev; chỉ chấp nhận nếu báo cả hai cách và nói rõ |
+
+**Số đã có (30/11).**
+
+| Chỉ số | Giá trị | Wilson 95% | Ghi chú |
+|---|---|---|---|
+| NER dev, cấu hình khóa | P = 153/183 = 0,836; R = 0,614; F1 = 0,708 | P: [0,776; 0,883] | 25 bài dev, đã dùng để chọn cấu hình nên lạc quan |
+| RE dev, cấu hình khóa | P = 12/12; R = 12/37 = 0,324 | P: [0,758; 1,000] | Chỉ 12 cạnh |
+| Audit cạnh A8 (snapshot cũ, 700 bài) | 99/100 đúng, 1 sai AFFILIATED_WITH | [0,946; 0,998] | 10 cạnh/loại, mẫu không trọng số. Áp tỷ lệ đúng từng loại lên số cạnh bản thử được 0,983, chỉ để định hướng |
+| Audit nút A8 | 20/50 đúng | — | Mẫu chọn theo rủi ro (42/50 là ca trùng tên khác ID), không phải mẫu ngẫu nhiên |
+| Gold test | Chưa gán nhãn | — | R4; chỉ chấm tập con 25/75 bài |
+
+### 4.5 Lưu trữ và khả năng chạy thuật toán
+
+**Hệ đang dùng.** Neo4j Community 2026.10.1, bolt `127.0.0.1:17687`, không có plugin GDS hay APOC (đo ngày 30/11). Snapshot H8 nạp hai lần cùng content hash; số nút theo nhãn và số cạnh theo loại đếm lại trên Neo4j khớp manifest.
+
+**Vì sao chọn Neo4j.** Đồ thị có thuộc tính, cạnh có hướng và có thuộc tính (bằng chứng, `paper_ids`, trọng số), nên truy vấn multi-hop theo mẫu đường đi viết thẳng bằng Cypher. Đề tài 30 đã có loader và contract v2 cho Neo4j ♻️. Bản Community miễn phí, chạy local. ElasticSearch và OpenSearch là máy tìm kiếm văn bản, không duyệt đồ thị gốc. ArangoDB (AQL) dùng được nhưng phải viết lại loader. Dgraph thiên về API GraphQL, ít công cụ phân tích mạng.
+
+| Thuật toán | Chạy ở đâu | Mã |
+|---|---|---|
+| Truy vấn multi-hop Q1, Q1b, Q3; đường ngắn nhất Q5 [Mở rộng] | Cypher trên Neo4j (`shortestPath` có sẵn ở bản Community) | `queries/trend_*.cypher` |
+| Đếm lại nút/cạnh khi khóa H8 | Cypher | `src/graph` |
+| PageRank có trọng số, Louvain, k-core, hệ số gom cụm | NetworkX trên cùng snapshot (kiểm content hash) | `src/analysis` |
+| Khoảng cách, mạng tham chiếu đổi cạnh | SciPy (`csgraph.dijkstra`), NetworkX | `src/analysis/sna.py` |
+| FastRP | numpy/scipy, theo Chen và cộng sự (CIKM 2019) | `src/embed` |
+
+**Đánh giá khả năng chạy [Lõi].** Trên H8, ghi thời gian chạy từng truy vấn Q1/Q1b/Q3 và từng bước SNA/embedding, cùng số nút/cạnh đầu vào. Kết quả lưu ở `outputs/trend/sna/runtime_h8.json` và đưa vào báo cáo. **[Mở rộng]:** cài GDS Community (kiểm tương thích phiên bản trước) để chạy PageRank/Louvain trong Neo4j và đối chiếu với NetworkX.
 
 ---
 
@@ -269,7 +363,7 @@ Mỗi truy vấn dùng đúng chiều cạnh theo contract, có tham số kỳ/h
 | Phần | Nội dung | Mức |
 |---|---|---|
 | Đồ thị con | pyvis: node có nhãn và màu theo loại, cạnh có hướng, bấm node mở bài | Lõi |
-| Embedding tối thiểu | FastRP (Neo4j GDS) hoặc Node2Vec trên đồ thị Paper–Topic–Author, seed cố định; nghiệm thu: chọn một chủ đề ở trang 2a và thấy tối đa 5 chủ đề tương tự theo cosine; một hình UMAP chỉ để trực quan | Lõi |
+| Embedding tối thiểu | FastRP (Neo4j GDS) hoặc Node2Vec trên đồ thị Paper–Topic–Author, seed cố định; nghiệm thu: chọn một chủ đề ở trang 2a và thấy tối đa 5 chủ đề tương tự theo cosine; một hình UMAP chỉ để trực quan. Ghi chú 30/11: H12 dùng FastRP tự cài bằng numpy/scipy, không qua GDS (§4.5) | Lõi |
 | Nhóm tương tự | Vector nhóm = trung bình embedding các tác giả thành viên; top-5 theo cosine | Mở rộng |
 | Đánh giá embedding | Link prediction/AUC, loại khỏi dữ liệu huấn luyện các bài đồng tác giả làm lộ cạnh giữ lại | Mở rộng |
 | Độ trôi theo kỳ | Căn chỉnh không gian gốc bằng node neo chung rồi mới đo khoảng cách | Mở rộng |
@@ -320,6 +414,7 @@ Các mốc dưới đây lấy theo đề bài đầy đủ do nhóm cung cấp 
 4. Mỗi số liệu demo truy được về snapshot và paper ID.
 5. Phần app chỉ xong khi chạy đủ ba thao tác: xem thay đổi trong cùng hội nghị → mở nhóm xem chủ đề → kiểm bằng chứng trên đường đi multi-hop và trong câu trả lời GraphRAG.
 6. Bảng nghiệm thu ghi kết quả thực đạt và phần còn thiếu, tách chỉ tiêu nội bộ khỏi điểm giảng viên chấm.
+7. Bảng §0.1 đã điền số thật trên H8 khóa; P_graph, P_NLP, NER/RE trên tập con 25/75 bài test và chất lượng nút có trong báo cáo kèm cỡ mẫu và Wilson 95% theo từng loại; có bảng thời gian chạy thuật toán §4.5.
 
 ---
 
@@ -341,7 +436,9 @@ Các mốc dưới đây lấy theo đề bài đầy đủ do nhóm cung cấp 
 
 1. A: phân công §2.1 và kế hoạch `docs/PLAN_trend_app.md`; có cần sửa contract hay chỉ cần cấu hình mới (D5).
 2. A và B: cấu hình máy chạy SLM; cách lưu affiliation theo bài; ngưỡng hiển thị chốt sau pilot, **trước** khi xem kết quả tập kiểm tra.
-3. Giảng viên: được dùng lại kết quả Đề tài 30 đến đâu; "biểu diễn đồ thị" có yêu cầu embedding không; lịch thuyết trình; mốc arXiv riêng nếu có.
+3. Giảng viên: được dùng lại kết quả Đề tài 30 đến đâu; "biểu diễn đồ thị" có yêu cầu embedding không; lịch thuyết trình; mốc arXiv riêng nếu có; "độ chính xác > 90%" có được hiểu là độ chính xác cạnh toàn đồ thị (§4.4) không.
+4. A và B (trước 01/12 12:00): gán nhãn đủ 75 bài test hay tập con chốt trước; cỡ mẫu audit §4.4. Đã chốt 30/11: tập con 25/75 bài và cỡ mẫu theo §4.4.
+5. Người dùng: đính kèm tài liệu gốc chứa các ngưỡng 2.000 nút, 5.000 cạnh, 10 loại quan hệ, > 90% (§0.1).
 
 ---
 
@@ -354,3 +451,5 @@ Các mốc dưới đây lấy theo đề bài đầy đủ do nhóm cung cấp 
 | 0.3 (20/11) | Tiếp nhận góp ý: so sánh cùng hội nghị thay Early/Late; Fisher exact; thêm Q1b nhóm → chủ đề; đếm một lần mỗi bài; tách tập gold dev/test trước khi mở rộng từ điển; ba số khoảng cách toàn mạng; thu gọn lõi còn 4 màn hình (màn hình 2 tách thành hai trang 2a/2b để hai người làm song song) và Q1/Q1b/Q3; thêm mốc nộp và arXiv. Khác góp ý: giữ embedding tối thiểu ở lõi; global search là mở rộng ưu tiên 1; đổi phân công thu thập (A: hai kỳ CVPR, B: ICCV 2025) |
 | 0.3.1 (21/11) | Theo góp ý cho plan: cổng so sánh trước khi gắn nhãn; số bài gold theo số kỳ giữ lại, test chỉ mở sau khi đóng băng; embedding lõi chỉ gồm chủ đề tương tự; GraphRAG có ý định xu hướng và ngữ cảnh hội thoại; Q1b nhận `$author_ids` |
 | 0.3.2 (23/11) | Chốt D9: `qwen3:8b` (tắt thinking) thay Qwen2.5-7B, dự phòng `qwen3:4b` thay Qwen2.5-3B; thêm cách dùng chung model giữa A và B |
+| 0.4 (30/11) | Chỉ bổ sung. Thêm §0.1: bảng đối chiếu yêu cầu bắt buộc của đề bài, bảng kiểm số nút/cạnh/loại quan hệ (đo trên bản thử H8), loại quan hệ dự phòng. §4.4: định nghĩa độ chính xác đồ thị P_graph, mẫu audit bổ sung và audit nút ngẫu nhiên, số dev và A8, đề xuất điều chỉnh NLP (không áp). Thêm §4.5 lưu trữ và khả năng chạy thuật toán. Ghi chú thực tế vào D6, D7–D8, §6.5 (FastRP tự cài, Neo4j Community không có GDS). Không đổi NLP đã khóa hay mục H nào |
+| 0.4.1 (30/11) | Sửa câu chữ sau review của A. §0.1: thêm nguồn các ngưỡng (chờ tài liệu gốc); ô dựa trên bản thử đổi thành "Bản thử đạt; chờ xác nhận trên H8 thật" (`snapshot_check.json` có `locked: false`, H7 là fixture); hàng 3 ghi rõ P_graph > 0,90 chỉ là ước lượng điểm theo cách nhóm diễn giải, chưa có xác nhận của giảng viên. §4.4: bỏ cận dưới bảo thủ chung, Wilson 95% chỉ báo theo từng loại cạnh; chốt tập con gold test 25/75 bài và cách chọn; ghi việc A viết thêm code `src/audit` cho mẫu phân tầng và luật chấm (không tính chấm chéo hai lần, không giảm mẫu sau khi thấy lỗi); nút chọn ngẫu nhiên phân tầng, không đại diện mọi loại nút. Không đổi NLP đã khóa hay mục H nào |

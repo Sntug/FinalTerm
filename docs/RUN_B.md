@@ -76,8 +76,45 @@ Cấu hình ở `config/b_embed.json`, đầu ra `outputs/trend/embed/similar_to
 streamlit run app/Home.py
 ```
 
+Trang 2b (Nhóm) và 3 (Mạng lưới) đọc bảng H9 trong `outputs/trend/sna/` và truy vấn Neo4j theo `snapshot.project_id` của `summary.json`. Neo4j phải đang giữ đúng snapshot đó, nếu không các phần đồ thị bị tắt và trang vẫn hiện bảng. Sau khi khóa H8 chỉ cần chạy lại H9 trên snapshot chính thức.
+
+Trang 2b nhận `?edition=&community=` hoặc `?edition=&topic=`. Câu hỏi "nhóm nào làm chủ đề" cần `outputs/trend/metrics/topic_leaders.csv` (H10b) có các cột `topic_id`, `venue_edition`, `community_id`; hàng thiếu `community_id` bị bỏ qua.
+
+## GraphRAG (trang 4 Hỏi đáp)
+
+Cấu hình ở `config/b_rag.json`. Bộ định tuyến ý định chạy bằng luật; SLM chỉ phân loại khi luật không khớp và diễn giải câu trả lời. Diễn giải bị bỏ nếu chứa ID hoặc số không có trong dữ liệu truy xuất. Cache SLM ở `outputs/trend/rag/slm_cache`.
+
+Nguồn: bảng H10a/H10b trong `outputs/trend/metrics/`, bảng H9, `queries/trend_q1.cypher`, `trend_q3.cypher`, `trend_q1b.cypher` và `rag_topic_papers.cypher` (Neo4j, chỉ đọc, theo `project_id` trong config). Thiếu Neo4j thì câu trả lời vẫn có số liệu bảng và ghi rõ phần chưa liệt kê được.
+
+Tệp thật luôn được ưu tiên. Khi `use_fixtures` là `true`, tệp còn thiếu lấy từ `src/rag/fixtures/` và giao diện hiện nhãn "dữ liệu mẫu". Khi H10a, H10b, Q1, Q3 đã đủ: đặt `use_fixtures` thành `false`, nếu tên cột khác thì khai báo trong `columns` (`{"topic_change": {"tên_của_A": "tên_cần"}}`), rồi chạy lại kiểm thử và `src.rag.eval`. Sau khi khóa H8 phải chạy lại H9 trên snapshot chính thức để nhóm và bài nguồn cùng một snapshot.
+
+Cột đang giả định cho các tệp chưa giao (SPEC/PLAN không định nghĩa, cần A xác nhận):
+
+| Tệp | Cột |
+|---|---|
+| `topic_share.csv` | `venue_edition, topic_id, topic_name, topic_type, x, n, share` (tỷ lệ 0–1) |
+| `topic_change.csv` | `conference, edition_from, edition_to, topic_id, topic_name, topic_type, x_from, n_from, x_to, n_to, delta_pp, label` |
+| `emerging.csv` | như `topic_change.csv`, không cần `delta_pp`, `label` |
+| `venue_gap_2025.csv` | `topic_id, topic_name, topic_type, x_cvpr, n_cvpr, x_iccv, n_iccv, gap_pp` |
+| `comparability.csv` | `conference, edition_from, edition_to, passed` (true/false), `reason` |
+| `topic_leaders.csv` | `topic_id, venue_edition, community_id` như trang 2b; tùy chọn `n_papers, n_group_papers` để đối soát với Q1b |
+| `trend_q1.cypher` | tham số `$project_id, $topic_id, $venue_edition` (null = mọi kỳ), `$limit`; cột `institution_id, institution_name, country_code, n_papers, n_topic_papers, n_topic_papers_with_affiliation, paper_ids` |
+| `trend_q3.cypher` | cùng tham số; cột `country_a, country_b, n_papers, paper_ids` |
+
+`venue_edition` viết dạng `CVPR2026`, `conference` dạng `CVPR`, `topic_type` là `Task`/`Method`/`Dataset`. Dữ liệu mẫu dựng từ đồ thị bản thử, không phải kết quả.
+
+```bash
+python -B -X utf8 -m src.rag.eval
+```
+
+```bash
+python -B -X utf8 -m src.rag.eval --explain
+```
+
+Lệnh ghi `outputs/trend/rag/` (định dạng ở `outputs/trend/rag/README.md`); `--explain` gọi thêm SLM và cần Ollama.
+
 ## Kiểm thử
 
 ```bash
-PYTHONPATH=src/graph:. python -B -X utf8 -m unittest src.collect_b.test_h5_iccv2025 src.collect_b.test_select_iccv2025 src.collect_b.test_select_iccv2023 src.slm.test_slm src.graph.test_snapshot src.graph.test_load_neo4j src.graph.test_export_graph src.graph.test_b_pilot src.analysis.test_sna src.analysis.test_q1b src.analysis.test_analysis src.embed.test_embed app.lib.test_lib
+PYTHONPATH=src/graph:. python -B -X utf8 -m unittest src.collect_b.test_h5_iccv2025 src.collect_b.test_select_iccv2025 src.collect_b.test_select_iccv2023 src.slm.test_slm src.graph.test_snapshot src.graph.test_load_neo4j src.graph.test_export_graph src.graph.test_b_pilot src.analysis.test_sna src.analysis.test_q1b src.analysis.test_analysis src.embed.test_embed src.rag.test_rag app.lib.test_lib app.test_pages_b
 ```
