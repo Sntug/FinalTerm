@@ -1,0 +1,159 @@
+{
+  "version": "slm-bundle-v1",
+  "scope": "dev",
+  "shard_index": 0,
+  "shard_count": 1,
+  "protocol_sha256": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab",
+  "inputs": [
+    {
+      "paper_id": "cvf:CVPR2024:Fan_Test-Time_Linear_Out-of-Distribution_Detection_CVPR_2024",
+      "text_version_id": "text:v2:0ad7cb41c74690495814a07e6880e1ef6e8df703e160e42e6874e8ed501f072c",
+      "normalized_text_sha256": "dd5afadd73463dab8af0eeb8481d2511a82b6be83a246e0d4676069f2f6fe147",
+      "venue_edition": "CVPR2024"
+    },
+    {
+      "paper_id": "cvf:CVPR2024:Liang_OMG_Towards_Open-vocabulary_Motion_Generation_via_Mixture_of_Controllers_CVPR_2024",
+      "text_version_id": "text:v2:6d5a321fc05cca936e9fb115cc4656fc3f66c841471d2c131dc74e56031f6524",
+      "normalized_text_sha256": "d744489ab0356c509e5204588f806d7a0f55770842fb0e6b1b48ed85b73a8c1e",
+      "venue_edition": "CVPR2024"
+    },
+    {
+      "paper_id": "cvf:CVPR2024:Lu_3D_Geometry-Aware_Deformable_Gaussian_Splatting_for_Dynamic_View_Synthesis_CVPR_2024",
+      "text_version_id": "text:v2:49d1dbfa5b5691770768742ad139772ba306786ad48d18740ceab9e4fa9e25ad",
+      "normalized_text_sha256": "7aa4da381e1c38545a139d0fc67350dd4edcf0a42b0c896d52f77914fb70575f",
+      "venue_edition": "CVPR2024"
+    },
+    {
+      "paper_id": "cvf:CVPR2024:Noohdani_Decompose-and-Compose_A_Compositional_Approach_to_Mitigating_Spurious_Correlation_CVPR_2024",
+      "text_version_id": "text:v2:6d4f84f222d4ed42362ac672aab680480fe66f7e72167f2fe859c313dd9b5dc3",
+      "normalized_text_sha256": "4a8d1c5d497ec58d877edd4809be1490ba9cdb95a5b34a839f9f2c3e25f1b38a",
+      "venue_edition": "CVPR2024"
+    },
+    {
+      "paper_id": "cvf:CVPR2024:Zeng_Make_Pixels_Dance_High-Dynamic_Video_Generation_CVPR_2024",
+      "text_version_id": "text:v2:f50243c6995417bb474ecd392c762f4dbca9c17f228d375f0f26e8fb09094efd",
+      "normalized_text_sha256": "ae6e1449b5a84a10a114896642de4cfeb2681f8880964eaaa4e8cbe51827c7aa",
+      "venue_edition": "CVPR2024"
+    },
+    {
+      "paper_id": "cvf:CVPR2025:Bouniot_From_Alexnet_to_Transformers_Measuring_the_Non-linearity_of_Deep_Neural_CVPR_2025",
+      "text_version_id": "text:v2:b67d0ef32823ec1b9397cf19165220c5d40ae27c3e985b965acacce84a9ce24b",
+      "normalized_text_sha256": "d8bb764e055061bf8e44793d6dedd3a282b957c5b3ef9df4a958c59c6b9d5923",
+      "venue_edition": "CVPR2025"
+    },
+    {
+      "paper_id": "cvf:CVPR2025:Liang_Wonderland_Navigating_3D_Scenes_from_a_Single_Image_CVPR_2025",
+      "text_version_id": "text:v2:16da4f0b3b034d23f20a015304a1f51e847be348e69cf8f62942445e8d0d5003",
+      "normalized_text_sha256": "7791416b81378449390ab7e655a52e39d2ef592545057a52363f734701d1cefd",
+      "venue_edition": "CVPR2025"
+    },
+    {
+      "paper_id": "cvf:CVPR2025:Wang_Continuous_3D_Perception_Model_with_Persistent_State_CVPR_2025",
+      "text_version_id": "text:v2:33bf270de006dc26e700c02af76130bd4fc277f2aa47e93ed106ef63db478769",
+      "normalized_text_sha256": "323e210e5d104aac99b8d626375f08807fb6d9eff3858b687b0212305a3b032c",
+      "venue_edition": "CVPR2025"
+    },
+    {
+      "paper_id": "cvf:CVPR2025:Wang_Mamba-Reg_Vision_Mamba_Also_Needs_Registers_CVPR_2025",
+      "text_version_id": "text:v2:25e625f1f5cb1d124117099fc94cc318c1b248db397bf95de65e21bd5881f2af",
+      "normalized_text_sha256": "b1926feae3e1b100fbceb9ed6bae3b48cfd6fcd501461d7ffbdbc20b4abb84c3",
+      "venue_edition": "CVPR2025"
+    },
+    {
+      "paper_id": "cvf:CVPR2025:Wei_Mono3DVLT_Monocular-Video-Based_3D_Visual_Language_Tracking_CVPR_2025",
+      "text_version_id": "text:v2:5230b5921ad5273d72ad5ffba1a4aebecd25244e064af0549de16d72f001614a",
+      "normalized_text_sha256": "21bcd661946589fd98413ac2025a17d98056c4ebdaa9103864fa8b180d05b2d8",
+      "venue_edition": "CVPR2025"
+    },
+    {
+      "paper_id": "cvf:CVPR2026:Katsikas_Your_Dissimilarities_Define_You_Complementary_Learning_Exploiting_Class_Diversities_CVPR_2026",
+      "text_version_id": "text:v2:3fcd5585b641de0d7977b116eecca19c9afb277ef08f0c1a814d8f9dd2d2a155",
+      "normalized_text_sha256": "11ac9b45e02686135462ab073f1106e1204d7e4349bd0767e27800752ca4254e",
+      "venue_edition": "CVPR2026"
+    },
+    {
+      "paper_id": "cvf:CVPR2026:Li_RemedyGS_Defend_3D_Gaussian_Splatting_Against_Computation_Cost_Attacks_CVPR_2026",
+      "text_version_id": "text:v2:a3324dfeb159ae7b07a294ae592137c04fb7acf486fd76463dcf977f8345fd73",
+      "normalized_text_sha256": "f20a5d38dbfe28645456e0b826727e240e85ccd91fa217854931ab9ebfc90323",
+      "venue_edition": "CVPR2026"
+    },
+    {
+      "paper_id": "cvf:CVPR2026:Li_Towards_Open_Environments_and_Instructions_General_Vision-Language_Navigation_via_Fast-Slow_CVPR_2026",
+      "text_version_id": "text:v2:11d43f2bc1b206f68bccfa970c853ee346501cc4c4fdc949bab50bcc8f3cd19b",
+      "normalized_text_sha256": "5bcdd4353f296ca75c78608fdcdd2048920f1dd2a212990cba4e2eee166c3068",
+      "venue_edition": "CVPR2026"
+    },
+    {
+      "paper_id": "cvf:CVPR2026:Yan_Learning_Cross-View_Object_Correspondence_via_Cycle-Consistent_Mask_Prediction_CVPR_2026",
+      "text_version_id": "text:v2:070ccb3d0e14061d4929149ad5f75240596bc2cd08aace855cf9601640a4ab7a",
+      "normalized_text_sha256": "8a2982be4167b6e1c0ab222281772f34a87c4911e8e26ee9a02160a76aef44c0",
+      "venue_edition": "CVPR2026"
+    },
+    {
+      "paper_id": "cvf:CVPR2026:Yang_TAR_Token-Aware_Refinement_for_Fine-grained_Generalized_Category_Discovery_CVPR_2026",
+      "text_version_id": "text:v2:ee781d77b9f75e9eb127a8610c75c5496cdcb762a7fb3667ae085c6910809632",
+      "normalized_text_sha256": "72ee72bd1e04fa740805d4faea0b90579f9f8cc0955f6d939f04bc0809afc801",
+      "venue_edition": "CVPR2026"
+    },
+    {
+      "paper_id": "cvf:ICCV2023:Huang_PHRIT_Parametric_Hand_Representation_with_Implicit_Template_ICCV_2023",
+      "text_version_id": "text:v2:e7756bb65267b8bd7223da45994d2084f54db37d4e0299cea8d2360406ee46e6",
+      "normalized_text_sha256": "df5b1561fad6bbb833b1a43b732cbb6abe910a7ab52fea30d621af73a1eb0791",
+      "venue_edition": "ICCV2023"
+    },
+    {
+      "paper_id": "cvf:ICCV2023:Patashnik_Localizing_Object-Level_Shape_Variations_with_Text-to-Image_Diffusion_Models_ICCV_2023",
+      "text_version_id": "text:v2:f3778d6370b71387829e328176228040af866f9f128bfc83500f796731e6e552",
+      "normalized_text_sha256": "bef192eb62ff854d278cd12af293f3c69e9581e89f1450419ff290bca3607ee4",
+      "venue_edition": "ICCV2023"
+    },
+    {
+      "paper_id": "cvf:ICCV2023:Qin_GlueGen_Plug_and_Play_Multi-modal_Encoders_for_X-to-image_Generation_ICCV_2023",
+      "text_version_id": "text:v2:7616e9ede4d53e56e1a5d75a343d673ed729c76e99d64ae67bf8b0d82190a837",
+      "normalized_text_sha256": "d59808a29897151924267296f6a206812c851f3f805abba375e05175e393e3b2",
+      "venue_edition": "ICCV2023"
+    },
+    {
+      "paper_id": "cvf:ICCV2023:Terekhov_Tangent_Sampson_Error_Fast_Approximate_Two-view_Reprojection_Error_for_Central_ICCV_2023",
+      "text_version_id": "text:v2:30c2929c8d72a86cf7692fd2ccf794b199cdd25fe449f6bedce20851cc2d8a9f",
+      "normalized_text_sha256": "2920097b1754e75a3c3f159ab26be489d54d42fae1b3d2c9883e8bca77187d56",
+      "venue_edition": "ICCV2023"
+    },
+    {
+      "paper_id": "cvf:ICCV2023:Yu_Talking_Head_Generation_with_Probabilistic_Audio-to-Visual_Diffusion_Priors_ICCV_2023",
+      "text_version_id": "text:v2:776db96f7461339aa752dd72c04dc222371116974d00954f5b10610f25bd8bbe",
+      "normalized_text_sha256": "a4f1d5285db1fc3528410208cd118f4eb637eebe33c3162c4592c66d27f8a38f",
+      "venue_edition": "ICCV2023"
+    },
+    {
+      "paper_id": "cvf:ICCV2025:Huang_SpectralAR_Spectral_Autoregressive_Visual_Generation_ICCV_2025",
+      "text_version_id": "text:v2:3b3101bb9256374886724b2253df906f7ebd82bd76d6f551c18a36099999c8ab",
+      "normalized_text_sha256": "6271e8e356ddefceb07e8a703fc09f62abdb459c262488cbf6da453d34e07b5b",
+      "venue_edition": "ICCV2025"
+    },
+    {
+      "paper_id": "cvf:ICCV2025:Xiang_Repurposing_2D_Diffusion_Models_with_Gaussian_Atlas_for_3D_Generation_ICCV_2025",
+      "text_version_id": "text:v2:54dacdf0fe13affc117efd2638ac631fd70bdbb966242df8ae73755496bcd423",
+      "normalized_text_sha256": "a368d80444a7941a62a072180d9bbb0ec32ad2dcacaaaec3c139dcaa958930ec",
+      "venue_edition": "ICCV2025"
+    },
+    {
+      "paper_id": "cvf:ICCV2025:Zhong_AIM_Adaptive_Inference_of_Multi-Modal_LLMs_via_Token_Merging_and_ICCV_2025",
+      "text_version_id": "text:v2:2ddf6e04d3fe3ccc91a0fd707622b847adba73504dddeb31773e0784c07e9cde",
+      "normalized_text_sha256": "29589c1e49d399677437925fa3e9da5a15d6b23e07a211c941ba6dc7b6fd599a",
+      "venue_edition": "ICCV2025"
+    },
+    {
+      "paper_id": "cvf:ICCV2025:Zhou_Where_What_Why_Towards_Explainable_Driver_Attention_Prediction_ICCV_2025",
+      "text_version_id": "text:v2:a225c5e514acdec503b84bae90dd3b1bf864cf1e22406d52d422c8f056df8425",
+      "normalized_text_sha256": "c352542d6a3e9fb54306de3944fd001afdfa373a816df4d0194c423034e16010",
+      "venue_edition": "ICCV2025"
+    },
+    {
+      "paper_id": "cvf:ICCV2025:Zhu_VGMamba_Attribute-to-Location_Clue_Reasoning_for_Quantity-Agnostic_3D_Visual_Grounding_ICCV_2025",
+      "text_version_id": "text:v2:0e7b6fbd424bac9c2c4981286c95f594f0dd0d3eea7c9225f6b776299fb33334",
+      "normalized_text_sha256": "0cf0333c80a612dad46ea1333d44fb5cebdaacafa5514b778380fc26deb0a6ad",
+      "venue_edition": "ICCV2025"
+    }
+  ]
+}

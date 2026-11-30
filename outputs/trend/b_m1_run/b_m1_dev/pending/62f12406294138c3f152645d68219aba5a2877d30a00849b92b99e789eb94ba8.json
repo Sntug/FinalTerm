@@ -1,0 +1,16 @@
+{
+  "paper_id": "cvf:CVPR2024:Zeng_Make_Pixels_Dance_High-Dynamic_Video_Generation_CVPR_2024",
+  "request_sha256": "e50bf4aa7e7d550f8702f3dba4c77f437a0dd2eb671dab2c8056de2bc28808f0",
+  "machine": {
+    "machine_id": "b-m1",
+    "backend_declared": "Metal",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "python": "3.12.7",
+    "spacy": "3.8.18",
+    "ollama_version": "0.40.17",
+    "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "hostname": "Air-cua-Son.fpt"
+  },
+  "protocol_sha256": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab"
+}

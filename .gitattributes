@@ -65,4 +65,4 @@
 /data/processed/iccv2025/** -text
 
 /config/a_h7_runtime_patch_v1.json text eol=lf
-/outputs/trend/b_m1_run/comparison.json -text
+/outputs/trend/b_m1_run/** -text

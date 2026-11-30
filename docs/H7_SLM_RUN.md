@@ -12,7 +12,7 @@ Các file chấm cuối ở outputs/trend/dev_round1, dữ liệu đối chiếu
 
 ## Đối chiếu dev theo máy
 
-B gửi comparison.json ở [outputs/trend/b_m1_run/comparison.json](../outputs/trend/b_m1_run/comparison.json), lấy nguyên byte từ nhánh Tung, commit 8412883. Đã kiểm số học TP/FP/FN, đủ 25 ID dev, các đếm response/retry, digest và số tham chiếu A. Cache/prediction thô của M1 chưa có trong commit đó nên phía A chưa tự tính lại điểm M1 từ đầu.
+B gửi comparison.json ở [outputs/trend/b_m1_run/comparison.json](../outputs/trend/b_m1_run/comparison.json), lấy nguyên byte từ nhánh Tung, commit 8412883. Đã kiểm số học TP/FP/FN, đủ 25 ID dev, các đếm response/retry, digest và số tham chiếu A. Bổ sung gói b_m1_dev và comparison_official.json từ commit b0a1114 trên Tung. Phía A đã tính lại từ raw cache bằng code đã khóa, không gọi model: báo cáo tự tính khớp toàn bộ JSON chính thức B gửi. Đủ 25 receipt, 27 response (2 bài retry), hash/text binding/protocol hợp lệ và provenance khớp machine.json. Minh chứng ở outputs/trend/dev_round1/m1_replay_validation.json, kết quả ở m1_comparison_recomputed.json.
 
 | Máy | NER TP/FP/FN | NER P/R/F1 | RE TP/FP/FN | RE P/R/F1 |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ python -B -m src.nlp.slm_shards run --scope dev --machine-id b-m1 --backend Meta
 python -B -m src.nlp.slm_shards compare-dev --input outputs/trend/slm_runs/b_m1_dev --output outputs/trend/slm_runs/b_m1_dev/comparison.json
 ```
 
-comparison.json ghi số response giống/khác A và P/R/F1 của luật đã khóa. Chỉ đối chiếu và ghi nhận; nếu lệch đáng kể thì dừng shard B để cùng xem runtime/protocol, không đổi luật để khớp M1. B gửi comparison.json trước khi bắt đầu phần 875 bài. Kết quả M1 B gửi đã được ghi ở bảng đối chiếu phía trên.
+comparison.json ghi số response giống/khác A và P/R/F1 của luật đã khóa. Chỉ đối chiếu và ghi nhận; nếu lệch đáng kể thì dừng shard B để cùng xem runtime/protocol, không đổi luật để khớp M1. B đã hoàn tất đối chiếu dev và phía A đã tự tính lại khớp từ cache. Kết quả ghi ở bảng phía trên; shard 1 tiếp tục chạy với luật đã khóa.
 
 ## Chia 1.750 bài
 

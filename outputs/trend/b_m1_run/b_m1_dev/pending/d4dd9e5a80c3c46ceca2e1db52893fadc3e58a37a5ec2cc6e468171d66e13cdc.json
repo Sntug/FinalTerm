@@ -1,0 +1,16 @@
+{
+  "paper_id": "cvf:CVPR2025:Bouniot_From_Alexnet_to_Transformers_Measuring_the_Non-linearity_of_Deep_Neural_CVPR_2025",
+  "request_sha256": "72c48d172ef15dea140260dd5e43105d0e1a861426a275220e8dd9630feb05bb",
+  "machine": {
+    "machine_id": "b-m1",
+    "backend_declared": "Metal",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "python": "3.12.7",
+    "spacy": "3.8.18",
+    "ollama_version": "0.40.17",
+    "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "hostname": "Air-cua-Son.fpt"
+  },
+  "protocol_sha256": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab"
+}
