@@ -50,3 +50,31 @@
 /src/nlp/*.py text eol=lf
 /outputs/trend/pre_h7_review/** text eol=lf
 /config/a_trend_dictionary_v3.json text eol=lf
+
+/config/a_slm_inference_v1.json text eol=lf
+/config/a_h7_freeze_v1.json text eol=lf
+/docs/H7_SLM_RUN.md text eol=lf
+/outputs/trend/dev_evaluation/** -text whitespace=cr-at-eol
+/outputs/trend/dev_round1/** -text whitespace=cr-at-eol
+
+# Source excerpts in generated CSV fields preserve boundary spaces.
+/outputs/trend/dev_evaluation/*.csv whitespace=-blank-at-eol,cr-at-eol
+/outputs/trend/dev_round1/*.csv whitespace=-blank-at-eol,cr-at-eol
+
+# ICCV 2025 H5 is hash-bound just like the other locked snapshots.
+/data/processed/iccv2025/** -text
+
+/config/a_h7_runtime_patch_v1.json text eol=lf
+/outputs/trend/b_m1_run/** -text
+
+/src/gold/*.py text eol=lf
+/data/gold/test_subset_25.csv text eol=lf
+/data/gold/test_subset_25_manifest.json text eol=lf
+
+/src/audit/*.py text eol=lf
+/config/a_trend_audit_v1.json text eol=lf
+/docs/QUALITY_PLAN_A.md text eol=lf
+/outputs/trend/audit_dryrun/forms/** -text
+
+/config/a_trend_audit_summary_v1.json text eol=lf
+/outputs/trend/audit_dryrun/forms_v2/** -text

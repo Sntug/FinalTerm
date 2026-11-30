@@ -1,0 +1,22 @@
+{
+  "mode": "dry_run_only",
+  "gold_subset_commit": "4e81018",
+  "tests_passed": 28,
+  "metadata_only_subset_check": true,
+  "primary_edges": 195,
+  "cross_rows": 20,
+  "nodes": 30,
+  "H8_trial_nodes": 9080,
+  "H8_trial_edges": 39149,
+  "H8_trial_types": 10,
+  "source_snapshot_id": "snapshot:v2:f837c16dbb89e86b9ddf186b3a9bfd7bbce223f79996dcc98221489f0e3cec4a",
+  "source_manifest_sha256": "f5c81db59e2428e780bf2f8ac6618100df0d6f8526cbd08b392940f500a37eee",
+  "source_content_sha256": "a4fd4a588cb04c77927c9416d8aeb8d3dd7f9a017874dfd97f8c705086b99343",
+  "config_sha256": "061e549daa1ca46965a827977f7d04cde79f977608b4e67b209789745df51f80",
+  "deterministic_replay_byte_identical": true,
+  "all_rows_pending_human_review": true,
+  "fixture_official_sampling_rejected": true,
+  "Neo4j_modified": false,
+  "official_sample_created": false,
+  "restore_input": "docs/QUALITY_PLAN_A.md#chạy-thử-offline"
+}

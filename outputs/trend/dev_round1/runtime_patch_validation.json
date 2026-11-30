@@ -1,0 +1,41 @@
+{
+  "tests_passed": 89,
+  "shard_tests_passed": 11,
+  "native_macos_tests_run_by_A": false,
+  "comparison_retry_directions_tested": [
+    "A_retry_peer_no_retry",
+    "A_no_retry_peer_retry"
+  ],
+  "reference_input_and_hash_tamper_tested": true,
+  "reference_actual_A_papers_validated": 25,
+  "frozen_inference_and_postprocessing_unchanged": true,
+  "replay_model_calls": 0,
+  "replay_metrics": {
+    "NER": {
+      "tp": 153,
+      "fp": 30,
+      "fn": 96,
+      "gold": 249,
+      "predicted": 183,
+      "precision": 0.8360655737704918,
+      "recall": 0.6144578313253012,
+      "f1": 0.7083333333333334
+    },
+    "RE": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 25,
+      "gold": 37,
+      "predicted": 12,
+      "precision": 1.0,
+      "recall": 0.32432432432432434,
+      "f1": 0.4897959183673469
+    }
+  },
+  "B_comparison_source_commit": "8412883",
+  "B_comparison_sha256": "1ea65b6eaee992c4755cc2fa5befce9262a439bdd747582ba228643b2b4941a6",
+  "B_raw_predictions_available_to_A": false,
+  "inference_protocol_sha256": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab",
+  "base_freeze_sha256": "796ec5ddd66f749679183fff00cb25f14fa86b5d3779729ec53a99de611a7fcf",
+  "runtime_patch_sha256": "e55ee0741d18e7719978840d0340883f8ff44cb1504b68901a8326febc88bbcb"
+}

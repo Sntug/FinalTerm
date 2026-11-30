@@ -1,0 +1,29 @@
+{
+  "status": "dry_run_blank_forms_only",
+  "tests_passed": 39,
+  "algorithm_policy_sha256": "239a461e7c1ee2ac87fece6ca72f38609a8ea8a83057b56ee01fd5dfa13b00e3",
+  "primary_edges": 195,
+  "cross_rows": 20,
+  "nodes": 30,
+  "adjudication_slots": 195,
+  "form_fingerprints_match": true,
+  "all_real_forms_pending": true,
+  "tested_cases": [
+    "actual_H8_population_weights_not_edge_weight",
+    "cross_not_double_counted",
+    "disagreement_needs_explicit_A_B_adjudication",
+    "pending_blocks_summary",
+    "unverifiable_counts_as_not_correct",
+    "config_and_manifest_tamper_rejected",
+    "dropped_or_changed_sample_rejected",
+    "recommitted_shrunk_sample_rejected_by_regeneration",
+    "graded_or_dryrun_baseline_rejected",
+    "same_content_different_snapshot_id_rejected",
+    "aggregation_code_hash_changed_after_pin_rejected"
+  ],
+  "official_sample_created": false,
+  "official_audit_scored": false,
+  "pristine_sample_commit_required": true,
+  "old_trial_manifests_unchanged": true,
+  "NLP_and_H4_unchanged": true
+}

@@ -1,0 +1,19 @@
+{
+  "version": "h7-runtime-patch-v1",
+  "reason": "Comparison resolves reference attempts via its own manifest; isolate platform mock in macOS tests.",
+  "base_freeze_sha256": "796ec5ddd66f749679183fff00cb25f14fa86b5d3779729ec53a99de611a7fcf",
+  "inference_sha256": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab",
+  "overrides": {
+    "src/nlp/slm_shards.py": "ae4cc4de7f17936d166c93c990a27cdcf21bb3f525e95b64081997607a34d05b"
+  },
+  "unchanged": [
+    "prompt",
+    "schema",
+    "model",
+    "inference_options",
+    "postprocessing",
+    "dictionary",
+    "gold"
+  ],
+  "compatible_with_existing_bundles": true
+}

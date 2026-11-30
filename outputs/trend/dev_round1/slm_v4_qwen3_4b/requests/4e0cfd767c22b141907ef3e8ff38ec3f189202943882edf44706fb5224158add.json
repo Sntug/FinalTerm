@@ -1,0 +1,149 @@
+{
+  "prompt": "CATALOG (ID | canonical name):\ntask:object-detection | Object Detection\ntask:image-classification | Image Classification\ntask:semantic-segmentation | Semantic Segmentation\ntask:instance-segmentation | Instance Segmentation\ntask:panoptic-segmentation | Panoptic Segmentation\ntask:image-restoration | Image Restoration\ntask:image-super-resolution | Image Super-Resolution\ntask:object-tracking | Object Tracking\ntask:depth-estimation | Depth Estimation\ntask:image-generation | Image Generation\ntask:3d-reconstruction | 3D Reconstruction\ntask:human-pose-estimation | Human Pose Estimation\ntask:action-recognition | Action Recognition\ntask:optical-flow-estimation | Optical Flow Estimation\ntask:salient-object-detection | Salient Object Detection\ntask:novel-view-synthesis | Novel View Synthesis\ntask:continual-learning | Continual Learning\ntask:test-time-adaptation | Test-Time Adaptation\ntask:3d-object-detection | 3D Object Detection\ntask:anomaly-detection | Anomaly Detection\ntask:federated-learning | Federated Learning\ntask:3d-generation | 3D Generation\ntask:image-editing | Image Editing\ntask:video-understanding | Video Understanding\ntask:person-re-identification | Person Re-Identification\ntask:video-generation | Video Generation\ntask:visual-question-answering | Visual Question Answering\ntask:image-captioning | Image Captioning\ntask:domain-adaptation | Domain Adaptation\ntask:domain-generalization | Domain Generalization\ntask:visual-grounding | Visual Grounding\ntask:action-segmentation | Action Segmentation\ntask:image-fusion | Image Fusion\ntask:human-mesh-recovery | Human Mesh Recovery\ntask:out-of-distribution-detection | Out-of-Distribution Detection\ntask:scene-graph-generation | Scene Graph Generation\ntask:stereo-matching | Stereo Matching\ntask:video-question-answering | Video Question Answering\ntask:visual-localization | Visual Localization\ntask:camera-pose-estimation | Camera Pose Estimation\ntask:composed-image-retrieval | Composed Image Retrieval\ntask:image-compression | Image Compression\ntask:generalized-category-discovery | Generalized Category Discovery\ntask:inpainting | Inpainting\ntask:motion-generation | Motion Generation\ntask:learning-with-noisy-labels | Learning with Noisy Labels\ntask:virtual-try-on | Virtual Try-On\ntask:text-video-retrieval | Text-Video Retrieval\ntask:video-super-resolution | Video Super-Resolution\ndataset:coco | COCO\ndataset:coco-2014 | COCO 2014\ndataset:coco-2017 | COCO 2017\ndataset:imagenet | ImageNet\ndataset:imagenet-1k | ImageNet-1K\ndataset:imagenet-21k | ImageNet-21K\ndataset:cityscapes | Cityscapes\ndataset:ade20k | ADE20K\ndataset:pascal-voc | Pascal VOC\ndataset:pascal-voc-2007 | Pascal VOC 2007\ndataset:pascal-voc-2012 | Pascal VOC 2012\ndataset:kitti | KITTI\ndataset:nuscenes | nuScenes\ndataset:scannet | ScanNet\ndataset:scannet-v2 | ScanNet v2\ndataset:lvis | LVIS\ndataset:objects365 | Objects365\ndataset:open-images | Open Images\ndataset:open-images-v6 | Open Images V6\ndataset:bdd100k | BDD100K\ndataset:waymo-open-dataset | Waymo Open Dataset\ndataset:nyu-depth-v2 | NYU Depth V2\ndataset:sun-rgbd | SUN RGB-D\ndataset:shapenet | ShapeNet\ndataset:modelnet40 | ModelNet40\ndataset:cifar-10 | CIFAR-10\ndataset:cifar-100 | CIFAR-100\ndataset:celeba-hq | CelebA-HQ\ndataset:ffhq | FFHQ\ndataset:div2k | DIV2K\ndataset:tiny-imagenet | Tiny ImageNet\ndataset:cub-200 | CUB-200\ndataset:ego4d | Ego4D\ndataset:geneval | GenEval\ndataset:semantickitti | SemanticKITTI\nmethod:transformer | Transformer\nmethod:vision-transformer | Vision Transformer\nmethod:convolutional-neural-network | Convolutional Neural Network\nmethod:diffusion-model | Diffusion Model\nmethod:latent-diffusion | Latent Diffusion\nmethod:generative-adversarial-network | Generative Adversarial Network\nmethod:contrastive-learning | Contrastive Learning\nmethod:self-supervised-learning | Self-Supervised Learning\nmethod:knowledge-distillation | Knowledge Distillation\nmethod:neural-radiance-field | Neural Radiance Field\nmethod:3d-gaussian-splatting | 3D Gaussian Splatting\nmethod:clip | CLIP\nmethod:masked-autoencoder | Masked Autoencoder\nmethod:graph-neural-network | Graph Neural Network\nmethod:large-language-model | Large Language Model\nmethod:vision-language-model | Vision-Language Model\nmethod:reinforcement-learning | Reinforcement Learning\nmethod:meta-learning | Meta-Learning\nmethod:variational-autoencoder | Variational Autoencoder\nmethod:optimal-transport | Optimal Transport\nmethod:low-rank-adaptation | Low-Rank Adaptation\nmethod:prompt-tuning | Prompt Tuning\nmethod:state-space-model | State Space Model\nmethod:u-net | U-Net\nmethod:resnet | ResNet\nmethod:detr | DETR\nmethod:segment-anything-model | Segment Anything Model\nmethod:attention-mechanism | Attention Mechanism\nmethod:implicit-neural-representation | Implicit Neural Representation\nmethod:mixture-of-experts | Mixture of Experts\nmethod:diffusion-transformer | Diffusion Transformer\nmethod:flow-matching | Flow Matching\nmethod:score-distillation-sampling | Score Distillation Sampling\nmethod:model-quantization | Model Quantization\nmethod:adapter | Adapter\nmethod:classifier-free-guidance | Classifier-Free Guidance\nmethod:dino | DINO\nmethod:parameter-efficient-fine-tuning | Parameter-Efficient Fine-Tuning\nmethod:network-pruning | Network Pruning\nmethod:chain-of-thought | Chain-of-Thought\nmethod:multi-task-learning | Multi-Task Learning\nmethod:flux | FLUX\nmethod:multiple-instance-learning | Multiple Instance Learning\nmethod:neural-rendering | Neural Rendering\nmethod:world-model | World Model\nmethod:adversarial-training | Adversarial Training\nmethod:instruction-tuning | Instruction Tuning\nmethod:self-distillation | Self-Distillation\nmethod:differentiable-rendering | Differentiable Rendering\nmethod:direct-preference-optimization | Direct Preference Optimization\nmethod:group-relative-policy-optimization | Group Relative Policy Optimization\nmethod:in-context-learning | In-Context Learning\nmethod:signed-distance-function | Signed Distance Function\nEXAMPLE ABSTRACT:\n[1] Out-of-distribution (OOD) detection methods often exploit auxiliary outliers to train model identifying OOD samples especially discovering challenging outliers from auxiliary outliers dataset to improve OOD detection.\n[2] However they may still face limitations in effectively distinguishing between the most challenging OOD samples that are much like in-distribution (ID) data i.e. ID-like samples.\n[3] To this end we propose a novel OOD detection framework that discovers ID-like outliers using CLIP from the vicinity space of the ID samples thus helping to identify these most challenging OOD samples.\nEXAMPLE JSON:\n{\"entities\": [{\"text\": \"Out-of-distribution (OOD) detection\", \"type\": \"Task\", \"entity_id\": \"task:out-of-distribution-detection\", \"active\": []}, {\"text\": \"OOD detection\", \"type\": \"Task\", \"entity_id\": \"task:out-of-distribution-detection\", \"active\": [3]}, {\"text\": \"CLIP\", \"type\": \"Method\", \"entity_id\": \"method:clip\", \"active\": [3]}]}\nThe example excludes generic descriptions such as 'auxiliary outliers dataset', 'ID samples', 'vicinity space'. New method names absent from the catalog must have empty IDs.\nTARGET ABSTRACT:\n[1] Modeling task-driven attention in driving is a fundamental challenge for both autonomous vehicles and cognitive science.\n[2] Existing methods primarily predict where drivers look by generating spatial heatmaps, but fail to capture the cognitive motivations behind attention allocation in specific contexts, which limits deeper understanding of attention mechanisms.\n[3] To bridge this gap, we introduce Explainable Driver Attention Prediction, a novel task paradigm that jointly predicts spatial attention regions (where), parses attended semantics (what), and provides cognitive reasoning for attention allocation (why).\n[4] To support this, we present W3DA, the first large-scale explainable driver attention dataset.\n[5] It enriches existing benchmarks with detailed semantic and causal annotations across diverse driving scenarios, including normal conditions, safety-critical situations, and traffic accidents.\n[6] We further propose LLada, a Large Language model-driven framework for driver attention prediction, which unifies pixel modeling, semantic parsing, and cognitive reasoning within an end-to-end architecture.\n[7] Extensive experiments demonstrate the effectiveness of LLada, exhibiting robust generalization across datasets and driving conditions.\n[8] This work serves as a key step toward a deeper understanding of driver attention mechanisms, with significant implications for autonomous driving, intelligent driver training, and human-computer interaction.",
+  "paper_id": "cvf:ICCV2025:Zhou_Where_What_Why_Towards_Explainable_Driver_Attention_Prediction_ICCV_2025",
+  "text_version_id": "text:v2:a225c5e514acdec503b84bae90dd3b1bf864cf1e22406d52d422c8f056df8425",
+  "normalized_text_sha256": "c352542d6a3e9fb54306de3944fd001afdfa373a816df4d0194c423034e16010",
+  "prompt_sha256": "945352c2a6ecc7ea82e1417b2c661f1cd3feccde31b0f81ffbe9dd028852f9ec",
+  "cache_key": "4e0cfd767c22b141907ef3e8ff38ec3f189202943882edf44706fb5224158add",
+  "cache_sha256": "3bd080eb4c67e5c18760a847695aba304f2539ffdacb98c145b56b6966cae4f3",
+  "mentions": 47,
+  "relations": 2,
+  "rejected": [
+    {
+      "text": "parsed attended semantics",
+      "reason": "unsupported_surface"
+    },
+    {
+      "text": "attention allocation",
+      "start_char": 586,
+      "reason": "conflicting_duplicate_abstained"
+    },
+    {
+      "text": "LLada",
+      "start_char": 919,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "LLada",
+      "start_char": 1161,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "Large Language model-driven framework",
+      "start_char": 928,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "driver attention prediction",
+      "start_char": 970,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "pixel modeling",
+      "start_char": 1013,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "semantic parsing",
+      "start_char": 1029,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "cognitive reasoning",
+      "start_char": 562,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "cognitive reasoning",
+      "start_char": 1051,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "end-to-end architecture",
+      "start_char": 1081,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "extensive experiments",
+      "reason": "unsupported_surface"
+    },
+    {
+      "text": "robust generalization",
+      "start_char": 1179,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "datasets",
+      "start_char": 1208,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "driving conditions",
+      "start_char": 1221,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "autonomous driving",
+      "start_char": 1368,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "intelligent driver training",
+      "start_char": 1388,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "human-computer interaction",
+      "start_char": 1421,
+      "reason": "method_surface_not_approved_alias"
+    }
+  ],
+  "attempts": [
+    {
+      "cache_key": "069038801a2784cc6855b6a53117598347f1ae28042551ac32bd884bfff63ec3",
+      "cache_sha256": "ac3a652b6e0b728fa82cd16642525213242ca2a3484ff50d8a6473af1da79a19",
+      "options": {
+        "num_ctx": 4096,
+        "num_predict": 1536,
+        "seed": 20261103,
+        "temperature": 0
+      },
+      "metrics": {
+        "eval_count": 1536,
+        "eval_duration": 87658141000,
+        "load_duration": 3210200,
+        "prompt_eval_count": 2463,
+        "total_duration": 87938796000
+      },
+      "done_reason": "length",
+      "valid": false
+    },
+    {
+      "cache_key": "4e0cfd767c22b141907ef3e8ff38ec3f189202943882edf44706fb5224158add",
+      "cache_sha256": "3bd080eb4c67e5c18760a847695aba304f2539ffdacb98c145b56b6966cae4f3",
+      "options": {
+        "num_ctx": 8192,
+        "num_predict": 3072,
+        "seed": 20261103,
+        "temperature": 0
+      },
+      "metrics": {
+        "eval_count": 1626,
+        "eval_duration": 131664318000,
+        "load_duration": 6704552900,
+        "prompt_eval_count": 2463,
+        "total_duration": 140246855500
+      },
+      "done_reason": "stop",
+      "valid": true
+    }
+  ],
+  "metrics": {
+    "eval_count": 1626,
+    "eval_duration": 131664318000,
+    "load_duration": 6704552900,
+    "prompt_eval_count": 2463,
+    "total_duration": 140246855500
+  },
+  "done_reason": "stop"
+}

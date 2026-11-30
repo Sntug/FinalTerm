@@ -1,0 +1,1910 @@
+{
+  "status": "development_comparison_pending_configuration_selection",
+  "papers": 25,
+  "gold_mentions": 249,
+  "gold_RE_keys_with_ID": 37,
+  "gold_relation_mentions": 181,
+  "gold_relation_mentions_with_ID": 57,
+  "evaluation_scope": "25 dev abstracts only; exact NER span/type; RE all predicted IDs across all dev papers against gold keys with IDs",
+  "missing_ID_policy": "unresolved gold relations excluded from RE keys; report ID coverage separately",
+  "configurations": {
+    "T1_A4_B5": {
+      "NER": {
+        "tp": 48,
+        "fp": 17,
+        "fn": 201,
+        "gold": 249,
+        "predicted": 65,
+        "precision": 0.7384615384615385,
+        "recall": 0.1927710843373494,
+        "f1": 0.3057324840764331
+      },
+      "RE": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 36,
+        "gold": 37,
+        "predicted": 1,
+        "precision": 1.0,
+        "recall": 0.02702702702702703,
+        "f1": 0.05263157894736842
+      },
+      "runtime": "spacy-3.8.18:blank-0.0.0:sentencizer-1"
+    },
+    "T1_v3": {
+      "NER": {
+        "tp": 48,
+        "fp": 34,
+        "fn": 201,
+        "gold": 249,
+        "predicted": 82,
+        "precision": 0.5853658536585366,
+        "recall": 0.1927710843373494,
+        "f1": 0.29003021148036257
+      },
+      "RE": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 34,
+        "gold": 37,
+        "predicted": 3,
+        "precision": 1.0,
+        "recall": 0.08108108108108109,
+        "f1": 0.15
+      },
+      "runtime": "spacy-3.8.18:blank-0.0.0:sentencizer-1"
+    },
+    "T2_v3": {
+      "NER": {
+        "tp": 149,
+        "fp": 352,
+        "fn": 100,
+        "gold": 249,
+        "predicted": 501,
+        "precision": 0.29740518962075846,
+        "recall": 0.5983935742971888,
+        "f1": 0.3973333333333333
+      },
+      "RE": {
+        "tp": 14,
+        "fp": 20,
+        "fn": 23,
+        "gold": 37,
+        "predicted": 34,
+        "precision": 0.4117647058823529,
+        "recall": 0.3783783783783784,
+        "f1": 0.39436619718309857
+      },
+      "runtime": "qwen3:4b"
+    },
+    "T1_v3_T2": {
+      "NER": {
+        "tp": 160,
+        "fp": 354,
+        "fn": 89,
+        "gold": 249,
+        "predicted": 514,
+        "precision": 0.311284046692607,
+        "recall": 0.642570281124498,
+        "f1": 0.41939711664482304
+      },
+      "RE": {
+        "tp": 17,
+        "fp": 20,
+        "fn": 20,
+        "gold": 37,
+        "predicted": 37,
+        "precision": 0.4594594594594595,
+        "recall": 0.4594594594594595,
+        "f1": 0.4594594594594595
+      },
+      "runtime": "qwen3:4b+spacy-3.8.18:blank-0.0.0:sentencizer-1"
+    },
+    "T1_v3_T2_anchored": {
+      "NER": {
+        "tp": 160,
+        "fp": 354,
+        "fn": 89,
+        "gold": 249,
+        "predicted": 514,
+        "precision": 0.311284046692607,
+        "recall": 0.642570281124498,
+        "f1": 0.41939711664482304
+      },
+      "RE": {
+        "tp": 17,
+        "fp": 4,
+        "fn": 20,
+        "gold": 37,
+        "predicted": 21,
+        "precision": 0.8095238095238095,
+        "recall": 0.4594594594594595,
+        "f1": 0.5862068965517241
+      },
+      "runtime": "qwen3:4b+spacy-3.8.18:blank-0.0.0:sentencizer-1"
+    },
+    "T1_v3_T2_precision": {
+      "NER": {
+        "tp": 120,
+        "fp": 46,
+        "fn": 129,
+        "gold": 249,
+        "predicted": 166,
+        "precision": 0.7228915662650602,
+        "recall": 0.4819277108433735,
+        "f1": 0.5783132530120482
+      },
+      "RE": {
+        "tp": 12,
+        "fp": 1,
+        "fn": 25,
+        "gold": 37,
+        "predicted": 13,
+        "precision": 0.9230769230769231,
+        "recall": 0.32432432432432434,
+        "f1": 0.48
+      },
+      "runtime": "qwen3:4b+spacy-3.8.18:blank-0.0.0:sentencizer-1"
+    }
+  },
+  "T2_status": "evaluated",
+  "slm": {
+    "model": "qwen3:4b",
+    "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "prompt_sha256": "41e1387fee836cdb432015f0845ace8a1ff660b419f6cd4d404fa255047b7e8c",
+    "protocol_sha256": "c5ed86d003b292d601e131c2353c8079b7519ca8e276b12148c0457a212c14fb",
+    "completed": 25,
+    "papers": [
+      {
+        "paper_id": "cvf:CVPR2024:Zeng_Make_Pixels_Dance_High-Dynamic_Video_Generation_CVPR_2024",
+        "text_version_id": "text:v2:f50243c6995417bb474ecd392c762f4dbca9c17f228d375f0f26e8fb09094efd",
+        "normalized_text_sha256": "ae6e1449b5a84a10a114896642de4cfeb2681f8880964eaaa4e8cbe51827c7aa",
+        "prompt_sha256": "e50bf4aa7e7d550f8702f3dba4c77f437a0dd2eb671dab2c8056de2bc28808f0",
+        "cache_key": "91703c0fd25e189154ada75eb66468159c93ea3f53648ae118f6739534792337",
+        "cache_sha256": "40de07dc9647ffda10b9605624d6fa928fe4dfa4bccdc96a338fea0e8746cf58",
+        "mentions": 20,
+        "relations": 2,
+        "rejected": [],
+        "attempts": [
+          {
+            "cache_key": "91703c0fd25e189154ada75eb66468159c93ea3f53648ae118f6739534792337",
+            "cache_sha256": "40de07dc9647ffda10b9605624d6fa928fe4dfa4bccdc96a338fea0e8746cf58",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 515,
+              "eval_duration": 23039285000,
+              "load_duration": 3505301200,
+              "prompt_eval_count": 2362,
+              "total_duration": 28044516200
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 515,
+          "eval_duration": 23039285000,
+          "load_duration": 3505301200,
+          "prompt_eval_count": 2362,
+          "total_duration": 28044516200
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:CVPR2024:Liang_OMG_Towards_Open-vocabulary_Motion_Generation_via_Mixture_of_Controllers_CVPR_2024",
+        "text_version_id": "text:v2:6d5a321fc05cca936e9fb115cc4656fc3f66c841471d2c131dc74e56031f6524",
+        "normalized_text_sha256": "d744489ab0356c509e5204588f806d7a0f55770842fb0e6b1b48ed85b73a8c1e",
+        "prompt_sha256": "f783bfebce730f4872ac4e0ba44a122bcff34f6bcffd7cde74090fef36315506",
+        "cache_key": "5914f5c92f7b10be78f60eebba6ca7757b843c8bd86302d71c27da1b6e27741d",
+        "cache_sha256": "3eac47c008711b8d7233ba82718f4085a3d6e5ecd786df3c5c0c867c012092f9",
+        "mentions": 12,
+        "relations": 1,
+        "rejected": [
+          {
+            "text": "text-to-motion generation",
+            "reason": "unsupported_active_sentence",
+            "sentence": 3
+          },
+          {
+            "text": "text-to-motion generation",
+            "start_char": 420,
+            "reason": "conflicting_duplicate_abstained"
+          },
+          {
+            "text": "unconditional diffusion model",
+            "start_char": 606,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "motion ControlNet",
+            "start_char": 789,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "Mixture-of-Controllers (MoC) block",
+            "reason": "unsupported_active_sentence",
+            "sentence": 8
+          },
+          {
+            "text": "Mixture-of-Controllers (MoC) block",
+            "start_char": 940,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "CLIP token embeddings",
+            "start_char": 1180,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "motion features",
+            "start_char": 1262,
+            "reason": "method_surface_not_approved_alias"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "5914f5c92f7b10be78f60eebba6ca7757b843c8bd86302d71c27da1b6e27741d",
+            "cache_sha256": "3eac47c008711b8d7233ba82718f4085a3d6e5ecd786df3c5c0c867c012092f9",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 473,
+              "eval_duration": 24185298000,
+              "load_duration": 3079200,
+              "prompt_eval_count": 2516,
+              "total_duration": 24528112600
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 473,
+          "eval_duration": 24185298000,
+          "load_duration": 3079200,
+          "prompt_eval_count": 2516,
+          "total_duration": 24528112600
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:CVPR2024:Fan_Test-Time_Linear_Out-of-Distribution_Detection_CVPR_2024",
+        "text_version_id": "text:v2:0ad7cb41c74690495814a07e6880e1ef6e8df703e160e42e6874e8ed501f072c",
+        "normalized_text_sha256": "dd5afadd73463dab8af0eeb8481d2511a82b6be83a246e0d4676069f2f6fe147",
+        "prompt_sha256": "75a6f0980313f5d2603e5bd76b15a586d705bcc62302f66604cf099fac622ea5",
+        "cache_key": "0507147cfed705f3e7dd46aea0cb56e87ad72f483df7644c540405cc0bf364cc",
+        "cache_sha256": "08acfb44d7caebb362e2f4b9daf1ea4c2beb877cbc4846b50dd488f2ad747839",
+        "mentions": 24,
+        "relations": 1,
+        "rejected": [
+          {
+            "text": "Out-of-Distribution (OOD) detection",
+            "reason": "unsupported_active_sentence",
+            "sentence": 2
+          },
+          {
+            "text": "Out-of-Distribution (OOD) detection",
+            "reason": "unsupported_active_sentence",
+            "sentence": 3
+          },
+          {
+            "text": "Out-of-Distribution (OOD) detection",
+            "reason": "unsupported_active_sentence",
+            "sentence": 4
+          },
+          {
+            "text": "Out-of-Distribution (OOD) detection",
+            "reason": "unsupported_active_sentence",
+            "sentence": 5
+          },
+          {
+            "text": "Out-of-Distribution (OOD) detection",
+            "reason": "unsupported_active_sentence",
+            "sentence": 6
+          },
+          {
+            "text": "Out-of-Distribution (OOD) detection",
+            "reason": "unsupported_active_sentence",
+            "sentence": 7
+          },
+          {
+            "text": "Out-of-Distribution (OOD) detection",
+            "reason": "unsupported_active_sentence",
+            "sentence": 8
+          },
+          {
+            "text": "Out-of-Distribution (OOD) detection",
+            "reason": "unsupported_active_sentence",
+            "sentence": 9
+          },
+          {
+            "text": "OOD detection",
+            "reason": "unsupported_active_sentence",
+            "sentence": 1
+          },
+          {
+            "text": "OOD detection",
+            "reason": "unsupported_active_sentence",
+            "sentence": 6
+          },
+          {
+            "text": "OOD detection",
+            "reason": "unsupported_active_sentence",
+            "sentence": 7
+          },
+          {
+            "text": "OOD detection",
+            "reason": "unsupported_active_sentence",
+            "sentence": 8
+          },
+          {
+            "text": "theoretical analysis",
+            "reason": "unsupported_surface"
+          },
+          {
+            "text": "empirical analysis",
+            "reason": "unsupported_surface"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "0507147cfed705f3e7dd46aea0cb56e87ad72f483df7644c540405cc0bf364cc",
+            "cache_sha256": "08acfb44d7caebb362e2f4b9daf1ea4c2beb877cbc4846b50dd488f2ad747839",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 810,
+              "eval_duration": 42313873000,
+              "load_duration": 4673300,
+              "prompt_eval_count": 2508,
+              "total_duration": 42778256900
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 810,
+          "eval_duration": 42313873000,
+          "load_duration": 4673300,
+          "prompt_eval_count": 2508,
+          "total_duration": 42778256900
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:CVPR2024:Noohdani_Decompose-and-Compose_A_Compositional_Approach_to_Mitigating_Spurious_Correlation_CVPR_2024",
+        "text_version_id": "text:v2:6d4f84f222d4ed42362ac672aab680480fe66f7e72167f2fe859c313dd9b5dc3",
+        "normalized_text_sha256": "4a8d1c5d497ec58d877edd4809be1490ba9cdb95a5b34a839f9f2c3e25f1b38a",
+        "prompt_sha256": "47859776199288622413f23a69d3fe2c527f4b6ee2c15c2f92fc8fb3cec9d225",
+        "cache_key": "41e76a0b2750169b55ef02ddf538709cbebd2230e0a59f5bce2ee7023b2b3889",
+        "cache_sha256": "0aa7afc38f346a48ae454030044f45452ac8db112839917dee34e6f2999e964e",
+        "mentions": 17,
+        "relations": 1,
+        "rejected": [
+          {
+            "text": "Empirical Risk Minimization (ERM) training",
+            "start_char": 15,
+            "reason": "method_surface_not_approved_alias"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "41e76a0b2750169b55ef02ddf538709cbebd2230e0a59f5bce2ee7023b2b3889",
+            "cache_sha256": "0aa7afc38f346a48ae454030044f45452ac8db112839917dee34e6f2999e964e",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 531,
+              "eval_duration": 28545182000,
+              "load_duration": 4705800,
+              "prompt_eval_count": 2581,
+              "total_duration": 28947292600
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 531,
+          "eval_duration": 28545182000,
+          "load_duration": 4705800,
+          "prompt_eval_count": 2581,
+          "total_duration": 28947292600
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:CVPR2024:Lu_3D_Geometry-Aware_Deformable_Gaussian_Splatting_for_Dynamic_View_Synthesis_CVPR_2024",
+        "text_version_id": "text:v2:49d1dbfa5b5691770768742ad139772ba306786ad48d18740ceab9e4fa9e25ad",
+        "normalized_text_sha256": "7aa4da381e1c38545a139d0fc67350dd4edcf0a42b0c896d52f77914fb70575f",
+        "prompt_sha256": "92e46f4d8601984629dfc8c253a8d1e6b1e771e4d87197d2e98491b4401c3f51",
+        "cache_key": "12cc178aebe09ce6b0571e1647136c50e6a42dd57bc945a7442ad6c903ef31b7",
+        "cache_sha256": "eb48b055032b2c76fe3ebabd1a92eec9fa0f7e716559363fe0518ecf6267029f",
+        "mentions": 17,
+        "relations": 4,
+        "rejected": [
+          {
+            "text": "3D geometry-aware deformable Gaussian Splatting",
+            "start_char": 27,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "3D scene",
+            "reason": "unsupported_active_sentence",
+            "sentence": 5
+          },
+          {
+            "text": "3D deformation",
+            "reason": "unsupported_active_sentence",
+            "sentence": 5
+          },
+          {
+            "text": "dynamic view synthesis",
+            "start_char": 86,
+            "reason": "conflicting_duplicate_abstained"
+          },
+          {
+            "text": "dynamic view synthesis",
+            "start_char": 1002,
+            "reason": "conflicting_duplicate_abstained"
+          },
+          {
+            "text": "3D dynamic reconstruction",
+            "start_char": 388,
+            "reason": "conflicting_duplicate_abstained"
+          },
+          {
+            "text": "3D dynamic reconstruction",
+            "start_char": 1029,
+            "reason": "conflicting_duplicate_abstained"
+          },
+          {
+            "text": "synthetic datasets",
+            "reason": "unsupported_surface"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "12cc178aebe09ce6b0571e1647136c50e6a42dd57bc945a7442ad6c903ef31b7",
+            "cache_sha256": "eb48b055032b2c76fe3ebabd1a92eec9fa0f7e716559363fe0518ecf6267029f",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 563,
+              "eval_duration": 28855103000,
+              "load_duration": 3126800,
+              "prompt_eval_count": 2490,
+              "total_duration": 29193087500
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 563,
+          "eval_duration": 28855103000,
+          "load_duration": 3126800,
+          "prompt_eval_count": 2490,
+          "total_duration": 29193087500
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:CVPR2025:Wang_Continuous_3D_Perception_Model_with_Persistent_State_CVPR_2025",
+        "text_version_id": "text:v2:33bf270de006dc26e700c02af76130bd4fc277f2aa47e93ed106ef63db478769",
+        "normalized_text_sha256": "323e210e5d104aac99b8d626375f08807fb6d9eff3858b687b0212305a3b032c",
+        "prompt_sha256": "6b53ae888932a06a24b98ca8b4da5eff37cd27d3f8b0d72096d6e89b32771e1d",
+        "cache_key": "397312ac2c321c56f8d220fab56b1c58b239da9a95ca87254042d85372aaa4db",
+        "cache_sha256": "183ef153f350cd26a34811a74c648614a9ab652574a6d1ff7667f07959cc1ce4",
+        "mentions": 12,
+        "relations": 0,
+        "rejected": [
+          {
+            "text": "CUT3R (Continuous Updating Transformer for 3D Reconstruction)",
+            "start_char": 538,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "static content",
+            "reason": "unsupported_surface"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "397312ac2c321c56f8d220fab56b1c58b239da9a95ca87254042d85372aaa4db",
+            "cache_sha256": "183ef153f350cd26a34811a74c648614a9ab652574a6d1ff7667f07959cc1ce4",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 448,
+              "eval_duration": 21642111000,
+              "load_duration": 3328500,
+              "prompt_eval_count": 2456,
+              "total_duration": 21977866300
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 448,
+          "eval_duration": 21642111000,
+          "load_duration": 3328500,
+          "prompt_eval_count": 2456,
+          "total_duration": 21977866300
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:CVPR2025:Bouniot_From_Alexnet_to_Transformers_Measuring_the_Non-linearity_of_Deep_Neural_CVPR_2025",
+        "text_version_id": "text:v2:b67d0ef32823ec1b9397cf19165220c5d40ae27c3e985b965acacce84a9ce24b",
+        "normalized_text_sha256": "d8bb764e055061bf8e44793d6dedd3a282b957c5b3ef9df4a958c59c6b9d5923",
+        "prompt_sha256": "72c48d172ef15dea140260dd5e43105d0e1a861426a275220e8dd9630feb05bb",
+        "cache_key": "c83d761614222c5295f592b1f003915d375229e53f802160740eaa0db39d56c2",
+        "cache_sha256": "a51b85618004220b6ed94455e6e24714add946098debd83e12aee9301e996ef1",
+        "mentions": 9,
+        "relations": 0,
+        "rejected": [
+          {
+            "text": "deep neural network (DNN) architectures",
+            "start_char": 72,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "DNN",
+            "start_char": 93,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "DNN",
+            "start_char": 263,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "DNN",
+            "start_char": 532,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "DNN",
+            "start_char": 807,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "closed-form optimal transport mappings",
+            "start_char": 679,
+            "reason": "method_surface_not_approved_alias"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "c83d761614222c5295f592b1f003915d375229e53f802160740eaa0db39d56c2",
+            "cache_sha256": "a51b85618004220b6ed94455e6e24714add946098debd83e12aee9301e996ef1",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 202,
+              "eval_duration": 9569576000,
+              "load_duration": 3732700,
+              "prompt_eval_count": 2403,
+              "total_duration": 9871896500
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 202,
+          "eval_duration": 9569576000,
+          "load_duration": 3732700,
+          "prompt_eval_count": 2403,
+          "total_duration": 9871896500
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:CVPR2025:Wang_Mamba-Reg_Vision_Mamba_Also_Needs_Registers_CVPR_2025",
+        "text_version_id": "text:v2:25e625f1f5cb1d124117099fc94cc318c1b248db397bf95de65e21bd5881f2af",
+        "normalized_text_sha256": "b1926feae3e1b100fbceb9ed6bae3b48cfd6fcd501461d7ffbdbc20b4abb84c3",
+        "prompt_sha256": "17eb3cd2693570974f3fa35473ff8051d83c6c9a30d7817fc65e3ca3497888e6",
+        "cache_key": "bb7770155aed203e396a407b8a4dbe7e6f94e32078ecf9c8bbb29bc1f41f12bd",
+        "cache_sha256": "cf71557d838ba9ce8cace3291c7d387f67ded5e2e4ef372412d47d57fc8b6f6d",
+        "mentions": 16,
+        "relations": 3,
+        "rejected": [
+          {
+            "text": "Vision Mamba",
+            "start_char": 104,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "Vision Mamba",
+            "start_char": 252,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "Vision Mamba",
+            "start_char": 462,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "Vision Mamba",
+            "start_char": 804,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "Vision Mamba",
+            "start_char": 104,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "Vision Mamba",
+            "start_char": 104,
+            "reason": "conflicting_duplicate_abstained"
+          },
+          {
+            "text": "Vision Mamba",
+            "start_char": 252,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "Vision Mamba",
+            "start_char": 252,
+            "reason": "conflicting_duplicate_abstained"
+          },
+          {
+            "text": "Vision Mamba",
+            "start_char": 462,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "Vision Mamba",
+            "start_char": 804,
+            "reason": "method_surface_not_approved_alias"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "bb7770155aed203e396a407b8a4dbe7e6f94e32078ecf9c8bbb29bc1f41f12bd",
+            "cache_sha256": "cf71557d838ba9ce8cace3291c7d387f67ded5e2e4ef372412d47d57fc8b6f6d",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 366,
+              "eval_duration": 18475442000,
+              "load_duration": 3644500,
+              "prompt_eval_count": 2523,
+              "total_duration": 18823732100
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 366,
+          "eval_duration": 18475442000,
+          "load_duration": 3644500,
+          "prompt_eval_count": 2523,
+          "total_duration": 18823732100
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:CVPR2025:Liang_Wonderland_Navigating_3D_Scenes_from_a_Single_Image_CVPR_2025",
+        "text_version_id": "text:v2:16da4f0b3b034d23f20a015304a1f51e847be348e69cf8f62942445e8d0d5003",
+        "normalized_text_sha256": "7791416b81378449390ab7e655a52e39d2ef592545057a52363f734701d1cefd",
+        "prompt_sha256": "409687fa4505162eaa95f048e6dab2e5da3419b42c316e387204e435b2cdb3de",
+        "cache_key": "4bdbedc4340321322e49466a85c1e3a965f472b1fb3919134465e16475681eed",
+        "cache_sha256": "7edb5ced082644e3ed87b03aa311922887312f6870c130e9cd6da2f8cea3511f",
+        "mentions": 24,
+        "relations": 0,
+        "rejected": [],
+        "attempts": [
+          {
+            "cache_key": "4bdbedc4340321322e49466a85c1e3a965f472b1fb3919134465e16475681eed",
+            "cache_sha256": "7edb5ced082644e3ed87b03aa311922887312f6870c130e9cd6da2f8cea3511f",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 651,
+              "eval_duration": 35115517000,
+              "load_duration": 5191800,
+              "prompt_eval_count": 2477,
+              "total_duration": 35492212900
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 651,
+          "eval_duration": 35115517000,
+          "load_duration": 5191800,
+          "prompt_eval_count": 2477,
+          "total_duration": 35492212900
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:CVPR2025:Wei_Mono3DVLT_Monocular-Video-Based_3D_Visual_Language_Tracking_CVPR_2025",
+        "text_version_id": "text:v2:5230b5921ad5273d72ad5ffba1a4aebecd25244e064af0549de16d72f001614a",
+        "normalized_text_sha256": "21bcd661946589fd98413ac2025a17d98056c4ebdaa9103864fa8b180d05b2d8",
+        "prompt_sha256": "ee8c08157924a173fd41406a1e3c162a9bf601107c05dd1546171b8517137856",
+        "cache_key": "91d53a89a28bae238a8ccbbd0b06c15550fff02f7d2977b1a82f4579fd1828df",
+        "cache_sha256": "440149f420e2e49adbf4057cb996c27913b439fe5c306395378e81b1f6d07e7a",
+        "mentions": 22,
+        "relations": 0,
+        "rejected": [
+          {
+            "text": "Large Langauge Model (LLM)",
+            "start_char": 1015,
+            "reason": "method_surface_not_approved_alias"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "91d53a89a28bae238a8ccbbd0b06c15550fff02f7d2977b1a82f4579fd1828df",
+            "cache_sha256": "440149f420e2e49adbf4057cb996c27913b439fe5c306395378e81b1f6d07e7a",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 480,
+              "eval_duration": 23243557000,
+              "load_duration": 3205300,
+              "prompt_eval_count": 2620,
+              "total_duration": 23660772700
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 480,
+          "eval_duration": 23243557000,
+          "load_duration": 3205300,
+          "prompt_eval_count": 2620,
+          "total_duration": 23660772700
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:CVPR2026:Yang_TAR_Token-Aware_Refinement_for_Fine-grained_Generalized_Category_Discovery_CVPR_2026",
+        "text_version_id": "text:v2:ee781d77b9f75e9eb127a8610c75c5496cdcb762a7fb3667ae085c6910809632",
+        "normalized_text_sha256": "72ee72bd1e04fa740805d4faea0b90579f9f8cc0955f6d939f04bc0809afc801",
+        "prompt_sha256": "f1df87c0429ffbcab6804c2cb2a316782a85ec72f705fb336c47f8a9b5d37770",
+        "cache_key": "06037467c5a4ad0da2f191dcd025a2719f96dc5e06ff16956bf902a07524987a",
+        "cache_sha256": "0a9e34d52276689487638ddab2dc1e669db27cd9595f4ade4eb2838c627d42cd",
+        "mentions": 15,
+        "relations": 1,
+        "rejected": [
+          {
+            "text": "Token-Aware Refinement (TAR)",
+            "start_char": 582,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "TAR",
+            "start_char": 606,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "TAR",
+            "start_char": 799,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "TAR",
+            "start_char": 918,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "TAR",
+            "reason": "url"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "06037467c5a4ad0da2f191dcd025a2719f96dc5e06ff16956bf902a07524987a",
+            "cache_sha256": "0a9e34d52276689487638ddab2dc1e669db27cd9595f4ade4eb2838c627d42cd",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 422,
+              "eval_duration": 22760005000,
+              "load_duration": 3145000,
+              "prompt_eval_count": 2415,
+              "total_duration": 23056075100
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 422,
+          "eval_duration": 22760005000,
+          "load_duration": 3145000,
+          "prompt_eval_count": 2415,
+          "total_duration": 23056075100
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:CVPR2026:Katsikas_Your_Dissimilarities_Define_You_Complementary_Learning_Exploiting_Class_Diversities_CVPR_2026",
+        "text_version_id": "text:v2:3fcd5585b641de0d7977b116eecca19c9afb277ef08f0c1a814d8f9dd2d2a155",
+        "normalized_text_sha256": "11ac9b45e02686135462ab073f1106e1204d7e4349bd0767e27800752ca4254e",
+        "prompt_sha256": "8aa6d44cc3eac5fb8984b6ca35aad90294c6f5e99632a4e0c512f3904c092d7b",
+        "cache_key": "fa631abe6afd5d469c1a5a84e3a194f5fe55f5e4330ed3a4b6658f42f71e9169",
+        "cache_sha256": "0ca98c58d267e6d01ad693030b1bd188fa70792ba6620c4be8285266cf522f8f",
+        "mentions": 18,
+        "relations": 0,
+        "rejected": [
+          {
+            "text": "discriminative features",
+            "reason": "unsupported_surface"
+          },
+          {
+            "text": "closed-set classification",
+            "reason": "unsupported_surface"
+          },
+          {
+            "text": "open-set classification",
+            "reason": "unsupported_surface"
+          },
+          {
+            "text": "https://github.com/katdimitris/Complementary-Dissimilarity-Loss",
+            "reason": "url"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "fa631abe6afd5d469c1a5a84e3a194f5fe55f5e4330ed3a4b6658f42f71e9169",
+            "cache_sha256": "0ca98c58d267e6d01ad693030b1bd188fa70792ba6620c4be8285266cf522f8f",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 794,
+              "eval_duration": 42823584000,
+              "load_duration": 4147800,
+              "prompt_eval_count": 2428,
+              "total_duration": 43128839600
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 794,
+          "eval_duration": 42823584000,
+          "load_duration": 4147800,
+          "prompt_eval_count": 2428,
+          "total_duration": 43128839600
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:CVPR2026:Li_RemedyGS_Defend_3D_Gaussian_Splatting_Against_Computation_Cost_Attacks_CVPR_2026",
+        "text_version_id": "text:v2:a3324dfeb159ae7b07a294ae592137c04fb7acf486fd76463dcf977f8345fd73",
+        "normalized_text_sha256": "f20a5d38dbfe28645456e0b826727e240e85ccd91fa217854931ab9ebfc90323",
+        "prompt_sha256": "ed77e723284834915692ee83f3a53914678871c67848edde36de7ab12df4c99f",
+        "cache_key": "033e2535ccded2eed7fffd1f86498d2d45741c9a505d6ff5223ff9bbc70a8ff5",
+        "cache_sha256": "0ad05ba0442669469a196ea82b3acd4b2b897516643c3f308249cd1645101e10",
+        "mentions": 11,
+        "relations": 1,
+        "rejected": [
+          {
+            "text": "3D Gaussian splatting (3DGS)",
+            "reason": "unsupported_active_sentence",
+            "sentence": 2
+          },
+          {
+            "text": "3D Gaussian splatting (3DGS)",
+            "reason": "unsupported_active_sentence",
+            "sentence": 3
+          },
+          {
+            "text": "3D Gaussian splatting (3DGS)",
+            "reason": "unsupported_active_sentence",
+            "sentence": 4
+          },
+          {
+            "text": "3D Gaussian splatting (3DGS)",
+            "reason": "unsupported_active_sentence",
+            "sentence": 5
+          },
+          {
+            "text": "3D Gaussian splatting (3DGS)",
+            "reason": "unsupported_active_sentence",
+            "sentence": 6
+          },
+          {
+            "text": "RemedyGS",
+            "reason": "url"
+          },
+          {
+            "text": "adversarial training",
+            "start_char": 862,
+            "reason": "no_adversarial_input_robustness_context"
+          },
+          {
+            "text": "white-box attacks",
+            "reason": "unsupported_surface"
+          },
+          {
+            "text": "black-box attacks",
+            "reason": "unsupported_surface"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "033e2535ccded2eed7fffd1f86498d2d45741c9a505d6ff5223ff9bbc70a8ff5",
+            "cache_sha256": "0ad05ba0442669469a196ea82b3acd4b2b897516643c3f308249cd1645101e10",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 415,
+              "eval_duration": 22209046000,
+              "load_duration": 3631300,
+              "prompt_eval_count": 2469,
+              "total_duration": 22530257400
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 415,
+          "eval_duration": 22209046000,
+          "load_duration": 3631300,
+          "prompt_eval_count": 2469,
+          "total_duration": 22530257400
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:CVPR2026:Yan_Learning_Cross-View_Object_Correspondence_via_Cycle-Consistent_Mask_Prediction_CVPR_2026",
+        "text_version_id": "text:v2:070ccb3d0e14061d4929149ad5f75240596bc2cd08aace855cf9601640a4ab7a",
+        "normalized_text_sha256": "8a2982be4167b6e1c0ab222281772f34a87c4911e8e26ee9a02160a76aef44c0",
+        "prompt_sha256": "70064bf76eed75dd3a3a1fe30cf23f974fa6761ac1e3c7996772bc0c65f3bab3",
+        "cache_key": "4b7f66e211bbc7cd6e085eaf8b4f5f5a0a3ec260eabac15be65a8750006f3baf",
+        "cache_sha256": "209dacc64da3163b907a8477af7839be5d0bd9dded9401f3862e81f08c484fb3",
+        "mentions": 10,
+        "relations": 3,
+        "rejected": [
+          {
+            "text": "conditional binary segmentation",
+            "start_char": 254,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "cycle-consistency training objective",
+            "start_char": 495,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "bidirectional constraint",
+            "start_char": 653,
+            "reason": "method_surface_not_approved_alias"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "4b7f66e211bbc7cd6e085eaf8b4f5f5a0a3ec260eabac15be65a8750006f3baf",
+            "cache_sha256": "209dacc64da3163b907a8477af7839be5d0bd9dded9401f3862e81f08c484fb3",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 463,
+              "eval_duration": 24487536000,
+              "load_duration": 3733100,
+              "prompt_eval_count": 2423,
+              "total_duration": 24804492300
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 463,
+          "eval_duration": 24487536000,
+          "load_duration": 3733100,
+          "prompt_eval_count": 2423,
+          "total_duration": 24804492300
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:CVPR2026:Li_Towards_Open_Environments_and_Instructions_General_Vision-Language_Navigation_via_Fast-Slow_CVPR_2026",
+        "text_version_id": "text:v2:11d43f2bc1b206f68bccfa970c853ee346501cc4c4fdc949bab50bcc8f3cd19b",
+        "normalized_text_sha256": "5bcdd4353f296ca75c78608fdcdd2048920f1dd2a212990cba4e2eee166c3068",
+        "prompt_sha256": "99296505bfb417a5c6b395e34ff00f206cf4731ffc0f9e6b34f82031500dbeb9",
+        "cache_key": "30a16e5ee39c9e52ce35c72e63830553bf976a8b5ac26c3f7ccea21c94d5b12c",
+        "cache_sha256": "84a15517c2d4c5be2d0ea5dcf627f9d925a19359879f380b998df3c160e75b8d",
+        "mentions": 35,
+        "relations": 1,
+        "rejected": [
+          {
+            "text": "general adaptation",
+            "reason": "unsupported_surface"
+          },
+          {
+            "text": "inconsistent instructions",
+            "reason": "unsupported_surface"
+          },
+          {
+            "text": "dynamic production",
+            "reason": "unsupported_surface"
+          },
+          {
+            "text": "unseen instructions",
+            "reason": "unsupported_surface"
+          },
+          {
+            "text": "fast-slow reasoning",
+            "start_char": 1030,
+            "reason": "conflicting_duplicate_abstained"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "30a16e5ee39c9e52ce35c72e63830553bf976a8b5ac26c3f7ccea21c94d5b12c",
+            "cache_sha256": "84a15517c2d4c5be2d0ea5dcf627f9d925a19359879f380b998df3c160e75b8d",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 998,
+              "eval_duration": 55202676000,
+              "load_duration": 3747900,
+              "prompt_eval_count": 2609,
+              "total_duration": 55634106400
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 998,
+          "eval_duration": 55202676000,
+          "load_duration": 3747900,
+          "prompt_eval_count": 2609,
+          "total_duration": 55634106400
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:ICCV2023:Qin_GlueGen_Plug_and_Play_Multi-modal_Encoders_for_X-to-image_Generation_ICCV_2023",
+        "text_version_id": "text:v2:7616e9ede4d53e56e1a5d75a343d673ed729c76e99d64ae67bf8b0d82190a837",
+        "normalized_text_sha256": "d59808a29897151924267296f6a206812c851f3f805abba375e05175e393e3b2",
+        "prompt_sha256": "ab55a7eaaeaac683a75b420be4efd164dddd366d2ff3f60519526c863f4c6760",
+        "cache_key": "083b47fbbf4847cc4ac5991c16694ed0794b15db6a52ba53805a64c693ba7b5f",
+        "cache_sha256": "dbcb1e664a377f5d9b6f07551e7bcd83d29189e57882e4e8d1e7113b596ae207",
+        "mentions": 35,
+        "relations": 1,
+        "rejected": [
+          {
+            "text": "diffusion processes",
+            "start_char": 36,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "T2I models",
+            "reason": "unsupported_active_sentence",
+            "sentence": 1
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "083b47fbbf4847cc4ac5991c16694ed0794b15db6a52ba53805a64c693ba7b5f",
+            "cache_sha256": "dbcb1e664a377f5d9b6f07551e7bcd83d29189e57882e4e8d1e7113b596ae207",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 1045,
+              "eval_duration": 54553286000,
+              "load_duration": 4282600,
+              "prompt_eval_count": 2519,
+              "total_duration": 54897947300
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 1045,
+          "eval_duration": 54553286000,
+          "load_duration": 4282600,
+          "prompt_eval_count": 2519,
+          "total_duration": 54897947300
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:ICCV2023:Huang_PHRIT_Parametric_Hand_Representation_with_Implicit_Template_ICCV_2023",
+        "text_version_id": "text:v2:e7756bb65267b8bd7223da45994d2084f54db37d4e0299cea8d2360406ee46e6",
+        "normalized_text_sha256": "df5b1561fad6bbb833b1a43b732cbb6abe910a7ab52fea30d621af73a1eb0791",
+        "prompt_sha256": "906697efa7afc579930eb1ae0f7019db5297d8ac9313573595297ac17d1a4fa8",
+        "cache_key": "20dede817450fa4f55ea1a90c01e2613fda08b0e51ba8c9d99ff23b34758fda9",
+        "cache_sha256": "5dfd1c6b177030a1236567d7d3740f88a575db17b5d86421fa3cf83ef7ccdfc8",
+        "mentions": 21,
+        "relations": 1,
+        "rejected": [
+          {
+            "text": "signed distance fields (SDFs)",
+            "start_char": 231,
+            "reason": "method_surface_not_approved_alias"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "20dede817450fa4f55ea1a90c01e2613fda08b0e51ba8c9d99ff23b34758fda9",
+            "cache_sha256": "5dfd1c6b177030a1236567d7d3740f88a575db17b5d86421fa3cf83ef7ccdfc8",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 656,
+              "eval_duration": 32436248000,
+              "load_duration": 3560600,
+              "prompt_eval_count": 2378,
+              "total_duration": 32717165900
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 656,
+          "eval_duration": 32436248000,
+          "load_duration": 3560600,
+          "prompt_eval_count": 2378,
+          "total_duration": 32717165900
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:ICCV2023:Terekhov_Tangent_Sampson_Error_Fast_Approximate_Two-view_Reprojection_Error_for_Central_ICCV_2023",
+        "text_version_id": "text:v2:30c2929c8d72a86cf7692fd2ccf794b199cdd25fe449f6bedce20851cc2d8a9f",
+        "normalized_text_sha256": "2920097b1754e75a3c3f159ab26be489d54d42fae1b3d2c9883e8bca77187d56",
+        "prompt_sha256": "d388d1d35f8d4e08d3ad0decab90774a69e2bf6f9e6af0f400ddd9d9ef1b318b",
+        "cache_key": "116a2f579f4c657a0f6192484a0702536960b6a5baa820fbc672207c602dc461",
+        "cache_sha256": "d6dc1da3be78e3e070a5ed1afdceaad354fac0f903f4b58dad110956227a6a0c",
+        "mentions": 9,
+        "relations": 0,
+        "rejected": [
+          {
+            "text": "Tangent Sampson error",
+            "start_char": 31,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "Sampson error",
+            "start_char": 39,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "Sampson error",
+            "start_char": 97,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "RANSAC",
+            "start_char": 369,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "RANSAC",
+            "start_char": 703,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "local refinement",
+            "start_char": 379,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "non-linear refinement",
+            "start_char": 718,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "relative camera pose",
+            "start_char": 747,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "extremely wide field-of-view lenses",
+            "start_char": 502,
+            "reason": "method_surface_not_approved_alias"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "116a2f579f4c657a0f6192484a0702536960b6a5baa820fbc672207c602dc461",
+            "cache_sha256": "d6dc1da3be78e3e070a5ed1afdceaad354fac0f903f4b58dad110956227a6a0c",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 282,
+              "eval_duration": 12569269000,
+              "load_duration": 3143100,
+              "prompt_eval_count": 2364,
+              "total_duration": 12835360100
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 282,
+          "eval_duration": 12569269000,
+          "load_duration": 3143100,
+          "prompt_eval_count": 2364,
+          "total_duration": 12835360100
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:ICCV2023:Yu_Talking_Head_Generation_with_Probabilistic_Audio-to-Visual_Diffusion_Priors_ICCV_2023",
+        "text_version_id": "text:v2:776db96f7461339aa752dd72c04dc222371116974d00954f5b10610f25bd8bbe",
+        "normalized_text_sha256": "a4f1d5285db1fc3528410208cd118f4eb637eebe33c3162c4592c66d27f8a38f",
+        "prompt_sha256": "c2f87259ccd02f798a47eec8a8a943e7bbb993e7d3e7377789292311e6156689",
+        "cache_key": "e98aaba5729f0b767c2cf1476c23723c7f417771e6fb8759cfc4e75a1cc5661f",
+        "cache_sha256": "635a7981a6f0c97e62b2dc332547714ee56322be96ac74072dc4c5afa246e334",
+        "mentions": 39,
+        "relations": 2,
+        "rejected": [
+          {
+            "text": "audio-to-visual diffusion prior",
+            "start_char": 475,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "diffusion prior",
+            "start_char": 491,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "diffusion prior",
+            "start_char": 622,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "diffusion prior",
+            "start_char": 892,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "photo-realism",
+            "reason": "unsupported_active_sentence",
+            "sentence": 5
+          },
+          {
+            "text": "naturalness",
+            "reason": "unsupported_active_sentence",
+            "sentence": 5
+          },
+          {
+            "text": "diffusion",
+            "start_char": 491,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "diffusion",
+            "start_char": 622,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "diffusion",
+            "start_char": 892,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "auto-regressive prior",
+            "start_char": 920,
+            "reason": "method_surface_not_approved_alias"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "e98aaba5729f0b767c2cf1476c23723c7f417771e6fb8759cfc4e75a1cc5661f",
+            "cache_sha256": "635a7981a6f0c97e62b2dc332547714ee56322be96ac74072dc4c5afa246e334",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 1122,
+              "eval_duration": 59771798000,
+              "load_duration": 3626800,
+              "prompt_eval_count": 2446,
+              "total_duration": 60057569600
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 1122,
+          "eval_duration": 59771798000,
+          "load_duration": 3626800,
+          "prompt_eval_count": 2446,
+          "total_duration": 60057569600
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:ICCV2023:Patashnik_Localizing_Object-Level_Shape_Variations_with_Text-to-Image_Diffusion_Models_ICCV_2023",
+        "text_version_id": "text:v2:f3778d6370b71387829e328176228040af866f9f128bfc83500f796731e6e552",
+        "normalized_text_sha256": "bef192eb62ff854d278cd12af293f3c69e9581e89f1450419ff290bca3607ee4",
+        "prompt_sha256": "1fe2b990bf7281d9fae5cbd6ceb27d35a7861940a0d4caa739993bc030606d86",
+        "cache_key": "a4aa447627ae2fb5782016213b92241fd8dcd451eac6a240fd6c3d2641fd3ba8",
+        "cache_sha256": "79089e00fe1dfeb5b8508b4d369b9cb0298f6ab4af76c47ad99f0e4e8aade941",
+        "mentions": 13,
+        "relations": 0,
+        "rejected": [
+          {
+            "text": "Text-to-image models",
+            "start_char": 0,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "text-to-image generation process",
+            "reason": "unsupported_active_sentence",
+            "sentence": 1
+          },
+          {
+            "text": "shape variations",
+            "reason": "unsupported_surface"
+          },
+          {
+            "text": "object variations",
+            "reason": "unsupported_active_sentence",
+            "sentence": 3
+          },
+          {
+            "text": "prompt-mixing technique",
+            "start_char": 766,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "denoising process",
+            "start_char": 830,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "self-attention layers",
+            "start_char": 964,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "cross-attention layers",
+            "start_char": 1010,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "object-level shape exploration process",
+            "reason": "unsupported_active_sentence",
+            "sentence": 8
+          },
+          {
+            "text": "object-level shape exploration process",
+            "start_char": 440,
+            "reason": "conflicting_duplicate_abstained"
+          },
+          {
+            "text": "object variations",
+            "start_char": 1144,
+            "reason": "conflicting_duplicate_abstained"
+          },
+          {
+            "text": "shape variations",
+            "reason": "unsupported_surface"
+          },
+          {
+            "text": "generated images",
+            "reason": "unsupported_active_sentence",
+            "sentence": 9
+          },
+          {
+            "text": "generated images",
+            "start_char": 135,
+            "reason": "conflicting_duplicate_abstained"
+          },
+          {
+            "text": "object variations",
+            "start_char": 1255,
+            "reason": "conflicting_duplicate_abstained"
+          },
+          {
+            "text": "localization techniques",
+            "start_char": 1063,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "localization techniques",
+            "start_char": 1300,
+            "reason": "method_surface_not_approved_alias"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "a4aa447627ae2fb5782016213b92241fd8dcd451eac6a240fd6c3d2641fd3ba8",
+            "cache_sha256": "79089e00fe1dfeb5b8508b4d369b9cb0298f6ab4af76c47ad99f0e4e8aade941",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 622,
+              "eval_duration": 31507703000,
+              "load_duration": 4208000,
+              "prompt_eval_count": 2455,
+              "total_duration": 31829671800
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 622,
+          "eval_duration": 31507703000,
+          "load_duration": 4208000,
+          "prompt_eval_count": 2455,
+          "total_duration": 31829671800
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:ICCV2025:Zhong_AIM_Adaptive_Inference_of_Multi-Modal_LLMs_via_Token_Merging_and_ICCV_2025",
+        "text_version_id": "text:v2:2ddf6e04d3fe3ccc91a0fd707622b847adba73504dddeb31773e0784c07e9cde",
+        "normalized_text_sha256": "29589c1e49d399677437925fa3e9da5a15d6b23e07a211c941ba6dc7b6fd599a",
+        "prompt_sha256": "29540b9a3e347c1bb7bc696f89e9fb7c4bb6ac5c591f28245252468f70293ca9",
+        "cache_key": "d19f85f46b66fc5709b7d10535decd580debfbebc0152e367d05935291f30303",
+        "cache_sha256": "403075231ded3ff884b70741c70cbf06bc5c6a866c1d0df1eb066a6cc7b074b9",
+        "mentions": 28,
+        "relations": 1,
+        "rejected": [
+          {
+            "text": "multi-modal LLMs",
+            "start_char": 58,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "multi-modal LLMs",
+            "start_char": 443,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "multi-modal LLMs",
+            "start_char": 1341,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "video and image LLMs",
+            "start_char": 792,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "video and image LLMs",
+            "start_char": 1013,
+            "reason": "method_surface_not_approved_alias"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "d19f85f46b66fc5709b7d10535decd580debfbebc0152e367d05935291f30303",
+            "cache_sha256": "403075231ded3ff884b70741c70cbf06bc5c6a866c1d0df1eb066a6cc7b074b9",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 649,
+              "eval_duration": 32078678000,
+              "load_duration": 4271372400,
+              "prompt_eval_count": 2513,
+              "total_duration": 37999078200
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 649,
+          "eval_duration": 32078678000,
+          "load_duration": 4271372400,
+          "prompt_eval_count": 2513,
+          "total_duration": 37999078200
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:ICCV2025:Xiang_Repurposing_2D_Diffusion_Models_with_Gaussian_Atlas_for_3D_Generation_ICCV_2025",
+        "text_version_id": "text:v2:54dacdf0fe13affc117efd2638ac631fd70bdbb966242df8ae73755496bcd423",
+        "normalized_text_sha256": "a368d80444a7941a62a072180d9bbb0ec32ad2dcacaaaec3c139dcaa958930ec",
+        "prompt_sha256": "f1cba5565e304fb9bc108dc61c766e404e50e639c9bc895ecf63fb05d0a0160b",
+        "cache_key": "0dc456a75fa8a614d5e5f44bb0e2bfb995fe3d766f224cf42c352055eb7d0d9d",
+        "cache_sha256": "848dfa8f1c01d129552d4e74c26fdd2f20a7d4fc8eadb6c4096fac7f4a23fbf7",
+        "mentions": 10,
+        "relations": 4,
+        "rejected": [
+          {
+            "text": "2D manifold",
+            "start_char": 711,
+            "reason": "method_surface_not_approved_alias"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "0dc456a75fa8a614d5e5f44bb0e2bfb995fe3d766f224cf42c352055eb7d0d9d",
+            "cache_sha256": "848dfa8f1c01d129552d4e74c26fdd2f20a7d4fc8eadb6c4096fac7f4a23fbf7",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 333,
+              "eval_duration": 14535059000,
+              "load_duration": 4164800,
+              "prompt_eval_count": 2448,
+              "total_duration": 14860063000
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 333,
+          "eval_duration": 14535059000,
+          "load_duration": 4164800,
+          "prompt_eval_count": 2448,
+          "total_duration": 14860063000
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:ICCV2025:Zhu_VGMamba_Attribute-to-Location_Clue_Reasoning_for_Quantity-Agnostic_3D_Visual_Grounding_ICCV_2025",
+        "text_version_id": "text:v2:0e7b6fbd424bac9c2c4981286c95f594f0dd0d3eea7c9225f6b776299fb33334",
+        "normalized_text_sha256": "0cf0333c80a612dad46ea1333d44fb5cebdaacafa5514b778380fc26deb0a6ad",
+        "prompt_sha256": "ee29c724a36b6391154ae92542bd1066709b33225fbd63f7e5d8f4eec247eebd",
+        "cache_key": "bb1fafc4b659a9438c79865a2e2105504907d3527fdc45b2cab21ab54973c214",
+        "cache_sha256": "fd44bdff2ba7c8eefee493799666839431d6dedd6e0c8517f76747b478a63931",
+        "mentions": 25,
+        "relations": 1,
+        "rejected": [],
+        "attempts": [
+          {
+            "cache_key": "bb1fafc4b659a9438c79865a2e2105504907d3527fdc45b2cab21ab54973c214",
+            "cache_sha256": "fd44bdff2ba7c8eefee493799666839431d6dedd6e0c8517f76747b478a63931",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 642,
+              "eval_duration": 33227624000,
+              "load_duration": 4328200,
+              "prompt_eval_count": 2520,
+              "total_duration": 33539801000
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 642,
+          "eval_duration": 33227624000,
+          "load_duration": 4328200,
+          "prompt_eval_count": 2520,
+          "total_duration": 33539801000
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:ICCV2025:Huang_SpectralAR_Spectral_Autoregressive_Visual_Generation_ICCV_2025",
+        "text_version_id": "text:v2:3b3101bb9256374886724b2253df906f7ebd82bd76d6f551c18a36099999c8ab",
+        "normalized_text_sha256": "6271e8e356ddefceb07e8a703fc09f62abdb459c262488cbf6da453d34e07b5b",
+        "prompt_sha256": "00778066e43113aa220d2fbe2f230a9c5ca1cda825d77584e30667545ad36267",
+        "cache_key": "094813ed49e34e0a7830e1a777562d858e172edc25e3d3aa5f0846c09e416237",
+        "cache_sha256": "0ee744c1b9128667b70b081c6d9a72a5b1431d6685c5264b13945254c72863ad",
+        "mentions": 12,
+        "relations": 4,
+        "rejected": [],
+        "attempts": [
+          {
+            "cache_key": "094813ed49e34e0a7830e1a777562d858e172edc25e3d3aa5f0846c09e416237",
+            "cache_sha256": "0ee744c1b9128667b70b081c6d9a72a5b1431d6685c5264b13945254c72863ad",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 425,
+              "eval_duration": 21267615000,
+              "load_duration": 5420100,
+              "prompt_eval_count": 2458,
+              "total_duration": 21565781200
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 425,
+          "eval_duration": 21267615000,
+          "load_duration": 5420100,
+          "prompt_eval_count": 2458,
+          "total_duration": 21565781200
+        },
+        "done_reason": "stop"
+      },
+      {
+        "paper_id": "cvf:ICCV2025:Zhou_Where_What_Why_Towards_Explainable_Driver_Attention_Prediction_ICCV_2025",
+        "text_version_id": "text:v2:a225c5e514acdec503b84bae90dd3b1bf864cf1e22406d52d422c8f056df8425",
+        "normalized_text_sha256": "c352542d6a3e9fb54306de3944fd001afdfa373a816df4d0194c423034e16010",
+        "prompt_sha256": "945352c2a6ecc7ea82e1417b2c661f1cd3feccde31b0f81ffbe9dd028852f9ec",
+        "cache_key": "4e0cfd767c22b141907ef3e8ff38ec3f189202943882edf44706fb5224158add",
+        "cache_sha256": "3bd080eb4c67e5c18760a847695aba304f2539ffdacb98c145b56b6966cae4f3",
+        "mentions": 47,
+        "relations": 2,
+        "rejected": [
+          {
+            "text": "parsed attended semantics",
+            "reason": "unsupported_surface"
+          },
+          {
+            "text": "attention allocation",
+            "start_char": 586,
+            "reason": "conflicting_duplicate_abstained"
+          },
+          {
+            "text": "LLada",
+            "start_char": 919,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "LLada",
+            "start_char": 1161,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "Large Language model-driven framework",
+            "start_char": 928,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "driver attention prediction",
+            "start_char": 970,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "pixel modeling",
+            "start_char": 1013,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "semantic parsing",
+            "start_char": 1029,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "cognitive reasoning",
+            "start_char": 562,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "cognitive reasoning",
+            "start_char": 1051,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "end-to-end architecture",
+            "start_char": 1081,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "extensive experiments",
+            "reason": "unsupported_surface"
+          },
+          {
+            "text": "robust generalization",
+            "start_char": 1179,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "datasets",
+            "start_char": 1208,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "driving conditions",
+            "start_char": 1221,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "autonomous driving",
+            "start_char": 1368,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "intelligent driver training",
+            "start_char": 1388,
+            "reason": "method_surface_not_approved_alias"
+          },
+          {
+            "text": "human-computer interaction",
+            "start_char": 1421,
+            "reason": "method_surface_not_approved_alias"
+          }
+        ],
+        "attempts": [
+          {
+            "cache_key": "069038801a2784cc6855b6a53117598347f1ae28042551ac32bd884bfff63ec3",
+            "cache_sha256": "ac3a652b6e0b728fa82cd16642525213242ca2a3484ff50d8a6473af1da79a19",
+            "options": {
+              "num_ctx": 4096,
+              "num_predict": 1536,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 1536,
+              "eval_duration": 87658141000,
+              "load_duration": 3210200,
+              "prompt_eval_count": 2463,
+              "total_duration": 87938796000
+            },
+            "done_reason": "length",
+            "valid": false
+          },
+          {
+            "cache_key": "4e0cfd767c22b141907ef3e8ff38ec3f189202943882edf44706fb5224158add",
+            "cache_sha256": "3bd080eb4c67e5c18760a847695aba304f2539ffdacb98c145b56b6966cae4f3",
+            "options": {
+              "num_ctx": 8192,
+              "num_predict": 3072,
+              "seed": 20261103,
+              "temperature": 0
+            },
+            "metrics": {
+              "eval_count": 1626,
+              "eval_duration": 131664318000,
+              "load_duration": 6704552900,
+              "prompt_eval_count": 2463,
+              "total_duration": 140246855500
+            },
+            "done_reason": "stop",
+            "valid": true
+          }
+        ],
+        "metrics": {
+          "eval_count": 1626,
+          "eval_duration": 131664318000,
+          "load_duration": 6704552900,
+          "prompt_eval_count": 2463,
+          "total_duration": 140246855500
+        },
+        "done_reason": "stop"
+      }
+    ],
+    "generation_seconds": 960.9596067,
+    "retried_papers": 1,
+    "retry_policy": {
+      "on": [
+        "output_length",
+        "context_budget"
+      ],
+      "num_ctx": 8192,
+      "num_predict": 3072,
+      "max_retries": 1
+    },
+    "options": {
+      "temperature": 0,
+      "seed": 20261103,
+      "num_ctx": 4096,
+      "num_predict": 1536
+    }
+  },
+  "selection_status": "pending",
+  "dictionary_sha256": {
+    "config/a4_dictionary.json": "fefec250d2b4b09f4870f8be5e9a776261b3912eb6d289eac2b88a0d34babd94",
+    "config/b5_method_dictionary.json": "d8c1bcf71d7bd7186ae8384e407558d5b478da03edd4a0a14a45d5e81f2da0f6",
+    "outputs/trend/pre_h7_review/v3/a_trend_dictionary_v3.draft.json": "80048b6cc603551dc37c3713e46a88a06eb6ce288f1f0d15f6cc1f79229dce78"
+  },
+  "adjudicated_sha256": "214071675f3f4a63ec43464d86eebe54728fd9e90192cca7595bf3cae2a23d3a",
+  "gold_split_sha256": "2b47626335e9c3c990574e7a496ea8af7113eb00115bfb8d163a67734e21f3d8",
+  "code_sha256": {
+    "src/nlp/rules.py": "1d5ad76a9a1947cb554f3fba768c7659f9ab524cea2bd50c94e4d72d47aac40b",
+    "src/nlp/v3_terms.py": "692a76f2ed76ac976afada7f6e16c14f323e178f008ff99bbed951469ac81353",
+    "src/nlp/evaluate_dev.py": "f94905969ed086c4c5cc3d37717826fbe86b405a4a45ab44a9e431bc008c6136",
+    "src/nlp/dev_slm.py": "df2b741f528ddaf212c06b51789531ccb94f0a56f4ec8414092dbb5e094fb5ef",
+    "src/nlp/dev_precision.py": "d4027bec0c599368f0936a8196d60468f4dedf1418a17ff98c4782a7b475d36e",
+    "src/nlp/dev_error_analysis.py": "8547a0242b2f198550ead1f7315663c66f9fff53b77b6de24cd3f24aeae83c6f",
+    "src/slm/client.py": "7229bb5355fcf92b5c0ecbde590f94fa2558d529c96fd1a19f163a292842cfe9"
+  },
+  "source_commit": "81be04550edb1a8d93107e54b77c48ac977a696f"
+}

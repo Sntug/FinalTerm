@@ -1,0 +1,58 @@
+{
+  "prompt": "CATALOG (ID | canonical name):\ntask:object-detection | Object Detection\ntask:image-classification | Image Classification\ntask:semantic-segmentation | Semantic Segmentation\ntask:instance-segmentation | Instance Segmentation\ntask:panoptic-segmentation | Panoptic Segmentation\ntask:image-restoration | Image Restoration\ntask:image-super-resolution | Image Super-Resolution\ntask:object-tracking | Object Tracking\ntask:depth-estimation | Depth Estimation\ntask:image-generation | Image Generation\ntask:3d-reconstruction | 3D Reconstruction\ntask:human-pose-estimation | Human Pose Estimation\ntask:action-recognition | Action Recognition\ntask:optical-flow-estimation | Optical Flow Estimation\ntask:salient-object-detection | Salient Object Detection\ntask:novel-view-synthesis | Novel View Synthesis\ntask:continual-learning | Continual Learning\ntask:test-time-adaptation | Test-Time Adaptation\ntask:3d-object-detection | 3D Object Detection\ntask:anomaly-detection | Anomaly Detection\ntask:federated-learning | Federated Learning\ntask:3d-generation | 3D Generation\ntask:image-editing | Image Editing\ntask:video-understanding | Video Understanding\ntask:person-re-identification | Person Re-Identification\ntask:video-generation | Video Generation\ntask:visual-question-answering | Visual Question Answering\ntask:image-captioning | Image Captioning\ntask:domain-adaptation | Domain Adaptation\ntask:domain-generalization | Domain Generalization\ntask:visual-grounding | Visual Grounding\ntask:action-segmentation | Action Segmentation\ntask:image-fusion | Image Fusion\ntask:human-mesh-recovery | Human Mesh Recovery\ntask:out-of-distribution-detection | Out-of-Distribution Detection\ntask:scene-graph-generation | Scene Graph Generation\ntask:stereo-matching | Stereo Matching\ntask:video-question-answering | Video Question Answering\ntask:visual-localization | Visual Localization\ntask:camera-pose-estimation | Camera Pose Estimation\ntask:composed-image-retrieval | Composed Image Retrieval\ntask:image-compression | Image Compression\ntask:generalized-category-discovery | Generalized Category Discovery\ntask:inpainting | Inpainting\ntask:motion-generation | Motion Generation\ntask:learning-with-noisy-labels | Learning with Noisy Labels\ntask:virtual-try-on | Virtual Try-On\ntask:text-video-retrieval | Text-Video Retrieval\ntask:video-super-resolution | Video Super-Resolution\ndataset:coco | COCO\ndataset:coco-2014 | COCO 2014\ndataset:coco-2017 | COCO 2017\ndataset:imagenet | ImageNet\ndataset:imagenet-1k | ImageNet-1K\ndataset:imagenet-21k | ImageNet-21K\ndataset:cityscapes | Cityscapes\ndataset:ade20k | ADE20K\ndataset:pascal-voc | Pascal VOC\ndataset:pascal-voc-2007 | Pascal VOC 2007\ndataset:pascal-voc-2012 | Pascal VOC 2012\ndataset:kitti | KITTI\ndataset:nuscenes | nuScenes\ndataset:scannet | ScanNet\ndataset:scannet-v2 | ScanNet v2\ndataset:lvis | LVIS\ndataset:objects365 | Objects365\ndataset:open-images | Open Images\ndataset:open-images-v6 | Open Images V6\ndataset:bdd100k | BDD100K\ndataset:waymo-open-dataset | Waymo Open Dataset\ndataset:nyu-depth-v2 | NYU Depth V2\ndataset:sun-rgbd | SUN RGB-D\ndataset:shapenet | ShapeNet\ndataset:modelnet40 | ModelNet40\ndataset:cifar-10 | CIFAR-10\ndataset:cifar-100 | CIFAR-100\ndataset:celeba-hq | CelebA-HQ\ndataset:ffhq | FFHQ\ndataset:div2k | DIV2K\ndataset:tiny-imagenet | Tiny ImageNet\ndataset:cub-200 | CUB-200\ndataset:ego4d | Ego4D\ndataset:geneval | GenEval\ndataset:semantickitti | SemanticKITTI\nmethod:transformer | Transformer\nmethod:vision-transformer | Vision Transformer\nmethod:convolutional-neural-network | Convolutional Neural Network\nmethod:diffusion-model | Diffusion Model\nmethod:latent-diffusion | Latent Diffusion\nmethod:generative-adversarial-network | Generative Adversarial Network\nmethod:contrastive-learning | Contrastive Learning\nmethod:self-supervised-learning | Self-Supervised Learning\nmethod:knowledge-distillation | Knowledge Distillation\nmethod:neural-radiance-field | Neural Radiance Field\nmethod:3d-gaussian-splatting | 3D Gaussian Splatting\nmethod:clip | CLIP\nmethod:masked-autoencoder | Masked Autoencoder\nmethod:graph-neural-network | Graph Neural Network\nmethod:large-language-model | Large Language Model\nmethod:vision-language-model | Vision-Language Model\nmethod:reinforcement-learning | Reinforcement Learning\nmethod:meta-learning | Meta-Learning\nmethod:variational-autoencoder | Variational Autoencoder\nmethod:optimal-transport | Optimal Transport\nmethod:low-rank-adaptation | Low-Rank Adaptation\nmethod:prompt-tuning | Prompt Tuning\nmethod:state-space-model | State Space Model\nmethod:u-net | U-Net\nmethod:resnet | ResNet\nmethod:detr | DETR\nmethod:segment-anything-model | Segment Anything Model\nmethod:attention-mechanism | Attention Mechanism\nmethod:implicit-neural-representation | Implicit Neural Representation\nmethod:mixture-of-experts | Mixture of Experts\nmethod:diffusion-transformer | Diffusion Transformer\nmethod:flow-matching | Flow Matching\nmethod:score-distillation-sampling | Score Distillation Sampling\nmethod:model-quantization | Model Quantization\nmethod:adapter | Adapter\nmethod:classifier-free-guidance | Classifier-Free Guidance\nmethod:dino | DINO\nmethod:parameter-efficient-fine-tuning | Parameter-Efficient Fine-Tuning\nmethod:network-pruning | Network Pruning\nmethod:chain-of-thought | Chain-of-Thought\nmethod:multi-task-learning | Multi-Task Learning\nmethod:flux | FLUX\nmethod:multiple-instance-learning | Multiple Instance Learning\nmethod:neural-rendering | Neural Rendering\nmethod:world-model | World Model\nmethod:adversarial-training | Adversarial Training\nmethod:instruction-tuning | Instruction Tuning\nmethod:self-distillation | Self-Distillation\nmethod:differentiable-rendering | Differentiable Rendering\nmethod:direct-preference-optimization | Direct Preference Optimization\nmethod:group-relative-policy-optimization | Group Relative Policy Optimization\nmethod:in-context-learning | In-Context Learning\nmethod:signed-distance-function | Signed Distance Function\nEXAMPLE ABSTRACT:\n[1] Out-of-distribution (OOD) detection methods often exploit auxiliary outliers to train model identifying OOD samples especially discovering challenging outliers from auxiliary outliers dataset to improve OOD detection.\n[2] However they may still face limitations in effectively distinguishing between the most challenging OOD samples that are much like in-distribution (ID) data i.e. ID-like samples.\n[3] To this end we propose a novel OOD detection framework that discovers ID-like outliers using CLIP from the vicinity space of the ID samples thus helping to identify these most challenging OOD samples.\nEXAMPLE JSON:\n{\"entities\": [{\"text\": \"Out-of-distribution (OOD) detection\", \"type\": \"Task\", \"entity_id\": \"task:out-of-distribution-detection\", \"active\": []}, {\"text\": \"OOD detection\", \"type\": \"Task\", \"entity_id\": \"task:out-of-distribution-detection\", \"active\": [3]}, {\"text\": \"CLIP\", \"type\": \"Method\", \"entity_id\": \"method:clip\", \"active\": [3]}]}\nThe example excludes generic descriptions such as 'auxiliary outliers dataset', 'ID samples', 'vicinity space'. New method names absent from the catalog must have empty IDs.\nTARGET ABSTRACT:\n[1] In this work, we exploit class dissimilarities to provide complementary learning information beyond correct classification, that is not fully utilized in existing learning paradigms.\n[2] To model these dissimilarities, we introduce the concept of an opposite-class, which consists of everything that is not part of a corresponding class, i.e., all samples from non-target classes or samples from unknown classes.\n[3] By setting appropriately encoded target distributions over the non-target classes, we explicitly optimize the model's activation distributions across all non-target classes, which enhances class dissimilarity information and enables better control over the geometry of the representations.\n[4] We analyze the convergence dynamics of our proposed approach, both theoretically and empirically, showing that it naturally pushes the representations towards neural collapse, leading to more discriminative and robust features.\n[5] Our extensive evaluation across multiple classification settings demonstrates consistent improvements of our method on closed-set, open-set, few-shot classification, and domain generalization.\n[6] Code: https://github.com/katdimitris/Complementary-Dissimilarity-Loss",
+  "paper_id": "cvf:CVPR2026:Katsikas_Your_Dissimilarities_Define_You_Complementary_Learning_Exploiting_Class_Diversities_CVPR_2026",
+  "text_version_id": "text:v2:3fcd5585b641de0d7977b116eecca19c9afb277ef08f0c1a814d8f9dd2d2a155",
+  "normalized_text_sha256": "11ac9b45e02686135462ab073f1106e1204d7e4349bd0767e27800752ca4254e",
+  "prompt_sha256": "8aa6d44cc3eac5fb8984b6ca35aad90294c6f5e99632a4e0c512f3904c092d7b",
+  "cache_key": "fa631abe6afd5d469c1a5a84e3a194f5fe55f5e4330ed3a4b6658f42f71e9169",
+  "cache_sha256": "0ca98c58d267e6d01ad693030b1bd188fa70792ba6620c4be8285266cf522f8f",
+  "mentions": 18,
+  "relations": 0,
+  "rejected": [
+    {
+      "text": "discriminative features",
+      "reason": "unsupported_surface"
+    },
+    {
+      "text": "closed-set classification",
+      "reason": "unsupported_surface"
+    },
+    {
+      "text": "open-set classification",
+      "reason": "unsupported_surface"
+    },
+    {
+      "text": "https://github.com/katdimitris/Complementary-Dissimilarity-Loss",
+      "reason": "url"
+    }
+  ],
+  "attempts": [
+    {
+      "cache_key": "fa631abe6afd5d469c1a5a84e3a194f5fe55f5e4330ed3a4b6658f42f71e9169",
+      "cache_sha256": "0ca98c58d267e6d01ad693030b1bd188fa70792ba6620c4be8285266cf522f8f",
+      "options": {
+        "num_ctx": 4096,
+        "num_predict": 1536,
+        "seed": 20261103,
+        "temperature": 0
+      },
+      "metrics": {
+        "eval_count": 794,
+        "eval_duration": 42823584000,
+        "load_duration": 4147800,
+        "prompt_eval_count": 2428,
+        "total_duration": 43128839600
+      },
+      "done_reason": "stop",
+      "valid": true
+    }
+  ],
+  "metrics": {
+    "eval_count": 794,
+    "eval_duration": 42823584000,
+    "load_duration": 4147800,
+    "prompt_eval_count": 2428,
+    "total_duration": 43128839600
+  },
+  "done_reason": "stop"
+}

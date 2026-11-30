@@ -1,0 +1,505 @@
+{
+  "source_ref": "origin/Tung",
+  "source_commit": "b0a1114368613784d4fc19cd9587f8bf8bdce367",
+  "papers": 25,
+  "successful_papers": 25,
+  "response_cache_files": 27,
+  "retried_papers": 2,
+  "model_calls": 0,
+  "frozen_protocol_sha256": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab",
+  "raw_cache_hashes_and_input_bindings_valid": true,
+  "machine_provenance_matches_receipts": true,
+  "official_report_matches_recomputed": true,
+  "official_report_byte_duplicates_match": true,
+  "official_sha256": "8772f3831d995206d5a2c412546132d0f4cfa1328974209f0fffd4fb519f19ac",
+  "recomputed_sha256": "8772f3831d995206d5a2c412546132d0f4cfa1328974209f0fffd4fb519f19ac",
+  "result": {
+    "papers": 25,
+    "response_equal": 6,
+    "response_different": 19,
+    "NER": {
+      "tp": 148,
+      "fp": 34,
+      "fn": 101,
+      "gold": 249,
+      "predicted": 182,
+      "precision": 0.8131868131868132,
+      "recall": 0.5943775100401606,
+      "f1": 0.6867749419953596
+    },
+    "RE": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 26,
+      "gold": 37,
+      "predicted": 11,
+      "precision": 1.0,
+      "recall": 0.2972972972972973,
+      "f1": 0.4583333333333333
+    },
+    "machine_comparison": [
+      {
+        "paper_id": "cvf:CVPR2024:Zeng_Make_Pixels_Dance_High-Dynamic_Video_Generation_CVPR_2024",
+        "response_equal": false,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:CVPR2024:Liang_OMG_Towards_Open-vocabulary_Motion_Generation_via_Mixture_of_Controllers_CVPR_2024",
+        "response_equal": false,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:CVPR2024:Fan_Test-Time_Linear_Out-of-Distribution_Detection_CVPR_2024",
+        "response_equal": false,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:CVPR2024:Noohdani_Decompose-and-Compose_A_Compositional_Approach_to_Mitigating_Spurious_Correlation_CVPR_2024",
+        "response_equal": false,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:CVPR2024:Lu_3D_Geometry-Aware_Deformable_Gaussian_Splatting_for_Dynamic_View_Synthesis_CVPR_2024",
+        "response_equal": true,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:CVPR2025:Wang_Continuous_3D_Perception_Model_with_Persistent_State_CVPR_2025",
+        "response_equal": true,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:CVPR2025:Bouniot_From_Alexnet_to_Transformers_Measuring_the_Non-linearity_of_Deep_Neural_CVPR_2025",
+        "response_equal": true,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:CVPR2025:Wang_Mamba-Reg_Vision_Mamba_Also_Needs_Registers_CVPR_2025",
+        "response_equal": true,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:CVPR2025:Liang_Wonderland_Navigating_3D_Scenes_from_a_Single_Image_CVPR_2025",
+        "response_equal": false,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:CVPR2025:Wei_Mono3DVLT_Monocular-Video-Based_3D_Visual_Language_Tracking_CVPR_2025",
+        "response_equal": false,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:CVPR2026:Yang_TAR_Token-Aware_Refinement_for_Fine-grained_Generalized_Category_Discovery_CVPR_2026",
+        "response_equal": false,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:CVPR2026:Katsikas_Your_Dissimilarities_Define_You_Complementary_Learning_Exploiting_Class_Diversities_CVPR_2026",
+        "response_equal": false,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:CVPR2026:Li_RemedyGS_Defend_3D_Gaussian_Splatting_Against_Computation_Cost_Attacks_CVPR_2026",
+        "response_equal": false,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:CVPR2026:Yan_Learning_Cross-View_Object_Correspondence_via_Cycle-Consistent_Mask_Prediction_CVPR_2026",
+        "response_equal": false,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:CVPR2026:Li_Towards_Open_Environments_and_Instructions_General_Vision-Language_Navigation_via_Fast-Slow_CVPR_2026",
+        "response_equal": false,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:ICCV2023:Qin_GlueGen_Plug_and_Play_Multi-modal_Encoders_for_X-to-image_Generation_ICCV_2023",
+        "response_equal": false,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:ICCV2023:Huang_PHRIT_Parametric_Hand_Representation_with_Implicit_Template_ICCV_2023",
+        "response_equal": false,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:ICCV2023:Terekhov_Tangent_Sampson_Error_Fast_Approximate_Two-view_Reprojection_Error_for_Central_ICCV_2023",
+        "response_equal": false,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:ICCV2023:Yu_Talking_Head_Generation_with_Probabilistic_Audio-to-Visual_Diffusion_Priors_ICCV_2023",
+        "response_equal": false,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:ICCV2023:Patashnik_Localizing_Object-Level_Shape_Variations_with_Text-to-Image_Diffusion_Models_ICCV_2023",
+        "response_equal": false,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:ICCV2025:Zhong_AIM_Adaptive_Inference_of_Multi-Modal_LLMs_via_Token_Merging_and_ICCV_2025",
+        "response_equal": false,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:ICCV2025:Xiang_Repurposing_2D_Diffusion_Models_with_Gaussian_Atlas_for_3D_Generation_ICCV_2025",
+        "response_equal": false,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:ICCV2025:Zhu_VGMamba_Attribute-to-Location_Clue_Reasoning_for_Quantity-Agnostic_3D_Visual_Grounding_ICCV_2025",
+        "response_equal": true,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:ICCV2025:Huang_SpectralAR_Spectral_Autoregressive_Visual_Generation_ICCV_2025",
+        "response_equal": false,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      },
+      {
+        "paper_id": "cvf:ICCV2025:Zhou_Where_What_Why_Towards_Explainable_Driver_Attention_Prediction_ICCV_2025",
+        "response_equal": true,
+        "machine": {
+          "machine_id": "b-m1",
+          "backend_declared": "Metal",
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "architecture": "arm64",
+          "python": "3.12.7",
+          "spacy": "3.8.18",
+          "ollama_version": "0.40.17",
+          "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+          "hostname": "Air-cua-Son.fpt"
+        }
+      }
+    ],
+    "policy": "Keep machine provenance; do not tune frozen rules on these results"
+  },
+  "source_files_sha256": {
+    "outputs/trend/b_m1_run/b_m1_dev/bundle.json": "1f2630aa41cc8362334b67846590598533297cfa00121a9325f31a3b2ef11ddc",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/033e2535ccded2eed7fffd1f86498d2d45741c9a505d6ff5223ff9bbc70a8ff5.json": "070aaab5b920f2a06b59a088ae9c0de91347cf1fc8c6454c84f5202b2e391811",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/0507147cfed705f3e7dd46aea0cb56e87ad72f483df7644c540405cc0bf364cc.json": "27c21d74f0f8af8f0cffc1cad7c5663b95a3d75b17e089a6412d16f188abdbf1",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/06037467c5a4ad0da2f191dcd025a2719f96dc5e06ff16956bf902a07524987a.json": "4b5111e510eff2d28f1ce782a3e8e594ed37c3d27a0e07977b2c274135d0e076",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/069038801a2784cc6855b6a53117598347f1ae28042551ac32bd884bfff63ec3.json": "e8eb3e4c2f85085a09ff33089cbf046ae379719787f3f5b6adf2edc75f471bb9",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/083b47fbbf4847cc4ac5991c16694ed0794b15db6a52ba53805a64c693ba7b5f.json": "92f3d50b8dc09fb6235ff1414c15d95035be1ffc327a26504688f8d09aa7a2b8",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/094813ed49e34e0a7830e1a777562d858e172edc25e3d3aa5f0846c09e416237.json": "f340fbaa6094da30b86ee4c25c4def77d353793f7a621e567d2b2a961a777f68",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/0dc456a75fa8a614d5e5f44bb0e2bfb995fe3d766f224cf42c352055eb7d0d9d.json": "2c4308a55d6ab4d4691a1c7a21e29c31b5b36a8f5898eff1230608a27d23a581",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/104986a99294269994ff627c5f197ca2d0562d5e9c7f927a18e76fd2addde6b9.json": "785e7061de9a1d8d2a1e55bf3d0caca3fd1cc7c126b81282b9898cf2c4137f49",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/116a2f579f4c657a0f6192484a0702536960b6a5baa820fbc672207c602dc461.json": "640d8d12997f9cc3b2dfc28d2fd78b1fcfbf434c30e4a6430e73e1913d07a526",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/12cc178aebe09ce6b0571e1647136c50e6a42dd57bc945a7442ad6c903ef31b7.json": "2ed9288e449c5c1ab6cbcf5f31a92e67e49f72fbec062a6c3da4e1b9be90e18a",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/20dede817450fa4f55ea1a90c01e2613fda08b0e51ba8c9d99ff23b34758fda9.json": "050ae2d7eeed67fff8b40d275c61230818379c1d59d459ac27d39f3f0d821030",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/30a16e5ee39c9e52ce35c72e63830553bf976a8b5ac26c3f7ccea21c94d5b12c.json": "47bc8926fabb753419bcfddfc67d1d02f7148732241b2d9485398722fdbdeee6",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/397312ac2c321c56f8d220fab56b1c58b239da9a95ca87254042d85372aaa4db.json": "338bbb173c15b7b65830acfeaf134a9f20ef80e5825b047d442b8e78154ec518",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/41e76a0b2750169b55ef02ddf538709cbebd2230e0a59f5bce2ee7023b2b3889.json": "51e563826ae6b5ed487c97a67277efedd38f21b07d6ee162e66df692dc1960b5",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/4b7f66e211bbc7cd6e085eaf8b4f5f5a0a3ec260eabac15be65a8750006f3baf.json": "c2702a4357e0d89d225f97be6c3494d1e63adb514f2138c0a1a61ca5d3ac9142",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/4bdbedc4340321322e49466a85c1e3a965f472b1fb3919134465e16475681eed.json": "94e358d2e5b2f041f1e5e3962f2ca6f6fad158a362dc849f8e9fde793ccde897",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/4e0cfd767c22b141907ef3e8ff38ec3f189202943882edf44706fb5224158add.json": "e85ddd21f36b00554e3422e573f989ef3e4a04ad25768ca9dc121cb0445628b2",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/5914f5c92f7b10be78f60eebba6ca7757b843c8bd86302d71c27da1b6e27741d.json": "773966ae9aced0fdb183e4fd63efb1d67de271cdcfe8cbab92cf689ed18e3340",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/91703c0fd25e189154ada75eb66468159c93ea3f53648ae118f6739534792337.json": "085b001162c954027241d47c8388db5eb5f8e3ec304a4b97e0d1fc854a083744",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/91d53a89a28bae238a8ccbbd0b06c15550fff02f7d2977b1a82f4579fd1828df.json": "f4b1033d38727f9ece041f14fe4169db4349ef4e09499f4fdb253b61e1ab875d",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/a4aa447627ae2fb5782016213b92241fd8dcd451eac6a240fd6c3d2641fd3ba8.json": "cb3c6d8c7cedd07168e7ab63be198b93206b69c79a1216937c95df313c345e2f",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/bb1fafc4b659a9438c79865a2e2105504907d3527fdc45b2cab21ab54973c214.json": "f80d2c8abbb85241f1516594de16ddb4250d2e8dad377de900adf2c0d935babd",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/bb7770155aed203e396a407b8a4dbe7e6f94e32078ecf9c8bbb29bc1f41f12bd.json": "f93889ced4e51af79592ac7a639734971d5af8c6b6c424dfca8d95a27f58c8ad",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/c83d761614222c5295f592b1f003915d375229e53f802160740eaa0db39d56c2.json": "d7b287b724d5750dcdad17f09dd97baaac7c3eeab56b116e93e8c54daecdb01c",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/d19f85f46b66fc5709b7d10535decd580debfbebc0152e367d05935291f30303.json": "6ebe1e0a450b9823a4ef7d825a961292bb566806314cc662f707dc4fece5fbbb",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/e98aaba5729f0b767c2cf1476c23723c7f417771e6fb8759cfc4e75a1cc5661f.json": "f3d11c7fd3e88b25471ac6c34d59098e26f07f4ed4a82f54ffd57b98316ecc5c",
+    "outputs/trend/b_m1_run/b_m1_dev/cache/fa631abe6afd5d469c1a5a84e3a194f5fe55f5e4330ed3a4b6658f42f71e9169.json": "99fbf36d8c74c2c0b1da2d7fcf7daf67c7ea0fd628b81a97496260d3e4616fe3",
+    "outputs/trend/b_m1_run/b_m1_dev/comparison.json": "1ea65b6eaee992c4755cc2fa5befce9262a439bdd747582ba228643b2b4941a6",
+    "outputs/trend/b_m1_run/b_m1_dev/comparison_official.json": "8772f3831d995206d5a2c412546132d0f4cfa1328974209f0fffd4fb519f19ac",
+    "outputs/trend/b_m1_run/b_m1_dev/machine.json": "1032887a3db494f41a76158ba25118dd83657f17ffea9d742ec9636681d8aac8",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/168a16e6c085388dc76cdb146c47a1b2e2448c3e99668a11632de6f4865bd3ae.json": "d43234374983ecaf6004489a6a50e0a38f9291404f4154b8da7ef16834c505d4",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/1a13c66e6057dc14fec5bd4245897a9fb4b8b23652c5d2986c5c4f86ae23a2c6.json": "31eb979149d7b452681e330f2d8ca99d60afeaab1550c260624f4e8ed25c867b",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/215d43a2aae21e29429714bdf811a7f0e0a1424eba96501f4a66dd98a650a476.json": "a650f6e6e3e6650b50a386fd2464ccbc51738423abd9374e5ad51b7c4e5f80b0",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/2ce5b9034026076598971b03b6699432cf2a290673371ce56f41b10962cca3f2.json": "f05163e40e591e4a4d7859b6fdb05201d419fa6b92c68de77a30108565c7a120",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/3087c72eb3b1c8651616226aac0cef4117f5ab40a3056cdb464b8bf0dc1c1df0.json": "2f19a7d5c0da7f0e88cf3bf7ab0c9fab2e1a35a492957c2d1d3a546c5875ffc2",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/3424eb7f5408402c54fa0a4cd44884c1ec9b585eaf9a77e4e6214ab0d65bedac.json": "f6f7b0dd64eb77575dad9819c0f762c2ea012ff5fcf95572d347c6e01fcaad15",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/37344a6eb34612c7fd19abe31db08dbf639c2f8e19a96ce0c0b723514068b816.json": "40caa95d0b8a4853f153eeece981e4c3703220045ad3202010b7a4fad4c75e73",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/391a50042019ac3b132df16177c0a8bda829b60b03ddff8fbf26e8233ba1f08a.json": "c1ca8e2c9a94085c116bf2cf056e3503581e63ac2c00cbf49a6dad8be5ce3db0",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/62f12406294138c3f152645d68219aba5a2877d30a00849b92b99e789eb94ba8.json": "79c06bb7bc923a8073c1fc8813f5937107116889051268ba931c8e83ce6f47a0",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/6cf3dd27eabf0fd601733df993f7c4c56d32a7485bd698c5db86a7d612884665.json": "b4b01b03b18bd639acfe17cd49cf44f538cc099a1bf25c3b562505fb62fd889a",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/7936de62795b1be87043f3fefa6ead40a4b651cd5d55cab3e78b377820104bb1.json": "34eebbd7a8143fca479352d91631e3109dd47b4f7c6c66ca60aac4b8d9bdf987",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/8b94bcf3d73e2b92a9f3a3cccdeaf8d0e36e8583a419daa5e98ba93b9d914071.json": "5ac190a829a1e5897b4068db0b7ebcfbcfa8b8ad40a94b7e408dc4787ca0c857",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/8fdae709a60fd509468e49dbc2617ec8c17401519d94addbdaf6d969f977087c.json": "0c736f52232184d9701da35072d509e9a52ebd2c6d4624a230e68c37c6729585",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/9af55d2581619704370f351eedf3a24c2f9385b6bcde4e73539d69c4db6441b8.json": "2181784a233a89fc49e0cc6e2c70ec1ab52e9fa4bd981926a5640b15cdd4b909",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/9bd0e6e0c944ce5c190e24150b65c0e229c05e9f32999582400554b5a5b4011f.json": "ddd4e5e7b034d8affd1e7bf67b5394d8e5baae618e7deaaf20ffc6eb2341f50a",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/a8c2512c3cbbc775328e1793d9315664454835c3bd73dd8362c847bee02b9e7e.json": "3f90594bfc0a036a4dab985ead52abc4112ed62a10f5644a3209271823ea586f",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/b01348dc32013aa126ade811ce01d87ddd1a8a82f34f1b77accf7cfbc91a8dd8.json": "79f324c8f4351f759d0361f3d327d280e27fcbfb0c4b2e3d5e665fea33ea0e6d",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/d4dd9e5a80c3c46ceca2e1db52893fadc3e58a37a5ec2cc6e468171d66e13cdc.json": "4b6401756390f48bc057e1d5dfd4fd86bd16c5df46b34e8c00ef175c843c5f66",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/d53faad9201f91bdd47dd9379eda29eb98284c702219247d5fd2db65e3256f2e.json": "f0cebec1e2616308c213c26b5aee20b380f08b918ed088cdb50fa41d6328c139",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/d5b622efaf4a9e643beafff430ededd501282d992d7e790ace848d5367f95eda.json": "12180aa4992e47ffa7e88a03ef7c67f34d9fc8041e20bd911feb9a15eef80d58",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/e1bb0899859830d2866cefc0d0a651935e3ab30d713d5943ab3849187baaef44.json": "abcb8801cffd947c150d5142506e564a75896b110f8b1aa83b7962cf5d1d4f50",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/f02d4aef32b9405d09b04a28c6d396656a6559668fb0f5a3738f9c4b8a8151ce.json": "113a386c7f33373d7fcc03b62198c17d14143826c8a57cbac7739267bb12a33a",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/f5da7a9e04578bf87012489754f0e8097c5eb88952b83e136c897076caf67724.json": "7017ffee79b4ba75f30330511f17d19ec9f05d17d2727d02e33ccc6d85e076d9",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/faa4e14200d37f2d1e6186a14a183bce5b37adf25b5e6fe98c52efff5c137592.json": "c29214c0a8e653a1357daee01bc873e8503a53911a5fc2e13ed0037ebad42fea",
+    "outputs/trend/b_m1_run/b_m1_dev/papers/fe5791f5cf667dbc387bec3e564a30c99dc103ff3bb82ddc54f097d223b5ccf7.json": "08f83779b203cf6a5c8f42d53b50bf3d07416d67d897302f999f28512e325f6a",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/168a16e6c085388dc76cdb146c47a1b2e2448c3e99668a11632de6f4865bd3ae.json": "be3ed58a4a7f43a29510132c7c8b0325b33ab91a51cd7ba55e014e942e7e14b6",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/1a13c66e6057dc14fec5bd4245897a9fb4b8b23652c5d2986c5c4f86ae23a2c6.json": "9d7ab0d47954da06e49d8b006fe59498c9707ea1c386ce5a538357c7649cb7d2",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/215d43a2aae21e29429714bdf811a7f0e0a1424eba96501f4a66dd98a650a476.json": "58424f65ff4990f9fdbf656dcd25fafa61af8d58a50ebbdae3833f9957ff9655",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/2ce5b9034026076598971b03b6699432cf2a290673371ce56f41b10962cca3f2.json": "7dcf90cc798eba84d6b87ecedd6c65f899a86c709043a9f791a2ed7ff63180f4",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/3087c72eb3b1c8651616226aac0cef4117f5ab40a3056cdb464b8bf0dc1c1df0.json": "193d45391cae115312c29f70476e28c9c5cd2df4de86b61f5eb92729dc298842",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/3424eb7f5408402c54fa0a4cd44884c1ec9b585eaf9a77e4e6214ab0d65bedac.json": "8d6d5a493e515a0efe950da1def21a4bcf2ab5de237ad63ea0fb52d3b9adccb3",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/37344a6eb34612c7fd19abe31db08dbf639c2f8e19a96ce0c0b723514068b816.json": "1e165e3e3735c0d69e374f01d3318f57cf3ef22e6144a4de9905e44926eaa207",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/391a50042019ac3b132df16177c0a8bda829b60b03ddff8fbf26e8233ba1f08a.json": "609de640f5b2420201092ab735c70b7c32a2825343c5d5e8a3f2b5ca6964daa6",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/62f12406294138c3f152645d68219aba5a2877d30a00849b92b99e789eb94ba8.json": "42d25f4c61d7db4d5e56f38203906686dc4d70b6dcb84ef82f7d1e13a16b174d",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/6cf3dd27eabf0fd601733df993f7c4c56d32a7485bd698c5db86a7d612884665.json": "e69863612ffbca8bd2dab97bdf0d7fb1b531c65cfbd8b51ad669e41272490f8b",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/7936de62795b1be87043f3fefa6ead40a4b651cd5d55cab3e78b377820104bb1.json": "7e89a9f024694ff8a15e1dbf141257f9abb69bec85911e89f93793b2f7971f44",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/8b94bcf3d73e2b92a9f3a3cccdeaf8d0e36e8583a419daa5e98ba93b9d914071.json": "6ac17c993bd3c1011872882ce63f47d4df12253ec161b1ebc53374d4cbbb2f17",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/8fdae709a60fd509468e49dbc2617ec8c17401519d94addbdaf6d969f977087c.json": "a55c176bd803e19ffb7133b409e35bbad31d5f3a0615193ef21d3e93f3cb39e6",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/9af55d2581619704370f351eedf3a24c2f9385b6bcde4e73539d69c4db6441b8.json": "c9a1b2b47949f166451596579ec7000a7836392be50a214a376eeb2d0bac4424",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/9bd0e6e0c944ce5c190e24150b65c0e229c05e9f32999582400554b5a5b4011f.json": "dfa60a34170705bbcefa5feb9f8fefe8e40a4cf670af7bf69917d2384ea98d3a",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/a8c2512c3cbbc775328e1793d9315664454835c3bd73dd8362c847bee02b9e7e.json": "a7d636b69e1f161e98d7387d999ce5fc8965872f21df35b4675b18d7a35005d5",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/b01348dc32013aa126ade811ce01d87ddd1a8a82f34f1b77accf7cfbc91a8dd8.json": "bf3fb6edf7bcf858e79311a81577a2ffe0e661f8d48de7a8b8099544dea3f44c",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/d4dd9e5a80c3c46ceca2e1db52893fadc3e58a37a5ec2cc6e468171d66e13cdc.json": "08845ee763d079ce6f545fc12f7ebe680b6131555228da69acf30ac7aa269b41",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/d53faad9201f91bdd47dd9379eda29eb98284c702219247d5fd2db65e3256f2e.json": "ad4946c326461d401a08b00579788904105638ca585377d4fd9badd5bdeda5ca",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/d5b622efaf4a9e643beafff430ededd501282d992d7e790ace848d5367f95eda.json": "f330c6807fb6157040ff4f6ba53d2aa597a2d02e91453b8fafdc585908b60043",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/e1bb0899859830d2866cefc0d0a651935e3ab30d713d5943ab3849187baaef44.json": "bca8be027b64566d1e87cde2b9e146192deddaaf479a66cf80ecccd0d880054d",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/f02d4aef32b9405d09b04a28c6d396656a6559668fb0f5a3738f9c4b8a8151ce.json": "096cf4ce2485d4cbcb264474934112527486ad0511bc7e8666e480be25816f54",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/f5da7a9e04578bf87012489754f0e8097c5eb88952b83e136c897076caf67724.json": "65239ba5a71286367fad5380c8d8620874390ff610086aa450d94b35714f4ba3",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/faa4e14200d37f2d1e6186a14a183bce5b37adf25b5e6fe98c52efff5c137592.json": "2a7855330d61299af623cac0cc58c5c7b464a70e1fc8c56c7b73654a0b30fd54",
+    "outputs/trend/b_m1_run/b_m1_dev/pending/fe5791f5cf667dbc387bec3e564a30c99dc103ff3bb82ddc54f097d223b5ccf7.json": "16e33079a2b1f361cfbe170e360bb324e7f45a9c946270a400431232f3e96188",
+    "outputs/trend/b_m1_run/b_m1_dev/progress.json": "44b4551559bb5997bb3eaa54b0e405482d35a5f51178ef12e8797bda63673441",
+    "outputs/trend/b_m1_run/comparison.json": "1ea65b6eaee992c4755cc2fa5befce9262a439bdd747582ba228643b2b4941a6",
+    "outputs/trend/b_m1_run/comparison_official.json": "8772f3831d995206d5a2c412546132d0f4cfa1328974209f0fffd4fb519f19ac"
+  }
+}

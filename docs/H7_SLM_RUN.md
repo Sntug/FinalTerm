@@ -1,0 +1,102 @@
+# SLM hai máy và cấu hình NLP đã khóa
+
+Mục đích: chạy inference trên 1.750 abstract theo cùng prompt/model/tham số, giữ cache và provenance từng máy, sau đó áp hậu xử lý đã chọn. Tài liệu này là hướng dẫn chạy hiện hành cho bước chuẩn bị H7. Chưa có snapshot H7 từ bộ chạy này.
+
+## Kết quả khóa sau một vòng hậu xử lý
+
+Chọn T1_v3_T2_precision_round1_no_technical. Replay đủ 25 dev, không gọi model. NER có 153 TP, 30 FP, 96 FN trên 249 span; P=0,8361, R=0,6145, F1=0,7083. RE có 12 TP, 0 FP, 25 FN trên 37 khóa có ID; P=12/12=1,0000, R=12/37=0,3243. Nhận kỹ thuật viết thường cho điểm bằng nhánh không nhận nên tắt theo điều kiện B đã duyệt. Không nới các luật chặn RE cũ; thêm chặn lần nhắc chỉ so sánh. Tên/acronym tách span, bỏ hậu tố mô tả và giữ bổ ngữ làm đổi nghĩa; ID chỉ lấy từ v3 đã duyệt, nhãn dev giữ nguyên.
+
+config/a_slm_inference_v1.json khóa nguyên system/prefix/schema, qwen3:4b, digest 359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7, seed=20261103, temperature=0, think=false, num_ctx=4096, num_predict=1536. Chỉ retry đầu ra bị cắt/context đầy tối đa một lần với 8192/3072, giữ prompt. config/a_h7_freeze_v1.json khóa code/đầu vào và nhánh hậu xử lý, dùng SHA256 văn bản chuẩn LF để đối chiếu Windows/macOS. Response cache dùng hash byte gốc. Đường dẫn từ điển còn tên draft để giữ nguyên đúng 137 ID và hash đã duyệt; freeze khóa chính nội dung đó, không khai thác thêm từ dev.
+
+Các file chấm cuối ở outputs/trend/dev_round1, dữ liệu đối chiếu trước vòng sửa ở outputs/trend/dev_evaluation. Đọc metrics.csv, error_review.csv và validation.json; summary.json lưu hash code lúc chạy. Hash trong summary lịch sử không được hiểu là hash code sau vòng sửa. Mã/hashes đã khóa trong config/a_h7_freeze_v1.json mới là bản dùng cho inference.
+
+## Đối chiếu dev theo máy
+
+B gửi comparison.json ở [outputs/trend/b_m1_run/comparison.json](../outputs/trend/b_m1_run/comparison.json), lấy nguyên byte từ nhánh Tung, commit 8412883. Đã kiểm số học TP/FP/FN, đủ 25 ID dev, các đếm response/retry, digest và số tham chiếu A. Bổ sung gói b_m1_dev và comparison_official.json từ commit b0a1114 trên Tung. Phía A đã tính lại từ raw cache bằng code đã khóa, không gọi model: báo cáo tự tính khớp toàn bộ JSON chính thức B gửi. Đủ 25 receipt, 27 response (2 bài retry), hash/text binding/protocol hợp lệ và provenance khớp machine.json. Minh chứng ở outputs/trend/dev_round1/m1_replay_validation.json, kết quả ở m1_comparison_recomputed.json.
+
+| Máy | NER TP/FP/FN | NER P/R/F1 | RE TP/FP/FN | RE P/R/F1 |
+|---|---|---|---|---|
+| A / CUDA | 153/30/96 | 0,8361 / 0,6145 / 0,7083 | 12/0/25 | 1,0000 / 0,3243 / 0,4898 |
+| B / M1 Metal | 148/34/101 | 0,8132 / 0,5944 / 0,6868 | 11/0/26 | 1,0000 / 0,2973 / 0,4583 |
+
+Cả hai chấm trên 25 dev, 249 span NER và 37 khóa RE. Có 6/25 response giống byte; NER F1 lệch 0,0216. M1 retry 2/25 bài, A retry 1/25 bài. Cùng digest nhưng A dùng Ollama 0.40.18/Python 3.12.10, B dùng Ollama 0.40.17/Python 3.12.7; vì vậy không quy toàn bộ khác biệt cho Metal/CUDA. Giữ provenance từng bài và điểm riêng từng máy; không chọn/sửa luật theo kết quả so máy. B báo đã bắt đầu shard 1 với b-m1/Metal và ước tính 13,2 giờ; tiến độ thực tế của shard B cần lấy từ máy B.
+
+Hai sửa lỗi runtime sau đối chiếu không đổi cấu hình đã khóa: compare-dev lấy response cuối hợp lệ của A qua progress.json của A, độc lập lần retry của máy đang so; test mô phỏng platform trực tiếp để không bị mock Git subprocess trên macOS ảnh hưởng. Tra tham chiếu kiểm hash, text binding, model và tham số trước khi so. config/a_h7_runtime_patch_v1.json ghi hash runner mới, gắn với hash manifest khóa gốc. Không sửa manifest khóa gốc hoặc hash inference; bundle/shard đang chạy vẫn tương thích, không cần khởi động lại.
+
+## Giới hạn phải ghi trong báo cáo
+
+Điểm dev đo trên chính tập dùng phát triển/chọn luật, NER chưa đạt mục tiêu 0,80. Precision RE trước vòng sửa 12/13=0,923 có Wilson CI 95% khoảng 0,67–0,99; sau vòng sửa 12/12 có CI khoảng 0,76–1,00, cỡ mẫu vẫn nhỏ. Recall 0,32 cho thấy số bài được phát hiện theo chủ đề có tính bảo thủ, gần nghĩa cận dưới của phần được nhận diện. Vì vẫn có thể có FP trên dữ liệu mới, không coi đó là cận dưới toán học bảo đảm. Kết quả chính là điểm trên test sau khi đóng băng; không chỉnh luật theo kết quả test hoặc kết quả so máy.
+
+Tổng 961 giây/25 dev ngoại suy khoảng 18,7 giờ/1.750 bài trên CUDA 4GB, gồm retry. Chia hai máy cho 875 bài/máy có thể khoảng 9–10 giờ/máy nếu tốc độ tương đương; M1 phải đo thực tế, không cam kết 20 phút/25 bài hoặc 10 giờ/shard. Ghi khác biệt Metal/CUDA vào provenance, không ép response phải giống byte.
+
+## Cài đặt
+
+Dùng checkout của PR này và Python 3.12, cài requirements_a4 rồi ghim spaCy đúng phiên bản. Dữ liệu H3/H4/H5/raw của checkout phải có đủ để bộ prepare kiểm hash. Chạy Ollama local tại localhost:11434.
+
+```sh
+python -m pip install -r config/requirements_a4.txt
+python -m pip install spacy==3.8.18
+ollama pull qwen3:4b
+```
+
+Chạy ở thư mục gốc repo. PowerShell:
+
+```powershell
+$env:PYTHONPATH='.;quality/checks;handoff/mxh_contract_v2;src/graph'
+```
+
+macOS:
+
+```sh
+export PYTHONPATH=".:quality/checks:handoff/mxh_contract_v2:src/graph"
+```
+
+## B kiểm tra 25 dev trên M1 trước
+
+Dùng thư mục mới, không chép cache của A vào đó. Lệnh run xác minh digest cài đặt và lưu hostname/platform/backend khai báo, phiên bản Python/spaCy/Ollama, hash request/response, input binding và commit từng bài. Backend là nhãn người chạy khai báo, không phải đo xác nhận Metal/CUDA từ phần cứng.
+
+```sh
+python -B -m src.nlp.slm_shards run --scope dev --machine-id b-m1 --backend Metal --output-dir outputs/trend/slm_runs/b_m1_dev
+python -B -m src.nlp.slm_shards compare-dev --input outputs/trend/slm_runs/b_m1_dev --output outputs/trend/slm_runs/b_m1_dev/comparison.json
+```
+
+comparison.json ghi số response giống/khác A và P/R/F1 của luật đã khóa. Chỉ đối chiếu và ghi nhận; nếu lệch đáng kể thì dừng shard B để cùng xem runtime/protocol, không đổi luật để khớp M1. B đã hoàn tất đối chiếu dev và phía A đã tự tính lại khớp từ cache. Kết quả ghi ở bảng phía trên; shard 1 tiếp tục chạy với luật đã khóa.
+
+## Chia 1.750 bài
+
+Sắp xếp paper_id riêng trong từng kỳ, lấy vị trí chẵn cho shard 0 và lẻ cho shard 1. Mỗi shard có 875 ID, 175/kỳ, không trùng; bao gồm gold theo kế hoạch chạy cùng cấu hình. Runner chỉ in số đếm, không in abstract/response. Luật đã khóa trước bước này. Không đọc đầu ra test để sửa cấu hình.
+
+Máy A, CUDA:
+
+```sh
+python -B -m src.nlp.slm_shards run --scope all --shard-index 0 --shard-count 2 --machine-id a-cuda --backend CUDA --output-dir outputs/trend/slm_runs/a_cuda
+```
+
+Máy B, sau khi kiểm dev M1:
+
+```sh
+python -B -m src.nlp.slm_shards run --scope all --shard-index 1 --shard-count 2 --machine-id b-m1 --backend Metal --output-dir outputs/trend/slm_runs/b_m1
+```
+
+Có thể smoke với --limit 1 rồi bỏ cờ này để chạy tiếp. Chạy lại đúng lệnh để resume. File papers/<hash-paper-id>.json là receipt từng bài, cache/<key>.json là response gốc, machine.json khóa máy sở hữu thư mục, pending/ giữ request intent để truy nguyên khi ngắt giữa chừng. Không lấy cache trần từ máy khác vào thư mục đang chạy. Không đổi machine-id/backend hoặc chạy hai process vào cùng output-dir. Process sẽ dừng nếu mất kết nối; chạy lại để tiếp tục. Các bài failed được lưu rõ và không bị lẫn vào ok. Không tự đổi seed, model hoặc prompt để chữa bài failed.
+
+## Bàn giao và gộp cache
+
+B nén toàn bộ thư mục b_m1 (bundle.json, machine.json, papers/, cache/, pending/, progress.json) và gửi A; giữ nguyên byte response. Không chỉ gửi cache/*.json. A giải nén vào outputs/trend/slm_runs/b_m1. Phần merged phải là thư mục mới/rỗng.
+
+```sh
+python -B -m src.nlp.slm_shards merge --inputs outputs/trend/slm_runs/a_cuda outputs/trend/slm_runs/b_m1 --output-dir outputs/trend/slm_runs/merged
+```
+
+Merge chỉ thành công khi đủ đúng 1.750 ID, không trùng shard/bài, đủ response hợp lệ, đúng hash text/model/protocol/options và provenance máy. Mọi thiếu/trùng/tamper/failed đều bị từ chối. Các receipt của merged giữ nguyên máy nguồn từng bài; merge_summary.json báo số bài theo máy. Không cố ép response Metal và CUDA trùng nhau.
+
+Merged là đầu vào cache cho bước áp luật/export H7 sau đó. Bộ exporter H7 và contract verify cho cấu hình kết hợp chưa được nối ở PR này; không gọi merged là snapshot H7 hoàn chỉnh. Nhãn test và chất lượng test cũng chưa hoàn tất.
+
+## Kiểm tra và replay
+
+```sh
+python -B -m src.nlp.evaluate_dev --include-slm --replay-only --output-dir outputs/trend/dev_round1
+python -B -m unittest -q src.nlp.test_slm_shards src.nlp.test_dev_precision src.nlp.test_dev_slm src.nlp.test_evaluate_dev src.nlp.test_v3_terms src.nlp.test_h7_inputs test_a4_nlp test_b5_method test_a6_audit
+```
+
+87 test đạt tại lúc khóa; sau hai sửa lỗi runtime có 89 test đạt trên máy A (gồm 11 test shard). Replay cuối không gọi model, đầu ra chấm ổn định. Chưa chạy lại bộ test mới trực tiếp trên macOS; B báo bản trước đạt 9/9 test shard sau khi tránh xung đột platform mock. Các test shard dùng fixture, không inference trên test thật. Raw cache của dev đi kèm để B replay. Dữ liệu inference 1.750 bài là kết quả chạy riêng có receipt, không nằm trong các file score dev này.

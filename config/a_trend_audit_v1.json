@@ -1,0 +1,24 @@
+{
+  "version": "trend-audit-v1",
+  "seed": 20261103,
+  "edge_samples_by_type": {
+    "AUTHORED": 15,
+    "AFFILIATED_WITH": 15,
+    "PUBLISHED_IN": 15,
+    "CITES": 15,
+    "BASED_IN": 15,
+    "COAUTHORED_WITH": 15,
+    "COLLABORATED_WITH": 15,
+    "STUDIES_TASK": 30,
+    "USES_METHOD": 30,
+    "EVALUATED_ON": 30
+  },
+  "node_samples_by_label": {
+    "Author": 20,
+    "Institution": 10
+  },
+  "cross_reviews_per_person": 10,
+  "snapshot_manifest": "data/processed/mxh_cv_trend/graph/snapshot_manifest.json",
+  "lock_report": "outputs/trend/snapshot_check.json",
+  "output_dir": "outputs/trend/quality/h8_audit_v1"
+}

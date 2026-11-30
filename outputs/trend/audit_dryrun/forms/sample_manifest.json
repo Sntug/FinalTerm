@@ -1,0 +1,121 @@
+{
+  "version": "trend-audit-v1",
+  "snapshot_id": "snapshot:v2:f837c16dbb89e86b9ddf186b3a9bfd7bbce223f79996dcc98221489f0e3cec4a",
+  "snapshot_manifest_sha256": "f5c81db59e2428e780bf2f8ac6618100df0d6f8526cbd08b392940f500a37eee",
+  "graph_content_sha256": "a4fd4a588cb04c77927c9416d8aeb8d3dd7f9a017874dfd97f8c705086b99343",
+  "audit_config_sha256": "061e549daa1ca46965a827977f7d04cde79f977608b4e67b209789745df51f80",
+  "sample_mode": "dry_run_not_for_quality_claims",
+  "seed": 20261103,
+  "source_manifest": "outputs/trend/audit_dryrun/h8_input/snapshot_manifest.json",
+  "code_sha256_lf": {
+    "src/audit/trend_sampling.py": "fa1b2de5815cb55222767ee00c6cf7c81145e16349fbdb7f39438d12c1d0110a",
+    "src/audit/sampling.py": "923cb8a820c31903c376527319b1645e0d4483981abf7066d03166406a75ba42"
+  },
+  "lock_report": null,
+  "lock_report_sha256": null,
+  "config": "config/a_trend_audit_v1.json",
+  "config_declared": {
+    "version": "trend-audit-v1",
+    "seed": 20261103,
+    "edge_samples_by_type": {
+      "AUTHORED": 15,
+      "AFFILIATED_WITH": 15,
+      "PUBLISHED_IN": 15,
+      "CITES": 15,
+      "BASED_IN": 15,
+      "COAUTHORED_WITH": 15,
+      "COLLABORATED_WITH": 15,
+      "STUDIES_TASK": 30,
+      "USES_METHOD": 30,
+      "EVALUATED_ON": 30
+    },
+    "node_samples_by_label": {
+      "Author": 20,
+      "Institution": 10
+    },
+    "cross_reviews_per_person": 10,
+    "snapshot_manifest": "data/processed/mxh_cv_trend/graph/snapshot_manifest.json",
+    "lock_report": "outputs/trend/snapshot_check.json",
+    "output_dir": "outputs/trend/quality/h8_audit_v1"
+  },
+  "edge_strata": {
+    "AFFILIATED_WITH": {
+      "population": 6831,
+      "requested": 15,
+      "sampled": 15
+    },
+    "AUTHORED": {
+      "population": 7583,
+      "requested": 15,
+      "sampled": 15
+    },
+    "BASED_IN": {
+      "population": 660,
+      "requested": 15,
+      "sampled": 15
+    },
+    "CITES": {
+      "population": 693,
+      "requested": 15,
+      "sampled": 15
+    },
+    "COAUTHORED_WITH": {
+      "population": 18798,
+      "requested": 15,
+      "sampled": 15
+    },
+    "COLLABORATED_WITH": {
+      "population": 2138,
+      "requested": 15,
+      "sampled": 15
+    },
+    "EVALUATED_ON": {
+      "population": 51,
+      "requested": 30,
+      "sampled": 30
+    },
+    "PUBLISHED_IN": {
+      "population": 1750,
+      "requested": 15,
+      "sampled": 15
+    },
+    "STUDIES_TASK": {
+      "population": 204,
+      "requested": 30,
+      "sampled": 30
+    },
+    "USES_METHOD": {
+      "population": 441,
+      "requested": 30,
+      "sampled": 30
+    }
+  },
+  "node_strata": {
+    "Author": {
+      "population": 6555,
+      "requested": 20,
+      "sampled": 20
+    },
+    "Institution": {
+      "population": 660,
+      "requested": 10,
+      "sampled": 10
+    }
+  },
+  "primary_edges": 195,
+  "cross_rows": 20,
+  "primary_by_reviewer": {
+    "A": 98,
+    "B": 97
+  },
+  "nodes": 30,
+  "primary_population": "all edges in the bound H8; stratum weights are population edge counts, not edge.weight",
+  "node_population": "Author and Institution only; no claim for all node labels",
+  "review_complete": false,
+  "edge_form_fingerprint": "90a04ff3393d13c55a92345463df6d3cf156f1e2bb5d666fb2877b783cf55ef0",
+  "node_form_fingerprint": "3834e2451b033072a9d23ac11ce4d763701d1232c93cad1f08c463973c07b8af",
+  "files": {
+    "edge_sample.csv": "ac8e0881f3f74c2499acc118ea9be0549e78fd92811d6d358a668b51130315bf",
+    "node_sample.csv": "baa0a199bcc3505ddc9f2fb0145842e570be3096e86bf5868eaa81e3b82f1aeb"
+  }
+}
