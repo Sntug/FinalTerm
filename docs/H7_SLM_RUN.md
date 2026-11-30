@@ -1,6 +1,6 @@
 # SLM hai máy và cấu hình NLP đã khóa
 
-Mục đích: chạy inference trên 1.750 abstract theo cùng prompt/model/tham số, giữ cache và provenance từng máy, sau đó áp hậu xử lý đã chọn. Tài liệu này là hướng dẫn chạy hiện hành cho bước chuẩn bị H7. Chưa có snapshot H7 từ bộ chạy này.
+Mục đích: chạy inference trên 1.750 abstract theo cùng prompt/model/tham số, giữ cache và provenance từng máy, sau đó áp hậu xử lý đã chọn. Tài liệu này là hướng dẫn chạy hiện hành từ inference đến xuất H7. Bộ xuất cache đã sẵn sàng; H7 chính thức chỉ được tạo khi đủ hai shard đã kiểm chứng.
 
 ## Kết quả khóa sau một vòng hậu xử lý
 
@@ -31,7 +31,7 @@ Tổng 961 giây/25 dev ngoại suy khoảng 18,7 giờ/1.750 bài trên CUDA 4G
 
 ## Cài đặt
 
-Dùng checkout của PR này và Python 3.12, cài requirements_a4 rồi ghim spaCy đúng phiên bản. Dữ liệu H3/H4/H5/raw của checkout phải có đủ để bộ prepare kiểm hash. Chạy Ollama local tại localhost:11434.
+Dùng checkout có bộ chạy và bộ xuất H7, Python 3.12, cài requirements_a4 rồi ghim spaCy đúng phiên bản. Dữ liệu H3/H4/H5/raw của checkout phải có đủ để bộ prepare kiểm hash. Chạy Ollama local tại localhost:11434.
 
 ```sh
 python -m pip install -r config/requirements_a4.txt
@@ -90,13 +90,41 @@ python -B -m src.nlp.slm_shards merge --inputs outputs/trend/slm_runs/a_cuda out
 
 Merge chỉ thành công khi đủ đúng 1.750 ID, không trùng shard/bài, đủ response hợp lệ, đúng hash text/model/protocol/options và provenance máy. Mọi thiếu/trùng/tamper/failed đều bị từ chối. Các receipt của merged giữ nguyên máy nguồn từng bài; merge_summary.json báo số bài theo máy. Không cố ép response Metal và CUDA trùng nhau.
 
-Merged là đầu vào cache cho bước áp luật/export H7 sau đó. Bộ exporter H7 và contract verify cho cấu hình kết hợp chưa được nối ở PR này; không gọi merged là snapshot H7 hoàn chỉnh. Nhãn test và chất lượng test cũng chưa hoàn tất.
+## R0b: xuất H7 từ cache đã gộp
+
+Danh sách 25 bài test đã được commit ở 4e81018 và đưa vào main qua squash PR #27 (def98a8), trước khi gộp output. Kiểm lại lựa chọn chỉ dựa trên metadata trước lệnh merge bên trên:
+
+```sh
+python -B -m src.gold.test_subset --check
+```
+
+Sau khi merge thành công, chạy lần lượt; dừng nếu lệnh nào trả mã lỗi:
+
+```sh
+python -B -m src.nlp.h7_export export --cache-dir outputs/trend/slm_runs/merged
+python -B -m src.nlp.h7_export verify --cache-dir outputs/trend/slm_runs/merged
+```
+
+Exporter đọc offline, không cần Ollama. Nó kiểm lại freeze/runtime patch, đủ đúng 1.750 ID và toàn bộ receipt/response hash, model, prompt, tham số, text binding, trạng thái ok và provenance trước khi xuất. Chỉ dùng abstract; gọi đúng predict_round1 với technical=False, tương đương cấu hình đã khóa. Xử lý riêng từng bài để tránh so span giữa hàng nghìn bài; đã đối chiếu từng dòng với cách chấm dev theo cả tập, khớp trên 25/25 bài mỗi máy. Không mở rộng từ điển hoặc suy ID mới.
+
+Đầu ra bất biến tại data/processed/mxh_cv_trend/nlp/:
+
+- Bốn bảng Contract v2: nodes.csv, edges.csv, evidence.jsonl, needs_review.csv. Chỉ khóa RE được hàm đã khóa chấp nhận mới tạo cạnh; relation_type trên một span NER tự nó không tạo cạnh. ID chưa ánh xạ giữ null trong hàng chờ review và không tạo nút/cạnh mới.
+- ner_predictions.jsonl và relation_predictions.jsonl giữ kết quả chính xác để chấm test sau này. relation_type trong NER vẫn là đề xuất vai trò; bảng relation_predictions mới là tập quan hệ được chấp nhận.
+- inference_provenance.jsonl giữ máy/backend/runtime, input binding, hash request/receipt và tất cả lần thử của từng bài. postprocess_audit.jsonl giữ các trường hợp bị parser/bộ lọc loại; không dùng chúng để sửa luật theo test.
+- summary.json ghi mẫu số 1.750 bài, số nút/cạnh, phân bố kỳ/máy và hash input/freeze/protocol/exporter. snapshot_manifest.json liệt kê hash và số dòng của cả bốn bảng lẫn các file phụ; các hash đều tham gia fingerprint snapshot. Không đổi schema bảng Contract v2.
+
+Export kiểm Contract v2 và gọi read_h7 của H8 để kiểm bàn giao. Lệnh verify tạo lại toàn bộ byte từ cache, so với mọi file đã xuất và kiểm lại bộ nạp H8. Không ghi đè file khác byte; manifest xuất cuối, chạy lại cùng cache để tiếp tục nếu bị ngắt lúc ghi. Cache merged không được sửa hoặc bỏ sau khi xuất; H7 lưu hash để truy nguyên, không chép toàn bộ response vào snapshot.
+
+Minh chứng chuẩn bị ở outputs/trend/h7_export_readiness/validation.json: replay A vẫn NER F1=0,7083, RE=12/12; B vẫn NER F1=0,6868, RE=11/11, mỗi bên 25 bài. Đây là kiểm bộ xuất trên dev, chưa phải kết quả H7/test. Khi đủ cache, xuất và verify H7 rồi bàn giao manifest cho bước R1 khóa H8 của B; mẫu audit chính thức chỉ sinh sau R1 theo docs/QUALITY_PLAN_A.md. Nhãn test và chất lượng test chưa hoàn tất.
 
 ## Kiểm tra và replay
 
 ```sh
 python -B -m src.nlp.evaluate_dev --include-slm --replay-only --output-dir outputs/trend/dev_round1
-python -B -m unittest -q src.nlp.test_slm_shards src.nlp.test_dev_precision src.nlp.test_dev_slm src.nlp.test_evaluate_dev src.nlp.test_v3_terms src.nlp.test_h7_inputs test_a4_nlp test_b5_method test_a6_audit
+python -B -m unittest -q src.nlp.test_h7_export src.nlp.test_slm_shards src.nlp.test_dev_precision src.nlp.test_dev_slm src.nlp.test_evaluate_dev src.nlp.test_v3_terms src.nlp.test_h7_inputs test_a4_nlp test_b5_method test_a6_audit
 ```
 
-87 test đạt tại lúc khóa; sau hai sửa lỗi runtime có 89 test đạt trên máy A (gồm 11 test shard). Replay cuối không gọi model, đầu ra chấm ổn định. Chưa chạy lại bộ test mới trực tiếp trên macOS; B báo bản trước đạt 9/9 test shard sau khi tránh xung đột platform mock. Các test shard dùng fixture, không inference trên test thật. Raw cache của dev đi kèm để B replay. Dữ liệu inference 1.750 bài là kết quả chạy riêng có receipt, không nằm trong các file score dev này.
+B đã xác nhận 89/89 test của bản 3d859ae trên M1, verify_freeze và compare-dev đều đạt. Bộ xuất mới chưa được chạy trực tiếp trên macOS. Các test shard/export dùng fixture; raw cache dev đi kèm để replay. Cache inference 1.750 bài là kết quả chạy riêng có receipt, không nằm trong các file chấm dev.
+
+Bộ kiểm sau khi nối exporter: 118/118 test đạt, gồm các module trong lệnh trên và src.gold.test_test_subset, src.audit.test_trend_sampling, src.audit.test_trend_summary. Tám test exporter dùng fixture kiểm bàn giao H8, retry, null-ID, thiếu/trùng/tamper/failed, cấu hình sai và chống ghi đè; không xuất H7 thật hoặc đọc response test thật.

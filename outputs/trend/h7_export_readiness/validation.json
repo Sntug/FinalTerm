@@ -1,0 +1,68 @@
+{
+  "status": "prepared_not_exported",
+  "configuration": "T1_v3_T2_precision_round1_no_technical",
+  "exporter_sha256_lf": "a7461de18fe7c864135fc540f61fd3af91bd173a128ecd912f46978335093f33",
+  "freeze_sha256": "796ec5ddd66f749679183fff00cb25f14fa86b5d3779729ec53a99de611a7fcf",
+  "inference_sha256": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab",
+  "runtime_patch_sha256": "e55ee0741d18e7719978840d0340883f8ff44cb1504b68901a8326febc88bbcb",
+  "model_calls": 0,
+  "held_out_outputs_read": false,
+  "production_H7_exported": false,
+  "dev_replay": {
+    "a-cuda": {
+      "papers": 25,
+      "exact_rows_match_batch_dev": true,
+      "NER": {
+        "tp": 153,
+        "fp": 30,
+        "fn": 96,
+        "gold": 249,
+        "predicted": 183,
+        "precision": 0.8360655737704918,
+        "recall": 0.6144578313253012,
+        "f1": 0.7083333333333334
+      },
+      "RE": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 25,
+        "gold": 37,
+        "predicted": 12,
+        "precision": 1.0,
+        "recall": 0.32432432432432434,
+        "f1": 0.4897959183673469
+      }
+    },
+    "b-m1": {
+      "papers": 25,
+      "exact_rows_match_batch_dev": true,
+      "NER": {
+        "tp": 148,
+        "fp": 34,
+        "fn": 101,
+        "gold": 249,
+        "predicted": 182,
+        "precision": 0.8131868131868132,
+        "recall": 0.5943775100401606,
+        "f1": 0.6867749419953596
+      },
+      "RE": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 26,
+        "gold": 37,
+        "predicted": 11,
+        "precision": 1.0,
+        "recall": 0.2972972972972973,
+        "f1": 0.4583333333333333
+      }
+    }
+  },
+  "tests": {
+    "passed": 118,
+    "failed": 0,
+    "exporter_tests": 8,
+    "fixture_only_export": true,
+    "command": "python -B -m unittest -q src.nlp.test_h7_export src.nlp.test_slm_shards src.nlp.test_dev_precision src.nlp.test_dev_slm src.nlp.test_evaluate_dev src.nlp.test_v3_terms src.nlp.test_h7_inputs test_a4_nlp test_b5_method test_a6_audit src.gold.test_test_subset src.audit.test_trend_sampling src.audit.test_trend_summary"
+  }
+}
