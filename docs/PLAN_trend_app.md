@@ -2,11 +2,12 @@
 
 | Mục | Giá trị |
 |---|---|
-| Phiên bản | 1.2 |
-| Ngày | 23/11/2026 (v1.0: 20/11, v1.1: 21/11) |
+| Phiên bản | 1.3 |
+| Ngày | 30/11/2026 (v1.0: 20/11, v1.1: 21/11, v1.2: 23/11) |
 | Thay đổi 1.1 | Tách H10a/H10b theo phụ thuộc vào H9; ghi rõ các file của H7 và ba điều kiện khóa H8; gán nhãn test chỉ sau khi đóng băng, loại bài gold khỏi pilot và few-shot, số bài gold thay đổi theo số kỳ giữ lại; thêm cổng so sánh; embedding lõi chỉ gồm chủ đề tương tự; GraphRAG có ý định xu hướng, Q1b nhận `$author_ids` |
 | Thay đổi 1.2 | Chốt SLM `qwen3:8b` (tắt thinking), dự phòng `qwen3:4b`; pilot SLM chỉ xác nhận tốc độ/RAM/% JSON |
-| Căn cứ | `docs/SPEC_trend_app.md` v0.3 và yêu cầu cuối kỳ |
+| Thay đổi 1.3 | Thêm Sprint 3b (R1–R8) để đáp ứng yêu cầu bắt buộc của đề bài (SPEC §0.1): bảng kiểm số nút/cạnh/loại quan hệ trên H8, audit phân tầng lớn hơn và audit nút, gán nhãn gold test (chưa làm), đo thời gian chạy thuật toán. Chỉ bổ sung, không đổi mục H hay lịch đã có |
+| Căn cứ | `docs/SPEC_trend_app.md` v0.4 và yêu cầu cuối kỳ |
 | Hạn cứng | Hoàn thành bài **03/12/2026 23:59** · Slide/link **20/12/2026 23:59** |
 | Hạn nội bộ | Đóng băng bản nộp **03/12/2026 12:00** (giữ 12 giờ dự phòng) |
 
@@ -174,6 +175,26 @@
 
 **Checkpoint C3 (01/12 tối):** demo chạy trọn, gồm cặp câu nghiệm thu; danh sách lỗi đã phân loại (sửa trước 03/12 hay ghi vào giới hạn).
 
+### Sprint 3b — Yêu cầu bắt buộc của đề bài (01–02/12)
+
+**Sprint goal:** có số đo cho từng yêu cầu ở SPEC §0.1 trước khi viết báo cáo. Bảng đối chiếu và định nghĩa độ chính xác ở SPEC §0.1, §4.4, §4.5. Sprint này chỉ bổ sung: không đổi cấu hình NLP đã khóa, luật hậu xử lý, từ điển v3, contract, hay quyết định, đầu ra và mốc của các mục H đã xong hoặc đang chạy. Mẫu audit ở R2 là mẫu mới trên H8, không thay mẫu của Sprint 2 nếu đã sinh.
+
+Hiện trạng ngày 30/11: bản thử H8 có 9.080 nút, 39.149 cạnh, 10 loại quan hệ (đạt yêu cầu số lượng). Chưa có định nghĩa và số đo cho "độ chính xác > 90%". Gold test chưa gán nhãn (`data/gold/adjudicated.csv` chỉ có dev). SPEC chưa đánh giá CSDL và thuật toán (đã thêm §4.5).
+
+| Mã | Việc | Người | Hạn |
+|---|---|---|---|
+| R0 | Chốt: gán nhãn đủ 75 bài test hay tập con chọn trước (ví dụ 25 bài, 5/kỳ, `selection_rank` nhỏ nhất); chốt cỡ mẫu audit | A, B | 01/12 12:00 |
+| R1 | Khóa H8 từ H7 thật; điền cột "H8 khóa" của bảng kiểm SPEC §0.1 | B | 01/12 14:00 |
+| R2 | Sinh mẫu audit phân tầng trên H8 bằng `src/audit`: 15 cạnh mỗi loại metadata/suy diễn, 30 cạnh mỗi loại NLP, 20 dòng chấm chéo, 30 nút ngẫu nhiên (20 Author, 10 Institution). Dùng config mới, không sửa config cũ | A | 01/12 16:00 |
+| R3 | Cùng chấm audit cạnh và nút (khoảng 1,5 giờ mỗi người) | A, B | 02/12 10:00 |
+| R4 | Gán nhãn gold test độc lập rồi hòa giải | A, B | 02/12 12:00 (tập con) · 02/12 18:00 (đủ 75 bài) |
+| R5 | Chấm NER/RE trên test; tổng hợp P_graph, P_NLP, Wilson 95% vào `outputs/trend/quality/` | A | 02/12 20:00 |
+| R6 | Đo thời gian chạy Q1/Q1b/Q3 và SNA/embedding trên H8, ghi vào `outputs/trend/sna/runtime_h8.json` | B | 02/12 12:00 |
+| R7 | Mục báo cáo "Đáp ứng yêu cầu đề bài" và đánh giá CSDL (B); mục độ chính xác (A) | A, B | 02/12 22:00 |
+| R8 | [Tùy chọn] Cài GDS Community, đối chiếu PageRank/Louvain với NetworkX | B | Chỉ khi R1–R7 xong |
+
+**Checkpoint C3b (02/12 22:00):** bảng SPEC §0.1 có số thật trên H8; có P_graph, P_NLP, NER/RE test kèm cỡ mẫu; có bảng thời gian chạy. Chỉ số nào không đạt thì ghi vào giới hạn trong báo cáo, không chỉnh cấu hình.
+
 ### Sprint 4 — Báo cáo và nộp (02–03/12)
 
 **Sprint goal:** repo, dữ liệu, báo cáo arXiv hoàn chỉnh trước 03/12 12:00.
@@ -247,6 +268,8 @@ Phần mở rộng làm trên nhánh riêng và chỉ merge nếu không làm th
 | Snapshot trễ sau 26/11 | Giữ nguyên 26/11 với các kỳ đã sẵn sàng; không chờ |
 | App trễ ở C3 | Bỏ hình UMAP khỏi app (giữ trong báo cáo); **vẫn giữ** danh sách top-5 chủ đề tương tự ở trang 2a vì đây là nghiệm thu lõi của embedding; giữ đủ 4 màn hình lõi |
 | Báo cáo trễ | Không làm thêm phần mở rộng nào sau 01/12 |
+| Gold test chưa xong 02/12 18:00 | Chấm trên tập con đã chốt ở R0 và ghi rõ cỡ mẫu; không bỏ phần chấm test |
+| Audit chưa chấm xong 02/12 10:00 | Giữ phần NLP 30 cạnh/loại, giảm phần metadata về 10 cạnh/loại, ghi rõ cận dưới Wilson thấp hơn |
 
 ---
 
