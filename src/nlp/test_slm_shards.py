@@ -74,6 +74,10 @@ class PostprocessTest(unittest.TestCase):
 
 class ShardTest(unittest.TestCase):
     def setUp(self):
+        # Stub platform lookup itself: mocking subprocess globally can break platform on macOS.
+        platform_stub=patch.object(shards.platform,"platform",return_value="fixture-platform")
+        platform_stub.start()
+        self.addCleanup(platform_stub.stop)
         self.spec=dict(model="fixture",model_digest="a"*64,
             options=dict(temperature=0,seed=1,num_ctx=4096,num_predict=1536),
             retry_policy=dict(num_ctx=8192,num_predict=3072),
@@ -147,6 +151,61 @@ class ShardTest(unittest.TestCase):
             prepare(Path("missing"),"E","manifest","all")
         with self.assertRaises(ValueError):
             prepare(Path("missing"),"E","manifest","test")
+
+    def make_reference(self, folder, paper, retry):
+        prompt=self.spec["prefix"]+shards.numbered(self.ex,paper["normalized_text"])
+        attempts=[]
+        for i in range(2 if retry else 1):
+            keytext=self.spec["cache_key_prefix"]+paper["text_version_id"]+(":retry-long" if i else "")
+            key=hash_bytes(json.dumps([keytext,prompt,self.spec["model_digest"]],ensure_ascii=False).encode())
+            opts=dict(self.spec["options"])
+            if i:opts.update(self.spec["retry_policy"])
+            valid=not (retry and i==0)
+            record=dict(key=key,model=self.spec["model"],model_digest=self.spec["model_digest"],
+                params=dict(schema=self.spec["schema"],system=self.spec["system"],options=opts,think=False),
+                response="{}" if valid else "{",done_reason="stop" if valid else "length",
+                metrics=dict(prompt_eval_count=20,eval_count=20))
+            path=folder/"cache"/(key+".json");save(path,record)
+            attempts.append(dict(cache_key=key,cache_sha256=hash_bytes(path.read_bytes()),valid=valid))
+        return dict(paper_id=paper["paper_id"],text_version_id=paper["text_version_id"],
+            normalized_text_sha256=paper["normalized_text_sha256"],prompt_sha256=hash_bytes(prompt.encode()),
+            attempts=attempts,cache_key=attempts[-1]["cache_key"],cache_sha256=attempts[-1]["cache_sha256"])
+
+    def test_reference_rejects_tampered_hash_and_text_binding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ref=Path(tmp);paper=self.papers[0]
+            binding=self.make_reference(ref,paper,True)
+            self.assertEqual(shards.reference_response(ref,binding,paper,self.spec)["response"],"{}")
+            with self.assertRaisesRegex(ValueError,"input binding"):
+                shards.reference_response(ref,dict(binding,text_version_id="wrong"),paper,self.spec)
+            path=ref/"cache"/(binding["cache_key"]+".json")
+            path.write_bytes(path.read_bytes()+b" ")
+            with self.assertRaisesRegex(ValueError,"hash/key"):
+                shards.reference_response(ref,binding,paper,self.spec)
+
+    def test_compare_dev_handles_retry_differences_in_both_directions(self):
+        papers=[dict(self.papers[0],paper_id=f"p{i:02d}",text_version_id=f"v{i}") for i in range(25)]
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);ref=root/"outputs/trend/dev_evaluation/slm_v4_qwen3_4b";peer=root/"peer"
+            save(root/shards.DICTIONARY,dict(version="v3"))
+            manifest=[self.make_reference(ref,p,retry=i==1) for i,p in enumerate(papers)]
+            save(ref/"progress.json",dict(completed=25,papers=manifest))
+            save(peer/"bundle.json",dict(scope="dev",shard_count=1,inputs=shards.bindings(papers)))
+            for i,p in enumerate(papers):
+                # Peer retries for p00; A retries for p01. Keys cannot be borrowed across devices.
+                save(peer/"papers"/shards.entry_name(p["paper_id"]),dict(
+                    status="ok",machine=self.machine,
+                    attempts=[dict(cache_key="peer-retry" if i==0 else "peer-base")]))
+            with patch.object(shards,"verify_freeze",return_value=(self.spec,self.h)), \
+                 patch("src.nlp.evaluate_dev.load_dev",return_value=([],papers)), \
+                 patch.object(shards,"Extractor",return_value=self.ex), \
+                 patch.object(shards,"validate_entry",return_value=dict(response="{}",done_reason="stop")), \
+                 patch("src.nlp.dev_slm.parse_predictions",return_value=({}, {}, [])), \
+                 patch("src.nlp.evaluate_dev.predict",return_value=({}, {})), \
+                 patch("src.nlp.postprocess_v1.predict_round1",return_value=({}, {}, {})), \
+                 patch.object(shards.client,"generate",side_effect=AssertionError("Model must not run")):
+                result=shards.compare_dev(root,peer,root/"comparison.json")
+            self.assertEqual((result["response_equal"],result["response_different"]),(25,0))
 
 
 if __name__=="__main__":unittest.main()

@@ -10,6 +10,19 @@ config/a_slm_inference_v1.json khóa nguyên system/prefix/schema, qwen3:4b, dig
 
 Các file chấm cuối ở outputs/trend/dev_round1, dữ liệu đối chiếu trước vòng sửa ở outputs/trend/dev_evaluation. Đọc metrics.csv, error_review.csv và validation.json; summary.json lưu hash code lúc chạy. Hash trong summary lịch sử không được hiểu là hash code sau vòng sửa. Mã/hashes đã khóa trong config/a_h7_freeze_v1.json mới là bản dùng cho inference.
 
+## Đối chiếu dev theo máy
+
+B gửi comparison.json ở [outputs/trend/b_m1_run/comparison.json](../outputs/trend/b_m1_run/comparison.json), lấy nguyên byte từ nhánh Tung, commit 8412883. Đã kiểm số học TP/FP/FN, đủ 25 ID dev, các đếm response/retry, digest và số tham chiếu A. Cache/prediction thô của M1 chưa có trong commit đó nên phía A chưa tự tính lại điểm M1 từ đầu.
+
+| Máy | NER TP/FP/FN | NER P/R/F1 | RE TP/FP/FN | RE P/R/F1 |
+|---|---|---|---|---|
+| A / CUDA | 153/30/96 | 0,8361 / 0,6145 / 0,7083 | 12/0/25 | 1,0000 / 0,3243 / 0,4898 |
+| B / M1 Metal | 148/34/101 | 0,8132 / 0,5944 / 0,6868 | 11/0/26 | 1,0000 / 0,2973 / 0,4583 |
+
+Cả hai chấm trên 25 dev, 249 span NER và 37 khóa RE. Có 6/25 response giống byte; NER F1 lệch 0,0216. M1 retry 2/25 bài, A retry 1/25 bài. Cùng digest nhưng A dùng Ollama 0.40.18/Python 3.12.10, B dùng Ollama 0.40.17/Python 3.12.7; vì vậy không quy toàn bộ khác biệt cho Metal/CUDA. Giữ provenance từng bài và điểm riêng từng máy; không chọn/sửa luật theo kết quả so máy. B báo đã bắt đầu shard 1 với b-m1/Metal và ước tính 13,2 giờ; tiến độ thực tế của shard B cần lấy từ máy B.
+
+Hai sửa lỗi runtime sau đối chiếu không đổi cấu hình đã khóa: compare-dev lấy response cuối hợp lệ của A qua progress.json của A, độc lập lần retry của máy đang so; test mô phỏng platform trực tiếp để không bị mock Git subprocess trên macOS ảnh hưởng. Tra tham chiếu kiểm hash, text binding, model và tham số trước khi so. config/a_h7_runtime_patch_v1.json ghi hash runner mới, gắn với hash manifest khóa gốc. Không sửa manifest khóa gốc hoặc hash inference; bundle/shard đang chạy vẫn tương thích, không cần khởi động lại.
+
 ## Giới hạn phải ghi trong báo cáo
 
 Điểm dev đo trên chính tập dùng phát triển/chọn luật, NER chưa đạt mục tiêu 0,80. Precision RE trước vòng sửa 12/13=0,923 có Wilson CI 95% khoảng 0,67–0,99; sau vòng sửa 12/12 có CI khoảng 0,76–1,00, cỡ mẫu vẫn nhỏ. Recall 0,32 cho thấy số bài được phát hiện theo chủ đề có tính bảo thủ, gần nghĩa cận dưới của phần được nhận diện. Vì vẫn có thể có FP trên dữ liệu mới, không coi đó là cận dưới toán học bảo đảm. Kết quả chính là điểm trên test sau khi đóng băng; không chỉnh luật theo kết quả test hoặc kết quả so máy.
@@ -47,7 +60,7 @@ python -B -m src.nlp.slm_shards run --scope dev --machine-id b-m1 --backend Meta
 python -B -m src.nlp.slm_shards compare-dev --input outputs/trend/slm_runs/b_m1_dev --output outputs/trend/slm_runs/b_m1_dev/comparison.json
 ```
 
-comparison.json ghi số response giống/khác A và P/R/F1 của luật đã khóa. Chỉ đối chiếu và ghi nhận; nếu lệch đáng kể thì dừng shard B để cùng xem runtime/protocol, không đổi luật để khớp M1. B gửi comparison.json trước khi bắt đầu phần 875 bài. Chưa có kết quả kiểm M1 trong PR này.
+comparison.json ghi số response giống/khác A và P/R/F1 của luật đã khóa. Chỉ đối chiếu và ghi nhận; nếu lệch đáng kể thì dừng shard B để cùng xem runtime/protocol, không đổi luật để khớp M1. B gửi comparison.json trước khi bắt đầu phần 875 bài. Kết quả M1 B gửi đã được ghi ở bảng đối chiếu phía trên.
 
 ## Chia 1.750 bài
 
@@ -86,4 +99,4 @@ python -B -m src.nlp.evaluate_dev --include-slm --replay-only --output-dir outpu
 python -B -m unittest -q src.nlp.test_slm_shards src.nlp.test_dev_precision src.nlp.test_dev_slm src.nlp.test_evaluate_dev src.nlp.test_v3_terms src.nlp.test_h7_inputs test_a4_nlp test_b5_method test_a6_audit
 ```
 
-87 test đạt trên máy A; replay cuối không gọi model, đầu ra chấm ổn định. Các test shard dùng fixture, không inference trên test thật. Raw cache của dev đi kèm để B replay. Dữ liệu inference 1.750 bài là kết quả chạy riêng có receipt, không nằm trong các file score dev này.
+87 test đạt tại lúc khóa; sau hai sửa lỗi runtime có 89 test đạt trên máy A (gồm 11 test shard). Replay cuối không gọi model, đầu ra chấm ổn định. Chưa chạy lại bộ test mới trực tiếp trên macOS; B báo bản trước đạt 9/9 test shard sau khi tránh xung đột platform mock. Các test shard dùng fixture, không inference trên test thật. Raw cache của dev đi kèm để B replay. Dữ liệu inference 1.750 bài là kết quả chạy riêng có receipt, không nằm trong các file score dev này.

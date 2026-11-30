@@ -18,6 +18,7 @@ from .rules import Extractor
 
 SPEC = "config/a_slm_inference_v1.json"
 FREEZE = "config/a_h7_freeze_v1.json"
+RUNTIME_PATCH = "config/a_h7_runtime_patch_v1.json"
 DICTIONARY = "outputs/trend/pre_h7_review/v3/a_trend_dictionary_v3.draft.json"
 
 
@@ -28,7 +29,16 @@ def read(path):
 def verify_freeze(root):
     freeze=read(root/FREEZE)
     if freeze["status"]!="frozen": raise ValueError("Postprocessing must be frozen")
+    overrides = {}
+    if (root/RUNTIME_PATCH).exists():
+        patch = read(root/RUNTIME_PATCH)
+        if (patch["base_freeze_sha256"] != hash_bytes((root/FREEZE).read_bytes())
+                or set(patch["overrides"]) != {"src/nlp/slm_shards.py"}
+                or patch["inference_sha256"] != freeze["files"][SPEC]):
+            raise ValueError("Runtime patch does not match the frozen protocol")
+        overrides = patch["overrides"]
     for name,expected in freeze["files"].items():
+        expected = overrides.get(name, expected)
         if hash_bytes((root/name).read_bytes().replace(b"\r\n",b"\n"))!=expected:
             raise ValueError("Frozen file changed: "+name)
     spec=read(root/SPEC)
@@ -241,6 +251,45 @@ def merge(root,folders,output):
     return dict(papers=len(rows),machines=dict(Counter(r["machine"]["machine_id"] for r in rows)))
 
 
+def reference_response(reference, binding, paper, spec):
+    """Read A's successful final attempt by A's own manifest, independently of the peer."""
+    for field in ("paper_id", "text_version_id", "normalized_text_sha256"):
+        if binding[field] != paper[field]:
+            raise ValueError("Reference input binding mismatch: " + field)
+    prompt = spec["prefix"] + numbered(sentence_extractor(), paper["normalized_text"])
+    if binding["prompt_sha256"] != hash_bytes(prompt.encode()):
+        raise ValueError("Reference prompt mismatch")
+    attempts = binding["attempts"]
+    if not 1 <= len(attempts) <= 2 or not attempts[-1]["valid"]:
+        raise ValueError("Reference final response is not valid")
+    for i, attempt in enumerate(attempts):
+        if i and attempts[i-1]["valid"]:
+            raise ValueError("Reference has an unnecessary retry")
+        options = dict(spec["options"])
+        cache_key = spec["cache_key_prefix"] + paper["text_version_id"]
+        if i:
+            options.update({k: spec["retry_policy"][k] for k in ("num_ctx", "num_predict")})
+            cache_key += ":retry-long"
+        key = hash_bytes(json.dumps([cache_key, prompt, spec["model_digest"]], ensure_ascii=False).encode())
+        raw = (reference / "cache" / (attempt["cache_key"] + ".json")).read_bytes()
+        if attempt["cache_key"] != key or hash_bytes(raw) != attempt["cache_sha256"]:
+            raise ValueError("Reference response hash/key mismatch")
+        record = json.loads(raw)
+        if (record["key"] != key or record["model"] != spec["model"]
+                or record["model_digest"] != spec["model_digest"]
+                or record["params"] != dict(schema=spec["schema"], system=spec["system"],
+                                             options=options, think=False)):
+            raise ValueError("Reference protocol mismatch")
+        invalid = record["done_reason"] == "length" or sum(record["metrics"][k] for k in
+                    ("prompt_eval_count", "eval_count")) >= options["num_ctx"]
+        if attempt["valid"] == invalid:
+            raise ValueError("Reference validity mismatch")
+    if binding["cache_key"] != attempts[-1]["cache_key"] or binding["cache_sha256"] != attempts[-1]["cache_sha256"]:
+        raise ValueError("Reference final-attempt binding mismatch")
+    client.parse_json(record, spec["schema"])
+    return record
+
+
 def compare_dev(root,folder,output):
     """Only dev is decoded for cross-machine comparison; no rule selection here."""
     from .dev_slm import parse_predictions
@@ -254,13 +303,17 @@ def compare_dev(root,folder,output):
     extractor=Extractor(read(root/DICTIONARY),"blank")
     n={};byte_equal=0;changed=0
     reference=root/"outputs/trend/dev_evaluation/slm_v4_qwen3_4b"
+    progress=read(reference/"progress.json")
+    reference_rows={r["paper_id"]:r for r in progress["papers"]}
+    if (progress["completed"]!=25 or len(progress["papers"])!=25
+            or set(reference_rows)!={p["paper_id"] for p in papers}):
+        raise ValueError("Need the complete 25-paper A reference manifest")
     rows=[]
     for p in papers:
         row=read(folder/"papers"/entry_name(p["paper_id"]));record=validate_entry(folder,row,spec,h,p)
         if row["status"]!="ok":raise ValueError("Failed dev inference")
         a,_,_=parse_predictions(p,client.parse_json(record,spec["schema"]),extractor);n.update(a)
-        source=reference/"cache"/(row["attempts"][-1]["cache_key"]+".json")
-        original=read(source)
+        original=reference_response(reference,reference_rows[p["paper_id"]],p,spec)
         equal=record["response"]==original["response"];byte_equal+=equal;changed+=not equal
         rows.append(dict(paper_id=p["paper_id"],response_equal=equal,machine=row["machine"]))
     nn,rr,_=predict_round1(predict(extractor,papers),n,papers,extractor,technical=False)
