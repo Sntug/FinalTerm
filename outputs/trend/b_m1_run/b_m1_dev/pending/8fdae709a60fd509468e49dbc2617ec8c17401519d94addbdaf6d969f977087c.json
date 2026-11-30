@@ -1,0 +1,16 @@
+{
+  "paper_id": "cvf:ICCV2023:Qin_GlueGen_Plug_and_Play_Multi-modal_Encoders_for_X-to-image_Generation_ICCV_2023",
+  "request_sha256": "ab55a7eaaeaac683a75b420be4efd164dddd366d2ff3f60519526c863f4c6760",
+  "machine": {
+    "machine_id": "b-m1",
+    "backend_declared": "Metal",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "architecture": "arm64",
+    "python": "3.12.7",
+    "spacy": "3.8.18",
+    "ollama_version": "0.40.17",
+    "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "hostname": "Air-cua-Son.fpt"
+  },
+  "protocol_sha256": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab"
+}
