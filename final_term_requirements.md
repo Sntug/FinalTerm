@@ -4,6 +4,7 @@
 
 > **Hạn hoàn thành:** trước **23h59 ngày 03/12/2026**
 
+> **Yêu cầu:** mạng tối thiểu 2000 nghìn nút, 5000 cạnh và 10 loại quan hệ chi tiết giữa các cạnh, độ chính xác trên 90%
 ---
 
 ## 📋 Tổng quan thang điểm
