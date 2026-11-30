@@ -1,0 +1,52 @@
+{
+  "prompt": "CATALOG (ID | canonical name):\ntask:object-detection | Object Detection\ntask:image-classification | Image Classification\ntask:semantic-segmentation | Semantic Segmentation\ntask:instance-segmentation | Instance Segmentation\ntask:panoptic-segmentation | Panoptic Segmentation\ntask:image-restoration | Image Restoration\ntask:image-super-resolution | Image Super-Resolution\ntask:object-tracking | Object Tracking\ntask:depth-estimation | Depth Estimation\ntask:image-generation | Image Generation\ntask:3d-reconstruction | 3D Reconstruction\ntask:human-pose-estimation | Human Pose Estimation\ntask:action-recognition | Action Recognition\ntask:optical-flow-estimation | Optical Flow Estimation\ntask:salient-object-detection | Salient Object Detection\ntask:novel-view-synthesis | Novel View Synthesis\ntask:continual-learning | Continual Learning\ntask:test-time-adaptation | Test-Time Adaptation\ntask:3d-object-detection | 3D Object Detection\ntask:anomaly-detection | Anomaly Detection\ntask:federated-learning | Federated Learning\ntask:3d-generation | 3D Generation\ntask:image-editing | Image Editing\ntask:video-understanding | Video Understanding\ntask:person-re-identification | Person Re-Identification\ntask:video-generation | Video Generation\ntask:visual-question-answering | Visual Question Answering\ntask:image-captioning | Image Captioning\ntask:domain-adaptation | Domain Adaptation\ntask:domain-generalization | Domain Generalization\ntask:visual-grounding | Visual Grounding\ntask:action-segmentation | Action Segmentation\ntask:image-fusion | Image Fusion\ntask:human-mesh-recovery | Human Mesh Recovery\ntask:out-of-distribution-detection | Out-of-Distribution Detection\ntask:scene-graph-generation | Scene Graph Generation\ntask:stereo-matching | Stereo Matching\ntask:video-question-answering | Video Question Answering\ntask:visual-localization | Visual Localization\ntask:camera-pose-estimation | Camera Pose Estimation\ntask:composed-image-retrieval | Composed Image Retrieval\ntask:image-compression | Image Compression\ntask:generalized-category-discovery | Generalized Category Discovery\ntask:inpainting | Inpainting\ntask:motion-generation | Motion Generation\ntask:learning-with-noisy-labels | Learning with Noisy Labels\ntask:virtual-try-on | Virtual Try-On\ntask:text-video-retrieval | Text-Video Retrieval\ntask:video-super-resolution | Video Super-Resolution\ndataset:coco | COCO\ndataset:coco-2014 | COCO 2014\ndataset:coco-2017 | COCO 2017\ndataset:imagenet | ImageNet\ndataset:imagenet-1k | ImageNet-1K\ndataset:imagenet-21k | ImageNet-21K\ndataset:cityscapes | Cityscapes\ndataset:ade20k | ADE20K\ndataset:pascal-voc | Pascal VOC\ndataset:pascal-voc-2007 | Pascal VOC 2007\ndataset:pascal-voc-2012 | Pascal VOC 2012\ndataset:kitti | KITTI\ndataset:nuscenes | nuScenes\ndataset:scannet | ScanNet\ndataset:scannet-v2 | ScanNet v2\ndataset:lvis | LVIS\ndataset:objects365 | Objects365\ndataset:open-images | Open Images\ndataset:open-images-v6 | Open Images V6\ndataset:bdd100k | BDD100K\ndataset:waymo-open-dataset | Waymo Open Dataset\ndataset:nyu-depth-v2 | NYU Depth V2\ndataset:sun-rgbd | SUN RGB-D\ndataset:shapenet | ShapeNet\ndataset:modelnet40 | ModelNet40\ndataset:cifar-10 | CIFAR-10\ndataset:cifar-100 | CIFAR-100\ndataset:celeba-hq | CelebA-HQ\ndataset:ffhq | FFHQ\ndataset:div2k | DIV2K\ndataset:tiny-imagenet | Tiny ImageNet\ndataset:cub-200 | CUB-200\ndataset:ego4d | Ego4D\ndataset:geneval | GenEval\ndataset:semantickitti | SemanticKITTI\nmethod:transformer | Transformer\nmethod:vision-transformer | Vision Transformer\nmethod:convolutional-neural-network | Convolutional Neural Network\nmethod:diffusion-model | Diffusion Model\nmethod:latent-diffusion | Latent Diffusion\nmethod:generative-adversarial-network | Generative Adversarial Network\nmethod:contrastive-learning | Contrastive Learning\nmethod:self-supervised-learning | Self-Supervised Learning\nmethod:knowledge-distillation | Knowledge Distillation\nmethod:neural-radiance-field | Neural Radiance Field\nmethod:3d-gaussian-splatting | 3D Gaussian Splatting\nmethod:clip | CLIP\nmethod:masked-autoencoder | Masked Autoencoder\nmethod:graph-neural-network | Graph Neural Network\nmethod:large-language-model | Large Language Model\nmethod:vision-language-model | Vision-Language Model\nmethod:reinforcement-learning | Reinforcement Learning\nmethod:meta-learning | Meta-Learning\nmethod:variational-autoencoder | Variational Autoencoder\nmethod:optimal-transport | Optimal Transport\nmethod:low-rank-adaptation | Low-Rank Adaptation\nmethod:prompt-tuning | Prompt Tuning\nmethod:state-space-model | State Space Model\nmethod:u-net | U-Net\nmethod:resnet | ResNet\nmethod:detr | DETR\nmethod:segment-anything-model | Segment Anything Model\nmethod:attention-mechanism | Attention Mechanism\nmethod:implicit-neural-representation | Implicit Neural Representation\nmethod:mixture-of-experts | Mixture of Experts\nmethod:diffusion-transformer | Diffusion Transformer\nmethod:flow-matching | Flow Matching\nmethod:score-distillation-sampling | Score Distillation Sampling\nmethod:model-quantization | Model Quantization\nmethod:adapter | Adapter\nmethod:classifier-free-guidance | Classifier-Free Guidance\nmethod:dino | DINO\nmethod:parameter-efficient-fine-tuning | Parameter-Efficient Fine-Tuning\nmethod:network-pruning | Network Pruning\nmethod:chain-of-thought | Chain-of-Thought\nmethod:multi-task-learning | Multi-Task Learning\nmethod:flux | FLUX\nmethod:multiple-instance-learning | Multiple Instance Learning\nmethod:neural-rendering | Neural Rendering\nmethod:world-model | World Model\nmethod:adversarial-training | Adversarial Training\nmethod:instruction-tuning | Instruction Tuning\nmethod:self-distillation | Self-Distillation\nmethod:differentiable-rendering | Differentiable Rendering\nmethod:direct-preference-optimization | Direct Preference Optimization\nmethod:group-relative-policy-optimization | Group Relative Policy Optimization\nmethod:in-context-learning | In-Context Learning\nmethod:signed-distance-function | Signed Distance Function\nEXAMPLE ABSTRACT:\n[1] Out-of-distribution (OOD) detection methods often exploit auxiliary outliers to train model identifying OOD samples especially discovering challenging outliers from auxiliary outliers dataset to improve OOD detection.\n[2] However they may still face limitations in effectively distinguishing between the most challenging OOD samples that are much like in-distribution (ID) data i.e. ID-like samples.\n[3] To this end we propose a novel OOD detection framework that discovers ID-like outliers using CLIP from the vicinity space of the ID samples thus helping to identify these most challenging OOD samples.\nEXAMPLE JSON:\n{\"entities\": [{\"text\": \"Out-of-distribution (OOD) detection\", \"type\": \"Task\", \"entity_id\": \"task:out-of-distribution-detection\", \"active\": []}, {\"text\": \"OOD detection\", \"type\": \"Task\", \"entity_id\": \"task:out-of-distribution-detection\", \"active\": [3]}, {\"text\": \"CLIP\", \"type\": \"Method\", \"entity_id\": \"method:clip\", \"active\": [3]}]}\nThe example excludes generic descriptions such as 'auxiliary outliers dataset', 'ID samples', 'vicinity space'. New method names absent from the catalog must have empty IDs.\nTARGET ABSTRACT:\n[1] Text-to-image (T2I) models based on diffusion processes have achieved remarkable success in controllable image generation using user-provided captions.\n[2] However, the tight coupling between the current text encoder and image decoder in T2I models makes it challenging to replace or upgrade.\n[3] Such changes often require massive fine-tuning or even training from scratch with the prohibitive expense.\n[4] To address this problem, we propose GlueGen, which applies a newly proposed GlueNet model to align features from single-modal or multi-modal encoders with the latent space of an existing T2I model.\n[5] The approach introduces a new training objective that leverages parallel corpora to align the representation spaces of different encoders.\n[6] Empirical results show that GlueNet can be trained efficiently and enables various capabilities beyond previous state-of-the-art models: 1) multilingual language models such as XLM-Roberta can be aligned with existing T2I models, allowing for the generation of high-quality images from captions beyond English; 2) GlueNet can align multi-modal encoders such as AudioCLIP with the Stable Diffusion model, enabling sound-to-image generation; 3) it can also upgrade the current text encoder of the latent diffusion model for challenging case generation.\n[7] By the alignment of various feature representations, the GlueNet allows for flexible and efficient integration of new functionality into existing T2I models and sheds light on X-to-image (X2I) generation.",
+  "paper_id": "cvf:ICCV2023:Qin_GlueGen_Plug_and_Play_Multi-modal_Encoders_for_X-to-image_Generation_ICCV_2023",
+  "text_version_id": "text:v2:7616e9ede4d53e56e1a5d75a343d673ed729c76e99d64ae67bf8b0d82190a837",
+  "normalized_text_sha256": "d59808a29897151924267296f6a206812c851f3f805abba375e05175e393e3b2",
+  "prompt_sha256": "ab55a7eaaeaac683a75b420be4efd164dddd366d2ff3f60519526c863f4c6760",
+  "cache_key": "083b47fbbf4847cc4ac5991c16694ed0794b15db6a52ba53805a64c693ba7b5f",
+  "cache_sha256": "dbcb1e664a377f5d9b6f07551e7bcd83d29189e57882e4e8d1e7113b596ae207",
+  "mentions": 35,
+  "relations": 1,
+  "rejected": [
+    {
+      "text": "diffusion processes",
+      "start_char": 36,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "T2I models",
+      "reason": "unsupported_active_sentence",
+      "sentence": 1
+    }
+  ],
+  "attempts": [
+    {
+      "cache_key": "083b47fbbf4847cc4ac5991c16694ed0794b15db6a52ba53805a64c693ba7b5f",
+      "cache_sha256": "dbcb1e664a377f5d9b6f07551e7bcd83d29189e57882e4e8d1e7113b596ae207",
+      "options": {
+        "num_ctx": 4096,
+        "num_predict": 1536,
+        "seed": 20261103,
+        "temperature": 0
+      },
+      "metrics": {
+        "eval_count": 1045,
+        "eval_duration": 54553286000,
+        "load_duration": 4282600,
+        "prompt_eval_count": 2519,
+        "total_duration": 54897947300
+      },
+      "done_reason": "stop",
+      "valid": true
+    }
+  ],
+  "metrics": {
+    "eval_count": 1045,
+    "eval_duration": 54553286000,
+    "load_duration": 4282600,
+    "prompt_eval_count": 2519,
+    "total_duration": 54897947300
+  },
+  "done_reason": "stop"
+}

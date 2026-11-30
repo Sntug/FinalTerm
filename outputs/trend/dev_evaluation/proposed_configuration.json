@@ -1,0 +1,86 @@
+{
+  "status": "proposal_for_review_not_frozen",
+  "configuration": "T1_v3_T2_precision",
+  "reason": "Highest measured NER F1; RE precision point estimate exceeds 0.85 with higher recall than T1.",
+  "scope": {
+    "fields": [
+      "abstract"
+    ],
+    "dev_papers": 25,
+    "held_out_test_used": false
+  },
+  "dictionary_path": "outputs/trend/pre_h7_review/v3/a_trend_dictionary_v3.draft.json",
+  "dictionary_sha256": "80048b6cc603551dc37c3713e46a88a06eb6ce288f1f0d15f6cc1f79229dce78",
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "options": {
+    "temperature": 0,
+    "seed": 20261103,
+    "num_ctx": 4096,
+    "num_predict": 1536
+  },
+  "think": false,
+  "retry_policy": {
+    "on": [
+      "output_length",
+      "context_budget"
+    ],
+    "num_ctx": 8192,
+    "num_predict": 3072,
+    "max_retries": 1
+  },
+  "prompt_sha256": "41e1387fee836cdb432015f0845ace8a1ff660b419f6cd4d404fa255047b7e8c",
+  "protocol_path": "outputs/trend/dev_evaluation/slm_v4_qwen3_4b/protocol.json",
+  "protocol_sha256": "c5ed86d003b292d601e131c2353c8079b7519ca8e276b12148c0457a212c14fb",
+  "code_sha256": {
+    "src/nlp/rules.py": "1d5ad76a9a1947cb554f3fba768c7659f9ab524cea2bd50c94e4d72d47aac40b",
+    "src/nlp/v3_terms.py": "692a76f2ed76ac976afada7f6e16c14f323e178f008ff99bbed951469ac81353",
+    "src/nlp/evaluate_dev.py": "f94905969ed086c4c5cc3d37717826fbe86b405a4a45ab44a9e431bc008c6136",
+    "src/nlp/dev_slm.py": "df2b741f528ddaf212c06b51789531ccb94f0a56f4ec8414092dbb5e094fb5ef",
+    "src/nlp/dev_precision.py": "d4027bec0c599368f0936a8196d60468f4dedf1418a17ff98c4782a7b475d36e",
+    "src/nlp/dev_error_analysis.py": "8547a0242b2f198550ead1f7315663c66f9fff53b77b6de24cd3f24aeae83c6f",
+    "src/slm/client.py": "7229bb5355fcf92b5c0ecbde590f94fa2558d529c96fd1a19f163a292842cfe9"
+  },
+  "ner_policy": "T2 dictionary-supported spans, task-name endings or visibly named Method/Dataset; longest same-type spans; fill disjoint gaps with T1.",
+  "re_policy": "Accepted T1 edges plus T2 roles with same-type/same-ID v3 anchors, explicit context vetoes and local author cues for SLM Method claims.",
+  "missing_id_policy": "Keep unknown concepts for NER; do not create IDs or graph edges automatically.",
+  "measured": {
+    "NER": {
+      "tp": 120,
+      "fp": 46,
+      "fn": 129,
+      "gold": 249,
+      "predicted": 166,
+      "precision": 0.7228915662650602,
+      "recall": 0.4819277108433735,
+      "f1": 0.5783132530120482
+    },
+    "RE": {
+      "tp": 12,
+      "fp": 1,
+      "fn": 25,
+      "gold": 37,
+      "predicted": 13,
+      "precision": 0.9230769230769231,
+      "recall": 0.32432432432432434,
+      "f1": 0.48
+    },
+    "runtime": "qwen3:4b+spacy-3.8.18:blank-0.0.0:sentencizer-1"
+  },
+  "checks": {
+    "ner_f1_target": 0.8,
+    "ner_target_met": false,
+    "re_precision_target": 0.85,
+    "re_precision_point_estimate_met": true,
+    "runtime_budget_hours": 8,
+    "projected_hours_1750": 18.685325685833334,
+    "runtime_budget_met": false
+  },
+  "production_integration": "Dev runner implemented. Integrate reviewed policy/cache/provenance into H7 exporter and verify its contract before production use.",
+  "before_h7": [
+    "Review remaining NER boundary/type and missing-new-method limitations without changing gold to fit predictions.",
+    "Review comparison-only Vision Transformers false-positive relation.",
+    "Resolve the 18.7-hour extrapolation versus the configured 8-hour budget, or remeasure a cheaper policy on all 25 dev papers.",
+    "Review code and abstract-only scope, then authorize freezing separately. No H7 export has been run."
+  ]
+}

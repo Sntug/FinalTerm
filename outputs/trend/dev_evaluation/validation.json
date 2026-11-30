@@ -1,0 +1,33 @@
+{
+  "tests_passed": 78,
+  "tests_failed": 0,
+  "offline_replay_without_model": true,
+  "byte_identical_outputs": {
+    "metrics.csv": "012494aef2edf75b3d16327ecc1ab3c506a70b701f6906f2add56d3b8fa61a7b",
+    "errors.csv": "f8664196e0f7d3332f6c10cb38199cb69eb8fe8659dac6b940bc4822e944a520",
+    "predictions.jsonl": "b8837bcaf3411b9c32eb2bfb2b765f5814c64ff6e8186e0b7a15a579928bf0a9",
+    "error_review.csv": "25aac3a5115c6cae1969cac57d9c3831691b1fd1d68924a98e3bf9439baaf32c",
+    "error_categories.csv": "6986f37e0f24c456ad8ff5770cde1199e8ac1197d01f5f4549ed4603d1657385",
+    "per_paper.csv": "e691e4b6daddb81450750e19f25705bf9b66136fdb2a55fc245e355d88c65624",
+    "by_edition.csv": "e8fd48eb3ca2d4c09902cf369059ba54fa4dfd7d25ef061852dbd8793e6d20e6",
+    "precision_filter_removed.json": "c0cd8c3d35e1a929537661f86bd973f4f71194e6f797335efefaff3daa20d174",
+    "relation_vetoed.json": "f2b99da9df19a116babb8bbd5b4e9c3e5c3b703489ae6ce8e4f4a476f55b1456",
+    "summary.json": "e7ad7382c4fd7cb54ad951cb2d830909363f9071201a6eca658777491e0348e4"
+  },
+  "independent_metric_recount": true,
+  "all_prediction_spans_match_pinned_dev_text": true,
+  "papers": 25,
+  "gold_ner": 249,
+  "gold_re_with_id": 37,
+  "successful_papers": 25,
+  "retried_papers": 1,
+  "raw_responses": 26,
+  "gold_unchanged": true,
+  "dictionary_unchanged": true,
+  "python": "3.12.10",
+  "spacy": "3.8.18",
+  "ollama": "0.40.18",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU, 4096 MiB",
+  "frozen": false,
+  "h7_run": false
+}

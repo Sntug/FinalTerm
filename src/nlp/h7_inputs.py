@@ -25,8 +25,8 @@ def manifest_table(root, manifest, name):
     return list(csv.DictReader(stream)) if name.endswith(".csv") else [json.loads(line) for line in stream]
 
 
-def prepare(root, edition, manifest_path, group):
-    if group not in ("dev", "candidates"):
+def prepare(root, edition, manifest_path, group, *, allow_test_inference=False):
+    if group not in ("dev", "candidates", "all") or (group == "all" and not allow_test_inference):
         raise ValueError("Expected dev or candidates")
     policy = json.loads((root / "config/a_trend_project.json").read_text("utf-8"))
     gold_path = root / "data/gold/gold_set.csv"
@@ -54,7 +54,7 @@ def prepare(root, edition, manifest_path, group):
     rows = []
     for paper in papers:
         pid = paper["paper_id"]
-        if splits.get(pid, "candidates") != group:
+        if group != "all" and splits.get(pid, "candidates") != group:
             continue
         reg = registry_by_id[pid]
         if reg["status"] != "cvf_verified" or reg["scope"] != "core" or reg["track"] != "main":

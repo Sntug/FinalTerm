@@ -1,0 +1,92 @@
+{
+  "prompt": "CATALOG (ID | canonical name):\ntask:object-detection | Object Detection\ntask:image-classification | Image Classification\ntask:semantic-segmentation | Semantic Segmentation\ntask:instance-segmentation | Instance Segmentation\ntask:panoptic-segmentation | Panoptic Segmentation\ntask:image-restoration | Image Restoration\ntask:image-super-resolution | Image Super-Resolution\ntask:object-tracking | Object Tracking\ntask:depth-estimation | Depth Estimation\ntask:image-generation | Image Generation\ntask:3d-reconstruction | 3D Reconstruction\ntask:human-pose-estimation | Human Pose Estimation\ntask:action-recognition | Action Recognition\ntask:optical-flow-estimation | Optical Flow Estimation\ntask:salient-object-detection | Salient Object Detection\ntask:novel-view-synthesis | Novel View Synthesis\ntask:continual-learning | Continual Learning\ntask:test-time-adaptation | Test-Time Adaptation\ntask:3d-object-detection | 3D Object Detection\ntask:anomaly-detection | Anomaly Detection\ntask:federated-learning | Federated Learning\ntask:3d-generation | 3D Generation\ntask:image-editing | Image Editing\ntask:video-understanding | Video Understanding\ntask:person-re-identification | Person Re-Identification\ntask:video-generation | Video Generation\ntask:visual-question-answering | Visual Question Answering\ntask:image-captioning | Image Captioning\ntask:domain-adaptation | Domain Adaptation\ntask:domain-generalization | Domain Generalization\ntask:visual-grounding | Visual Grounding\ntask:action-segmentation | Action Segmentation\ntask:image-fusion | Image Fusion\ntask:human-mesh-recovery | Human Mesh Recovery\ntask:out-of-distribution-detection | Out-of-Distribution Detection\ntask:scene-graph-generation | Scene Graph Generation\ntask:stereo-matching | Stereo Matching\ntask:video-question-answering | Video Question Answering\ntask:visual-localization | Visual Localization\ntask:camera-pose-estimation | Camera Pose Estimation\ntask:composed-image-retrieval | Composed Image Retrieval\ntask:image-compression | Image Compression\ntask:generalized-category-discovery | Generalized Category Discovery\ntask:inpainting | Inpainting\ntask:motion-generation | Motion Generation\ntask:learning-with-noisy-labels | Learning with Noisy Labels\ntask:virtual-try-on | Virtual Try-On\ntask:text-video-retrieval | Text-Video Retrieval\ntask:video-super-resolution | Video Super-Resolution\ndataset:coco | COCO\ndataset:coco-2014 | COCO 2014\ndataset:coco-2017 | COCO 2017\ndataset:imagenet | ImageNet\ndataset:imagenet-1k | ImageNet-1K\ndataset:imagenet-21k | ImageNet-21K\ndataset:cityscapes | Cityscapes\ndataset:ade20k | ADE20K\ndataset:pascal-voc | Pascal VOC\ndataset:pascal-voc-2007 | Pascal VOC 2007\ndataset:pascal-voc-2012 | Pascal VOC 2012\ndataset:kitti | KITTI\ndataset:nuscenes | nuScenes\ndataset:scannet | ScanNet\ndataset:scannet-v2 | ScanNet v2\ndataset:lvis | LVIS\ndataset:objects365 | Objects365\ndataset:open-images | Open Images\ndataset:open-images-v6 | Open Images V6\ndataset:bdd100k | BDD100K\ndataset:waymo-open-dataset | Waymo Open Dataset\ndataset:nyu-depth-v2 | NYU Depth V2\ndataset:sun-rgbd | SUN RGB-D\ndataset:shapenet | ShapeNet\ndataset:modelnet40 | ModelNet40\ndataset:cifar-10 | CIFAR-10\ndataset:cifar-100 | CIFAR-100\ndataset:celeba-hq | CelebA-HQ\ndataset:ffhq | FFHQ\ndataset:div2k | DIV2K\ndataset:tiny-imagenet | Tiny ImageNet\ndataset:cub-200 | CUB-200\ndataset:ego4d | Ego4D\ndataset:geneval | GenEval\ndataset:semantickitti | SemanticKITTI\nmethod:transformer | Transformer\nmethod:vision-transformer | Vision Transformer\nmethod:convolutional-neural-network | Convolutional Neural Network\nmethod:diffusion-model | Diffusion Model\nmethod:latent-diffusion | Latent Diffusion\nmethod:generative-adversarial-network | Generative Adversarial Network\nmethod:contrastive-learning | Contrastive Learning\nmethod:self-supervised-learning | Self-Supervised Learning\nmethod:knowledge-distillation | Knowledge Distillation\nmethod:neural-radiance-field | Neural Radiance Field\nmethod:3d-gaussian-splatting | 3D Gaussian Splatting\nmethod:clip | CLIP\nmethod:masked-autoencoder | Masked Autoencoder\nmethod:graph-neural-network | Graph Neural Network\nmethod:large-language-model | Large Language Model\nmethod:vision-language-model | Vision-Language Model\nmethod:reinforcement-learning | Reinforcement Learning\nmethod:meta-learning | Meta-Learning\nmethod:variational-autoencoder | Variational Autoencoder\nmethod:optimal-transport | Optimal Transport\nmethod:low-rank-adaptation | Low-Rank Adaptation\nmethod:prompt-tuning | Prompt Tuning\nmethod:state-space-model | State Space Model\nmethod:u-net | U-Net\nmethod:resnet | ResNet\nmethod:detr | DETR\nmethod:segment-anything-model | Segment Anything Model\nmethod:attention-mechanism | Attention Mechanism\nmethod:implicit-neural-representation | Implicit Neural Representation\nmethod:mixture-of-experts | Mixture of Experts\nmethod:diffusion-transformer | Diffusion Transformer\nmethod:flow-matching | Flow Matching\nmethod:score-distillation-sampling | Score Distillation Sampling\nmethod:model-quantization | Model Quantization\nmethod:adapter | Adapter\nmethod:classifier-free-guidance | Classifier-Free Guidance\nmethod:dino | DINO\nmethod:parameter-efficient-fine-tuning | Parameter-Efficient Fine-Tuning\nmethod:network-pruning | Network Pruning\nmethod:chain-of-thought | Chain-of-Thought\nmethod:multi-task-learning | Multi-Task Learning\nmethod:flux | FLUX\nmethod:multiple-instance-learning | Multiple Instance Learning\nmethod:neural-rendering | Neural Rendering\nmethod:world-model | World Model\nmethod:adversarial-training | Adversarial Training\nmethod:instruction-tuning | Instruction Tuning\nmethod:self-distillation | Self-Distillation\nmethod:differentiable-rendering | Differentiable Rendering\nmethod:direct-preference-optimization | Direct Preference Optimization\nmethod:group-relative-policy-optimization | Group Relative Policy Optimization\nmethod:in-context-learning | In-Context Learning\nmethod:signed-distance-function | Signed Distance Function\nEXAMPLE ABSTRACT:\n[1] Out-of-distribution (OOD) detection methods often exploit auxiliary outliers to train model identifying OOD samples especially discovering challenging outliers from auxiliary outliers dataset to improve OOD detection.\n[2] However they may still face limitations in effectively distinguishing between the most challenging OOD samples that are much like in-distribution (ID) data i.e. ID-like samples.\n[3] To this end we propose a novel OOD detection framework that discovers ID-like outliers using CLIP from the vicinity space of the ID samples thus helping to identify these most challenging OOD samples.\nEXAMPLE JSON:\n{\"entities\": [{\"text\": \"Out-of-distribution (OOD) detection\", \"type\": \"Task\", \"entity_id\": \"task:out-of-distribution-detection\", \"active\": []}, {\"text\": \"OOD detection\", \"type\": \"Task\", \"entity_id\": \"task:out-of-distribution-detection\", \"active\": [3]}, {\"text\": \"CLIP\", \"type\": \"Method\", \"entity_id\": \"method:clip\", \"active\": [3]}]}\nThe example excludes generic descriptions such as 'auxiliary outliers dataset', 'ID samples', 'vicinity space'. New method names absent from the catalog must have empty IDs.\nTARGET ABSTRACT:\n[1] We introduce a novel framework for one-shot audio-driven talking head generation.\n[2] Unlike prior works that require additional driving sources for controlled synthesis in a deterministic manner, we instead sample all holistic lip-irrelevant facial motions (i.e. pose, expression, blink, gaze, etc.)\n[3] to semantically match the input audio while still maintaining both the photo-realism of audio-lip synchronization and overall naturalness.\n[4] This is achieved by our newly proposed audio-to-visual diffusion prior trained on top of the mapping between audio and non-lip representations.\n[5] Thanks to the probabilistic nature of the diffusion prior, one big advantage of our framework is it can synthesize diverse facial motion sequences given the same audio clip, which is quite user-friendly for many real applications.\n[6] Through comprehensive evaluations of public benchmarks, we conclude that (1) our diffusion prior outperforms auto-regressive prior significantly on all the concerned metrics; (2) our overall system is competitive with prior works in terms of audio-lip synchronization but can effectively sample rich and natural-looking lip-irrelevant facial motions while still semantically harmonized with the audio input.",
+  "paper_id": "cvf:ICCV2023:Yu_Talking_Head_Generation_with_Probabilistic_Audio-to-Visual_Diffusion_Priors_ICCV_2023",
+  "text_version_id": "text:v2:776db96f7461339aa752dd72c04dc222371116974d00954f5b10610f25bd8bbe",
+  "normalized_text_sha256": "a4f1d5285db1fc3528410208cd118f4eb637eebe33c3162c4592c66d27f8a38f",
+  "prompt_sha256": "c2f87259ccd02f798a47eec8a8a943e7bbb993e7d3e7377789292311e6156689",
+  "cache_key": "e98aaba5729f0b767c2cf1476c23723c7f417771e6fb8759cfc4e75a1cc5661f",
+  "cache_sha256": "635a7981a6f0c97e62b2dc332547714ee56322be96ac74072dc4c5afa246e334",
+  "mentions": 39,
+  "relations": 2,
+  "rejected": [
+    {
+      "text": "audio-to-visual diffusion prior",
+      "start_char": 475,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "diffusion prior",
+      "start_char": 491,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "diffusion prior",
+      "start_char": 622,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "diffusion prior",
+      "start_char": 892,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "photo-realism",
+      "reason": "unsupported_active_sentence",
+      "sentence": 5
+    },
+    {
+      "text": "naturalness",
+      "reason": "unsupported_active_sentence",
+      "sentence": 5
+    },
+    {
+      "text": "diffusion",
+      "start_char": 491,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "diffusion",
+      "start_char": 622,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "diffusion",
+      "start_char": 892,
+      "reason": "method_surface_not_approved_alias"
+    },
+    {
+      "text": "auto-regressive prior",
+      "start_char": 920,
+      "reason": "method_surface_not_approved_alias"
+    }
+  ],
+  "attempts": [
+    {
+      "cache_key": "e98aaba5729f0b767c2cf1476c23723c7f417771e6fb8759cfc4e75a1cc5661f",
+      "cache_sha256": "635a7981a6f0c97e62b2dc332547714ee56322be96ac74072dc4c5afa246e334",
+      "options": {
+        "num_ctx": 4096,
+        "num_predict": 1536,
+        "seed": 20261103,
+        "temperature": 0
+      },
+      "metrics": {
+        "eval_count": 1122,
+        "eval_duration": 59771798000,
+        "load_duration": 3626800,
+        "prompt_eval_count": 2446,
+        "total_duration": 60057569600
+      },
+      "done_reason": "stop",
+      "valid": true
+    }
+  ],
+  "metrics": {
+    "eval_count": 1122,
+    "eval_duration": 59771798000,
+    "load_duration": 3626800,
+    "prompt_eval_count": 2446,
+    "total_duration": 60057569600
+  },
+  "done_reason": "stop"
+}

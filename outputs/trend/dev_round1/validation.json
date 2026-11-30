@@ -1,0 +1,55 @@
+{
+  "tests_passed": 87,
+  "model_calls": 0,
+  "papers": 25,
+  "technical_terms_enabled": false,
+  "selected_configuration": "T1_v3_T2_precision_round1_no_technical",
+  "selected_metrics": {
+    "NER": {
+      "tp": 153,
+      "fp": 30,
+      "fn": 96,
+      "gold": 249,
+      "predicted": 183,
+      "precision": 0.8360655737704918,
+      "recall": 0.6144578313253012,
+      "f1": 0.7083333333333334
+    },
+    "RE": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 25,
+      "gold": 37,
+      "predicted": 12,
+      "precision": 1.0,
+      "recall": 0.32432432432432434,
+      "f1": 0.4897959183673469
+    },
+    "runtime": "qwen3:4b+spacy-3.8.18:blank-0.0.0:sentencizer-1"
+  },
+  "offline_replay_identical": {
+    "metrics.csv": "88303d71b6220ce3109fe0e3a3c4686c562b39dc75b3d833eafd610eba8ef195",
+    "errors.csv": "b3056b14a108355071cb2f1b200567226474e784c48a41608ac045243206290a",
+    "predictions.jsonl": "a05fe0390af02f85c1462ccc3e2fa046d404735529b8606cdf6ca3b5099e0435",
+    "summary.json": "8b9fd49508ca97db3c8e93f07a913a4236e618c5ed738de9d5803bc01e27b2e7",
+    "per_paper.csv": "0b4bf39d23e1818b83380800e01b6e437c8f920ea58ae07336acd1e8e1485702"
+  },
+  "previous_precision": {
+    "successes": 12,
+    "trials": 13,
+    "wilson95": [
+      0.6668604907890041,
+      0.9862895787574435
+    ]
+  },
+  "current_precision": {
+    "successes": 12,
+    "trials": 12,
+    "wilson95": [
+      0.7575059933447592,
+      1.0
+    ]
+  },
+  "inference_sha256": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab",
+  "freeze_sha256": "796ec5ddd66f749679183fff00cb25f14fa86b5d3779729ec53a99de611a7fcf"
+}
