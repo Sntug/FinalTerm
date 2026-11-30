@@ -10,6 +10,10 @@ data/gold/test_subset_25_manifest.json giữ hash H4, danh sách và code. H4 10
 python -B -m src.gold.test_subset --check
 ```
 
+## Bộ gán nhãn test độc lập
+
+Hướng dẫn chuẩn và cách tái tạo gói trắng A/B ở [TEST_ANNOTATION.md](TEST_ANNOTATION.md). Mỗi gói có cùng 25 abstract và từ điển đã khóa, giao diện nhập tay offline, CSV nhãn trắng, tracking đủ 25 bài và công cụ kiểm binding/offset. Không có gợi ý nhãn, dự đoán hoặc nhãn của bên kia. Hai người hoàn thành độc lập rồi mới trao đổi bản gốc để hòa giải; không ghi đè gold dev.
+
 ## Chính sách mẫu mới, khai trước khi lấy mẫu
 
 config/a_trend_audit_v1.json khai seed=20261103, 15 cạnh mỗi loại metadata/suy diễn, 30 mỗi loại NLP, 10 dòng chấm chéo cho mỗi người, 20 Author và 10 Institution. Lấy tất cả nếu tầng nhỏ hơn cỡ mẫu. Với đủ quần thể, có 195 cạnh primary, thêm 20 dòng cross và 30 nút: tổng 245 dòng chấm, cross không phải cạnh mới trong mẫu số.

@@ -78,3 +78,8 @@
 
 /config/a_trend_audit_summary_v1.json text eol=lf
 /outputs/trend/audit_dryrun/forms_v2/** -text
+
+/docs/TEST_ANNOTATION.md text eol=lf
+/src/gold/annotation_form.html text eol=lf
+# Immutable blank annotation packages: retain archive/file hashes across platforms.
+/outputs/trend/test_annotation_25/** -text
