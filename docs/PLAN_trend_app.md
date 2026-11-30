@@ -2,12 +2,13 @@
 
 | Mục | Giá trị |
 |---|---|
-| Phiên bản | 1.3 |
+| Phiên bản | 1.3.1 |
 | Ngày | 30/11/2026 (v1.0: 20/11, v1.1: 21/11, v1.2: 23/11) |
 | Thay đổi 1.1 | Tách H10a/H10b theo phụ thuộc vào H9; ghi rõ các file của H7 và ba điều kiện khóa H8; gán nhãn test chỉ sau khi đóng băng, loại bài gold khỏi pilot và few-shot, số bài gold thay đổi theo số kỳ giữ lại; thêm cổng so sánh; embedding lõi chỉ gồm chủ đề tương tự; GraphRAG có ý định xu hướng, Q1b nhận `$author_ids` |
 | Thay đổi 1.2 | Chốt SLM `qwen3:8b` (tắt thinking), dự phòng `qwen3:4b`; pilot SLM chỉ xác nhận tốc độ/RAM/% JSON |
 | Thay đổi 1.3 | Thêm Sprint 3b (R1–R8) để đáp ứng yêu cầu bắt buộc của đề bài (SPEC §0.1): bảng kiểm số nút/cạnh/loại quan hệ trên H8, audit phân tầng lớn hơn và audit nút, gán nhãn gold test (chưa làm), đo thời gian chạy thuật toán. Chỉ bổ sung, không đổi mục H hay lịch đã có |
-| Căn cứ | `docs/SPEC_trend_app.md` v0.4 và yêu cầu cuối kỳ |
+| Thay đổi 1.3.1 | Sửa Sprint 3b sau review của A: R0 đã chốt tập con 25/75 bài gold test; thêm R0b (gộp cache shard → hậu xử lý → xuất và verify H7) trước mốc B khóa H8; thêm R2a (A viết code `src/audit` cho mẫu phân tầng); R3 hòa giải, không giảm mẫu sau khi thấy lỗi; R4 chỉ còn tập con; R5 chỉ báo Wilson theo từng loại, không báo cận dưới chung. Sửa hai quy tắc cắt phạm vi cho khớp. Không đổi mục H, cấu hình NLP, luật hay từ điển đã khóa |
+| Căn cứ | `docs/SPEC_trend_app.md` v0.4.1 và yêu cầu cuối kỳ |
 | Hạn cứng | Hoàn thành bài **03/12/2026 23:59** · Slide/link **20/12/2026 23:59** |
 | Hạn nội bộ | Đóng băng bản nộp **03/12/2026 12:00** (giữ 12 giờ dự phòng) |
 
@@ -179,16 +180,18 @@
 
 **Sprint goal:** có số đo cho từng yêu cầu ở SPEC §0.1 trước khi viết báo cáo. Bảng đối chiếu và định nghĩa độ chính xác ở SPEC §0.1, §4.4, §4.5. Sprint này chỉ bổ sung: không đổi cấu hình NLP đã khóa, luật hậu xử lý, từ điển v3, contract, hay quyết định, đầu ra và mốc của các mục H đã xong hoặc đang chạy. Mẫu audit ở R2 là mẫu mới trên H8, không thay mẫu của Sprint 2 nếu đã sinh.
 
-Hiện trạng ngày 30/11: bản thử H8 có 9.080 nút, 39.149 cạnh, 10 loại quan hệ (đạt yêu cầu số lượng). Chưa có định nghĩa và số đo cho "độ chính xác > 90%". Gold test chưa gán nhãn (`data/gold/adjudicated.csv` chỉ có dev). SPEC chưa đánh giá CSDL và thuật toán (đã thêm §4.5).
+Hiện trạng ngày 30/11: bản thử H8 có 9.080 nút, 39.149 cạnh, 10 loại quan hệ (bản thử đạt yêu cầu số lượng; chờ xác nhận trên H8 thật vì `outputs/trend/snapshot_check.json` có `locked: false` và H7 là fixture). Chưa có định nghĩa và số đo cho "độ chính xác > 90%". Gold test chưa gán nhãn (`data/gold/adjudicated.csv` chỉ có dev). SPEC chưa đánh giá CSDL và thuật toán (đã thêm §4.5).
 
 | Mã | Việc | Người | Hạn |
 |---|---|---|---|
-| R0 | Chốt: gán nhãn đủ 75 bài test hay tập con chọn trước (ví dụ 25 bài, 5/kỳ, `selection_rank` nhỏ nhất); chốt cỡ mẫu audit | A, B | 01/12 12:00 |
-| R1 | Khóa H8 từ H7 thật; điền cột "H8 khóa" của bảng kiểm SPEC §0.1 | B | 01/12 14:00 |
-| R2 | Sinh mẫu audit phân tầng trên H8 bằng `src/audit`: 15 cạnh mỗi loại metadata/suy diễn, 30 cạnh mỗi loại NLP, 20 dòng chấm chéo, 30 nút ngẫu nhiên (20 Author, 10 Institution). Dùng config mới, không sửa config cũ | A | 01/12 16:00 |
-| R3 | Cùng chấm audit cạnh và nút (khoảng 1,5 giờ mỗi người) | A, B | 02/12 10:00 |
-| R4 | Gán nhãn gold test độc lập rồi hòa giải | A, B | 02/12 12:00 (tập con) · 02/12 18:00 (đủ 75 bài) |
-| R5 | Chấm NER/RE trên test; tổng hợp P_graph, P_NLP, Wilson 95% vào `outputs/trend/quality/` | A | 02/12 20:00 |
+| R0 | Đã chốt 30/11: chấm tập con 25/75 bài test (5 bài mỗi kỳ trong `split=test`, `selection_rank` nhỏ nhất, hòa thì xét `paper_id`); cỡ mẫu audit theo SPEC §4.4. Việc còn lại: lưu danh sách 25 bài và sha256 thành file riêng trước khi xem nhãn hoặc đầu ra test; giữ nguyên H4 và `gold_set.csv`, 50 bài còn lại vẫn giữ riêng | A, B | 01/12 12:00 |
+| R0b | Hoàn tất H7 thật trước khi khóa H8: B gửi thư mục `b_m1` khi shard 1 xong → gộp cache hai shard → áp luật hậu xử lý đã khóa → xuất H7 → verify theo mục H7 (contract verify, offset, đầu cạnh). Không đổi cấu hình hay luật đã khóa | A (B gửi cache M1) | 01/12 12:00 |
+| R1 | Khóa H8 từ H7 thật (sau R0b); điền cột "H8 khóa" của bảng kiểm SPEC §0.1; đổi các ô "Bản thử đạt" thành kết quả trên H8 thật | B | 01/12 14:00 |
+| R2a | Viết thêm code trong `src/audit` (`sampling.py` hiện chỉ có một tham số `edges_per_type` và chọn nút theo rủi ro): cỡ mẫu riêng cho nhóm metadata/suy diễn và nhóm NLP; chọn ngẫu nhiên phân tầng 20 Author + 10 Institution (không gọi là mẫu đại diện mọi loại nút); tổng hợp theo số cạnh thật của H8, dòng chấm chéo không tính hai lần. Có test nhỏ; dùng config mới, không sửa config cũ | A | 01/12 14:00 |
+| R2 | Sinh mẫu audit phân tầng trên H8 bằng code R2a: 15 cạnh mỗi loại metadata/suy diễn, 30 cạnh mỗi loại NLP, 20 dòng chấm chéo, 30 nút ngẫu nhiên (20 Author, 10 Institution) | A | 01/12 16:00 |
+| R3 | Cùng chấm audit cạnh và nút (khoảng 1,5 giờ mỗi người), rồi hòa giải bất đồng. Chỉ kết luận khi đã chấm đủ mẫu và hòa giải; không giảm mẫu sau khi đã thấy lỗi | A, B | 02/12 10:00 |
+| R4 | Gán nhãn tập con 25 bài gold test độc lập rồi hòa giải | A, B | 02/12 12:00 |
+| R5 | Chấm NER/RE trên tập con 25/75 bài test; tổng hợp P_graph, P_NLP, chất lượng nút, Wilson 95% theo từng loại vào `outputs/trend/quality/`. Không báo cận dưới 95% chung | A | 02/12 20:00 |
 | R6 | Đo thời gian chạy Q1/Q1b/Q3 và SNA/embedding trên H8, ghi vào `outputs/trend/sna/runtime_h8.json` | B | 02/12 12:00 |
 | R7 | Mục báo cáo "Đáp ứng yêu cầu đề bài" và đánh giá CSDL (B); mục độ chính xác (A) | A, B | 02/12 22:00 |
 | R8 | [Tùy chọn] Cài GDS Community, đối chiếu PageRank/Louvain với NetworkX | B | Chỉ khi R1–R7 xong |
@@ -268,8 +271,8 @@ Phần mở rộng làm trên nhánh riêng và chỉ merge nếu không làm th
 | Snapshot trễ sau 26/11 | Giữ nguyên 26/11 với các kỳ đã sẵn sàng; không chờ |
 | App trễ ở C3 | Bỏ hình UMAP khỏi app (giữ trong báo cáo); **vẫn giữ** danh sách top-5 chủ đề tương tự ở trang 2a vì đây là nghiệm thu lõi của embedding; giữ đủ 4 màn hình lõi |
 | Báo cáo trễ | Không làm thêm phần mở rộng nào sau 01/12 |
-| Gold test chưa xong 02/12 18:00 | Chấm trên tập con đã chốt ở R0 và ghi rõ cỡ mẫu; không bỏ phần chấm test |
-| Audit chưa chấm xong 02/12 10:00 | Giữ phần NLP 30 cạnh/loại, giảm phần metadata về 10 cạnh/loại, ghi rõ cận dưới Wilson thấp hơn |
+| Gold test chưa xong 02/12 12:00 | Lùi R5 tới 02/12 22:00; không đổi tập con 25 bài đã chốt ở R0, không chấm thêm bài ngoài tập con; không bỏ phần chấm test |
+| Audit chưa chấm xong 02/12 10:00 | Chỉ được giảm mẫu trước khi bắt đầu chấm: giữ phần NLP 30 cạnh/loại, giảm phần metadata về 10 cạnh/loại, ghi rõ Wilson từng loại rộng hơn. Đã bắt đầu chấm thì chấm đủ mẫu và lùi R5, không giảm mẫu sau khi đã thấy lỗi |
 
 ---
 
