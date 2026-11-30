@@ -1,0 +1,15 @@
+{
+  "version": "trend-audit-summary-v1",
+  "sampling_config": "config/a_trend_audit_v1.json",
+  "sampling_config_sha256": "061e549daa1ca46965a827977f7d04cde79f977608b4e67b209789745df51f80",
+  "denominator": "one final label per primary edge; unverifiable counts as not correct; pending blocks final summary",
+  "weights": "actual H8 edge counts N_t; P_NLP renormalized within three NLP relation types; never edge.weight",
+  "cross_reviews": "agreement uses primary label once; disagreement requires explicit A|B adjudication",
+  "intervals": "two-sided Wilson 95% for each relation type only; no aggregate 95% CI claim",
+  "grading_gate": "all edge/node/cross judgments complete; official ungraded forms+manifest+config must have been committed first",
+  "aggregation_code_sha256_lf": {
+    "src/audit/trend_summary.py": "fc329a2e56df4ae12da3a7379b0def07951d7c238720b2e57d7e0f217702746c",
+    "src/audit/trend_forms.py": "ed788d3f232e7a1273340c60aa9834ea6832ff9649804d358a9ee838473b1b8a",
+    "src/audit/sampling.py": "923cb8a820c31903c376527319b1645e0d4483981abf7066d03166406a75ba42"
+  }
+}

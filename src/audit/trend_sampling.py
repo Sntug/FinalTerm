@@ -11,6 +11,8 @@ from src.nlp.validation import read_manifest
 from src.graph.load_neo4j import read_snapshot, content_hash
 from .sampling import EDGE_FIELDS, NODE_FIELDS, csv_bytes, pending, rank, form_fingerprint
 
+from .trend_forms import ADJ_FIELDS, ADJ_MUTABLE, fingerprint
+
 CONFIG="config/a_trend_audit_v1.json"
 PROVENANCE=["snapshot_id","snapshot_manifest_sha256","graph_content_sha256","audit_config_sha256","sample_mode"]
 
@@ -128,18 +130,23 @@ def run(root, config=CONFIG, *, dry_run=False, snapshot_manifest=None, output_di
         graph_content_sha256=graph_hash,audit_config_sha256=config_hash,
         sample_mode="dry_run_not_for_quality_claims" if dry_run else "official_after_R1")
     e,n,counts=select_samples(data,cfg,provenance)
+    adjudication=[dict(sample_id=r["sample_id"],edge_id=r["edge_id"],final_status="pending_review",
+                      resolution_notes="",adjudicator="",reviewed_at="",confirmed_by="")
+                  for r in e if r["review_phase"]=="primary"]
     payloads={"edge_sample.csv":csv_bytes(EDGE_FIELDS+PROVENANCE,e),
-              "node_sample.csv":csv_bytes(NODE_FIELDS+PROVENANCE,n)}
+              "node_sample.csv":csv_bytes(NODE_FIELDS+PROVENANCE,n),
+              "edge_adjudication.csv":csv_bytes(ADJ_FIELDS,adjudication)}
     sample_manifest=dict(version="trend-audit-v1",**provenance,seed=cfg["seed"],
         source_manifest=snapshot,
         code_sha256_lf={name:sha256((root/name).read_bytes().replace(b"\r\n",b"\n"))
-                        for name in ("src/audit/trend_sampling.py","src/audit/sampling.py")},
+                        for name in ("src/audit/trend_sampling.py","src/audit/sampling.py","src/audit/trend_forms.py")},
         lock_report=None if dry_run else cfg["lock_report"],
         lock_report_sha256=None if dry_run else sha256(within(root,cfg["lock_report"]).read_bytes()),
         config=config,config_declared=cfg,**counts,
         primary_population="all edges in the bound H8; stratum weights are population edge counts, not edge.weight",
         node_population="Author and Institution only; no claim for all node labels",
         review_complete=False,edge_form_fingerprint=form_fingerprint(e),node_form_fingerprint=form_fingerprint(n),
+        adjudication_form_fingerprint=fingerprint(adjudication,ADJ_MUTABLE),
         files={k:sha256(v) for k,v in payloads.items()})
     payloads["sample_manifest.json"]=(json.dumps(sample_manifest,ensure_ascii=False,indent=2)+"\n").encode("utf8")
     out.mkdir(parents=True,exist_ok=True)

@@ -66,14 +66,43 @@ Cạnh đúng phải có đúng hai đầu thực thể, đúng quan hệ/hướ
 
 Phiếu hiển thị tối đa 3 evidence cho một cạnh, nhưng giữ toàn bộ evidence_ids; dùng evidence.jsonl ở đúng H8 đã ghi hash để xem hết. Dòng cross chấm độc lập; hòa giải bất đồng và giữ nhật ký trước khi tổng hợp. Không kiểm được tính là chưa đúng. Chưa chấm đủ mẫu thì chưa kết luận đạt.
 
-Công cụ mới trong bàn giao này chỉ sinh/khóa phiếu. Bước tổng hợp sau chấm phải dùng số cạnh thật N_t của H8 để tính P_graph và P_NLP, không dùng edge.weight và không gộp cross vào mẫu số. Wilson báo riêng từng tầng; tổng các cận dưới theo trọng số không mặc nhiên là CI 95% chung. NER/RE test và audit nút báo riêng. Không dùng lệnh summarize A6 cũ với các phiếu mới như thể đã có ước lượng toàn H8.
+## Khóa phiếu chính thức trước khi chấm
+
+Sampler sinh thêm edge_adjudication.csv, một slot mỗi cạnh primary, ban đầu final_status=pending_review và các trường quyết định để trống. Phiếu thử audit_dryrun/forms là lịch sử; bản thử mới có adjudication ở audit_dryrun/forms_v2. Không đổi manifest thử cũ.
+
+Sau R1, sinh mẫu chính thức rồi commit config, sample_manifest.json và ba phiếu còn trắng trước khi gán nhãn. Đẩy commit này để B đối chiếu. Giữ SHA đó làm SAMPLE_COMMIT; không dùng HEAD mới sau khi chấm.
+
+    python -B -m src.audit.trend_sampling
+    git add config/a_trend_audit_v1.json config/a_trend_audit_summary_v1.json outputs/trend/quality/h8_audit_v1/edge_sample.csv outputs/trend/quality/h8_audit_v1/node_sample.csv outputs/trend/quality/h8_audit_v1/edge_adjudication.csv outputs/trend/quality/h8_audit_v1/sample_manifest.json
+    git commit -m "[H8] Lock pristine official audit sample"
+    git rev-parse HEAD
+
+Kiểm toàn vẹn trước chấm và trước tổng hợp:
+
+    python -B -m src.audit.trend_summary --sample-commit SAMPLE_COMMIT --check-only
+
+Lệnh đọc phiếu/manifest gốc từ Git tại đúng commit, yêu cầu phiếu khi commit đều trắng. Kiểm hash code tổng hợp và config theo chính sách khai trước, hash manifest/phiếu gốc, fingerprint trường bất biến và cỡ mẫu tái tạo từ H8 thật; kiểm hash H8/receipt R1 và thời điểm nhãn sau commit. Giảm mẫu, đổi ID/assignment/evidence, sửa manifest hoặc config đều làm dừng. Kể cả commit lại mẫu thu nhỏ vẫn bị phát hiện khi tái tạo. Không bỏ dòng chưa chấm khỏi mẫu số.
+
+## Hòa giải và tổng hợp
+
+Giữ nhãn primary/cross độc lập. Nếu giống nhau, tính nhãn primary một lần. Nếu khác nhau, điền slot trong edge_adjudication.csv: final_status=correct/incorrect/unverifiable, resolution_notes ghi lý do, adjudicator ghi người hòa giải, reviewed_at có timezone, confirmed_by=A|B. Thời điểm hòa giải phải sau các nhãn và commit phiếu. Có thể dùng slot để sửa nhãn primary sau khi hai người đọc lại, vẫn giữ nhãn gốc. Chỉ điền xác nhận khi con người thực sự đã xác nhận.
+
+    python -B -m src.audit.trend_summary --sample-commit SAMPLE_COMMIT
+
+Chỉ hoàn tất khi mọi primary/cross/node đã chấm và các bất đồng đã hòa giải. Unverifiable nằm trong mẫu số và tính chưa đúng. Mỗi cạnh primary chỉ tính một lần với nhãn cuối; cross không cộng cạnh.
+
+Chính sách khai trước ở config/a_trend_audit_summary_v1.json: p_t=correct/n_t theo nhãn cuối; P_graph=tổng N_t*p_t chia tổng N_t của H8; P_NLP dùng cùng công thức trong ba loại NLP. N_t lấy từ H8 thật và đối chiếu manifest; không dùng edge.weight hoặc số dòng mẫu. Wilson hai phía 95% tính riêng từng loại; không gán CI 95% cho P_graph/P_NLP. NER/RE test và audit nút báo riêng.
+
+summary_v1.json giữ số đúng/sai/unverifiable, N_t/n_t, Wilson từng loại, ledger nhãn cuối từng edge_id, commit/hash mẫu và hash phiếu đã chấm. integrity_check.json chỉ chứng minh toàn vẹn, không phải điểm chất lượng. Chưa có điểm audit thật trong bàn giao này.
+
+Snapshot ID của bản assemble offline có thể khác bản thử B vì manifest dùng đường dẫn tệp khác, dù graph_content_sha256 giống nhau. require_lock vẫn bắt buộc snapshot ID và content hash khớp receipt R1; không nới điều kiện. Mẫu chính thức phải trỏ đúng manifest H8 B đã khóa, không dùng bản sao thử.
 
 ## Kiểm tra và bàn giao
 
 Từ gốc repo, dùng Python 3.12, PYTHONPATH gồm gốc repo, quality/checks, handoff/mxh_contract_v2 và src/graph.
 
 ```sh
-python -B -m unittest -q src.gold.test_test_subset src.audit.test_trend_sampling test_a6_audit
+python -B -m unittest -q src.gold.test_test_subset src.audit.test_trend_sampling src.audit.test_trend_summary test_a6_audit
 ```
 
 Mẫu chính thức còn chờ R1; B phụ trách khóa H8/nạp Neo4j/chạy lại SNA/embed/RAG. Không sửa SPEC/PLAN hoặc code thư mục B trong phần việc này.

@@ -85,5 +85,15 @@ class TrendSamplingTest(unittest.TestCase):
                 path.write_text(json.dumps(dict(self.cfg,**change)),encoding="utf8")
                 with self.assertRaises(ValueError):load_config(root,CONFIG)
 
+    def test_same_content_with_different_snapshot_id_still_requires_matching_receipt(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);path=root/self.cfg["lock_report"];path.parent.mkdir(parents=True)
+            report=dict(locked=True,mode="lock",snapshot_id="official",content_sha256="same-content",
+                h7=dict(fixture=False),conditions={k:dict(passed=True) for k in ("contract","double_load","recount")})
+            path.write_text(json.dumps(report),encoding="utf8")
+            manifest=dict(snapshot_id="copied-dryrun",h7=dict(fixture=False))
+            with self.assertRaisesRegex(ValueError,"receipt differs"):
+                require_lock(root,self.cfg,manifest,"same-content")
+
 
 if __name__=="__main__":unittest.main()
