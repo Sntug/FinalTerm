@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "input_files": 5224,
+  "raw_files": 5159,
+  "all_present": true,
+  "all_git_tracked": true,
+  "missing": [],
+  "untracked": [],
+  "required_code_commit": "93b50b09baf09f8014a0b45029de9c4f7ab40d70"
+}

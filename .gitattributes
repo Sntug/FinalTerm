@@ -83,3 +83,8 @@
 /src/gold/annotation_form.html text eol=lf
 # Immutable blank annotation packages: retain archive/file hashes across platforms.
 /outputs/trend/test_annotation_25/** -text
+
+# H7 handoff evidence and archives retain original bytes across platforms.
+/outputs/trend/h7_release/** -text whitespace=cr-at-eol
+/outputs/trend/h7_for_B_2026-12-01.zip -text
+/outputs/trend/h7_for_B_2026-12-01.zip.sha256 -text

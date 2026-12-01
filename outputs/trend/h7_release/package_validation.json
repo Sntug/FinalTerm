@@ -1,0 +1,19 @@
+{
+  "checked_at": "2026-12-01T10:46:23.338591+00:00",
+  "passed": true,
+  "archive_path": "outputs/trend/h7_for_B_2026-12-01.zip",
+  "archive_sha256": "876b5df485cee39213308fda10175e5f7bef7811151bf7262437b772372a055f",
+  "archive_bytes": 38539875,
+  "files": 8858,
+  "uncompressed_bytes": 129597990,
+  "package_contents_sha256": "61633027f1a9f044f0540d901ac419a32f1c69097645dc449ebde97efb5dd3b1",
+  "all_members_restored_byte_identical": true,
+  "restored_cache_h7_verify_passed": true,
+  "restore_directory": ".venv-a4/h7_restore_check",
+  "snapshot_id": "snapshot:v2:397db620100c5d8dae0ecb9e12868b8aea55ce17b15c09c0963c59cab4641531",
+  "manifest_sha256": "8b011bdbbd0520acac63c490231896e994c73611118d9d65325baa58ecc3d263",
+  "required_code_commit": "93b50b09baf09f8014a0b45029de9c4f7ab40d70",
+  "model_calls": 0,
+  "official_audit_generated": false,
+  "h8_lock_performed": false
+}

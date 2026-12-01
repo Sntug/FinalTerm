@@ -1,6 +1,41 @@
 # SLM hai máy và cấu hình NLP đã khóa
 
-Mục đích: chạy inference trên 1.750 abstract theo cùng prompt/model/tham số, giữ cache và provenance từng máy, sau đó áp hậu xử lý đã chọn. Tài liệu này là hướng dẫn chạy hiện hành từ inference đến xuất H7. Bộ xuất cache đã sẵn sàng; H7 chính thức chỉ được tạo khi đủ hai shard đã kiểm chứng.
+Mục đích: chạy inference trên 1.750 abstract theo cùng prompt/model/tham số, giữ cache và provenance từng máy, sau đó áp hậu xử lý đã chọn. Tài liệu này là hướng dẫn chạy hiện hành từ inference đến xuất H7. H7 chính thức đã xuất và verify từ đủ hai shard ngày 01/12/2026; bàn giao dưới đây là đầu vào để B khóa H8, chưa phải bằng chứng H8 đã khóa.
+
+## Bàn giao H7 ngày 01/12/2026
+
+PR #30 đang mở, head local/remote `93b50b09baf09f8014a0b45029de9c4f7ab40d70`; GitHub chưa có check run/status được báo. Bộ kiểm local đạt 118/118 test. Không thay đổi code, cấu hình, từ điển hoặc luật đã khóa; không gọi lại model.
+
+| Shard | Bài hợp lệ / yêu cầu | Response đã kiểm | Bài retry / tổng | Provenance |
+|---|---:|---:|---:|---|
+| A, shard 0 | 875/875 | 893/893 | 18/875 | a-cuda / CUDA |
+| B, shard 1 | 875/875 | 892/892 | 17/875 | b-m1 / Metal |
+| Gộp | 1.750/1.750 | 1.785/1.785 | 35/1.750 | Giữ máy nguồn từng bài |
+
+Hai tập ID không trùng, mỗi shard có 175/175 bài mỗi kỳ, không có bài failed. Đã đối chiếu toàn bộ prompt/text binding, hash response, model/digest, tham số và receipt với machine.json cùng pending; nhập B giữ nguyên byte. Backend là khai báo của máy nguồn. Minh chứng: [shards_validation.json](../outputs/trend/h7_release/shards_validation.json), [b_import_manifest.json](../outputs/trend/h7_release/b_import_manifest.json).
+
+- Protocol SHA256: `68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab`.
+- ZIP B SHA256: `189350d0bbf64db07be88f5506a5b677e19e6ed171e3a68ab1db5575e67c23ff`.
+- H7 snapshot ID: `snapshot:v2:397db620100c5d8dae0ecb9e12868b8aea55ce17b15c09c0963c59cab4641531`.
+- [Manifest H7](../data/processed/mxh_cv_trend/nlp/snapshot_manifest.json) SHA256: `8b011bdbbd0520acac63c490231896e994c73611118d9d65325baa58ecc3d263`.
+
+Đầu ra trên 1.750 abstract: 121 nút (49 Task, 49 Method, 23 Dataset), 906 cạnh (464 STUDIES_TASK, 318 USES_METHOD, 124 EVALUATED_ON), 9.631 evidence. Có 681/1.750 bài có ít nhất một cạnh; số cạnh theo kỳ CVPR2024/2025/2026, ICCV2023/2025 lần lượt 187/193/137/218/171. Đây là số lượng trích xuất, không phải precision/recall hoặc bằng chứng đạt ngưỡng H8.
+
+Có 14.487 NER mention; 8.749 mention chưa ánh xạ giữ entity_id null trong needs_review, không sinh ID/nút/cạnh mới. inference_provenance có 1.750/1.750 bài; postprocess_audit có 34.342 dòng. Không dùng các đầu ra này để sửa luật theo test.
+
+[Export](../outputs/trend/h7_release/export.json) và [verify](../outputs/trend/h7_release/verify.json) đều passed; verify tái tạo khớp toàn bộ byte, kiểm Contract v2 và bộ nạp read_h7 của H8. Manifest H7 có fixture=false, graph_ready=true. [summary.json](../data/processed/mxh_cv_trend/nlp/summary.json) và manifest giữ số liệu/hash từng file, input H5, freeze, runtime patch, protocol và exporter; [export_runtime.json](../outputs/trend/h7_release/export_runtime.json) ghi môi trường xuất Python 3.12.10/spaCy 3.8.18.
+
+Gói gửi B: [h7_for_B_2026-12-01.zip](../outputs/trend/h7_for_B_2026-12-01.zip), hash và kiểm khôi phục ở [package_validation.json](../outputs/trend/h7_release/package_validation.json). Gói chứa H7, cả hai shard nguồn đầy đủ, merged và minh chứng; cần checkout code PR #30 cùng H3/H4/H5/raw đúng hash. Không xóa cache sau xuất. Giải nén vào thư mục mới, không ghi đè file khác byte. Sau khi đặt PYTHONPATH như mục Cài đặt, có thể khôi phục H7 từ cache trong gói:
+
+```sh
+python -m zipfile -e outputs/trend/h7_for_B_2026-12-01.zip .venv-a4/h7_restore_check
+python -B -m src.nlp.h7_export export --cache-dir .venv-a4/h7_restore_check/outputs/trend/slm_runs/merged
+python -B -m src.nlp.h7_export verify --cache-dir .venv-a4/h7_restore_check/outputs/trend/slm_runs/merged
+```
+
+Nếu tạo Python 3.12 bằng `py install --target=.venv-a4 3.12`, dùng `.venv-a4/python.exe` thay `python` trên Windows; môi trường này chỉ dùng local.
+
+B tiếp nhận manifest thật ở đường dẫn config/trend_graph.json đã khai và khóa H8 theo [RUN_B.md](RUN_B.md). Chưa chạy lock/Neo4j/SNA/embed/RAG thay B. Receipt H8 tại thời điểm bàn giao vẫn mode=dryrun, locked=false, dùng fixture; chưa có mẫu audit chính thức. Chỉ sau khi nhận H8 thật và receipt R1 đạt đầy đủ điều kiện [QUALITY_PLAN_A.md](QUALITY_PLAN_A.md), mới sinh mẫu, commit/đẩy phiếu trắng cùng manifest trước khi chấm. Chưa có điểm test/audit thật.
 
 ## Kết quả khóa sau một vòng hậu xử lý
 
@@ -19,7 +54,7 @@ B gửi comparison.json ở [outputs/trend/b_m1_run/comparison.json](../outputs/
 | A / CUDA | 153/30/96 | 0,8361 / 0,6145 / 0,7083 | 12/0/25 | 1,0000 / 0,3243 / 0,4898 |
 | B / M1 Metal | 148/34/101 | 0,8132 / 0,5944 / 0,6868 | 11/0/26 | 1,0000 / 0,2973 / 0,4583 |
 
-Cả hai chấm trên 25 dev, 249 span NER và 37 khóa RE. Có 6/25 response giống byte; NER F1 lệch 0,0216. M1 retry 2/25 bài, A retry 1/25 bài. Cùng digest nhưng A dùng Ollama 0.40.18/Python 3.12.10, B dùng Ollama 0.40.17/Python 3.12.7; vì vậy không quy toàn bộ khác biệt cho Metal/CUDA. Giữ provenance từng bài và điểm riêng từng máy; không chọn/sửa luật theo kết quả so máy. B báo đã bắt đầu shard 1 với b-m1/Metal và ước tính 13,2 giờ; tiến độ thực tế của shard B cần lấy từ máy B.
+Cả hai chấm trên 25 dev, 249 span NER và 37 khóa RE. Có 6/25 response giống byte; NER F1 lệch 0,0216. M1 retry 2/25 bài, A retry 1/25 bài. Cùng digest nhưng A dùng Ollama 0.40.18/Python 3.12.10, B dùng Ollama 0.40.17/Python 3.12.7; vì vậy không quy toàn bộ khác biệt cho Metal/CUDA. Giữ provenance từng bài và điểm riêng từng máy; không chọn/sửa luật theo kết quả so máy. Shard B đã hoàn tất 875/875 bài; gói b_m1_shard1.zip được nhập và kiểm toàn bộ cache/receipt/pending ngày 01/12/2026. Chi tiết tại mục bàn giao bên dưới.
 
 Hai sửa lỗi runtime sau đối chiếu không đổi cấu hình đã khóa: compare-dev lấy response cuối hợp lệ của A qua progress.json của A, độc lập lần retry của máy đang so; test mô phỏng platform trực tiếp để không bị mock Git subprocess trên macOS ảnh hưởng. Tra tham chiếu kiểm hash, text binding, model và tham số trước khi so. config/a_h7_runtime_patch_v1.json ghi hash runner mới, gắn với hash manifest khóa gốc. Không sửa manifest khóa gốc hoặc hash inference; bundle/shard đang chạy vẫn tương thích, không cần khởi động lại.
 
@@ -116,7 +151,7 @@ Exporter đọc offline, không cần Ollama. Nó kiểm lại freeze/runtime pa
 
 Export kiểm Contract v2 và gọi read_h7 của H8 để kiểm bàn giao. Lệnh verify tạo lại toàn bộ byte từ cache, so với mọi file đã xuất và kiểm lại bộ nạp H8. Không ghi đè file khác byte; manifest xuất cuối, chạy lại cùng cache để tiếp tục nếu bị ngắt lúc ghi. Cache merged không được sửa hoặc bỏ sau khi xuất; H7 lưu hash để truy nguyên, không chép toàn bộ response vào snapshot.
 
-Minh chứng chuẩn bị ở outputs/trend/h7_export_readiness/validation.json: replay A vẫn NER F1=0,7083, RE=12/12; B vẫn NER F1=0,6868, RE=11/11, mỗi bên 25 bài. Đây là kiểm bộ xuất trên dev, chưa phải kết quả H7/test. Khi đủ cache, xuất và verify H7 rồi bàn giao manifest cho bước R1 khóa H8 của B; mẫu audit chính thức chỉ sinh sau R1 theo docs/QUALITY_PLAN_A.md. Nhãn test và chất lượng test chưa hoàn tất.
+Minh chứng chuẩn bị ở outputs/trend/h7_export_readiness/validation.json: replay A vẫn NER F1=0,7083, RE=12/12; B vẫn NER F1=0,6868, RE=11/11, mỗi bên 25 bài. Đây là kiểm bộ xuất trên dev, không phải điểm test. H7 thật đã xuất/verify ở mục bàn giao; mẫu audit chính thức vẫn chỉ sinh sau R1 theo docs/QUALITY_PLAN_A.md. Nhãn test và chất lượng test chưa hoàn tất.
 
 ## Kiểm tra và replay
 
