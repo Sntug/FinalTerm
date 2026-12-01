@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "mode": "verify",
+  "deterministic_replay": true,
+  "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+  "row_counts": {
+    "topic_share.csv": 605,
+    "topic_change.csv": 363,
+    "emerging.csv": 363,
+    "venue_gap_2025.csv": 121,
+    "comparability.csv": 3
+  },
+  "model_calls": 0,
+  "network_requests": 0,
+  "manifest_sha256": "fae30c6d2e6d457edc1984c3feb8bc91d7ad6b9397b4397c7c6a176c7661084c"
+}
