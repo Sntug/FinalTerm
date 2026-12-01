@@ -1,24 +1,21 @@
 {
-  "mode": "dryrun",
-  "locked": false,
-  "status": "BẢN THỬ, CHƯA KHÓA",
-  "blockers": [
-    "H7 đang là fixture, chưa có H7 thật của A"
-  ],
+  "mode": "lock",
+  "locked": true,
+  "status": "ĐÃ KHÓA",
+  "blockers": [],
   "project_id": "mxh_cv_trend",
-  "snapshot_dir": "data/processed/mxh_cv_trend/graph_dryrun",
-  "snapshot_id": "snapshot:v2:062292563ed57f552d8634c43a1a20aaf54b1f54e27598c90b8617b99ca325f7",
-  "content_sha256": "a4fd4a588cb04c77927c9416d8aeb8d3dd7f9a017874dfd97f8c705086b99343",
+  "snapshot_dir": "data/processed/mxh_cv_trend/graph",
+  "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+  "content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
   "h7": {
-    "snapshot_id": "snapshot:v2:2f6e4c6aecd533d9b84d9a5000ca53a9e9a5c6d29959473546a4e7bababd46ed",
-    "model": "fixture:spacy-3.8.18:blank-0.0.0:sentencizer-1",
-    "code_version": "a4-nlp-1.0.0+b5-1.0.0+fixture",
+    "snapshot_id": "snapshot:v2:397db620100c5d8dae0ecb9e12868b8aea55ce17b15c09c0963c59cab4641531",
+    "model": "qwen3:4b:359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7+spacy-3.8.18:blank-0.0.0:sentencizer-1",
+    "code_version": "h7-cache-export-1.0.0",
     "dictionary_versions": {
-      "a4-cv": "a4-cv-1.0.0:f9a6fe7055cb60f05dc6273cf8c6e9b09f1c92f8b3ba1271b5a43e557c83a6d1",
-      "b5-method": "b5-method-1.0.0:3456e16e267aab8baee0953efe6eb27ccdf394d8c1acdbf8b63403a5b7f97ea5"
+      "v3": "v3:80048b6cc603551dc37c3713e46a88a06eb6ce288f1f0d15f6cc1f79229dce78"
     },
-    "fixture": true,
-    "path": "outputs/trend/h7_fixture/snapshot_manifest.json"
+    "fixture": false,
+    "path": "data/processed/mxh_cv_trend/nlp/snapshot_manifest.json"
   },
   "missing_editions": [],
   "editions": [
@@ -28,7 +25,7 @@
       "h5_snapshot_id": "snapshot:v2:00c0b44564ba32e43b1c8b3c6b229a827ae84089fdb41654a7020a32a84dc8d5",
       "papers_registered": 350,
       "papers_accepted": 350,
-      "nlp_edges": 138
+      "nlp_edges": 187
     },
     {
       "name": "CVPR2025",
@@ -36,7 +33,7 @@
       "h5_snapshot_id": "snapshot:v2:b3b9a2a616cbfb57c6ce9836469bba3f62e7065ec6dc597ebf67d8e2178a92c5",
       "papers_registered": 350,
       "papers_accepted": 350,
-      "nlp_edges": 152
+      "nlp_edges": 193
     },
     {
       "name": "CVPR2026",
@@ -44,7 +41,7 @@
       "h5_snapshot_id": "snapshot:v2:43ba5a5e4faebb3d4c21527749fa6a43d2439a4adb98ff16d186c8be9b5ca848",
       "papers_registered": 350,
       "papers_accepted": 350,
-      "nlp_edges": 116
+      "nlp_edges": 137
     },
     {
       "name": "ICCV2023",
@@ -52,7 +49,7 @@
       "h5_snapshot_id": "snapshot:v2:18901e507ca40b1b20bb8426008eb854aa1fb2a93aa6b50891bfe0283b540d1f",
       "papers_registered": 350,
       "papers_accepted": 350,
-      "nlp_edges": 163
+      "nlp_edges": 218
     },
     {
       "name": "ICCV2025",
@@ -60,13 +57,13 @@
       "h5_snapshot_id": "snapshot:v2:14f0dc76734e3132751de5e179747c10e321f285bef12d82ed0bc73464b81141",
       "papers_registered": 350,
       "papers_accepted": 350,
-      "nlp_edges": 127
+      "nlp_edges": 171
     }
   ],
   "conditions": {
     "contract": {
       "passed": true,
-      "records_checked": 191858,
+      "records_checked": 204499,
       "tables_checked": 12,
       "raw_sources_checked": 5159,
       "text_versions_checked": 3500
@@ -74,63 +71,63 @@
     "double_load": {
       "passed": true,
       "load_hashes": [
-        "a4fd4a588cb04c77927c9416d8aeb8d3dd7f9a017874dfd97f8c705086b99343",
-        "a4fd4a588cb04c77927c9416d8aeb8d3dd7f9a017874dfd97f8c705086b99343"
+        "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+        "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6"
       ],
-      "csv_hash": "a4fd4a588cb04c77927c9416d8aeb8d3dd7f9a017874dfd97f8c705086b99343"
+      "csv_hash": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6"
     },
     "recount": {
       "passed": true,
       "neo4j": {
-        "node_count": 9080,
-        "edge_count": 39149,
+        "node_count": 9141,
+        "edge_count": 39359,
         "counts_by_label": {
           "Author": 6555,
           "Paper": 1750,
           "Institution": 660,
           "VenueEdition": 5,
-          "Task": 14,
-          "Method": 30,
-          "Dataset": 16,
+          "Task": 49,
+          "Method": 49,
+          "Dataset": 23,
           "Country": 50
         },
         "counts_by_type": {
-          "AFFILIATED_WITH": 6831,
           "COAUTHORED_WITH": 18798,
+          "AFFILIATED_WITH": 6831,
           "AUTHORED": 7583,
           "PUBLISHED_IN": 1750,
-          "STUDIES_TASK": 204,
-          "USES_METHOD": 441,
+          "STUDIES_TASK": 464,
+          "USES_METHOD": 318,
           "CITES": 693,
-          "EVALUATED_ON": 51,
+          "EVALUATED_ON": 124,
           "BASED_IN": 660,
           "COLLABORATED_WITH": 2138
         },
-        "total_weight": 39991,
+        "total_weight": 40201,
         "weight_by_type": {
-          "AFFILIATED_WITH": 6831,
           "COAUTHORED_WITH": 19154,
+          "AFFILIATED_WITH": 6831,
           "AUTHORED": 7583,
           "PUBLISHED_IN": 1750,
-          "STUDIES_TASK": 204,
-          "USES_METHOD": 441,
+          "STUDIES_TASK": 464,
+          "USES_METHOD": 318,
           "CITES": 693,
-          "EVALUATED_ON": 51,
+          "EVALUATED_ON": 124,
           "BASED_IN": 660,
           "COLLABORATED_WITH": 2624
         }
       },
       "manifest": {
-        "node_count": 9080,
-        "edge_count": 39149,
+        "node_count": 9141,
+        "edge_count": 39359,
         "counts_by_label": {
           "Author": 6555,
           "Country": 50,
-          "Dataset": 16,
+          "Dataset": 23,
           "Institution": 660,
-          "Method": 30,
+          "Method": 49,
           "Paper": 1750,
-          "Task": 14,
+          "Task": 49,
           "VenueEdition": 5
         },
         "counts_by_type": {
@@ -140,12 +137,12 @@
           "CITES": 693,
           "COAUTHORED_WITH": 18798,
           "COLLABORATED_WITH": 2138,
-          "EVALUATED_ON": 51,
+          "EVALUATED_ON": 124,
           "PUBLISHED_IN": 1750,
-          "STUDIES_TASK": 204,
-          "USES_METHOD": 441
+          "STUDIES_TASK": 464,
+          "USES_METHOD": 318
         },
-        "total_weight": 39991,
+        "total_weight": 40201,
         "weight_by_type": {
           "AFFILIATED_WITH": 6831,
           "AUTHORED": 7583,
@@ -153,13 +150,13 @@
           "CITES": 693,
           "COAUTHORED_WITH": 19154,
           "COLLABORATED_WITH": 2624,
-          "EVALUATED_ON": 51,
+          "EVALUATED_ON": 124,
           "PUBLISHED_IN": 1750,
-          "STUDIES_TASK": 204,
-          "USES_METHOD": 441
+          "STUDIES_TASK": 464,
+          "USES_METHOD": 318
         }
       }
     }
   },
-  "checked_at": "2026-11-26T16:32:10Z"
+  "checked_at": "2026-12-01T11:11:01Z"
 }

@@ -1,0 +1,58 @@
+{
+  "papers": 25,
+  "per_edition": 5,
+  "independent_packages": [
+    "A",
+    "B"
+  ],
+  "annotation_rows": 0,
+  "frozen_protocol_verified": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab",
+  "model_calls": 0,
+  "model_predictions_read": false,
+  "raw_inputs_read": 25,
+  "python_tests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "synthetic_ui_checks": {
+    "synthetic_text_only": true,
+    "ui_workflow_passed": true,
+    "unicode_codepoint_offset_passed": true,
+    "empty_paper_tracking_passed": true,
+    "csv_exports_checked_with_artifact_tool": true,
+    "backup_restore_and_actor_isolation_passed": true,
+    "editing_invalidates_completion": true,
+    "external_network_requests": 0,
+    "page_errors": []
+  },
+  "pristine_package_checks": {
+    "A": {
+      "structural_checks_passed": true,
+      "annotator": "A",
+      "papers": 25,
+      "completed": 0,
+      "annotation_rows": 0,
+      "final_ready": false,
+      "semantic_correctness_checked": false
+    },
+    "B": {
+      "structural_checks_passed": true,
+      "annotator": "B",
+      "papers": 25,
+      "completed": 0,
+      "annotation_rows": 0,
+      "final_ready": false,
+      "semantic_correctness_checked": false
+    }
+  },
+  "archives": {
+    "test_annotation_A_25.zip": {
+      "sha256": "4df127b7ba3b013c884975b6bdb90d57236e96aba33cbd013834be5d4e77bd3e",
+      "bytes": 99309
+    },
+    "test_annotation_B_25.zip": {
+      "sha256": "e3e52c832db0e1517b3fc4d45e2dc37cca7133cb29b2da2414a584273299c411",
+      "bytes": 99305
+    }
+  }
+}

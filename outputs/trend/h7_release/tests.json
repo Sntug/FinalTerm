@@ -1,0 +1,23 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "-q",
+    "src.nlp.test_h7_export",
+    "src.nlp.test_slm_shards",
+    "src.nlp.test_dev_precision",
+    "src.nlp.test_dev_slm",
+    "src.nlp.test_evaluate_dev",
+    "src.nlp.test_v3_terms",
+    "src.nlp.test_h7_inputs",
+    "test_a4_nlp",
+    "test_b5_method",
+    "test_a6_audit",
+    "src.gold.test_test_subset",
+    "src.audit.test_trend_sampling",
+    "src.audit.test_trend_summary"
+  ],
+  "exit_code": 0
+}

@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "deterministic_replay": false,
+  "snapshot_id": "snapshot:v2:397db620100c5d8dae0ecb9e12868b8aea55ce17b15c09c0963c59cab4641531",
+  "configuration": "T1_v3_T2_precision_round1_no_technical",
+  "abstract_only": true,
+  "papers": 1750,
+  "network_requests": 0,
+  "nodes": 121,
+  "edges": 906,
+  "ner_mentions": 14487,
+  "unresolved_mentions": 8749,
+  "counts_by_label": {
+    "Dataset": 23,
+    "Method": 49,
+    "Task": 49
+  },
+  "counts_by_type": {
+    "EVALUATED_ON": 124,
+    "USES_METHOD": 318,
+    "STUDIES_TASK": 464
+  },
+  "papers_by_edition": {
+    "CVPR2024": 350,
+    "CVPR2025": 350,
+    "CVPR2026": 350,
+    "ICCV2023": 350,
+    "ICCV2025": 350
+  },
+  "edges_by_edition": {
+    "CVPR2025": 193,
+    "ICCV2023": 218,
+    "ICCV2025": 171,
+    "CVPR2024": 187,
+    "CVPR2026": 137
+  },
+  "machines": {
+    "a-cuda": 875,
+    "b-m1": 875
+  },
+  "inference_sha256": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab",
+  "freeze_sha256": "796ec5ddd66f749679183fff00cb25f14fa86b5d3779729ec53a99de611a7fcf",
+  "runtime_patch_sha256": "e55ee0741d18e7719978840d0340883f8ff44cb1504b68901a8326febc88bbcb",
+  "bundle_sha256": "a948b51dca479b52bfcb61ce623e1aa44fcf74a20e25c65c29483f6ff65ce12d",
+  "exporter_sha256": "a7461de18fe7c864135fc540f61fd3af91bd173a128ecd912f46978335093f33",
+  "input_manifests": [
+    {
+      "path": "data/processed/cvpr2024/a5_350/snapshot_manifest.json",
+      "snapshot_id": "snapshot:v2:00c0b44564ba32e43b1c8b3c6b229a827ae84089fdb41654a7020a32a84dc8d5",
+      "sha256": "7f5b50716bec5ee0a80164ffc5fa7ab431b12a597d6f908eaecc8b2e3af8cba2"
+    },
+    {
+      "path": "data/processed/cvpr2025/h5/snapshot_manifest.json",
+      "snapshot_id": "snapshot:v2:b3b9a2a616cbfb57c6ce9836469bba3f62e7065ec6dc597ebf67d8e2178a92c5",
+      "sha256": "f3c3224da72034aea13dcbcefa6611812461de0a4bf376c3055b6b3e4c0f88c1"
+    },
+    {
+      "path": "data/processed/cvpr2026/h5/snapshot_manifest.json",
+      "snapshot_id": "snapshot:v2:43ba5a5e4faebb3d4c21527749fa6a43d2439a4adb98ff16d186c8be9b5ca848",
+      "sha256": "56e985d4da90bca4307b59befc6d1c71be90dda6fdc0c05c12bd207191d1807e"
+    },
+    {
+      "path": "data/processed/iccv2023/trend/h5/snapshot_manifest.json",
+      "snapshot_id": "snapshot:v2:18901e507ca40b1b20bb8426008eb854aa1fb2a93aa6b50891bfe0283b540d1f",
+      "sha256": "63b620254935c3a305a9f99498c6b9ec2a4f916495e3eea7461ef1b354bc908f"
+    },
+    {
+      "path": "data/processed/iccv2025/h5/snapshot_manifest.json",
+      "snapshot_id": "snapshot:v2:14f0dc76734e3132751de5e179747c10e321f285bef12d82ed0bc73464b81141",
+      "sha256": "153df7975fbc2389b4f6bc6a463a4e07550be8e822901b02c3d1630983493be3"
+    }
+  ]
+}

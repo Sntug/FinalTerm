@@ -1,0 +1,110 @@
+all shard 0/2: 1/2, ok=1, failed=0
+all shard 0/2: 2/2, ok=2, failed=0
+all shard 1/2: 1/2, ok=1, failed=0
+all shard 1/2: 2/2, ok=2, failed=0
+T2 1/25: retry with larger output/context budget
+T2 1/25: 0 mentions, 0 ID relations, cached=False
+T2 2/25: 0 mentions, 0 ID relations, cached=False
+T2 3/25: 0 mentions, 0 ID relations, cached=False
+T2 4/25: 0 mentions, 0 ID relations, cached=False
+T2 5/25: 0 mentions, 0 ID relations, cached=False
+T2 6/25: 0 mentions, 0 ID relations, cached=False
+T2 7/25: 0 mentions, 0 ID relations, cached=False
+T2 8/25: 0 mentions, 0 ID relations, cached=False
+T2 9/25: 0 mentions, 0 ID relations, cached=False
+T2 10/25: 0 mentions, 0 ID relations, cached=False
+T2 11/25: 0 mentions, 0 ID relations, cached=False
+T2 12/25: 0 mentions, 0 ID relations, cached=False
+T2 13/25: 0 mentions, 0 ID relations, cached=False
+T2 14/25: 0 mentions, 0 ID relations, cached=False
+T2 15/25: 0 mentions, 0 ID relations, cached=False
+T2 16/25: 0 mentions, 0 ID relations, cached=False
+T2 17/25: 0 mentions, 0 ID relations, cached=False
+T2 18/25: 0 mentions, 0 ID relations, cached=False
+T2 19/25: 0 mentions, 0 ID relations, cached=False
+T2 20/25: 0 mentions, 0 ID relations, cached=False
+T2 21/25: 0 mentions, 0 ID relations, cached=False
+T2 22/25: 0 mentions, 0 ID relations, cached=False
+T2 23/25: 0 mentions, 0 ID relations, cached=False
+T2 24/25: 0 mentions, 0 ID relations, cached=False
+T2 25/25: 0 mentions, 0 ID relations, cached=False
+T2 1/25: retry with larger output/context budget
+T2 1/25: 0 mentions, 0 ID relations, cached=True
+T2 2/25: 0 mentions, 0 ID relations, cached=True
+T2 3/25: 0 mentions, 0 ID relations, cached=True
+T2 4/25: 0 mentions, 0 ID relations, cached=True
+T2 5/25: 0 mentions, 0 ID relations, cached=True
+T2 6/25: 0 mentions, 0 ID relations, cached=True
+T2 7/25: 0 mentions, 0 ID relations, cached=True
+T2 8/25: 0 mentions, 0 ID relations, cached=True
+T2 9/25: 0 mentions, 0 ID relations, cached=True
+T2 10/25: 0 mentions, 0 ID relations, cached=True
+T2 11/25: 0 mentions, 0 ID relations, cached=True
+T2 12/25: 0 mentions, 0 ID relations, cached=True
+T2 13/25: 0 mentions, 0 ID relations, cached=True
+T2 14/25: 0 mentions, 0 ID relations, cached=True
+T2 15/25: 0 mentions, 0 ID relations, cached=True
+T2 16/25: 0 mentions, 0 ID relations, cached=True
+T2 17/25: 0 mentions, 0 ID relations, cached=True
+T2 18/25: 0 mentions, 0 ID relations, cached=True
+T2 19/25: 0 mentions, 0 ID relations, cached=True
+T2 20/25: 0 mentions, 0 ID relations, cached=True
+T2 21/25: 0 mentions, 0 ID relations, cached=True
+T2 22/25: 0 mentions, 0 ID relations, cached=True
+T2 23/25: 0 mentions, 0 ID relations, cached=True
+T2 24/25: 0 mentions, 0 ID relations, cached=True
+T2 25/25: 0 mentions, 0 ID relations, cached=True
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+CVF valid 1/1; requests 0
+CVF valid 1/1; OpenAlex completed 0/1
+----------------------------------------------------------------------
+Ran 118 tests in 30.437s
+
+OK

@@ -1,0 +1,31 @@
+{
+  "version": "test-annotation-kit-v1",
+  "kit_id": "21b6382908b5108561a94245cee10254d09f074a9fe976e03c5983f06c7de77d",
+  "annotator": "B",
+  "papers": 25,
+  "per_edition": 5,
+  "annotation_rows": 0,
+  "all_tracking_not_started": true,
+  "readonly_files": {
+    "abstracts.jsonl": "9fe624a85301423900102010043aa30db737d04866ec536cb8a30023ac01f3d4",
+    "test_subset_25.csv": "2d6bb7eb02e58cbef1d4e1e7579f8ae0a20a4591ebc4158a56b3eb851109513f",
+    "test_subset_25_manifest.json": "5f8e05beeb77940eed332e1e01ebc0e64c01dcc97ae72fd3f1a9cc384ce6e391",
+    "dictionary_v3.json": "80048b6cc603551dc37c3713e46a88a06eb6ce288f1f0d15f6cc1f79229dce78",
+    "source_bindings.json": "a5755d7907dbc1505cbdae6789cc118400097d26e89d7c1691bfa12c2fcfa302",
+    "GUIDE.md": "7e0d4fabda0b37cbb7d8d3dc116b4f6bbe147b541050802543ca990e59d4c9c5",
+    "verify_labels.py": "71bbaf82293db1dd29388a74b3e4f8f716536e1a314416ed83f7e6fa120834c8",
+    "label.html": "dfc497c35677731a7cdf786b8122e0934ca6d6e430540a39dcf7787196b44e90"
+  },
+  "initial_forms": {
+    "annotations_B.csv": "61d780b0dba7f0dd179bdeb06b6f6c5530f7c1cc93433cdde84c10967c97bfb3",
+    "test_tracking_B.csv": "acb170673a51f00725058c97b9f68a093b0da5cb39c862292da63bf547a3960d"
+  },
+  "source_subset_sha256": "2d6bb7eb02e58cbef1d4e1e7579f8ae0a20a4591ebc4158a56b3eb851109513f",
+  "dictionary_sha256": "80048b6cc603551dc37c3713e46a88a06eb6ce288f1f0d15f6cc1f79229dce78",
+  "freeze_sha256": "796ec5ddd66f749679183fff00cb25f14fa86b5d3779729ec53a99de611a7fcf",
+  "inference_sha256": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab",
+  "model_predictions_read": false,
+  "model_calls": 0,
+  "frozen_rules_changed": false,
+  "source": "Selected raw CVF abstracts only; selection applied before raw reads."
+}

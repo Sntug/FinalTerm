@@ -1,0 +1,35 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "src.gold.test_subset",
+    "--check"
+  ],
+  "started_at": "2026-12-01T10:41:22.134038+00:00",
+  "finished_at": "2026-12-01T10:41:22.309182+00:00",
+  "exit_code": 0,
+  "result": {
+    "version": "test-subset-25-v1",
+    "status": "locked_metadata_selection",
+    "source": "data/gold/gold_set.csv",
+    "source_sha256": "2b47626335e9c3c990574e7a496ea8af7113eb00115bfb8d163a67734e21f3d8",
+    "output": "data/gold/test_subset_25.csv",
+    "output_sha256": "2d6bb7eb02e58cbef1d4e1e7579f8ae0a20a4591ebc4158a56b3eb851109513f",
+    "code_sha256_lf": "4d1588f9406eaab50c232f076f725bfced1a29f6925d332707f557ed39b2ef5a",
+    "papers": 25,
+    "per_edition": 5,
+    "remaining_test_papers": 50,
+    "rule": "Within split=test per venue_edition, sort by integer selection_rank then paper_id; take first five.",
+    "before_stage": "R0b: full-corpus cache merge and postprocessing",
+    "selection_inputs": [
+      "venue_edition",
+      "split",
+      "selection_rank",
+      "paper_id"
+    ],
+    "text_or_model_output_read": false,
+    "unchanged_H4": true,
+    "remaining_test_policy": "Still held out; never candidate discovery or few-shot."
+  }
+}

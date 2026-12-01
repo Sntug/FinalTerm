@@ -1,0 +1,107 @@
+{
+  "checked_at": "2026-12-01T10:41:05.305980+00:00",
+  "passed": true,
+  "protocol_sha256": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab",
+  "model": "qwen3:4b",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "options": {
+    "temperature": 0,
+    "seed": 20261103,
+    "num_ctx": 4096,
+    "num_predict": 1536
+  },
+  "retry_policy": {
+    "on": [
+      "output_length",
+      "context_budget"
+    ],
+    "num_ctx": 8192,
+    "num_predict": 3072,
+    "max_retries": 1
+  },
+  "shards": [
+    {
+      "path": "outputs/trend/slm_runs/a_cuda",
+      "expected": 875,
+      "validated": 875,
+      "failed": 0,
+      "receipts": 875,
+      "pending": 875,
+      "responses": 893,
+      "retried_papers": 18,
+      "papers_by_edition": {
+        "CVPR2024": 175,
+        "CVPR2025": 175,
+        "CVPR2026": 175,
+        "ICCV2023": 175,
+        "ICCV2025": 175
+      },
+      "machine": {
+        "machine_id": "a-cuda",
+        "backend_declared": "CUDA",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "architecture": "AMD64",
+        "python": "3.12.10",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.18",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "TomHum"
+      },
+      "source_commits": {
+        "2de421baf9acbb3ab92b7c8443e36fd474bd5e76": 123,
+        "3d859ae8d7a7daeec9b1bfd9a77aeb09afb72a49": 80,
+        "9cf35393b769c856e5075e0c9c3bf6cf4c3c5886": 231,
+        "4e810184a5052e1346c31d9ba73b12d105b97eb6": 7,
+        "74515e1a7221341aebbe9a215969a265af6bb417": 202,
+        "f48b6079a448b70cf0dfd7b827abb15f7cc3274a": 36,
+        "def98a805b5b25b6de01aea1f480d01d295337bf": 9,
+        "41224df05f9e8a108fde9211ea5160d8561d4f6a": 52,
+        "93b50b09baf09f8014a0b45029de9c4f7ab40d70": 135
+      },
+      "bundle_sha256": "3931bbf4a6502195c4eb75a332746c77f8b45f3a0a09f30fd876161ec0c1579a",
+      "machine_sha256": "79b53b6dc68ec26b02af3982a92393723154d0eca2e98c3c55e9347cb21cabe7"
+    },
+    {
+      "path": "outputs/trend/slm_runs/b_m1",
+      "expected": 875,
+      "validated": 875,
+      "failed": 0,
+      "receipts": 875,
+      "pending": 875,
+      "responses": 892,
+      "retried_papers": 17,
+      "papers_by_edition": {
+        "CVPR2024": 175,
+        "CVPR2025": 175,
+        "CVPR2026": 175,
+        "ICCV2023": 175,
+        "ICCV2025": 175
+      },
+      "machine": {
+        "machine_id": "b-m1",
+        "backend_declared": "Metal",
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "architecture": "arm64",
+        "python": "3.12.7",
+        "spacy": "3.8.18",
+        "ollama_version": "0.40.17",
+        "live_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+        "hostname": "Air-cua-Son.fpt"
+      },
+      "source_commits": {
+        "3d859ae8d7a7daeec9b1bfd9a77aeb09afb72a49": 875
+      },
+      "bundle_sha256": "9a60826cdd83f150d8344c3efa772e6d238f32af10ab878eddb221b120acc399",
+      "machine_sha256": "1032887a3db494f41a76158ba25118dd83657f17ffea9d742ec9636681d8aac8"
+    }
+  ],
+  "expected": 1750,
+  "validated": 1750,
+  "overlap": 0,
+  "failed": 0,
+  "freeze_verified": true,
+  "raw_cache_hash_model_prompt_options_text_binding_verified": true,
+  "machine_receipt_pending_provenance_verified": true,
+  "network_requests": 0,
+  "model_calls": 0
+}

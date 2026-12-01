@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-12-01T10:45:43.969427+00:00",
+  "passed": true,
+  "tracked_files_checked": 11831,
+  "changed_tracked_files": [
+    "docs/H7_SLM_RUN.md"
+  ],
+  "original_local_changes_preserved": true,
+  "staged_diff_unchanged": true,
+  "diff_check_passed": true,
+  "code_freeze_schema_raw_historical_packages_unchanged": true,
+  "tests_passed": 118,
+  "tests_total": 118,
+  "head": "93b50b09baf09f8014a0b45029de9c4f7ab40d70",
+  "committed": false,
+  "pushed": false,
+  "h8": {
+    "mode": "dryrun",
+    "locked": false,
+    "fixture": true
+  },
+  "official_audit_generated": false
+}

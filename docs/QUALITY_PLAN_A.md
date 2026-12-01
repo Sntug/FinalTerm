@@ -1,5 +1,32 @@
 # Test subset và lấy mẫu audit H8 — phần A
 
+## Trạng thái mẫu chính thức ngày 01/12/2026
+
+Đã nhận H8 khóa từ B và kiểm toàn bộ 12/12 bảng, fingerprint, hash nội dung đồ thị, binding H7 thật và receipt R1. Chạy lại Contract v2 đạt 204.499 record, 5.159 raw source và 3.500 text version; 39/39 test audit đạt. Double-load/recount được đối chiếu từ receipt của B với dữ liệu nhận, không nạp lại Neo4j trên máy A. Minh chứng tại [h8_audit_readiness/validation.json](../outputs/trend/h8_audit_readiness/validation.json).
+
+- H8 snapshot: `snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f`.
+- H8 content SHA256: `95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6`.
+- Manifest SHA256: `d5b0822ac158d981764fba14d73a9cd3859e262abc9c7e888ec219c2715676d9`.
+- Receipt R1 SHA256: `26ed321cfb4d650d12a9257727edb6bb47f38800c12c4589f0545c773a86ebf7`.
+- [ZIP H8 nguyên byte](../outputs/trend/h8_lock_7a183262.zip) SHA256: `cb516cdfc27866822185ca4d6b14fb4a6be4cc1be18738ce7e4589455ee718f5`.
+
+Mẫu tại [h8_audit_v1](../outputs/trend/quality/h8_audit_v1/) được sinh bằng lệnh chính thức, seed=20261103: 195 cạnh primary, 20 dòng chấm chéo và 30 nút, tổng 245 dòng chấm; thêm 195 slot hòa giải. A có 108 dòng cạnh + 15 nút; B có 107 dòng cạnh + 15 nút. Cả ba phiếu đều pending_review, mọi trường nhãn/ghi chú/người chấm/thời gian/xác nhận còn trắng tại mốc khóa. Chưa có điểm audit; chỉ chấm sau khi commit mẫu trắng đã được push. [sample_manifest.json](../outputs/trend/quality/h8_audit_v1/sample_manifest.json) khóa hash phiếu, code, config và R1.
+
+Giữ SHA commit đầu tiên thêm sample_manifest.json làm SAMPLE_COMMIT. Có thể tìm trong checkout này bằng:
+
+```sh
+git log --diff-filter=A --format=%H -- outputs/trend/quality/h8_audit_v1/sample_manifest.json
+```
+
+Để khôi phục input trên checkout sạch của commit mẫu: kiểm checksum ZIP, rồi giải nén nguyên byte vào gốc repo. ZIP chứa graph/ và receipt R1 đúng đường dẫn config; không giải nén đè thay đổi local hoặc snapshot khác. Các bảng graph lớn được giữ trong ZIP đã kiểm khôi phục; manifest và receipt có bản trực tiếp trong Git. H3/H4/H5/raw dùng bản đã commit, không dựng lại.
+
+```sh
+python -m zipfile -e outputs/trend/h8_lock_7a183262.zip .
+python -B -m src.audit.trend_summary --sample-commit SAMPLE_COMMIT --check-only
+```
+
+Không chạy sampler lại vào thư mục mẫu đã có. Trước chấm và trước tổng hợp, dùng đúng SAMPLE_COMMIT với lệnh check-only ở trên. Giữ mẫu trắng trong Git làm baseline; chỉ điền các trường được phép theo phần dưới.
+
 ## Phạm vi và mốc khóa
 
 Danh sách test 25 bài đã được commit riêng ở 4e81018 trước R0b (gộp/postprocess output shard). Nguồn duy nhất là data/gold/gold_set.csv, không đọc abstract, nhãn hoặc cache mô hình khi chọn. Trong split=test của từng kỳ, lấy năm bài đầu theo selection_rank kiểu số, rồi paper_id. Danh sách có 25 dòng; hash SHA256 là 2d6bb7eb02e58cbef1d4e1e7579f8ae0a20a4591ebc4158a56b3eb851109513f.
@@ -9,6 +36,10 @@ data/gold/test_subset_25_manifest.json giữ hash H4, danh sách và code. H4 10
 ```sh
 python -B -m src.gold.test_subset --check
 ```
+
+## Bộ gán nhãn test độc lập
+
+Hướng dẫn chuẩn và cách tái tạo gói trắng A/B ở [TEST_ANNOTATION.md](TEST_ANNOTATION.md). Mỗi gói có cùng 25 abstract và từ điển đã khóa, giao diện nhập tay offline, CSV nhãn trắng, tracking đủ 25 bài và công cụ kiểm binding/offset. Không có gợi ý nhãn, dự đoán hoặc nhãn của bên kia. Hai người hoàn thành độc lập rồi mới trao đổi bản gốc để hòa giải; không ghi đè gold dev.
 
 ## Chính sách mẫu mới, khai trước khi lấy mẫu
 
@@ -105,4 +136,4 @@ Từ gốc repo, dùng Python 3.12, PYTHONPATH gồm gốc repo, quality/checks,
 python -B -m unittest -q src.gold.test_test_subset src.audit.test_trend_sampling src.audit.test_trend_summary test_a6_audit
 ```
 
-Mẫu chính thức còn chờ R1; B phụ trách khóa H8/nạp Neo4j/chạy lại SNA/embed/RAG. Không sửa SPEC/PLAN hoặc code thư mục B trong phần việc này.
+R1 đã nhận và mẫu chính thức đã sinh ở mục trạng thái trên; B tiếp tục phụ trách SNA/embed/RAG trên H8 đã khóa. Chưa chấm audit hoặc kết luận chất lượng. Không sửa SPEC/PLAN hoặc code thư mục B trong phần việc này.

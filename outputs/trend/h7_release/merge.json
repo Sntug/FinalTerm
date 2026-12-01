@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "src.nlp.slm_shards",
+    "merge",
+    "--inputs",
+    "outputs/trend/slm_runs/a_cuda",
+    "outputs/trend/slm_runs/b_m1",
+    "--output-dir",
+    "outputs/trend/slm_runs/merged"
+  ],
+  "started_at": "2026-12-01T10:41:22.309182+00:00",
+  "finished_at": "2026-12-01T10:41:30.171464+00:00",
+  "exit_code": 0,
+  "result": {
+    "papers": 1750,
+    "machines": {
+      "a-cuda": 875,
+      "b-m1": 875
+    }
+  }
+}

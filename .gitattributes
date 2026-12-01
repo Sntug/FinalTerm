@@ -78,3 +78,21 @@
 
 /config/a_trend_audit_summary_v1.json text eol=lf
 /outputs/trend/audit_dryrun/forms_v2/** -text
+
+/docs/TEST_ANNOTATION.md text eol=lf
+/src/gold/annotation_form.html text eol=lf
+# Immutable blank annotation packages: retain archive/file hashes across platforms.
+/outputs/trend/test_annotation_25/** -text
+
+# H7 handoff evidence and archives retain original bytes across platforms.
+/outputs/trend/h7_release/** -text whitespace=cr-at-eol
+/outputs/trend/h7_for_B_2026-12-01.zip -text
+/outputs/trend/h7_for_B_2026-12-01.zip.sha256 -text
+
+# Locked H8 input and pristine audit forms retain bound hashes across platforms.
+/data/processed/mxh_cv_trend/graph/** -text
+/outputs/trend/snapshot_check.json -text
+/outputs/trend/h8_lock_7a183262.zip -text
+/outputs/trend/h8_lock_7a183262.zip.sha256 -text
+/outputs/trend/h8_audit_readiness/** -text
+/outputs/trend/quality/h8_audit_v1/** -text whitespace=-blank-at-eol,cr-at-eol
