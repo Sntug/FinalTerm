@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "all_forms_pristine": true,
+  "counts": {
+    "edge_sample.csv": 215,
+    "node_sample.csv": 30,
+    "edge_adjudication.csv": 195
+  },
+  "assignments": {
+    "edge_sample.csv": {
+      "A": 108,
+      "B": 107
+    },
+    "node_sample.csv": {
+      "A": 15,
+      "B": 15
+    }
+  },
+  "primary_edges": 195,
+  "cross_rows": 20,
+  "nodes": 30,
+  "judgment_rows": 245,
+  "adjudication_slots": 195,
+  "tests_passed": 39,
+  "tests_total": 39,
+  "seed": 20261103
+}
