@@ -1,0 +1,219 @@
+[
+ {
+  "topic_id": "method:neural-radiance-field",
+  "venue_edition": null,
+  "institution_id": "institution:openalex:I172675005",
+  "institution_name": "Nanyang Technological University",
+  "country_code": "SG",
+  "n_papers": 2,
+  "n_topic_papers": 18,
+  "n_topic_papers_with_affiliation": 17,
+  "paper_ids": [
+   "cvf:CVPR2024:Li_GP-NeRF_Generalized_Perception_NeRF_for_Context-Aware_3D_Scene_Understanding_CVPR_2024",
+   "cvf:ICCV2023:Zhang_DeformToon3D_Deformable_Neural_Radiance_Fields_for_3D_Toonification_ICCV_2023"
+  ]
+ },
+ {
+  "topic_id": "method:neural-radiance-field",
+  "venue_edition": null,
+  "institution_id": "institution:openalex:I185261750",
+  "institution_name": "University of Toronto",
+  "country_code": "CA",
+  "n_papers": 2,
+  "n_topic_papers": 18,
+  "n_topic_papers_with_affiliation": 17,
+  "paper_ids": [
+   "cvf:CVPR2024:Goli_Bayes_Rays_Uncertainty_Quantification_for_Neural_Radiance_Fields_CVPR_2024",
+   "cvf:ICCV2023:Mirzaei_Reference-guided_Controllable_Inpainting_of_Neural_Radiance_Fields_ICCV_2023"
+  ]
+ },
+ {
+  "topic_id": "method:neural-radiance-field",
+  "venue_edition": null,
+  "institution_id": "institution:openalex:I241749",
+  "institution_name": "University of Cambridge",
+  "country_code": "GB",
+  "n_papers": 2,
+  "n_topic_papers": 18,
+  "n_topic_papers_with_affiliation": 17,
+  "paper_ids": [
+   "cvf:CVPR2024:Zhu_SNI-SLAM_Semantic_Neural_Implicit_SLAM_CVPR_2024",
+   "cvf:ICCV2023:Cong_Enhancing_NeRF_akin_to_Enhancing_LLMs_Generalizable_NeRF_Transformer_with_ICCV_2023"
+  ]
+ },
+ {
+  "topic_id": "method:neural-radiance-field",
+  "venue_edition": null,
+  "institution_id": "institution:openalex:I35440088",
+  "institution_name": "ETH Zurich",
+  "country_code": "CH",
+  "n_papers": 2,
+  "n_topic_papers": 18,
+  "n_topic_papers_with_affiliation": 17,
+  "paper_ids": [
+   "cvf:CVPR2024:Ma_Continuous_Pose_for_Monocular_Cameras_in_Neural_Implicit_Representation_CVPR_2024",
+   "cvf:CVPR2024:Zhu_SNI-SLAM_Semantic_Neural_Implicit_SLAM_CVPR_2024"
+  ]
+ },
+ {
+  "topic_id": "method:neural-radiance-field",
+  "venue_edition": null,
+  "institution_id": "institution:openalex:I4391012619",
+  "institution_name": "Shanghai Artificial Intelligence Laboratory",
+  "country_code": "CN",
+  "n_papers": 2,
+  "n_topic_papers": 18,
+  "n_topic_papers_with_affiliation": 17,
+  "paper_ids": [
+   "cvf:CVPR2024:Jiang_Cinematic_Behavior_Transfer_via_NeRF-based_Differentiable_Filming_CVPR_2024",
+   "cvf:ICCV2025:Xu_Sequential_Gaussian_Avatars_with_Hierarchical_Motion_Context_ICCV_2025"
+  ]
+ },
+ {
+  "topic_id": "method:vision-language-model",
+  "venue_edition": null,
+  "institution_id": "institution:openalex:I2250653659",
+  "institution_name": "Tencent (China)",
+  "country_code": "CN",
+  "n_papers": 3,
+  "n_topic_papers": 36,
+  "n_topic_papers_with_affiliation": 28,
+  "paper_ids": [
+   "cvf:CVPR2025:Dong_Insight-V_Exploring_Long-Chain_Visual_Reasoning_with_Multimodal_Large_Language_Models_CVPR_2025",
+   "cvf:CVPR2026:Wang_Predictive_Regularization_Against_Visual_Representation_Degradation_in_Multimodal_Large_Language_CVPR_2026",
+   "cvf:ICCV2025:Hu_Bilateral_Collaboration_with_Large_Vision-Language_Models_for_Open_Vocabulary_Human-Object_ICCV_2025"
+  ]
+ },
+ {
+  "topic_id": "method:vision-language-model",
+  "venue_edition": null,
+  "institution_id": "institution:openalex:I114017466",
+  "institution_name": "University of Technology Sydney",
+  "country_code": "AU",
+  "n_papers": 2,
+  "n_topic_papers": 36,
+  "n_topic_papers_with_affiliation": 28,
+  "paper_ids": [
+   "cvf:CVPR2025:Li_DPC_Dual-Prompt_Collaboration_for_Tuning_Vision-Language_Models_CVPR_2025",
+   "cvf:CVPR2026:Xiao_Universal_3D_Shape_Matching_via_Coarse-to-Fine_Language_Guidance_CVPR_2026"
+  ]
+ },
+ {
+  "topic_id": "method:vision-language-model",
+  "venue_edition": null,
+  "institution_id": "institution:openalex:I126520041",
+  "institution_name": "University of Science and Technology of China",
+  "country_code": "CN",
+  "n_papers": 2,
+  "n_topic_papers": 36,
+  "n_topic_papers_with_affiliation": 28,
+  "paper_ids": [
+   "cvf:ICCV2023:Li_Gradient-Regulated_Meta-Prompt_Learning_for_Generalizable_Vision-Language_Models_ICCV_2023",
+   "cvf:ICCV2025:Zeng_Visual-Oriented_Fine-Grained_Knowledge_Editing_for_MultiModal_Large_Language_Models_ICCV_2025"
+  ]
+ },
+ {
+  "topic_id": "method:vision-language-model",
+  "venue_edition": null,
+  "institution_id": "institution:openalex:I14243506",
+  "institution_name": "Hong Kong Polytechnic University",
+  "country_code": "HK",
+  "n_papers": 2,
+  "n_topic_papers": 36,
+  "n_topic_papers_with_affiliation": 28,
+  "paper_ids": [
+   "cvf:CVPR2026:Xiao_Universal_3D_Shape_Matching_via_Coarse-to-Fine_Language_Guidance_CVPR_2026",
+   "cvf:ICCV2025:Wang_Toward_Fair_and_Accurate_Cross-Domain_Medical_Image_Segmentation_A_VLM-Driven_ICCV_2025"
+  ]
+ },
+ {
+  "topic_id": "method:vision-language-model",
+  "venue_edition": null,
+  "institution_id": "institution:openalex:I150229711",
+  "institution_name": "University of Electronic Science and Technology of China",
+  "country_code": "CN",
+  "n_papers": 2,
+  "n_topic_papers": 36,
+  "n_topic_papers_with_affiliation": 28,
+  "paper_ids": [
+   "cvf:CVPR2025:Zhou_Bayesian_Test-Time_Adaptation_for_Vision-Language_Models_CVPR_2025",
+   "cvf:ICCV2025:Wang_Toward_Fair_and_Accurate_Cross-Domain_Medical_Image_Segmentation_A_VLM-Driven_ICCV_2025"
+  ]
+ },
+ {
+  "topic_id": "method:diffusion-model",
+  "venue_edition": null,
+  "institution_id": "institution:openalex:I2250955327",
+  "institution_name": "Huawei Technologies (China)",
+  "country_code": "CN",
+  "n_papers": 4,
+  "n_topic_papers": 80,
+  "n_topic_papers_with_affiliation": 67,
+  "paper_ids": [
+   "cvf:CVPR2024:Yi_GaussianDreamer_Fast_Generation_from_Text_to_3D_Gaussians_by_Bridging_CVPR_2024",
+   "cvf:CVPR2025:Tian_DiC_Rethinking_Conv3x3_Designs_in_Diffusion_Models_CVPR_2025",
+   "cvf:CVPR2025:Xing_Dual-Granularity_Semantic_Guided_Sparse_Routing_Diffusion_Model_for_General_Pansharpening_CVPR_2025",
+   "cvf:ICCV2023:Xie_DiffFit_Unlocking_Transferability_of_Large_Diffusion_Models_via_Simple_Parameter-efficient_ICCV_2023"
+  ]
+ },
+ {
+  "topic_id": "method:diffusion-model",
+  "venue_edition": null,
+  "institution_id": "institution:openalex:I157485424",
+  "institution_name": "Korea Advanced Institute of Science and Technology",
+  "country_code": "KR",
+  "n_papers": 3,
+  "n_topic_papers": 80,
+  "n_topic_papers_with_affiliation": 67,
+  "paper_ids": [
+   "cvf:CVPR2025:Yun_AnyMoLe_Any_Character_Motion_In-betweening_Leveraging_Video_Diffusion_Models_CVPR_2025",
+   "cvf:ICCV2025:Kwon_VISION-XL_High_Definition_Video_Inverse_Problem_Solver_using_Latent_Image_ICCV_2025",
+   "cvf:ICCV2025:Lee_DMQ_Dissecting_Outliers_of_Diffusion_Models_for_Post-Training_Quantization_ICCV_2025"
+  ]
+ },
+ {
+  "topic_id": "method:diffusion-model",
+  "venue_edition": null,
+  "institution_id": "institution:openalex:I165932596",
+  "institution_name": "National University of Singapore",
+  "country_code": "SG",
+  "n_papers": 3,
+  "n_topic_papers": 80,
+  "n_topic_papers_with_affiliation": 67,
+  "paper_ids": [
+   "cvf:CVPR2024:Ma_MaskINT_Video_Editing_via_Interpolative_Non-autoregressive_Masked_Transformers_CVPR_2024",
+   "cvf:CVPR2025:Ma_Diffusion_Model_is_Effectively_Its_Own_Teacher_CVPR_2025",
+   "cvf:ICCV2023:Xie_DiffFit_Unlocking_Transferability_of_Large_Diffusion_Models_via_Simple_Parameter-efficient_ICCV_2023"
+  ]
+ },
+ {
+  "topic_id": "method:diffusion-model",
+  "venue_edition": null,
+  "institution_id": "institution:openalex:I183067930",
+  "institution_name": "Shanghai Jiao Tong University",
+  "country_code": "CN",
+  "n_papers": 3,
+  "n_topic_papers": 80,
+  "n_topic_papers_with_affiliation": 67,
+  "paper_ids": [
+   "cvf:CVPR2024:Cao_Deep_Equilibrium_Diffusion_Restoration_with_Parallel_Sampling_CVPR_2024",
+   "cvf:CVPR2024:Xia_Towards_More_Accurate_Diffusion_Model_Acceleration_with_A_Timestep_Tuner_CVPR_2024",
+   "cvf:CVPR2026:Shen_Beyond_Fixed_Formulas_Data-Driven_Linear_Predictor_for_Efficient_Diffusion_Models_CVPR_2026"
+  ]
+ },
+ {
+  "topic_id": "method:diffusion-model",
+  "venue_edition": null,
+  "institution_id": "institution:openalex:I24943067",
+  "institution_name": "Fudan University",
+  "country_code": "CN",
+  "n_papers": 3,
+  "n_topic_papers": 80,
+  "n_topic_papers_with_affiliation": 67,
+  "paper_ids": [
+   "cvf:CVPR2025:Zhang_Concept_Replacer_Replacing_Sensitive_Concepts_in_Diffusion_Models_via_Precision_CVPR_2025",
+   "cvf:CVPR2025:Zhong_Beyond_Generation_A_Diffusion-based_Low-level_Feature_Extractor_for_Detecting_AI-generated_CVPR_2025",
+   "cvf:CVPR2026:Shen_Beyond_Fixed_Formulas_Data-Driven_Linear_Predictor_for_Efficient_Diffusion_Models_CVPR_2026"
+  ]
+ }
+]

@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-11-28T17:02:02+00:00",
+  "done_reason": "stop",
+  "key": "52cb28ae08f809de647350cd29777be9a215097ab220511858c638bcbc753bcb",
+  "metrics": {
+    "eval_count": 59,
+    "eval_duration": 5061158000,
+    "load_duration": 404208,
+    "prompt_eval_count": 136,
+    "total_duration": 6498864208
+  },
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "params": {
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 1024,
+      "seed": 20261103,
+      "temperature": 0
+    },
+    "schema": null,
+    "system": null,
+    "think": false
+  },
+  "response": "The pair CVPR2025 → CVPR2026 passes the comparability gate. The Vision-Language Model shows 9/350 → 14/350 papers with a Δ of +1.43 percentage points, labeled as insufficient evidence."
+}

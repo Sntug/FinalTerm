@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-11-28T16:59:04+00:00",
+  "done_reason": "stop",
+  "key": "a40294844d0d86922a3a3e121ea8135ae88a65a98aea06613f331d85819d62ca",
+  "metrics": {
+    "eval_count": 110,
+    "eval_duration": 9883711000,
+    "load_duration": 5388227209,
+    "prompt_eval_count": 442,
+    "total_duration": 19476126292
+  },
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "params": {
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 1024,
+      "seed": 20261103,
+      "temperature": 0
+    },
+    "schema": null,
+    "system": null,
+    "think": false
+  },
+  "response": "Cặp CVPR2025 → CVPR2026 (qua cổng so sánh). Vision-Language Model tăng từ 9/350 đến 14/350, Δ +1.43 điểm phần trăm. Image Generation tăng từ 6/350 đến 9/350, Δ +0.86 điểm phần trăm. Action Recognition tăng từ 1/350 đến 4/350, Δ +0.86 điểm phần trăm."
+}

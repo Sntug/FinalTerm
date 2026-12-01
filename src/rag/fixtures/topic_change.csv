@@ -1,0 +1,34 @@
+conference,edition_from,edition_to,topic_id,topic_name,topic_type,x_from,n_from,x_to,n_to,delta_pp,p_value,q_value,label
+CVPR,CVPR2025,CVPR2026,method:vision-language-model,Vision-Language Model,Method,9,350,14,350,1.43,,,chưa đủ bằng chứng
+CVPR,CVPR2025,CVPR2026,method:diffusion-model,Diffusion Model,Method,28,350,10,350,-5.14,,,chưa đủ bằng chứng
+CVPR,CVPR2025,CVPR2026,method:3d-gaussian-splatting,3D Gaussian Splatting,Method,13,350,9,350,-1.14,,,chưa đủ bằng chứng
+CVPR,CVPR2025,CVPR2026,method:neural-radiance-field,Neural Radiance Field,Method,2,350,0,350,-0.57,,,chưa đủ bằng chứng
+CVPR,CVPR2025,CVPR2026,method:transformer,Transformer,Method,14,350,12,350,-0.57,,,chưa đủ bằng chứng
+CVPR,CVPR2025,CVPR2026,task:image-generation,Image Generation,Task,6,350,9,350,0.86,,,chưa đủ bằng chứng
+CVPR,CVPR2025,CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,3,350,5,350,0.57,,,chưa đủ bằng chứng
+CVPR,CVPR2025,CVPR2026,task:action-recognition,Action Recognition,Task,1,350,4,350,0.86,,,chưa đủ bằng chứng
+CVPR,CVPR2025,CVPR2026,task:object-detection,Object Detection,Task,6,350,7,350,0.29,,,chưa đủ bằng chứng
+CVPR,CVPR2025,CVPR2026,dataset:coco,COCO,Dataset,3,350,1,350,-0.57,,,chưa đủ bằng chứng
+CVPR,CVPR2025,CVPR2026,dataset:kitti,KITTI,Dataset,1,350,0,350,-0.29,,,chưa đủ bằng chứng
+CVPR,CVPR2024,CVPR2025,method:vision-language-model,Vision-Language Model,Method,1,350,9,350,2.29,,,chưa đủ bằng chứng
+CVPR,CVPR2024,CVPR2025,method:diffusion-model,Diffusion Model,Method,23,350,28,350,1.43,,,chưa đủ bằng chứng
+CVPR,CVPR2024,CVPR2025,method:3d-gaussian-splatting,3D Gaussian Splatting,Method,5,350,13,350,2.29,,,chưa đủ bằng chứng
+CVPR,CVPR2024,CVPR2025,method:neural-radiance-field,Neural Radiance Field,Method,8,350,2,350,-1.71,,,chưa đủ bằng chứng
+CVPR,CVPR2024,CVPR2025,method:transformer,Transformer,Method,13,350,14,350,0.29,,,chưa đủ bằng chứng
+CVPR,CVPR2024,CVPR2025,task:image-generation,Image Generation,Task,3,350,6,350,0.86,,,chưa đủ bằng chứng
+CVPR,CVPR2024,CVPR2025,task:3d-reconstruction,3D Reconstruction,Task,3,350,3,350,0.0,,,chưa đủ bằng chứng
+CVPR,CVPR2024,CVPR2025,task:action-recognition,Action Recognition,Task,1,350,1,350,0.0,,,chưa đủ bằng chứng
+CVPR,CVPR2024,CVPR2025,task:object-detection,Object Detection,Task,7,350,6,350,-0.29,,,chưa đủ bằng chứng
+CVPR,CVPR2024,CVPR2025,dataset:coco,COCO,Dataset,0,350,3,350,0.86,,,chưa đủ bằng chứng
+CVPR,CVPR2024,CVPR2025,dataset:kitti,KITTI,Dataset,0,350,1,350,0.29,,,chưa đủ bằng chứng
+ICCV,ICCV2023,ICCV2025,method:vision-language-model,Vision-Language Model,Method,2,350,10,350,2.29,,,chỉ mô tả
+ICCV,ICCV2023,ICCV2025,method:diffusion-model,Diffusion Model,Method,11,350,8,350,-0.86,,,chỉ mô tả
+ICCV,ICCV2023,ICCV2025,method:3d-gaussian-splatting,3D Gaussian Splatting,Method,0,350,8,350,2.29,,,chỉ mô tả
+ICCV,ICCV2023,ICCV2025,method:neural-radiance-field,Neural Radiance Field,Method,7,350,1,350,-1.71,,,chỉ mô tả
+ICCV,ICCV2023,ICCV2025,method:transformer,Transformer,Method,23,350,9,350,-4.0,,,chỉ mô tả
+ICCV,ICCV2023,ICCV2025,task:image-generation,Image Generation,Task,7,350,9,350,0.57,,,chỉ mô tả
+ICCV,ICCV2023,ICCV2025,task:3d-reconstruction,3D Reconstruction,Task,3,350,5,350,0.57,,,chỉ mô tả
+ICCV,ICCV2023,ICCV2025,task:action-recognition,Action Recognition,Task,4,350,2,350,-0.57,,,chỉ mô tả
+ICCV,ICCV2023,ICCV2025,task:object-detection,Object Detection,Task,20,350,7,350,-3.71,,,chỉ mô tả
+ICCV,ICCV2023,ICCV2025,dataset:coco,COCO,Dataset,2,350,0,350,-0.57,,,chỉ mô tả
+ICCV,ICCV2023,ICCV2025,dataset:kitti,KITTI,Dataset,3,350,3,350,0.0,,,chỉ mô tả

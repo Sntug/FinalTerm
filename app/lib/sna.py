@@ -1,0 +1,71 @@
+import json
+
+import pandas as pd
+import streamlit as st
+
+from .data import ROOT, run_cypher
+
+SUMMARY = ROOT / "outputs/trend/sna/summary.json"
+OFFICIAL = "data/processed/mxh_cv_trend/graph"
+LEADER_COLUMNS = ("topic_id", "venue_edition", "community_id")
+
+
+def edition_order(edition):
+    return edition[-4:], edition
+
+
+def ranked_groups(ranking, edition):
+    rows = ranking[ranking.venue_edition == edition].sort_values(
+        ["n_papers", "n_active_authors", "community_id"], ascending=[False, False, True]).reset_index(drop=True)
+    return rows.assign(rank=range(1, len(rows) + 1))
+
+
+def members(communities, kcore, pagerank, community_id):
+    ids = communities.loc[communities.community_id == community_id, ["author_id"]]
+    columns = ["author_id", "name", "core_number", "in_main_core", "community_pagerank", "is_community_core"]
+    out = ids.merge(kcore[columns], how="left", on="author_id")
+    out = out.merge(pagerank[["author_id", "rank", "n_papers"]], how="left", on="author_id")
+    return out.sort_values(["community_pagerank", "author_id"], ascending=[False, True]).reset_index(drop=True)
+
+
+def leader_rows(leaders, edition):
+    missing = [c for c in LEADER_COLUMNS if c not in leaders.columns]
+    if missing:
+        raise ValueError(f"topic_leaders.csv thiếu cột: {', '.join(missing)}")
+    return leaders[leaders.venue_edition == edition].dropna(subset=["topic_id", "community_id"])
+
+
+@st.cache_data(show_spinner=False)
+def _evidence(path, mtime):
+    with open(path, encoding="utf-8") as f:
+        return {r["evidence_id"]: r["evidence_text"] for r in map(json.loads, f) if "evidence_text" in r}
+
+
+def evidence_texts(snapshot_path):
+    path = ROOT / snapshot_path / "evidence.jsonl"
+    return _evidence(str(path), path.stat().st_mtime) if path.exists() else {}
+
+
+def graph_problem(snapshot):
+    try:
+        loaded = run_cypher("trend_snapshot_ids", project_id=snapshot["project_id"])[0]["ids"]
+    except Exception as exc:
+        return f"Neo4j không khả dụng, các phần truy vấn đồ thị bị tắt: {exc}"
+    if loaded != [snapshot["snapshot_id"]]:
+        return "Neo4j đang giữ snapshot khác với bảng SNA, các phần truy vấn đồ thị bị tắt để không trộn số liệu."
+    return None
+
+
+def snapshot_header():
+    if not SUMMARY.exists():
+        st.error("Chưa có outputs/trend/sna/summary.json (H9). Chạy src.analysis.sna trước.")
+        st.stop()
+    summary = json.loads(SUMMARY.read_text(encoding="utf-8"))
+    snapshot = summary["snapshot"]
+    st.caption(f"Project {snapshot['project_id']} · {snapshot['snapshot_id'][:28]}…")
+    if snapshot["path"] != OFFICIAL:
+        st.warning(f"Số liệu tạm: bảng mạng xã hội tính trên {snapshot['path']}, chưa phải snapshot chính thức.")
+    problem = graph_problem(snapshot)
+    if problem:
+        st.warning(problem)
+    return summary, problem is None

@@ -1,0 +1,12 @@
+topic_id,topic_name,topic_type,x_cvpr,n_cvpr,x_iccv,n_iccv,gap_pp
+method:vision-language-model,Vision-Language Model,Method,9,350,10,350,-0.29
+method:diffusion-model,Diffusion Model,Method,28,350,8,350,5.71
+method:3d-gaussian-splatting,3D Gaussian Splatting,Method,13,350,8,350,1.43
+method:neural-radiance-field,Neural Radiance Field,Method,2,350,1,350,0.29
+method:transformer,Transformer,Method,14,350,9,350,1.43
+task:image-generation,Image Generation,Task,6,350,9,350,-0.86
+task:3d-reconstruction,3D Reconstruction,Task,3,350,5,350,-0.57
+task:action-recognition,Action Recognition,Task,1,350,2,350,-0.29
+task:object-detection,Object Detection,Task,6,350,7,350,-0.29
+dataset:coco,COCO,Dataset,3,350,0,350,0.86
+dataset:kitti,KITTI,Dataset,1,350,3,350,-0.57

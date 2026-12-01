@@ -1,0 +1,99 @@
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import pandas as pd
+from streamlit.testing.v1 import AppTest
+
+APP = Path(__file__).resolve().parent
+sys.path.insert(0, str(APP))
+from lib import load_table
+from lib.data import TABLES
+from lib.sna import leader_rows, members, ranked_groups
+
+RANKING = pd.DataFrame(
+    [["E1", "C002", 2, 3, "a3"], ["E1", "L001", 5, 4, "a1"], ["E1", "C001", 2, 3, "a2"], ["E2", "L001", 1, 1, "a1"]],
+    columns=["venue_edition", "community_id", "n_papers", "n_active_authors", "core_author_id"],
+)
+
+
+def page(name, **query):
+    at = AppTest.from_file(str(APP / "Home.py"), default_timeout=120)
+    at.switch_page(f"pages/{name}")
+    for key, value in query.items():
+        at.query_params[key] = value
+    at.run()
+    return at
+
+
+class HelperTest(unittest.TestCase):
+    def test_ranked_groups_orders_and_numbers_one_edition(self):
+        out = ranked_groups(RANKING, "E1")
+        self.assertEqual(list(out.community_id), ["L001", "C001", "C002"])
+        self.assertEqual(list(out["rank"]), [1, 2, 3])
+
+    def test_members_keeps_community_only_ordered_by_internal_pagerank(self):
+        communities = pd.DataFrame({"author_id": ["a1", "a2", "a3"], "community_id": ["L001", "L001", "C001"]})
+        kcore = pd.DataFrame({"author_id": ["a1", "a2", "a3"], "name": ["A", "B", "C"], "core_number": [1, 2, 3],
+                              "in_main_core": [0, 0, 1], "community_pagerank": [0.2, 0.8, 1.0], "is_community_core": [0, 1, 1]})
+        pagerank = pd.DataFrame({"author_id": ["a1", "a2", "a3"], "rank": [3, 2, 1], "n_papers": [1, 1, 2]})
+        out = members(communities, kcore, pagerank, "L001")
+        self.assertEqual(list(out.author_id), ["a2", "a1"])
+        self.assertEqual(list(out["name"]), ["B", "A"])
+
+    def test_leader_rows_checks_columns_and_drops_non_group_rows(self):
+        leaders = pd.DataFrame({"topic_id": ["t", "t", "t"], "venue_edition": ["E1", "E1", "E2"],
+                                "community_id": ["L001", None, "L001"]})
+        self.assertEqual(list(leader_rows(leaders, "E1").community_id), ["L001"])
+        with self.assertRaises(ValueError) as cm:
+            leader_rows(leaders.drop(columns="community_id"), "E1")
+        self.assertIn("community_id", str(cm.exception))
+
+
+class PageTest(unittest.TestCase):
+    def assert_clean(self, at):
+        self.assertEqual([e.value for e in at.exception], [])
+        self.assertEqual([e.value for e in at.error], [])
+
+    def test_network_page_all_filters(self):
+        at = page("3_Mang_luoi.py")
+        self.assert_clean(at)
+        self.assertTrue(any("LCC" in m.label for m in at.metric))
+        edition = at.sidebar.selectbox[0]
+        edition.set_value(edition.options[1]).run()
+        self.assert_clean(at)
+        at.sidebar.slider(key="min_core").set_value(3).run()
+        self.assert_clean(at)
+        at.sidebar.radio[0].set_value("Tổ chức").run()
+        self.assert_clean(at)
+
+    def test_group_page_without_h10b(self):
+        ranking = load_table("group_ranking")
+        top = ranked_groups(ranking, "CVPR2024").iloc[1]
+        at = page("2b_Nhom.py", edition="CVPR2024", community=top.community_id, topic="method:none")
+        self.assert_clean(at)
+        self.assertEqual(at.selectbox(key="edition").value, "CVPR2024")
+        self.assertEqual(at.selectbox(key="community").value, top.community_id)
+        self.assertTrue(any("H10b" in i.value for i in at.info))
+
+    def test_group_page_unknown_community(self):
+        at = page("2b_Nhom.py", community="L999")
+        self.assertEqual([e.value for e in at.exception], [])
+        self.assertTrue(any("L999" in w.value for w in at.warning))
+
+    def test_group_page_with_h10b_fixture_picks_topic_group(self):
+        top = ranked_groups(load_table("group_ranking"), "CVPR2024").iloc[2]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "topic_leaders.csv"
+            pd.DataFrame({"topic_id": ["method:fixture"], "venue_edition": ["CVPR2024"],
+                          "community_id": [top.community_id]}).to_csv(path, index=False)
+            with mock.patch.dict(TABLES, {"topic_leaders": str(path)}):
+                at = page("2b_Nhom.py", edition="CVPR2024", topic="method:fixture")
+                self.assert_clean(at)
+                self.assertEqual(at.selectbox(key="community").value, top.community_id)
+
+
+if __name__ == "__main__":
+    unittest.main()

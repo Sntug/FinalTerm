@@ -1,0 +1,15 @@
+{
+  "project_id": "mxh_cv_trend",
+  "use_fixtures": true,
+  "fixture_dir": "src/rag/fixtures",
+  "default_conference": "CVPR",
+  "top_k": 3,
+  "paper_limit": 5,
+  "lexicon": [
+    "data/processed/mxh_cv_trend/graph/nodes.csv",
+    "data/processed/mxh_cv_trend/nlp/nodes.csv",
+    "data/processed/mxh_cv_trend/graph_dryrun/nodes.csv"
+  ],
+  "slm": {"cache_dir": "outputs/trend/rag/slm_cache"},
+  "columns": {}
+}

@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-11-28T17:01:56+00:00",
+  "done_reason": "stop",
+  "key": "d4b0d60939c33e224ff777291fc760569d4188408e2ad7e88c0b1bce729365e1",
+  "metrics": {
+    "eval_count": 45,
+    "eval_duration": 3885604000,
+    "load_duration": 516083,
+    "prompt_eval_count": 125,
+    "total_duration": 4499863833
+  },
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "params": {
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 1024,
+      "seed": 20261103,
+      "temperature": 0
+    },
+    "schema": null,
+    "system": null,
+    "think": false
+  },
+  "response": "Nhóm C016 (hạt nhân: Ming-Ming Cheng) đang làm Vision-Language Model ở CVPR2026. Nhóm có 1/1 bài của nhóm có chủ đề này."
+}
