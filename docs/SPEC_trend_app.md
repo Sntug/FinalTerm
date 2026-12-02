@@ -2,8 +2,8 @@
 
 | Mục | Giá trị |
 |---|---|
-| Phiên bản | 0.4.1 (chờ A duyệt) |
-| Ngày | 30/11/2026 (v0.3: 20/11, v0.3.2: 23/11, v0.4: 30/11) |
+| Phiên bản | 0.4.2 (chờ A duyệt) |
+| Ngày | 02/12/2026 (v0.3: 20/11, v0.3.2: 23/11, v0.4: 30/11, v0.4.1: 30/11) |
 | Tác giả | B (Sntug), có tiếp nhận các đề xuất góp ý cho v0.2 |
 | Người duyệt | A (TienHung229), giảng viên |
 | Mô hình | Agile/Scrum rút gọn cho nhóm 2 người; kế hoạch triển khai ở `docs/PLAN_trend_app.md` |
@@ -37,40 +37,41 @@
 
 **Nguồn ngưỡng.** Các ngưỡng 2.000 nút, 5.000 cạnh, 10 loại quan hệ và > 90%: yêu cầu của môn học do người dùng cung cấp ngày 30/11; chờ đính kèm tài liệu gốc. `final_term_requirements.md` không chứa các ngưỡng này.
 
-**Bảng đối chiếu (30/11).** Các ô ghi "Bản thử đạt" dựa trên bản thử H8: `outputs/trend/snapshot_check.json` có `locked: false` và phần NLP là H7 giả (fixture), nên chỉ thành "Đạt" sau khi đếm lại trên H8 thật (R1).
+**Bảng đối chiếu (cập nhật 02/12).** Các hàng 1b, 2a, 2b, 2c, 5a trước đây ghi "Bản thử đạt" theo bản thử H8; nay là số đếm lại trên H8 khóa (R1): `outputs/trend/snapshot_check.json` có `locked: true`, snapshot `7a183262…03926f`, content_sha256 `95073a7c…761af6`, phần NLP là H7 thật (1.750 bài, 906 cạnh NLP); ba điều kiện contract, nạp hai lần và đếm lại đều đạt (`checked_at` 2026-12-01T11:11:01Z).
 
 | # | Yêu cầu | Hiện trạng | Trạng thái | Bằng chứng | Cách khắc phục rẻ nhất |
 |---|---|---|---|---|---|
 | 1a | Dữ liệu là bài báo khoa học | 1.750 bài main track CVPR/ICCV, 5 kỳ; nguồn CVF Open Access, OpenAlex, arXiv | Đạt | §2.1, §4.1; `outputs/trend/snapshot_check.json` | Không cần |
-| 1b | Mạng dựa trên kỹ thuật NLP | NER hai tầng (từ điển + SLM) và RE tạo STUDIES_TASK, USES_METHOD, EVALUATED_ON có câu bằng chứng. Mạng đồng tác giả đến từ metadata; cạnh NLP chỉ 1,8% số cạnh bản thử | Đạt về thiết kế, dễ bị hỏi; tỷ lệ cạnh NLP chờ xác nhận trên H8 thật | §4.2–4.3; bảng kiểm dưới | Báo cáo tách tầng NLP (Paper–Topic, có bằng chứng) khỏi tầng xã hội (tác giả, tổ chức); nói rõ NLP là thứ nối tầng xã hội với chủ đề (Q1, Q1b, M8–M9). Không đổi dữ liệu |
-| 2a | ≥ 2.000 nút | 9.080 nút (bản thử); ước sau H7 thật khoảng 9.100 | Bản thử đạt; chờ xác nhận trên H8 thật | Neo4j, `snapshot_check.json` | B đếm lại trên H8 khóa (R1) |
-| 2b | ≥ 5.000 cạnh | 39.149 cạnh (bản thử); bỏ hai loại suy diễn vẫn còn 18.213 | Bản thử đạt; chờ xác nhận trên H8 thật | Như trên | Như trên |
-| 2c | ≥ 10 loại quan hệ chi tiết | Đúng 10 loại, mỗi loại có định nghĩa và hướng trong contract v2 | Bản thử đạt (sát ngưỡng); chờ xác nhận trên H8 thật | §4.3; Neo4j `db.relationshipTypes()` | Nếu một loại NLP ra 0 cạnh sau H7 thì còn 9 (rủi ro thấp: dev có 1 cạnh EVALUATED_ON, bản thử có 51). Xem bảng dự phòng dưới |
+| 1b | Mạng dựa trên kỹ thuật NLP | NER hai tầng (từ điển + SLM) và RE tạo STUDIES_TASK, USES_METHOD, EVALUATED_ON có câu bằng chứng. Mạng đồng tác giả đến từ metadata; cạnh NLP chỉ 2,3% số cạnh H8 khóa (906/39.359) | Đạt về thiết kế, dễ bị hỏi | §4.2–4.3; bảng kiểm dưới | Báo cáo tách tầng NLP (Paper–Topic, có bằng chứng) khỏi tầng xã hội (tác giả, tổ chức); nói rõ NLP là thứ nối tầng xã hội với chủ đề (Q1, Q1b, M8–M9). Không đổi dữ liệu |
+| 2a | ≥ 2.000 nút | 9.141 nút trên H8 khóa (8 nhãn) | Đạt | Neo4j, `snapshot_check.json` mục `recount` | Không cần |
+| 2b | ≥ 5.000 cạnh | 39.359 cạnh trên H8 khóa; bỏ hai loại suy diễn vẫn còn 18.423 | Đạt | Như trên | Không cần |
+| 2c | ≥ 10 loại quan hệ chi tiết | Đúng 10 loại trên H8 khóa, mỗi loại có định nghĩa và hướng trong contract v2; loại ít cạnh nhất là EVALUATED_ON (124) | Đạt (sát ngưỡng) | §4.3; Neo4j `db.relationshipTypes()`; `snapshot_check.json` mục `recount` | Không cần: cả ba loại NLP đều có cạnh sau H7 thật. Bảng dự phòng dưới chỉ để tham khảo |
 | 3 | Độ chính xác > 90% | Trước v0.4 chỉ có mục tiêu nội bộ NER F1 ≥ 0,80 và RE precision ≥ 0,85, chưa có định nghĩa độ chính xác của mạng. Gold test 75 bài chưa gán nhãn | Chưa rõ | §4.4; `data/gold/adjudicated.csv` chỉ có 249 dòng dev | Định nghĩa P_graph ở §4.4; audit phân tầng lớn hơn; gán nhãn tập con 25/75 bài gold test (R0–R5). P_graph > 0,90 chỉ là ước lượng điểm theo cách nhóm diễn giải yêu cầu đề bài, chưa có xác nhận của giảng viên; không có nghĩa đã chứng minh độ chính xác thật > 90% với độ tin cậy 95%. Báo riêng P_graph, P_NLP, NER/RE test và chất lượng nút |
 | 4a | Nút có nghĩa cụ thể | Topic lấy từ từ điển v3 đã duyệt; Author/Institution theo OpenAlex ID. Audit nút A8 chọn theo rủi ro trùng tên: 20/50 đúng, lỗi đều là tách hoặc gộp danh tính | Đạt một phần | D3, D4; `outputs/a8/audit/a6_human_summary.json` | Audit 30 nút ngẫu nhiên (R2–R3); báo rủi ro danh tính trong giới hạn |
 | 4b | Cạnh có nghĩa rõ | Cạnh NLP có `evidence_text` và offset; cạnh suy diễn truy được `paper_ids` | Đạt | §4.3 | Không cần |
-| 5a | Lưu trong CSDL đồ thị | Neo4j Community 2026.10.1; nạp hai lần cùng content hash; đếm lại khớp manifest | Bản thử đạt; chờ xác nhận trên H8 thật | `snapshot_check.json` mục `conditions` | Không cần |
+| 5a | Lưu trong CSDL đồ thị | Neo4j Community 2026.10.1; H8 khóa nạp hai lần cùng content hash `95073a7c…761af6`; đếm lại khớp manifest | Đạt | `snapshot_check.json` mục `conditions` | Không cần |
 | 5b | Đánh giá khả năng chạy thuật toán | Trước v0.4 chưa có đoạn nào nói vì sao chọn Neo4j và thuật toán chạy ở đâu | Chưa đạt | — | §4.5 (mới); B đo thời gian chạy trên H8 (R6) |
 
-**Nguồn số.** Số đồ thị là **số đo** trên Neo4j `bolt://127.0.0.1:17687` (truy vấn chỉ đọc ngày 30/11), khớp `recount.neo4j` trong `outputs/trend/snapshot_check.json`: bản thử H8 đủ 5 kỳ, phần NLP là H7 giả từ từ điển cũ A4/B5. Số cạnh NLP sau H7 thật là **ước lượng** từ 25 bài dev của cấu hình đã khóa (`h7-nlp-v1`). Số khái niệm v3 đo trên `outputs/trend/pre_h7_review/v3/a_trend_dictionary_v3.draft.json`.
+**Nguồn số.** Số đồ thị là **số đo** trên Neo4j `bolt://127.0.0.1:17687` (truy vấn chỉ đọc ngày 02/12, lọc `project_id = 'mxh_cv_trend'` vì cùng CSDL còn project `mxh_cv_700` của giai đoạn 1), khớp `recount.neo4j` trong `outputs/trend/snapshot_check.json` của H8 khóa (`locked: true`), đủ 5 kỳ; phần NLP là H7 thật (commit `aab001dd`, 906 cạnh, cấu hình đã khóa `h7-nlp-v1`). Số khái niệm v3 đo trên `outputs/trend/pre_h7_review/v3/a_trend_dictionary_v3.draft.json`.
 
-**Bảng kiểm số nút, cạnh, loại quan hệ.** Cột "H8 khóa" do B điền sau khi khóa (R1).
+**Bảng kiểm số nút, cạnh, loại quan hệ.** Cột "H8 khóa" là số đếm lại trên Neo4j sau khi khóa (R1, mục `recount.neo4j` của `snapshot_check.json`, khớp manifest); tỷ lệ trong ngoặc tính trên 39.359 cạnh.
 
 | Nhãn nút | Bản thử | H8 khóa | Loại cạnh | Nhóm | Bản thử | Tỷ lệ | H8 khóa |
 |---|---:|---:|---|---|---:|---:|---:|
-| Author | 6.555 | | AUTHORED | Metadata | 7.583 | 19,4% | |
-| Paper | 1.750 | | AFFILIATED_WITH | Metadata | 6.831 | 17,4% | |
-| Institution | 660 | | PUBLISHED_IN | Metadata | 1.750 | 4,5% | |
-| Country | 50 | | CITES | Metadata | 693 | 1,8% | |
-| VenueEdition | 5 | | BASED_IN | Metadata | 660 | 1,7% | |
-| Task | 14 | | COAUTHORED_WITH | Suy diễn | 18.798 | 48,0% | |
-| Method | 30 | | COLLABORATED_WITH | Suy diễn | 2.138 | 5,5% | |
-| Dataset | 16 | | STUDIES_TASK | NLP | 204 | 0,5% | |
-| | | | USES_METHOD | NLP | 441 | 1,1% | |
-| | | | EVALUATED_ON | NLP | 51 | 0,1% | |
-| **Tổng (8 nhãn)** | **9.080** | | **Tổng (10 loại)** | | **39.149** | | |
+| Author | 6.555 | 6.555 | AUTHORED | Metadata | 7.583 | 19,4% | 7.583 (19,3%) |
+| Paper | 1.750 | 1.750 | AFFILIATED_WITH | Metadata | 6.831 | 17,4% | 6.831 (17,4%) |
+| Institution | 660 | 660 | PUBLISHED_IN | Metadata | 1.750 | 4,5% | 1.750 (4,4%) |
+| Country | 50 | 50 | CITES | Metadata | 693 | 1,8% | 693 (1,8%) |
+| VenueEdition | 5 | 5 | BASED_IN | Metadata | 660 | 1,7% | 660 (1,7%) |
+| Task | 14 | 49 | COAUTHORED_WITH | Suy diễn | 18.798 | 48,0% | 18.798 (47,8%) |
+| Method | 30 | 49 | COLLABORATED_WITH | Suy diễn | 2.138 | 5,5% | 2.138 (5,4%) |
+| Dataset | 16 | 23 | STUDIES_TASK | NLP | 204 | 0,5% | 464 (1,2%) |
+| | | | USES_METHOD | NLP | 441 | 1,1% | 318 (0,8%) |
+| | | | EVALUATED_ON | NLP | 51 | 0,1% | 124 (0,3%) |
+| **Tổng (8 nhãn)** | **9.080** | **9.141** | **Tổng (10 loại)** | | **39.149** | | **39.359** |
 
 - Theo nhóm: metadata 17.517 cạnh (44,7%), suy diễn 20.936 (53,5%), NLP 696 (1,8%).
+- H8 khóa theo nhóm: metadata 17.517 cạnh (44,5%), suy diễn 20.936 (53,2%), NLP 906 (2,3%). Số cạnh NLP thật (906) nằm trong khoảng ước lượng 430–1.470 ở dưới.
 - Sau H7 thật: Task/Method/Dataset lấy từ từ điển v3, tối đa 137 khái niệm (49 Task, 53 Method, 35 Dataset), chỉ khái niệm có cạnh mới thành nút. Ước khoảng 9.020 + (≤ 137) ≈ 9.100 nút.
 - Cạnh NLP: cấu hình khóa ra 12 cạnh trên 25 bài dev (0,48 cạnh/bài), tức khoảng 840 cạnh trên 1.750 bài. Khoảng Poisson 95% cho 12 sự kiện là [6,2; 21,0], tương ứng 430–1.470 cạnh. Tổng cạnh ước khoảng 38.453 + 840 ≈ 39.300.
 
@@ -453,3 +454,4 @@ Các mốc dưới đây lấy theo đề bài đầy đủ do nhóm cung cấp 
 | 0.3.2 (23/11) | Chốt D9: `qwen3:8b` (tắt thinking) thay Qwen2.5-7B, dự phòng `qwen3:4b` thay Qwen2.5-3B; thêm cách dùng chung model giữa A và B |
 | 0.4 (30/11) | Chỉ bổ sung. Thêm §0.1: bảng đối chiếu yêu cầu bắt buộc của đề bài, bảng kiểm số nút/cạnh/loại quan hệ (đo trên bản thử H8), loại quan hệ dự phòng. §4.4: định nghĩa độ chính xác đồ thị P_graph, mẫu audit bổ sung và audit nút ngẫu nhiên, số dev và A8, đề xuất điều chỉnh NLP (không áp). Thêm §4.5 lưu trữ và khả năng chạy thuật toán. Ghi chú thực tế vào D6, D7–D8, §6.5 (FastRP tự cài, Neo4j Community không có GDS). Không đổi NLP đã khóa hay mục H nào |
 | 0.4.1 (30/11) | Sửa câu chữ sau review của A. §0.1: thêm nguồn các ngưỡng (chờ tài liệu gốc); ô dựa trên bản thử đổi thành "Bản thử đạt; chờ xác nhận trên H8 thật" (`snapshot_check.json` có `locked: false`, H7 là fixture); hàng 3 ghi rõ P_graph > 0,90 chỉ là ước lượng điểm theo cách nhóm diễn giải, chưa có xác nhận của giảng viên. §4.4: bỏ cận dưới bảo thủ chung, Wilson 95% chỉ báo theo từng loại cạnh; chốt tập con gold test 25/75 bài và cách chọn; ghi việc A viết thêm code `src/audit` cho mẫu phân tầng và luật chấm (không tính chấm chéo hai lần, không giảm mẫu sau khi thấy lỗi); nút chọn ngẫu nhiên phân tầng, không đại diện mọi loại nút. Không đổi NLP đã khóa hay mục H nào |
+| 0.4.2 (02/12) | §0.1: thay các ô dựa trên bản thử H8 (hàng 1b, 2a, 2b, 2c, 5a) bằng kết quả trên H8 khóa: 9.141 nút, 39.359 cạnh, 10 loại cạnh, `snapshot_check.json` có `locked: true` (snapshot `7a183262…03926f`, content_sha256 `95073a7c…761af6`); điền cột "H8 khóa" của bảng kiểm; cập nhật câu mở đầu bảng đối chiếu. Không đổi NLP đã khóa hay mục H nào |

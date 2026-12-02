@@ -62,6 +62,14 @@ python -B -X utf8 -m src.analysis.sna --snapshot data/processed/mxh_cv_trend/gra
 
 Cấu hình ở `config/trend_sna.json`, đầu ra ở `outputs/trend/sna/`. Sau khi khóa H8, đổi `snapshot` trong config sang `data/processed/mxh_cv_trend/graph` để lệnh không tham số cũng chạy trên snapshot chính thức. Louvain chạy trên LCC; mỗi thành phần nhỏ là một nhóm riêng, `summary.json` ghi phạm vi tính (bài thiếu tác giả hoặc tổ chức). `queries/trend_q1b.cypher` nhận `$author_ids` là thành viên một cộng đồng trong `communities.csv`; `src.analysis.test_q1b` cần Neo4j đang bật, nếu không hai test bị bỏ qua.
 
+Thời gian chạy (R6), sau khi đã chạy H9 và H12:
+
+```bash
+python -B -X utf8 -m src.analysis.runtime
+```
+
+Lệnh chạy lại SNA và embedding vào thư mục tạm, đo từng bước, kiểm đầu ra giống từng byte với `outputs/trend/sna/` và `outputs/trend/embed/`, đo `queries/trend_q1b.cypher` trên nhóm hạng 1 của mỗi kỳ (cần Neo4j), rồi ghi `outputs/trend/sna/runtime_h8.json`. Q1 và Q3 được ghi "chưa có" khi chưa có `queries/trend_q1.cypher`, `trend_q3.cypher`.
+
 ## Embedding (H12)
 
 ```bash

@@ -1,5 +1,5 @@
 {
-  "snapshot": "data/processed/mxh_cv_700/a8/graph",
+  "snapshot": "data/processed/mxh_cv_trend/graph",
   "out": "outputs/trend/sna",
   "periods": ["CVPR2024", "CVPR2025", "CVPR2026", "ICCV2023", "ICCV2025"],
   "seed": 42,
