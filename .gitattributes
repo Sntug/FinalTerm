@@ -104,3 +104,12 @@
 /docs/H10A_TREND.md text eol=lf
 /outputs/trend/metrics/** -text
 /outputs/trend/h10a_release/** -text
+
+# H11 query contract and evidence retain reproducible bytes across platforms.
+/queries/trend_q1.cypher text eol=lf
+/queries/trend_q3.cypher text eol=lf
+/config/a_trend_queries_v1.json text eol=lf
+/quality/checks/test_trend_queries.py text eol=lf
+/docs/H11_QUERIES_A.md text eol=lf
+/outputs/trend/h11_a/** -text
+/outputs/trend/h11_release/** -text

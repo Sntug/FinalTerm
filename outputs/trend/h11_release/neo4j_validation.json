@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+  "content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+  "content_unchanged": true,
+  "cases_checked": 1462,
+  "source_paper_rows_checked": 4477,
+  "all_topics_editions": true,
+  "query_runtime_seconds": {
+    "Q1": {
+      "calls": 731,
+      "total": 9.886054,
+      "max": 0.417125
+    },
+    "Q3": {
+      "calls": 731,
+      "total": 9.801817,
+      "max": 0.550379
+    }
+  },
+  "model_calls": 0
+}
