@@ -1,0 +1,68 @@
+test_bad_config_venue_pair_and_nan_rejected (quality.checks.test_trend_metrics.IntegrityTests.test_bad_config_venue_pair_and_nan_rejected) ... ok
+test_h3_replays_all_five_original_listings (quality.checks.test_trend_metrics.IntegrityTests.test_h3_replays_all_five_original_listings) ... ok
+test_manifest_hash_pinning_rejects_changed_bytes (quality.checks.test_trend_metrics.IntegrityTests.test_manifest_hash_pinning_rejects_changed_bytes) ... ok
+test_only_explicit_sources_use_lf_hashes_without_rewriting (quality.checks.test_trend_metrics.IntegrityTests.test_only_explicit_sources_use_lf_hashes_without_rewriting) ... ok
+test_output_cannot_touch_inputs (quality.checks.test_trend_metrics.IntegrityTests.test_output_cannot_touch_inputs) ... ok
+test_publish_preflights_all_files_before_writing (quality.checks.test_trend_metrics.IntegrityTests.test_publish_preflights_all_files_before_writing) ... ok
+test_r1_rejects_fixture_false_pass_and_recount_mismatch (quality.checks.test_trend_metrics.IntegrityTests.test_r1_rejects_fixture_false_pass_and_recount_mismatch) ... ok
+test_verify_replay_detects_tampering_and_writes_nothing (quality.checks.test_trend_metrics.IntegrityTests.test_verify_replay_detects_tampering_and_writes_nothing) ... ok
+test_all_five_tables_and_zero_topics (quality.checks.test_trend_metrics.MetricsTests.test_all_five_tables_and_zero_topics) ... ok
+test_bh_includes_all_topic_types_before_filters (quality.checks.test_trend_metrics.MetricsTests.test_bh_includes_all_topic_types_before_filters) ... ok
+test_emerging_zero_note_and_threshold_boundaries (quality.checks.test_trend_metrics.MetricsTests.test_emerging_zero_note_and_threshold_boundaries) ... ok
+test_empty_denominator_is_null_and_descriptive (quality.checks.test_trend_metrics.MetricsTests.test_empty_denominator_is_null_and_descriptive) ... ok
+test_evidence_labels_follow_delta_and_strict_alpha (quality.checks.test_trend_metrics.MetricsTests.test_evidence_labels_follow_delta_and_strict_alpha) ... ok
+test_failed_selection_text_and_nlp_gates_keep_descriptive_delta (quality.checks.test_trend_metrics.MetricsTests.test_failed_selection_text_and_nlp_gates_keep_descriptive_delta) ... ok
+test_gate_inclusive_boundaries_and_coverage_gap (quality.checks.test_trend_metrics.MetricsTests.test_gate_inclusive_boundaries_and_coverage_gap) ... ok
+test_m5_is_cvpr_minus_iccv_and_descriptive (quality.checks.test_trend_metrics.MetricsTests.test_m5_is_cvpr_minus_iccv_and_descriptive) ... ok
+test_order_independent_and_overlapping_eligible_rejected (quality.checks.test_trend_metrics.MetricsTests.test_order_independent_and_overlapping_eligible_rejected) ... ok
+test_spec_14_to_28_counts_do_not_multiply_by_authors_or_mentions (quality.checks.test_trend_metrics.MetricsTests.test_spec_14_to_28_counts_do_not_multiply_by_authors_or_mentions) ... ok
+test_bh_full_family_ties_and_empty (quality.checks.test_trend_metrics.StatisticsTests.test_bh_full_family_ties_and_empty) ... ok
+test_fisher_exhaustive_small_tables_against_factorial_definition (quality.checks.test_trend_metrics.StatisticsTests.test_fisher_exhaustive_small_tables_against_factorial_definition) ... ok
+test_fisher_reference_and_symmetry (quality.checks.test_trend_metrics.StatisticsTests.test_fisher_reference_and_symmetry) ... ok
+test_invalid_statistical_inputs (quality.checks.test_trend_metrics.StatisticsTests.test_invalid_statistical_inputs) ... ok
+test_wilson_known_example_and_extremes (quality.checks.test_trend_metrics.StatisticsTests.test_wilson_known_example_and_extremes) ... ok
+test_bad_header_extra_receipt_and_extra_cache_rejected (src.nlp.test_h7_export.H7ExportTest.test_bad_header_extra_receipt_and_extra_cache_rejected) ... ok
+test_complete_export_replay_and_h8_reader (src.nlp.test_h7_export.H7ExportTest.test_complete_export_replay_and_h8_reader) ... ok
+test_failed_or_tampered_cache_rejected_before_publish (src.nlp.test_h7_export.H7ExportTest.test_failed_or_tampered_cache_rejected_before_publish) ... ok
+test_missing_receipt_or_response_never_publishes (src.nlp.test_h7_export.H7ExportTest.test_missing_receipt_or_response_never_publishes) ... ok
+test_output_tamper_blocked_without_overwrite (src.nlp.test_h7_export.H7ExportTest.test_output_tamper_blocked_without_overwrite) ... ok
+test_relation_role_is_not_accepted_edge_and_slm_evidence_prefix (src.nlp.test_h7_export.H7ExportTest.test_relation_role_is_not_accepted_edge_and_slm_evidence_prefix) ... ok
+test_retry_uses_final_valid_response_and_preserves_both_attempts (src.nlp.test_h7_export.H7ExportTest.test_retry_uses_final_valid_response_and_preserves_both_attempts) ... ok
+test_unsupported_postprocess_configuration_blocked (src.nlp.test_h7_export.H7ExportTest.test_unsupported_postprocess_configuration_blocked) ... ok
+test_comparison_role_blocked (src.nlp.test_slm_shards.PostprocessTest.test_comparison_role_blocked) ... ok
+test_context_method_null_and_generic_dataset_removed (src.nlp.test_slm_shards.PostprocessTest.test_context_method_null_and_generic_dataset_removed) ... ok
+test_definition_split_repeated_acronym_exact_offsets (src.nlp.test_slm_shards.PostprocessTest.test_definition_split_repeated_acronym_exact_offsets) ... ok
+test_internal_acronym_and_semantic_modifiers_preserved (src.nlp.test_slm_shards.PostprocessTest.test_internal_acronym_and_semantic_modifiers_preserved) ... ok
+test_semantic_model_noun_preserved (src.nlp.test_slm_shards.PostprocessTest.test_semantic_model_noun_preserved) ... ok
+test_technical_terms_are_opt_in_and_never_get_ids (src.nlp.test_slm_shards.PostprocessTest.test_technical_terms_are_opt_in_and_never_get_ids) ... ok
+test_compare_dev_handles_retry_differences_in_both_directions (src.nlp.test_slm_shards.ShardTest.test_compare_dev_handles_retry_differences_in_both_directions) ... ok
+test_reference_rejects_tampered_hash_and_text_binding (src.nlp.test_slm_shards.ShardTest.test_reference_rejects_tampered_hash_and_text_binding) ... ok
+test_run_resume_merge_tamper_and_missing (src.nlp.test_slm_shards.ShardTest.test_run_resume_merge_tamper_and_missing) ... all shard 0/2: 1/2, ok=1, failed=0
+all shard 0/2: 2/2, ok=2, failed=0
+all shard 1/2: 1/2, ok=1, failed=0
+all shard 1/2: 2/2, ok=2, failed=0
+ok
+test_shards_disjoint_balanced_and_complete (src.nlp.test_slm_shards.ShardTest.test_shards_disjoint_balanced_and_complete) ... ok
+test_test_inputs_require_explicit_inference_permission (src.nlp.test_slm_shards.ShardTest.test_test_inputs_require_explicit_inference_permission) ... ok
+test_config_requires_declared_strata_sizes_and_integer_seed (src.audit.test_trend_sampling.TrendSamplingTest.test_config_requires_declared_strata_sizes_and_integer_seed) ... ok
+test_full_counts_provenance_and_cross_never_adds_primary_units (src.audit.test_trend_sampling.TrendSamplingTest.test_full_counts_provenance_and_cross_never_adds_primary_units) ... ok
+test_input_order_does_not_change_sample_and_seed_does (src.audit.test_trend_sampling.TrendSamplingTest.test_input_order_does_not_change_sample_and_seed_does) ... ok
+test_official_requires_matching_locked_nonfixture_and_three_checks (src.audit.test_trend_sampling.TrendSamplingTest.test_official_requires_matching_locked_nonfixture_and_three_checks) ... ok
+test_output_not_overwritten_and_dryrun_cannot_use_official_directory (src.audit.test_trend_sampling.TrendSamplingTest.test_output_not_overwritten_and_dryrun_cannot_use_official_directory) ... ok
+test_same_content_with_different_snapshot_id_still_requires_matching_receipt (src.audit.test_trend_sampling.TrendSamplingTest.test_same_content_with_different_snapshot_id_still_requires_matching_receipt) ... ok
+test_small_strata_are_censused_and_missing_evidence_is_rejected (src.audit.test_trend_sampling.TrendSamplingTest.test_small_strata_are_censused_and_missing_evidence_is_rejected) ... ok
+test_disagreement_blocks_then_final_label_used_once (src.audit.test_trend_summary.AggregateTest.test_disagreement_blocks_then_final_label_used_once) ... ok
+test_known_wilson_and_empty_stratum (src.audit.test_trend_summary.AggregateTest.test_known_wilson_and_empty_stratum) ... ok
+test_population_weights_not_sample_counts_or_edge_weight (src.audit.test_trend_summary.AggregateTest.test_population_weights_not_sample_counts_or_edge_weight) ... ok
+test_unsigned_or_early_adjudication_rejected (src.audit.test_trend_summary.AggregateTest.test_unsigned_or_early_adjudication_rejected) ... ok
+test_unverifiable_is_not_correct_and_pending_never_drops_from_denominator (src.audit.test_trend_summary.AggregateTest.test_unverifiable_is_not_correct_and_pending_never_drops_from_denominator) ... ok
+test_aggregation_code_changed_after_pin_fails (src.audit.test_trend_summary.CommittedSampleTest.test_aggregation_code_changed_after_pin_fails) ... ok
+test_config_or_manifest_changed_fails (src.audit.test_trend_summary.CommittedSampleTest.test_config_or_manifest_changed_fails) ... ok
+test_graded_commit_and_dryrun_cannot_be_baseline (src.audit.test_trend_summary.CommittedSampleTest.test_graded_commit_and_dryrun_cannot_be_baseline) ... ok
+test_pristine_commit_and_removal_or_fixed_field_tamper (src.audit.test_trend_summary.CommittedSampleTest.test_pristine_commit_and_removal_or_fixed_field_tamper) ... ok
+test_recommitting_a_shrunk_sample_still_fails_regeneration (src.audit.test_trend_summary.CommittedSampleTest.test_recommitting_a_shrunk_sample_still_fails_regeneration) ... ok
+
+----------------------------------------------------------------------
+Ran 59 tests in 19.742s
+
+OK

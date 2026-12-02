@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "tests_run": 80,
+  "skipped": 0,
+  "failures": 0,
+  "errors": 0,
+  "modules": [
+    "quality.checks.test_trend_queries",
+    "quality.checks.test_trend_metrics",
+    "src.nlp.test_h7_export",
+    "src.nlp.test_slm_shards",
+    "src.audit.test_trend_sampling",
+    "src.audit.test_trend_summary"
+  ],
+  "elapsed_seconds": 29.137
+}

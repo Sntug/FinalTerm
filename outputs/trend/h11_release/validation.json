@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "base_merge_commit": "5685ad4492da807c2b789cae43a5c451c87748ee",
+  "pr31_self_review_passed": true,
+  "sample_commit_preserved": "84e2c50a39b9a16770b8aa5f95c8ac6b0130d840",
+  "h10a_commit_preserved": "62355afe56548c1d5f0371c93e8714c5e26afac4",
+  "tracked_baseline_files_checked": 11893,
+  "preexisting_files_changed": [
+    ".gitattributes"
+  ],
+  "preexisting_local_changes_preserved": [
+    ".gitignore",
+    "docs/RUN_A.md"
+  ],
+  "frozen_nlp_inputs_changed": [],
+  "official_audit_files_changed": [],
+  "h10a_metric_files_changed": [],
+  "h11_topic_denominators_match_h10a_x": 605,
+  "tests_run": 80,
+  "tests_skipped": 0,
+  "neo4j_cases_checked": 1462,
+  "neo4j_content_unchanged": true,
+  "offline_export_verify_network_guard": true,
+  "h11_manifest_sha256": "185993c9fd8e8abe30753a6fb80320d30ff5e54b7736144b2700fe408dbdb2a9",
+  "model_calls": 0
+}

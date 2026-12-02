@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "mode": "verify",
+  "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+  "cases": 10,
+  "manifest_sha256": "185993c9fd8e8abe30753a6fb80320d30ff5e54b7736144b2700fe408dbdb2a9",
+  "network_requests": 0,
+  "model_calls": 0
+}
