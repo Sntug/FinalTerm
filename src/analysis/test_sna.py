@@ -57,14 +57,20 @@ class CommunityTest(unittest.TestCase):
         self.assertEqual({member[a] for a in "abcd"}, {"L001"})
         self.assertEqual({member[a] for a in "efg"}, {"L002"})
         self.assertEqual({member[a] for a in "xy"}, {"C001"})
-        self.assertNotIn("z", member)
+        self.assertEqual(member["z"], "S001")
         self.assertGreater(q, 0)
+
+    def test_isolated_authors_are_numbered_by_id_order(self):
+        g = fixture({"p1": ["a", "b"], "p2": ["m"], "p3": ["k"]})
+        member, _ = S.communities(S.coauthor_graph(g), 42, 1.0)
+        self.assertEqual((member["k"], member["m"]), ("S001", "S002"))
 
     def test_core_author_is_top_internal_pagerank_ties_by_id(self):
         member, _ = S.communities(self.c, 42, 1.0)
         core, internal = S.core_authors(self.c, member, 0.85)
         self.assertEqual(core["C001"], "x")
         self.assertEqual(core["L001"], "a")
+        self.assertEqual(core["S001"], "z")
         self.assertAlmostEqual(sum(internal[a] for a in "abcd"), 1.0, places=6)
 
     def test_core_author_follows_weighted_pagerank_not_id_order(self):
@@ -146,8 +152,10 @@ class EndToEndTest(unittest.TestCase):
             self.assertEqual(table("group_ranking.csv")[0],
                              ["venue_edition", "community_id", "n_papers", "n_active_authors", "core_author_id"])
             summary = json.loads((tmp / "a" / "summary.json").read_text(encoding="utf-8"))
-            members = {a for a, _ in table("communities.csv")[1:]}
-            self.assertEqual(len(members) + summary["coauthor"]["isolated_authors"], summary["coauthor"]["nodes"])
+            rows = table("communities.csv")[1:]
+            self.assertEqual(len({a for a, _ in rows}), len(rows))
+            self.assertEqual(len(rows), summary["coauthor"]["nodes"])
+            self.assertTrue(all(cid for _, cid in rows))
             self.assertEqual(len(table("pagerank_author.csv")) - 1, summary["coauthor"]["nodes"])
 
 

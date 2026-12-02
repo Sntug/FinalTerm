@@ -81,6 +81,7 @@ elif not top.empty:
 
 st.subheader("Cộng đồng và main core")
 louvain, small, core = summary.get("louvain"), summary.get("small_components"), summary.get("kcore")
+isolated = summary.get("coauthor", {}).get("isolated_authors")
 if louvain and small and core:
     a, b, c, d, e = st.columns(5)
     a.metric("Cộng đồng Louvain (LCC)", louvain["communities"])
@@ -88,8 +89,9 @@ if louvain and small and core:
     c.metric("Nhóm thành phần nhỏ", small["groups"])
     d.metric("k_max", core["k_max"])
     e.metric("Tác giả main core", core["main_core_size"])
-    st.caption("Louvain chỉ chạy trên thành phần liên thông lớn nhất (mã L); mỗi thành phần nhỏ từ 2 người là một nhóm (mã C). "
-               "Cộng đồng suy từ đồng tác giả có thể khác lab chính thức.")
+    st.caption("Louvain chỉ chạy trên thành phần liên thông lớn nhất (mã L); mỗi thành phần nhỏ từ 2 người là một nhóm (mã C)"
+               + (f"; mỗi tác giả không có đồng tác giả nào là một nhóm riêng (mã S, {isolated} nhóm). " if isolated is not None else ". ")
+               + "Cộng đồng suy từ đồng tác giả có thể khác lab chính thức.")
 if community != "Tất cả":
     query = {"community": community, **({"edition": edition} if edition else {})}
     st.page_link("pages/2b_Nhom.py", label=f"Mở trang Nhóm cho {community}", query_params=query)

@@ -59,7 +59,7 @@ def slots(question, lexicon):
     topic_ids, rest = find_topics(text, lexicon["topics"])
     names = [name for name in lexicon["authors"] if " " in name and re.search(rf"(?<!\w){re.escape(name)}(?!\w)", text)]
     venue = re.search(r"\b(cvpr|iccv)", text)
-    group = re.search(r"\b([lc]\d{3})\b", text)
+    group = re.search(r"\b([lcs]\d{3})\b", text)
     return text, {
         "lang": "en" if not re.search(VIETNAMESE, text) and re.search(ENGLISH, text) else "vi",
         "conference": venue.group(1).upper() if venue else None,

@@ -60,7 +60,7 @@ python -B -c "import json; from src.graph import snapshot as s; print(s.verify_g
 python -B -X utf8 -m src.analysis.sna --snapshot data/processed/mxh_cv_trend/graph
 ```
 
-Cấu hình ở `config/trend_sna.json`, đầu ra ở `outputs/trend/sna/`. Sau khi khóa H8, đổi `snapshot` trong config sang `data/processed/mxh_cv_trend/graph` để lệnh không tham số cũng chạy trên snapshot chính thức. Louvain chạy trên LCC; mỗi thành phần nhỏ là một nhóm riêng, `summary.json` ghi phạm vi tính (bài thiếu tác giả hoặc tổ chức). `queries/trend_q1b.cypher` nhận `$author_ids` là thành viên một cộng đồng trong `communities.csv`; `src.analysis.test_q1b` cần Neo4j đang bật, nếu không hai test bị bỏ qua.
+Cấu hình ở `config/trend_sna.json`, đầu ra ở `outputs/trend/sna/`. Sau khi khóa H8, đổi `snapshot` trong config sang `data/processed/mxh_cv_trend/graph` để lệnh không tham số cũng chạy trên snapshot chính thức. Louvain chạy trên LCC; mỗi thành phần nhỏ từ 2 người là một nhóm riêng (mã C), mỗi tác giả không có đồng tác giả là một nhóm riêng (mã S, theo thứ tự id). Mỗi tác giả của H8 có đúng một dòng trong `communities.csv`. `summary.json` ghi phạm vi tính (bài thiếu tác giả hoặc tổ chức). `queries/trend_q1b.cypher` nhận `$author_ids` là thành viên một cộng đồng trong `communities.csv`; `src.analysis.test_q1b` cần Neo4j đang bật, nếu không hai test bị bỏ qua.
 
 Thời gian chạy (R6), sau khi đã chạy H9 và H12:
 
@@ -68,7 +68,7 @@ Thời gian chạy (R6), sau khi đã chạy H9 và H12:
 python -B -X utf8 -m src.analysis.runtime
 ```
 
-Lệnh chạy lại SNA và embedding vào thư mục tạm, đo từng bước, kiểm đầu ra giống từng byte với `outputs/trend/sna/` và `outputs/trend/embed/`, đo `queries/trend_q1b.cypher` trên nhóm hạng 1 của mỗi kỳ (cần Neo4j), rồi ghi `outputs/trend/sna/runtime_h8.json`. Q1 và Q3 được ghi "chưa có" khi chưa có `queries/trend_q1.cypher`, `trend_q3.cypher`.
+Lệnh chạy lại SNA và embedding vào thư mục tạm, đo từng bước, kiểm đầu ra giống từng byte với `outputs/trend/sna/` và `outputs/trend/embed/`, đo `queries/trend_q1b.cypher` trên nhóm hạng 1 của mỗi kỳ (cần Neo4j), đo Q1 và Q3 trên 10 ví dụ trong `outputs/trend/h11_a/examples.jsonl` (mỗi ví dụ phải ra đúng đáp án mẫu), rồi ghi `outputs/trend/sna/runtime_h8.json` kèm hash của kết quả, code và cấu hình.
 
 ## Embedding (H12)
 
@@ -77,6 +77,16 @@ python -B -X utf8 -m src.embed.embed --input data/processed/mxh_cv_trend/graph
 ```
 
 Cấu hình ở `config/b_embed.json`, đầu ra `outputs/trend/embed/similar_topics.csv` và `topic_umap.csv`. FastRP được cài bằng numpy (Neo4j local không có GDS), lấy trung bình 8 seed cố định và bỏ cặp có cosine dưới 0,02, nên mỗi chủ đề có tối đa 5 hàng, có chủ đề không có hàng nào. `topic_umap.csv` có cột `n_papers` để app cảnh báo chủ đề ít bài. Cần khoảng 4 GB RAM trống. Sau khi khóa H8, đổi `input_dir` trong config sang snapshot chính thức rồi chạy lại.
+
+## Bàn giao H9 và H12
+
+Chạy sau khi đã chạy H9, H12, `src.analysis.runtime` và đã commit code (trước khi commit kết quả):
+
+```bash
+python -B -X utf8 -m src.analysis.handoff
+```
+
+Lệnh dừng với "LỖI: …" và không ghi gì nếu code hoặc cấu hình chưa commit, snapshot không khớp `outputs/trend/snapshot_check.json`, hoặc hash kết quả không khớp `runtime_h8.json`. Đạt hết thì ghi `outputs/trend/sna/manifest.json` và `outputs/trend/embed/manifest.json`. `code_commit` là commit gần nhất có sửa code hoặc cấu hình liên quan, nên chạy lại sau commit kết quả vẫn ra đúng file cũ. Sửa code hoặc cấu hình thì phải chạy lại `src.analysis.runtime`, commit rồi chạy lại lệnh này.
 
 ## App
 
@@ -124,5 +134,5 @@ Lệnh ghi `outputs/trend/rag/` (định dạng ở `outputs/trend/rag/README.md
 ## Kiểm thử
 
 ```bash
-PYTHONPATH=src/graph:. python -B -X utf8 -m unittest src.collect_b.test_h5_iccv2025 src.collect_b.test_select_iccv2025 src.collect_b.test_select_iccv2023 src.slm.test_slm src.graph.test_snapshot src.graph.test_load_neo4j src.graph.test_export_graph src.graph.test_b_pilot src.analysis.test_sna src.analysis.test_q1b src.analysis.test_analysis src.embed.test_embed src.rag.test_rag app.lib.test_lib app.test_pages_b
+PYTHONPATH=src/graph:. python -B -X utf8 -m unittest src.collect_b.test_h5_iccv2025 src.collect_b.test_select_iccv2025 src.collect_b.test_select_iccv2023 src.slm.test_slm src.graph.test_snapshot src.graph.test_load_neo4j src.graph.test_export_graph src.graph.test_b_pilot src.analysis.test_sna src.analysis.test_handoff src.analysis.test_q1b src.analysis.test_analysis src.embed.test_embed src.rag.test_rag app.lib.test_lib app.test_pages_b
 ```

@@ -94,7 +94,8 @@ def communities(c, seed, resolution):
     found = nx.community.louvain_communities(lcc, weight="weight", resolution=resolution, seed=seed)
     q = nx.community.modularity(lcc, found, weight="weight", resolution=resolution)
     member = {}
-    for prefix, groups in (("L", [{ids[i] for i in s} for s in found]), ("C", [s for s in comps[1:] if len(s) > 1])):
+    for prefix, groups in (("L", [{ids[i] for i in s} for s in found]), ("C", [s for s in comps[1:] if len(s) > 1]),
+                           ("S", [s for s in comps[1:] if len(s) == 1])):
         for number, group in enumerate(sorted(groups, key=lambda s: (-len(s), min(s))), 1):
             member.update({a: f"{prefix}{number:03d}" for a in group})
     return member, q

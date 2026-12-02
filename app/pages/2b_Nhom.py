@@ -91,7 +91,8 @@ if community in by_id.index:
 else:
     a.metric("Hạng trong kỳ", "Không có bài")
 d.metric("Thành viên", len(group))
-scope = "Louvain trên thành phần liên thông lớn nhất" if community.startswith("L") else "một thành phần liên thông nhỏ"
+scope = {"L": "Louvain trên thành phần liên thông lớn nhất", "C": "một thành phần liên thông nhỏ",
+         "S": "một tác giả không có đồng tác giả trong dữ liệu"}[community[0]]
 st.caption(f"Hạt nhân: {names.get(core_id, 'không xác định')} (PageRank nội bộ cao nhất). Nhóm là {scope}; "
            "suy từ đồng tác giả nên có thể khác lab chính thức. Hạng xếp theo số bài, rồi số tác giả hoạt động, rồi mã nhóm.")
 

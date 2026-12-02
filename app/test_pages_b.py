@@ -78,6 +78,14 @@ class PageTest(unittest.TestCase):
         self.assertEqual(at.selectbox(key="community").value, top.community_id)
         self.assertTrue(any("H10b" in i.value for i in at.info))
 
+    def test_group_page_isolated_author_community(self):
+        ids = [c for c in load_table("communities").community_id.unique() if c.startswith("S")]
+        if not ids:
+            self.skipTest("communities.csv chưa có nhóm S")
+        at = page("2b_Nhom.py", community=ids[0])
+        self.assert_clean(at)
+        self.assertEqual(at.selectbox(key="community").value, ids[0])
+
     def test_group_page_unknown_community(self):
         at = page("2b_Nhom.py", community="L999")
         self.assertEqual([e.value for e in at.exception], [])

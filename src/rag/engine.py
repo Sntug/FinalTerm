@@ -9,7 +9,7 @@ SCOPE = ("Hệ thống chỉ trả lời về xu hướng chủ đề, nhóm đ�
          "CVPR 2024–2026 và ICCV 2023, 2025.")
 LABELS_EN = {"chưa đủ bằng chứng": "insufficient evidence", "chỉ mô tả": "descriptive only",
              "tăng có bằng chứng": "increase with evidence", "giảm có bằng chứng": "decrease with evidence"}
-ID_PREFIX = r"cvf:|author:|institution:|task:|method:|dataset:|paper:|\b[LC]\d{3}\b"
+ID_PREFIX = r"cvf:|author:|institution:|task:|method:|dataset:|paper:|\b[LCS]\d{3}\b"
 EXPLAIN = """{instruction}
 Write plain prose, no lists, no IDs. Mention only the first item of DATA and, if present, its evidence label word for word.
 Only use numbers and names that appear in DATA. Do not guess causes, do not forecast.

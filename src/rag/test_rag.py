@@ -102,6 +102,7 @@ class RouterTest(RagCase):
             "Which groups work on diffusion models?": "groups_for_topic",
             "Nhóm của Ada Lovelace đang nghiên cứu gì?": "group_topics",
             "Nhóm C016 làm gì?": "group_topics",
+            "Nhóm S001 làm gì?": "group_topics",
             "Tổ chức nào làm NeRF?": "org",
             "Quốc gia nào hợp tác về NeRF?": "org",
             "Thời tiết hôm nay thế nào?": "out_of_scope",
