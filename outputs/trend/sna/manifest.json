@@ -1,0 +1,197 @@
+{
+ "code": [
+  {
+   "path": "src/analysis/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "src/analysis/__main__.py",
+   "sha256": "367d43f97cc6be08aab29e4ddcaf67fd618f8bda3a7dfc8955f904dd718c7362"
+  },
+  {
+   "path": "src/analysis/analyze.py",
+   "sha256": "48426c6e77cd63cf370c7e49cae17fed6d9790c0763afa11ae6e83b6c5a9d3d3"
+  },
+  {
+   "path": "src/analysis/figures.py",
+   "sha256": "c3f5c8db66a64b038585017c6cf9136d51e581c4bd83148523e85d06489663d6"
+  },
+  {
+   "path": "src/analysis/load.py",
+   "sha256": "e84aee4e4559c9e26c56a81bd53cf53cd8bd17962986992c927806d42ed1df1d"
+  },
+  {
+   "path": "src/analysis/sna.py",
+   "sha256": "280b0cf021dd1ccf840d22a5c6887159bbef4768da7f8cc8b62858fc30f3b55d"
+  },
+  {
+   "path": "src/analysis/runtime.py",
+   "sha256": "a18e3d014cefcfba2a57d9eccffaee03177a84c604e6ca7fdfd501ea356685b0"
+  },
+  {
+   "path": "src/graph/load_neo4j.py",
+   "sha256": "b3ae2a317fd9b6eb4f78f179dbac9fbadc9c5a9b9651a276395851f6591afc56"
+  },
+  {
+   "path": "handoff/mxh_contract_v2/contract_v2/__init__.py",
+   "sha256": "f9f6514995e6440a93a2699150aad25f9bd2c1476dd9344ea9a8ba076454da95"
+  },
+  {
+   "path": "handoff/mxh_contract_v2/contract_v2/migrate.py",
+   "sha256": "d3f0955cae5f4f20b9e5eaf4c04d623d312cf50479a6aa2a2302bfd7de7f8f14"
+  },
+  {
+   "path": "handoff/mxh_contract_v2/contract_v2/model.py",
+   "sha256": "5270ab59b9bfe6e4caf04c98472f2203b0ccefea9abc68d9091bbae256e28b78"
+  },
+  {
+   "path": "handoff/mxh_contract_v2/contract_v2/text.py",
+   "sha256": "d8bf298061762e46d7b6b29d1ef6d884a20a5449b41b29912efdf1fdfd7064f9"
+  }
+ ],
+ "code_commit": "f65488e6f385cb86851f298f8654008edd8ebe70",
+ "config": {
+  "path": "config/trend_sna.json",
+  "sha256": "26df3d3f85044aa113d546a09d420204cf0fa9eaa0dfec9fb899eea17f95ea27"
+ },
+ "content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+ "files": [
+  {
+   "bytes": 216338,
+   "path": "communities.csv",
+   "record_count": 6555,
+   "sha256": "b4dd868be5cf474772cd6a99bdc2669de77da603850f6cfa49fa568844d0595a"
+  },
+  {
+   "bytes": 51393,
+   "path": "group_ranking.csv",
+   "record_count": 1112,
+   "sha256": "03d922d83860c7a78b8c6caea01fe5cede0ffb563a5678d7a106f1c24f9b917e"
+  },
+  {
+   "bytes": 421329,
+   "path": "kcore.csv",
+   "record_count": 6555,
+   "sha256": "5f55d5e26f1acf2582968945362f9b90c558971537007967dd3ddaba8ae9d6f4"
+  },
+  {
+   "bytes": 421225,
+   "path": "pagerank_author.csv",
+   "record_count": 6555,
+   "sha256": "a989bb023c2ac8e7d88117d58ecd2ca0feff1649b868cfcd4b7b54dece0adfa6"
+  },
+  {
+   "bytes": 58515,
+   "path": "pagerank_institution.csv",
+   "record_count": 660,
+   "sha256": "b5fcc6321e0d12d60d17b5ced9315082c5faa63a8291efd0ce60b4865a95517e"
+  },
+  {
+   "bytes": 11171,
+   "path": "summary.json",
+   "sha256": "e96fa1448361588fb051ab0db51926b18d7e73e4bde3096d9d706b7b799a67ab"
+  }
+ ],
+ "hashing": "Hash của file kết quả tính trên byte gốc. Hash của code và config là hash byte trong commit git (LF); kiểm tra bằng git show <code_commit>:<path>.",
+ "libraries": {
+  "neo4j": "5.28.8",
+  "networkx": "3.4.2",
+  "numba": "0.68.1",
+  "numpy": "2.2.6",
+  "pynndescent": "0.7.0",
+  "python": "3.12.7",
+  "scikit-learn": "1.9.1",
+  "scipy": "1.14.1",
+  "umap-learn": "0.6.0"
+ },
+ "project_id": "mxh_cv_trend",
+ "runtime": {
+  "cpu": "Apple M1",
+  "measured_at": "2026-12-02T06:28:03Z",
+  "path": "outputs/trend/sna/runtime_h8.json",
+  "ram_bytes": 17179869184,
+  "sha256": "40d36d8a6c5de94fb7718bab0eb51964f287b061556f3efe1ab8d938dd584119",
+  "steps": {
+   "cites": {
+    "calls": 1,
+    "seconds": 0.016
+   },
+   "communities": {
+    "calls": 1,
+    "seconds": 0.082
+   },
+   "components": {
+    "calls": 1,
+    "seconds": 0.005
+   },
+   "core_authors": {
+    "calls": 1,
+    "seconds": 0.36
+   },
+   "core_numbers": {
+    "calls": 1,
+    "seconds": 0.012
+   },
+   "coverage": {
+    "calls": 1,
+    "seconds": 0.035
+   },
+   "distances": {
+    "calls": 1,
+    "seconds": 0.7
+   },
+   "group_ranking": {
+    "calls": 1,
+    "seconds": 0.024
+   },
+   "load_snapshot": {
+    "calls": 1,
+    "seconds": 1.967
+   },
+   "ordered_graph": {
+    "calls": 2,
+    "seconds": 0.104
+   },
+   "ranked_table": {
+    "calls": 2,
+    "seconds": 0.063
+   },
+   "small_world": {
+    "calls": 1,
+    "seconds": 24.999
+   },
+   "write_csv": {
+    "calls": 5,
+    "seconds": 0.02
+   }
+  },
+  "total_s": 28.494
+ },
+ "seed": {
+  "louvain": 42,
+  "reference_networks": [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61
+  ]
+ },
+ "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+ "version": "h9-b-1.0.0"
+}

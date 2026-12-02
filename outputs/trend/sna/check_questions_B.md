@@ -142,7 +142,7 @@ CALL () {
 RETURN nodes, edges, isolated
 ```
 
-- Đáp án Cypher: 6555 tác giả · 18798 cạnh · 17 tác giả đứng riêng.
+- Đáp án Cypher: 6555 tác giả · 18798 cạnh · 17 tác giả đứng riêng. Trong `communities.csv` mỗi người là một nhóm riêng S001–S017 (theo thứ tự id).
 - SNA (`summary.json` → `coauthor`): nodes 6555 · edges 18798 · isolated_authors 17 → khớp. Số trên giao diện còn có: 751 thành phần liên thông, LCC 1959 tác giả (29.9%), 7392 cạnh, đường kính 21, khoảng cách trung bình LCC 8.42, hệ số gom cụm LCC 0.8994. Cypher không tính được các số này; đã tính lại bằng Python từ chính các cạnh trong Neo4j (networkx, không đọc CSV): 751 thành phần, LCC 1959 tác giả và 7392 cạnh, L = 8.422875, đường kính 21, hệ số gom cụm 0.899435 (toàn mạng 0.912912) → khớp.
 - Giao diện: khớp (kiểm 02/12): 6555 tác giả, 18798 cạnh, 751 thành phần; LCC 1959 (29.9%), 7392 cạnh, đường kính 21; L_LCC 8.42.
 
@@ -193,9 +193,9 @@ MATCH (a:Author {project_id: $project_id, id: $core_author_id})
 RETURN a.name AS core_name
 ```
 
-- Đáp án Cypher: L003 · 86 thành viên · 12 bài · 48 tác giả hoạt động · hạt nhân Luc Van Gool; L002 · 95 thành viên · 10 bài · 46 tác giả hoạt động (hạng 2). Giao diện hiển thị "Hạng trong kỳ" = 1/236.
-- SNA (`group_ranking.csv`, CVPR2024, L003): n_papers 12 · n_active_authors 48 · core Luc Van Gool; L002: 10 bài, 46 tác giả; `kcore.csv` hạt nhân L003 = Luc Van Gool → khớp. Đã chạy thêm cùng cách đếm cho cả 1095 dòng của `group_ranking.csv` (5 kỳ): 0 dòng lệch.
-- Giao diện: khớp (kiểm 02/12): hạng 1/236, 12 bài, 48 tác giả hoạt động, 86 thành viên, hạt nhân Luc Van Gool.
+- Đáp án Cypher: L003 · 86 thành viên · 12 bài · 48 tác giả hoạt động · hạt nhân Luc Van Gool; L002 · 95 thành viên · 10 bài · 46 tác giả hoạt động (hạng 2). Giao diện hiển thị "Hạng trong kỳ" = 1/237 (237 nhóm, gồm 1 nhóm tác giả đơn lẻ S013).
+- SNA (`group_ranking.csv`, CVPR2024, L003): n_papers 12 · n_active_authors 48 · core Luc Van Gool; L002: 10 bài, 46 tác giả; `kcore.csv` hạt nhân L003 = Luc Van Gool → khớp. Đã chạy thêm cùng cách đếm cho cả 1112 dòng của `group_ranking.csv` (5 kỳ): 0 dòng lệch.
+- Giao diện: khớp (kiểm 02/12): hạng 1/237, 12 bài, 48 tác giả hoạt động, 86 thành viên, hạt nhân Luc Van Gool.
 
 ## Câu 9. Q1b: tổng số bài của nhóm và chủ đề đứng đầu (xem được an toàn)
 

@@ -6537,20 +6537,20 @@ author:openalex:A5058387246,Hanrong Ye,1,0,L014,0.0051216539,0
 author:openalex:A5097424616,Zonglin Lyu,1,0,L028,0.0089863312,0
 author:openalex:A5094134775,Hans Golong,1,0,L032,0.0113195190,0
 author:openalex:A5101574189,Xin Tian,1,0,L032,0.0105649250,0
-author:openalex:A5013719267,Yihui Ren,0,0,,,0
-author:openalex:A5020635702,David G. Shatwell,0,0,,,0
-author:openalex:A5022139141,Jun Sakuma,0,0,,,0
-author:openalex:A5023496317,Ghulam Mubashar Hassan,0,0,,,0
-author:openalex:A5035656808,K J Joseph,0,0,,,0
-author:openalex:A5038936106,Ravi Kiran Sarvadevabhatla,0,0,,,0
-author:openalex:A5044780544,Joshua Fixelle,0,0,,,0
-author:openalex:A5056112272,Viktor Larsson,0,0,,,0
-author:openalex:A5074561505,U Kang,0,0,,,0
-author:openalex:A5076947156,Zihang Lai,0,0,,,0
-author:openalex:A5081838644,Sébastien Herbreteau,0,0,,,0
-author:openalex:A5100357221,Fei Ye,0,0,,,0
-author:openalex:A5100960819,Ming Xu,0,0,,,0
-author:openalex:A5101676078,Ashish Kumar,0,0,,,0
-author:openalex:A5103056295,Gang Fu,0,0,,,0
-author:openalex:A5103118864,Richard Shaw,0,0,,,0
-author:openalex:A5108992296,Shehreen Azad,0,0,,,0
+author:openalex:A5013719267,Yihui Ren,0,0,S001,1.0000000000,1
+author:openalex:A5020635702,David G. Shatwell,0,0,S002,1.0000000000,1
+author:openalex:A5022139141,Jun Sakuma,0,0,S003,1.0000000000,1
+author:openalex:A5023496317,Ghulam Mubashar Hassan,0,0,S004,1.0000000000,1
+author:openalex:A5035656808,K J Joseph,0,0,S005,1.0000000000,1
+author:openalex:A5038936106,Ravi Kiran Sarvadevabhatla,0,0,S006,1.0000000000,1
+author:openalex:A5044780544,Joshua Fixelle,0,0,S007,1.0000000000,1
+author:openalex:A5056112272,Viktor Larsson,0,0,S008,1.0000000000,1
+author:openalex:A5074561505,U Kang,0,0,S009,1.0000000000,1
+author:openalex:A5076947156,Zihang Lai,0,0,S010,1.0000000000,1
+author:openalex:A5081838644,Sébastien Herbreteau,0,0,S011,1.0000000000,1
+author:openalex:A5100357221,Fei Ye,0,0,S012,1.0000000000,1
+author:openalex:A5100960819,Ming Xu,0,0,S013,1.0000000000,1
+author:openalex:A5101676078,Ashish Kumar,0,0,S014,1.0000000000,1
+author:openalex:A5103056295,Gang Fu,0,0,S015,1.0000000000,1
+author:openalex:A5103118864,Richard Shaw,0,0,S016,1.0000000000,1
+author:openalex:A5108992296,Shehreen Azad,0,0,S017,1.0000000000,1

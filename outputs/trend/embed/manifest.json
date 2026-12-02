@@ -1,0 +1,94 @@
+{
+ "code": [
+  {
+   "path": "src/embed/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "src/embed/embed.py",
+   "sha256": "4b214d71d57643e795eeb54b0424716ea7a75f0756373ed756cd64ce0f726fe2"
+  },
+  {
+   "path": "src/analysis/runtime.py",
+   "sha256": "a18e3d014cefcfba2a57d9eccffaee03177a84c604e6ca7fdfd501ea356685b0"
+  }
+ ],
+ "code_commit": "f65488e6f385cb86851f298f8654008edd8ebe70",
+ "config": {
+  "path": "config/b_embed.json",
+  "sha256": "65177dc13e4b9ccb6dadd13b314de6b570ae0726b91d8c98541c48af281efead"
+ },
+ "content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+ "files": [
+  {
+   "bytes": 26468,
+   "path": "similar_topics.csv",
+   "record_count": 458,
+   "sha256": "35d4cfa144b7db39af9396f1ce50643a1877fcc69bbddccf096f1166357312b8"
+  },
+  {
+   "bytes": 5429,
+   "path": "topic_umap.csv",
+   "record_count": 121,
+   "sha256": "7dfe9e977d14e85b80e4fe45a1e7a9a2027975a8eafdaca33a5509a1ec832f20"
+  }
+ ],
+ "hashing": "Hash của file kết quả tính trên byte gốc. Hash của code và config là hash byte trong commit git (LF); kiểm tra bằng git show <code_commit>:<path>.",
+ "libraries": {
+  "neo4j": "5.28.8",
+  "networkx": "3.4.2",
+  "numba": "0.68.1",
+  "numpy": "2.2.6",
+  "pynndescent": "0.7.0",
+  "python": "3.12.7",
+  "scikit-learn": "1.9.1",
+  "scipy": "1.14.1",
+  "umap-learn": "0.6.0"
+ },
+ "project_id": "mxh_cv_trend",
+ "runtime": {
+  "cpu": "Apple M1",
+  "measured_at": "2026-12-02T06:28:03Z",
+  "path": "outputs/trend/sna/runtime_h8.json",
+  "ram_bytes": 17179869184,
+  "sha256": "40d36d8a6c5de94fb7718bab0eb51964f287b061556f3efe1ab8d938dd584119",
+  "steps": {
+   "fastrp": {
+    "calls": 8,
+    "seconds": 7.87
+   },
+   "nearest": {
+    "calls": 1,
+    "seconds": 0.058
+   },
+   "project_2d": {
+    "calls": 1,
+    "seconds": 7.271
+   },
+   "read_graph": {
+    "calls": 1,
+    "seconds": 0.514
+   },
+   "write_csv": {
+    "calls": 2,
+    "seconds": 0.002
+   }
+  },
+  "total_s": 15.74
+ },
+ "seed": {
+  "fastrp": [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49
+  ],
+  "umap": 42
+ },
+ "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+ "version": "h12-b-1.0.0"
+}
