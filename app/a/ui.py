@@ -1,0 +1,354 @@
+"""Streamlit views for A's two pages; published metrics are never recalculated."""
+import json
+from pathlib import Path
+
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+
+from app.lib.theme import THEME, apply_theme
+from .graph_view import render_subgraph
+from src.collect.common import record_bytes
+from src.trend.query_reference import TOPIC_TYPES
+from . import data
+
+KINDS = {"all": "Tất cả", "Task": "Bài toán", "Method": "Phương pháp", "Dataset": "Bộ dữ liệu"}
+ROOT = data.ROOT
+
+
+@st.cache_data(show_spinner=False, max_entries=3)
+def get_metrics(root, signature):
+    return data.load_metrics(Path(root))
+
+
+@st.cache_resource(show_spinner=False, max_entries=2)
+def get_graph(root, signature):
+    return data.load_graph(Path(root))
+
+
+@st.cache_data(show_spinner=False, max_entries=40, ttl=60)
+def query_results(root, signature, tid, edition, limit, source, _graph):
+    return data.bound_queries(Path(root), _graph, tid, edition, limit, source)
+
+
+@st.cache_data(show_spinner=False, max_entries=16)
+def get_evidence(root, signature, pid, ids):
+    return data.evidence(Path(root), pid, ids)
+
+
+def setup(title):
+    apply_theme(title + " · " + THEME["title"])
+    st.markdown("""<style>
+    .block-container {padding-top:3.2rem;max-width:1480px;}
+    h1 {letter-spacing:-.035em;}
+    [data-testid="stMetric"] {background:#f6f8fc;border:1px solid #e1e7ef;border-radius:12px;padding:16px;}
+    [data-testid="stMetricLabel"] {color:#526176;}
+    [data-testid="stMetricValue"] {font-variant-numeric:tabular-nums;}
+    </style>""", unsafe_allow_html=True)
+    st.caption("CV TREND RADAR  /  CVPR · ICCV")
+    st.title(title)
+
+
+def percent(value):
+    return "N/A" if value is None else f"{100 * value:.1f}%"
+
+
+def gate_reason(reason):
+    side, _, rule = reason.partition(":")
+    period = "kỳ trước" if side == "before" else "kỳ sau"
+    labels = {"selection_rule_not_verified": "chưa xác minh quy tắc chọn mẫu ở ",
+              "text_count_below_threshold": "độ phủ văn bản chưa đạt ngưỡng ở ",
+              "nlp_count_below_threshold": "độ phủ NLP thành công chưa đạt ngưỡng ở ",
+              "empty_denominator": "chưa có bài đủ điều kiện ở "}
+    if rule in labels:
+        return labels[rule] + period
+    return "chênh lệch độ phủ văn bản giữa hai kỳ vượt ngưỡng" if reason == "text_coverage_gap_exceeds_threshold" else reason
+
+
+def load_page(needs_graph=False):
+    try:
+        sig = data.signature(ROOT, needs_graph)
+        with st.spinner("Đang kiểm tra bản dữ liệu đã khóa…"):
+            bundle = get_metrics(str(ROOT), sig)
+            graph = get_graph(str(ROOT), sig) if needs_graph else None
+        return bundle, graph, sig
+    except (ValueError, KeyError, OSError) as error:
+        st.error("Không thể dùng bản dữ liệu hiện tại. " + str(error))
+        st.info("Cần đúng gói H8 đã khóa và các bảng xu hướng đi kèm. Xem hướng dẫn chuẩn bị dữ liệu trong docs/A_PAGES.md.")
+        st.stop()
+
+
+def source_note(bundle):
+    with st.expander("Nguồn và phạm vi"):
+        st.write("Mẫu 350 bài mỗi kỳ, 5 kỳ CVPR/ICCV. Số đếm phản ánh NLP từ tiêu đề và abstract theo cấu hình đã khóa.")
+        st.caption("Bài không có cạnh chủ đề vẫn nằm trong mẫu số tỷ trọng. Khoảng Wilson và kiểm định không bao gồm sai số NLP.")
+        st.code(bundle["config"]["snapshot_id"], language=None)
+
+
+def table_view(rows, columns, key, download_name=None):
+    if not rows:
+        st.info("Không có kết quả trong phạm vi lọc này.")
+        return None
+    frame = pd.DataFrame([{label: row.get(name) for name, label in columns.items()} for row in rows])
+    selection = st.dataframe(frame, hide_index=True, width="stretch", on_select="rerun", selection_mode="single-row", key=key)
+    if download_name:
+        st.download_button("Tải toàn bộ kết quả lọc", record_bytes("filtered.csv", list(rows[0]), rows),
+                           file_name=download_name, mime="text/csv", key=key + "-download")
+    indices = selection.selection.rows
+    return rows[indices[0]] if indices and indices[0] < len(rows) else rows[0]
+
+
+def topic_link(row, edition, label=None):
+    if row:
+        st.page_link("pages/2a_Chu_de.py", label=label or "Mở chủ đề: " + row["topic_name"], icon=":material/arrow_forward:",
+                     query_params={"topic_id": row["topic_id"], "venue_edition": edition or "all"})
+
+
+def popular_chart(rows, title):
+    rows = list(reversed([row for row in rows if row["share"] is not None]))
+    if not rows:
+        st.info("Chưa có mẫu số đủ điều kiện để vẽ tỷ trọng ở kỳ này.")
+        return
+    figure = go.Figure(go.Bar(
+        x=[100 * r["share"] for r in rows], y=[r["topic_name"] for r in rows], orientation="h",
+        marker_color=THEME["primary"],
+        error_x=dict(type="data", symmetric=False, array=[100 * (r["wilson95_high"] - r["share"]) for r in rows],
+                     arrayminus=[100 * (r["share"] - r["wilson95_low"]) for r in rows]),
+        customdata=[[r["x"], r["n"], 100 * r["wilson95_low"], 100 * r["wilson95_high"]] for r in rows],
+        hovertemplate="%{y}<br>%{customdata[0]}/%{customdata[1]} bài · %{x:.2f}%<br>Wilson 95%: [%{customdata[2]:.2f}; %{customdata[3]:.2f}]%<extra></extra>"))
+    figure.update_layout(title=title, xaxis_title="Tỷ trọng bài (%)", yaxis_title=None, height=max(340, 32 * len(rows)),
+                         margin=dict(l=10, r=35, t=55, b=40), plot_bgcolor="rgba(0,0,0,0)")
+    st.plotly_chart(figure, width="stretch", config={"displayModeBar": False})
+
+
+def delta_chart(rows, title, cross_venue=False):
+    rows = list(reversed([row for row in rows if row["delta_pp"] is not None]))
+    if not rows:
+        st.info("Chưa có đủ mẫu số hai phía để tính chênh lệch.")
+        return
+    colors = [THEME["primary"] if cross_venue else
+              (THEME["up"] if r.get("label") == "tăng có bằng chứng" else THEME["down"] if r.get("label") == "giảm có bằng chứng" else THEME["neutral"])
+              for r in rows]
+    figure = go.Figure(go.Bar(x=[r["delta_pp"] for r in rows], y=[r["topic_name"] for r in rows], orientation="h", marker_color=colors,
+                             customdata=[[r.get("label", "chỉ mô tả")] for r in rows],
+                             hovertemplate="%{y}<br>%{x:+.2f} điểm phần trăm<br>%{customdata[0]}<extra></extra>"))
+    figure.add_vline(x=0, line_color="#6B7280", line_width=1)
+    figure.update_layout(title=title, xaxis_title="Chênh lệch (điểm phần trăm)", yaxis_title=None,
+                         height=max(340, 32 * len(rows)), margin=dict(l=10, r=35, t=55, b=40), plot_bgcolor="rgba(0,0,0,0)")
+    st.plotly_chart(figure, width="stretch", config={"displayModeBar": False})
+
+
+def trends_page():
+    setup("Xu hướng nghiên cứu")
+    bundle, _, _ = load_page()
+    tables, summary = bundle["tables"], bundle["summary"]
+    st.write("Khám phá mức phổ biến và biến động chủ đề trong mẫu nghiên cứu CVPR/ICCV.")
+    st.sidebar.header("Bộ lọc xu hướng")
+    link_edition = st.query_params.get("venue_edition")
+    if link_edition in summary["editions"] and st.session_state.get("a_trend_last_link") != link_edition:
+        st.session_state["a_venue"] = link_edition[:-4]
+        st.session_state["a_edition"] = link_edition
+        st.session_state["a_trend_last_link"] = link_edition
+    venue = st.sidebar.selectbox("Hội nghị", ["CVPR", "ICCV"], key="a_venue")
+    pairs = [r for r in tables["comparability"] if r["before"].startswith(venue)]
+    pairs.sort(key=lambda r: (not r["gate_passed"], r["priority"] != "primary", -int(r["after"][-4:]), -int(r["before"][-4:])))
+    pair_ids = [r["pair_id"] for r in pairs]
+    if st.session_state.get("a_pair") not in pair_ids:
+        st.session_state["a_pair"] = pair_ids[0]
+    pair_id = st.sidebar.selectbox("Cặp kỳ so sánh", pair_ids, key="a_pair", format_func=lambda pid: next(r["before"] + " → " + r["after"] for r in pairs if r["pair_id"] == pid))
+    pair = next(r for r in pairs if r["pair_id"] == pair_id)
+    editions = sorted(e for e in summary["editions"] if e.startswith(venue))
+    if st.session_state.get("a_edition") not in editions:
+        st.session_state["a_edition"] = pair["after"]
+    edition = st.sidebar.selectbox("Kỳ xem mức phổ biến", editions, key="a_edition")
+    kind = st.sidebar.selectbox("Loại chủ đề", list(KINDS), format_func=KINDS.get, key="a_kind")
+    search = st.sidebar.text_input("Tìm chủ đề", placeholder="Tên hoặc ID chủ đề", key="a_search")
+    top = st.sidebar.slider("Số chủ đề trên biểu đồ", 5, 30, 10, 5, key="a_top")
+    info = summary["editions"][edition]
+    share_rows = data.filter_topics([r for r in tables["topic_share"] if r["edition"] == edition], kind, search,
+                                    sort_key=lambda r: (-r["x"], r["topic_id"]))
+    change_rows = data.filter_topics([r for r in tables["topic_change"] if r["pair_id"] == pair_id], kind, search,
+                                     sort_key=lambda r: (-abs(r["delta_pp"] or 0), r["topic_id"]))
+    cards = st.columns(4)
+    cards[0].metric("Bài đủ điều kiện · " + edition, f"{info['n']}/{info['selected_count']}")
+    cards[1].metric("Chủ đề trong bộ lọc", len(share_rows))
+    cards[2].metric("Bài chưa có cạnh chủ đề", f"{info['papers_without_topic']}/{info['n']}", help="Tính trên mọi loại chủ đề trong kỳ, kể cả khi đang lọc một loại.")
+    cards[3].metric("Biến động có bằng chứng", sum(r["label"] in ("tăng có bằng chứng", "giảm có bằng chứng") for r in change_rows), help="Trong cặp kỳ và bộ lọc đang chọn; q giữ hiệu chỉnh trên toàn bộ chủ đề.")
+    if not pair["gate_passed"]:
+        st.warning("Chỉ mô tả cho cặp " + pair["before"] + " → " + pair["after"] + ": " + "; ".join(gate_reason(reason) for reason in pair["reasons"]))
+    else:
+        st.caption(pair["before"] + " → " + pair["after"] + " · Đủ điều kiện so sánh · q đã hiệu chỉnh trên toàn bộ " + str(pair["bh_family_size"]) + " chủ đề trước bộ lọc.")
+    popular, changes, emerging, gap = st.tabs(["Phổ biến", "Tăng / giảm", "Mới nổi", "CVPR và ICCV 2025"])
+    with popular:
+        st.subheader("Chủ đề phổ biến · " + edition)
+        st.caption("Mỗi chủ đề đếm một lần mỗi bài. Thanh sai số: khoảng Wilson 95%.")
+        popular_chart(share_rows[:top], edition)
+        display = [dict(r, fraction=f"{r['x']}/{r['n']}", percentage=percent(r["share"]),
+                        ci="N/A" if r["wilson95_low"] is None else f"{100*r['wilson95_low']:.2f}%–{100*r['wilson95_high']:.2f}%") for r in share_rows]
+        selected = table_view(display, {"topic_name": "Chủ đề", "topic_type": "Loại", "fraction": "Bài x/n", "percentage": "Tỷ trọng", "ci": "Wilson 95%"}, "a-popular")
+        topic_link(selected, edition, "Xem chủ đề phổ biến: " + selected["topic_name"] if selected else None)
+        if share_rows:
+            st.download_button("Tải bảng phổ biến đã lọc", record_bytes("share.csv", list(share_rows[0]), share_rows), file_name=f"topic_share_{edition}.csv", mime="text/csv")
+    with changes:
+        st.subheader(pair["before"] + " → " + pair["after"])
+        st.caption("Màu xanh/đỏ: tăng/giảm có bằng chứng. Màu xám: chưa đủ bằng chứng hoặc chỉ mô tả. Δ dùng điểm phần trăm.")
+        delta_chart(change_rows[:top], "Biến động tỷ trọng")
+        display = [dict(r, before_ratio=f"{r['x_before']}/{r['n_before']}", after_ratio=f"{r['x_after']}/{r['n_after']}") for r in change_rows]
+        selected = table_view(display, {"topic_name": "Chủ đề", "before_ratio": pair["before"], "after_ratio": pair["after"],
+                                       "delta_pp": "Δ (điểm phần trăm)", "q_value": "q", "label": "Kết luận"}, "a-changes")
+        topic_link(selected, pair["after"], "Xem chủ đề biến động: " + selected["topic_name"] if selected else None)
+        if change_rows:
+            st.download_button("Tải bảng biến động đã lọc", record_bytes("change.csv", list(change_rows[0]), change_rows), file_name=f"topic_change_{pair_id}.csv", mime="text/csv")
+    with emerging:
+        st.subheader("Ứng viên mới nổi · " + pair["before"] + " → " + pair["after"])
+        thresholds = bundle["metrics_config"]["emerging"]
+        st.caption(f"Kỳ trước < {100*thresholds['before_share_lt']:g}%; kỳ sau ≥ {100*thresholds['after_share_ge']:g}% và ≥ {thresholds['after_count_ge']} bài, đồng thời qua cổng so sánh.")
+        rows = data.filter_topics([r for r in tables["emerging"] if r["pair_id"] == pair_id and r["is_candidate"]], kind, search)
+        if not pair["gate_passed"]:
+            st.info("Cặp kỳ chỉ mô tả; chưa kết luận ứng viên mới nổi.")
+        elif not rows:
+            st.info("Chưa có chủ đề trong phạm vi lọc đạt điều kiện mới nổi ở cặp kỳ này.")
+        else:
+            selected = table_view(rows, {"topic_name": "Chủ đề", "x_before": "Bài kỳ trước", "n_before": "Mẫu số trước", "x_after": "Bài kỳ sau", "n_after": "Mẫu số sau", "label": "Kết luận"}, "a-emerging")
+            topic_link(selected, pair["after"])
+        st.caption("0 ở kỳ trước nghĩa là chưa thấy trong mẫu kỳ trước.")
+    with gap:
+        st.subheader("CVPR 2025 − ICCV 2025")
+        st.caption("Chênh lệch mô tả giữa hai hội nghị trong năm 2025; hai số đếm x/n luôn được giữ cùng kết quả.")
+        rows = data.filter_topics(tables["venue_gap_2025"], kind, search, sort_key=lambda r: (-abs(r["delta_pp"] or 0), r["topic_id"]))
+        delta_chart(rows[:top], "Chênh tỷ trọng CVPR 2025 − ICCV 2025", True)
+        selected = table_view([dict(r, left_ratio=f"{r['x_left']}/{r['n_left']}", right_ratio=f"{r['x_right']}/{r['n_right']}") for r in rows],
+                              {"topic_name": "Chủ đề", "left_ratio": "CVPR 2025 x/n", "right_ratio": "ICCV 2025 x/n", "delta_pp": "Δ (điểm phần trăm)"}, "a-venue-gap")
+        topic_link(selected, "CVPR2025", "Xem chủ đề giữa hai hội nghị: " + selected["topic_name"] if selected else None)
+    source_note(bundle)
+
+
+def paper_table(papers, key):
+    st.dataframe(pd.DataFrame([dict(title=p["title"], edition=p["venue_edition"], url=p["cvf_url"], paper_id=p["paper_id"]) for p in papers]),
+                 hide_index=True, width="stretch", key=key,
+                 column_config={"title": "Bài nghiên cứu", "edition": "Kỳ", "url": st.column_config.LinkColumn("Bài gốc", display_text="Mở CVF ↗"), "paper_id": "Paper ID"})
+
+
+def topic_page():
+    setup("Khám phá chủ đề")
+    bundle, graph, sig = load_page(True)
+    topic_nodes = {tid: p for tid, p in graph.nodes.items() if p["label"] in TOPIC_TYPES}
+    editions = list(bundle["summary"]["editions"])
+    link = (st.query_params.get("topic_id"), st.query_params.get("venue_edition"))
+    if st.session_state.get("a_topic_link") != link:
+        st.session_state["a_topic_link"] = link
+        if link[0] is not None:
+            st.session_state["a_topic_id"] = link[0] if link[0] in topic_nodes else None
+            st.session_state["a_invalid_topic_link"] = link[0] not in topic_nodes
+            if link[0] in topic_nodes and st.session_state.get("a_topic_kind", "all") not in ("all", topic_nodes[link[0]]["label"]):
+                st.session_state["a_topic_kind"] = "all"
+        if link[1] is not None:
+            st.session_state["a_topic_edition"] = link[1] if link[1] in editions else None
+    st.sidebar.header("Chọn chủ đề")
+    kind = st.sidebar.selectbox("Loại chủ đề", list(KINDS), format_func=KINDS.get, key="a_topic_kind")
+    ids = sorted((tid for tid, p in topic_nodes.items() if kind == "all" or p["label"] == kind), key=lambda tid: (topic_nodes[tid]["name"].casefold(), tid))
+    if st.session_state.get("a_topic_id") not in ids:
+        st.session_state["a_topic_id"] = None
+    tid = st.sidebar.selectbox("Chủ đề", ids, index=None, key="a_topic_id", placeholder="Tìm và chọn chủ đề…",
+                              format_func=lambda value: topic_nodes[value]["name"] + " · " + KINDS[topic_nodes[value]["label"]])
+    edition = st.sidebar.selectbox("Kỳ nghiên cứu", [None, *editions], key="a_topic_edition", format_func=lambda value: value or "Tất cả 5 kỳ")
+    mode = st.sidebar.radio("Nguồn truy vấn", ["snapshot", "neo4j"], format_func=lambda value: "Bản lưu H8 đã khóa" if value == "snapshot" else "Neo4j", key="a_query_mode")
+    limit = st.sidebar.slider("Số kết quả xếp hạng", 5, 30, 10, 5, key="a_query_limit")
+    st.page_link("pages/1_Xu_huong.py", label="Về bảng xu hướng", icon=":material/arrow_back:", query_params={"venue_edition": edition or "all"})
+    if tid is None:
+        if st.session_state.get("a_invalid_topic_link"):
+            st.warning("Chủ đề trong liên kết không có trong bản dữ liệu này. Chọn một chủ đề hợp lệ ở thanh bên.")
+        else:
+            st.info("Chọn một chủ đề ở thanh bên để xem tổ chức, hợp tác quốc gia và bài nguồn.")
+        return
+    st.session_state["a_invalid_topic_link"] = False
+    st.query_params["topic_id"] = tid
+    st.query_params["venue_edition"] = edition or "all"
+    st.session_state["a_topic_link"] = (tid, edition or "all")
+    st.subheader(topic_nodes[tid]["name"])
+    st.caption(KINDS[topic_nodes[tid]["label"]] + " · " + (edition or "Toàn mẫu 5 kỳ") + " · " + ("Bản lưu H8 đã khóa" if mode == "snapshot" else "Neo4j đối chiếu H8"))
+    try:
+        with st.spinner("Đang lấy đường đi và số bài…"):
+            answers = query_results(str(ROOT), sig, tid, edition, limit, mode, graph)
+    except data.DataError as error:
+        st.error(str(error))
+        return
+    q1, q3 = answers["Q1"], answers["Q3"]
+    share = data.topic_share(bundle, tid, edition)
+    cards = st.columns(4)
+    cards[0].metric("Bài có chủ đề / đủ điều kiện", f"{share['x']}/{share['n']}")
+    cards[1].metric("Tỷ trọng trong mẫu", percent(share["share"]))
+    cards[2].metric("Bài có affiliation", f"{q1[0]['n_topic_papers_with_affiliation']}/{q1[0]['n_topic_papers']}")
+    cards[3].metric("Bài tạo cặp quốc gia", f"{q3[0]['n_topic_papers_with_international_pair']}/{q3[0]['n_topic_papers']}")
+    organizations, countries, proofs, related = st.tabs(["Tổ chức", "Hợp tác quốc gia", "Bài & bằng chứng", "Liên quan"])
+    with organizations:
+        st.subheader("Tổ chức có bài về chủ đề")
+        st.caption(f"Độ phủ affiliation theo bài: {percent(q1[0]['affiliation_coverage'])}; theo cặp bài–tác giả: {percent(q1[0]['authorship_affiliation_coverage'])}. Số đếm giữ nguyên khi cắt bảng xếp hạng.")
+        rows = [r for r in q1 if r["institution_id"] is not None]
+        if rows:
+            selected = table_view(rows, {"institution_name": "Tổ chức", "n_papers": "Số bài riêng biệt"}, "a-institutions")
+            st.caption("Bài của tổ chức đang chọn: " + selected["institution_name"])
+            paper_table(selected["source_papers"], "a-institution-papers")
+        else:
+            st.info("Chưa có tổ chức với affiliation hợp lệ theo đúng bài trong phạm vi này.")
+    with countries:
+        st.subheader("Cặp quốc gia hợp tác")
+        st.caption(f"Độ phủ quốc gia theo bài: {percent(q3[0]['country_coverage'])}; theo cặp bài–tác giả: {percent(q3[0]['authorship_country_coverage'])}. Quốc gia là nơi đặt tổ chức.")
+        rows = [r for r in q3 if r["country_a_id"] is not None]
+        if rows:
+            selected = table_view(rows, {"country_a_name": "Quốc gia A", "country_b_name": "Quốc gia B", "n_papers": "Số bài riêng biệt"}, "a-countries")
+            st.caption("Bài nguồn của cặp đang chọn")
+            paper_table(selected["source_papers"], "a-country-papers")
+        else:
+            st.info("Chưa có cặp quốc gia với hai tác giả khác nhau trên cùng bài trong phạm vi này.")
+    with proofs:
+        sources = graph.paper_sources(tid, edition)[1]
+        if not sources:
+            st.info("Chưa thấy bài có chủ đề này trong mẫu của kỳ đã chọn.")
+        else:
+            paper_table([sources[pid] for pid in sorted(sources)], "a-all-topic-papers")
+            ids = sorted(sources)
+            if st.session_state.get("a_paper") not in ids:
+                st.session_state["a_paper"] = ids[0]
+            pid = st.selectbox("Bài để xem đồ thị và bằng chứng", ids, key="a_paper", format_func=lambda value: sources[value]["title"])
+            records, shown = data.paper_graph(graph, pid, tid, bundle["config"]["display_defaults"]["max_graph_authors"], bundle["config"]["display_defaults"]["max_graph_nodes"])
+            st.caption(f"Đồ thị con có hướng · {shown['nodes']} nút · {shown['authors_shown']}/{shown['authors_total']} tác giả hiển thị. Bấm nút bài để mở CVF.")
+            render_subgraph(records, height=440)
+            st.caption("Bài → chủ đề; tác giả → bài; tác giả → tổ chức; tổ chức → quốc gia. Màu theo loại nút.")
+            evidence_ids = tuple(sorted({eid for edge in sources[pid]["topic_edges"] for eid in edge["evidence_ids"]}))
+            with st.expander("Bằng chứng trích xuất và ID để đối chiếu"):
+                for item in get_evidence(str(ROOT), sig, pid, evidence_ids):
+                    st.write(item.get("evidence_text") or "Không có đoạn trích văn bản")
+                    st.caption(item["evidence_id"])
+                    st.code(json.dumps({k: item.get(k) for k in ("rule_id", "rule_version", "field_path", "start_char", "end_char", "text_version_id", "source_record_id")}, ensure_ascii=False, indent=2), language="json")
+                    if item.get("source_url"):
+                        st.link_button("Mở nguồn bằng chứng", item["source_url"])
+                st.json(sources[pid]["topic_edges"])
+    with related:
+        left, right = st.columns(2)
+        with left:
+            st.subheader("Chủ đề tương tự")
+            state, rows = data.similar_topics(ROOT, graph, tid)
+            if state != "ready":
+                st.info("Chưa có dữ liệu chủ đề tương tự đã xác nhận cùng bản dữ liệu này.")
+            elif not rows:
+                st.info("Không có chủ đề tương tự đạt ngưỡng trong bộ embedding đã bàn giao.")
+            else:
+                for row in rows:
+                    topic_link(row, edition, f"{row['topic_name']} · cosine {row['cosine']:.3f}")
+        with right:
+            st.subheader("Nhóm đang làm chủ đề")
+            state, rows = data.related_groups(ROOT, graph, tid, edition)
+            if state != "ready":
+                st.info("Chưa có phân nhóm đã xác nhận cùng bản dữ liệu này.")
+            elif not rows:
+                st.info("Chưa thấy nhóm có bài về chủ đề trong phạm vi này.")
+            else:
+                selected = table_view([dict(r, fraction=f"{r['n_topic_papers']}/{r['n_group_papers']}", proportion=percent(r["share"])) for r in rows],
+                                      {"community_id": "Nhóm", "fraction": "Bài chủ đề / bài nhóm", "proportion": "Tỷ trọng trong nhóm"}, "a-related-groups")
+                if (ROOT / "app/pages/2b_Nhom.py").exists():
+                    st.page_link("pages/2b_Nhom.py", label="Mở nhóm " + selected["community_id"],
+                                 query_params={"community_id": selected["community_id"], "venue_edition": edition or "all"})
+                else:
+                    st.caption("Trang Nhóm sẽ mở được khi phần giao diện nhóm được bàn giao.")
+    source_note(bundle)
