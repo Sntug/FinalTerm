@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "head": "1e5e0c4b8ae69c93db12a760329e30e9e929676e",
+  "tests_run": 80,
+  "skipped": 0,
+  "h11_verify": {
+    "passed": true,
+    "mode": "verify",
+    "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+    "cases": 10,
+    "manifest_sha256": "185993c9fd8e8abe30753a6fb80320d30ff5e54b7736144b2700fe408dbdb2a9",
+    "network_requests": 0,
+    "model_calls": 0
+  },
+  "h10a_verify": {
+    "passed": true,
+    "mode": "verify",
+    "deterministic_replay": true,
+    "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+    "row_counts": {
+      "topic_share.csv": 605,
+      "topic_change.csv": 363,
+      "emerging.csv": 363,
+      "venue_gap_2025.csv": 121,
+      "comparability.csv": 3
+    },
+    "model_calls": 0,
+    "network_requests": 0,
+    "manifest_sha256": "fae30c6d2e6d457edc1984c3feb8bc91d7ad6b9397b4397c7c6a176c7661084c"
+  },
+  "neo4j": {
+    "passed": true,
+    "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+    "content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+    "content_unchanged": true,
+    "cases_checked": 1462,
+    "source_paper_rows_checked": 4477,
+    "all_topics_editions": true,
+    "query_runtime_seconds": {
+      "Q1": {
+        "calls": 731,
+        "total": 15.005866,
+        "max": 0.320421
+      },
+      "Q3": {
+        "calls": 731,
+        "total": 15.404893,
+        "max": 0.476432
+      }
+    },
+    "model_calls": 0
+  },
+  "elapsed_seconds": 99.063
+}

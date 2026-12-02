@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "base_merge_commit": "0f07dde06ebbabdefef611194acdcd870714fc25",
+  "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+  "content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+  "premerge_pr32_tests": 80,
+  "premerge_pr32_neo4j_cases": 1462,
+  "ui_tests": 28,
+  "ui_tests_skipped": 0,
+  "browser_checks": 12,
+  "tracked_baseline_files_checked": 11910,
+  "preexisting_files_changed": [
+    ".gitattributes"
+  ],
+  "preexisting_local_changes_preserved": [
+    ".gitignore",
+    "docs/RUN_A.md"
+  ],
+  "frozen_NLP_H8_H10a_H11_or_audit_files_changed": [],
+  "B_owned_files_changed": [],
+  "models_called": 0,
+  "H9": "old snapshot withheld",
+  "H12": "no bound receipt; withheld",
+  "known_baseline_failure": {
+    "test": "app.lib.test_lib.LibTest.test_load_table_registry",
+    "reason": "Pre-existing Windows path separator mismatch in endswith assertion",
+    "baseline_commit": "0f07dde06ebbabdefef611194acdcd870714fc25",
+    "B_files_modified": false
+  }
+}
