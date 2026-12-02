@@ -104,22 +104,23 @@ Cấu hình ở `config/b_rag.json`. Bộ định tuyến ý định chạy bằ
 
 Nguồn: bảng H10a/H10b trong `outputs/trend/metrics/`, bảng H9, `queries/trend_q1.cypher`, `trend_q3.cypher`, `trend_q1b.cypher` và `rag_topic_papers.cypher` (Neo4j, chỉ đọc, theo `project_id` trong config). Thiếu Neo4j thì câu trả lời vẫn có số liệu bảng và ghi rõ phần chưa liệt kê được.
 
-Tệp thật luôn được ưu tiên. Khi `use_fixtures` là `true`, tệp còn thiếu lấy từ `src/rag/fixtures/` và giao diện hiện nhãn "dữ liệu mẫu". Khi H10a, H10b, Q1, Q3 đã đủ: đặt `use_fixtures` thành `false`, nếu tên cột khác thì khai báo trong `columns` (`{"topic_change": {"tên_của_A": "tên_cần"}}`), rồi chạy lại kiểm thử và `src.rag.eval`. Sau khi khóa H8 phải chạy lại H9 trên snapshot chính thức để nhóm và bài nguồn cùng một snapshot.
+Tệp thật luôn được ưu tiên. `use_fixtures` đang là `false`: bảng còn thiếu không bị thay bằng dữ liệu mẫu, câu trả lời ghi rõ chưa có dữ liệu. Dữ liệu mẫu trong `src/rag/fixtures/` chỉ dùng cho kiểm thử. Hiện chỉ thiếu `topic_leaders.csv` (H10b), nên câu hỏi về nhóm làm chủ đề (B02) được ghi "chưa chấm được do thiếu H10b". Khi có H10b, chạy lại kiểm thử và `src.rag.eval`.
 
-Cột đang giả định cho các tệp chưa giao (SPEC/PLAN không định nghĩa, cần A xác nhận):
+Cột của bảng H10a và Q1/Q3 được nối bằng `columns` trong `config/b_rag.json` (tên của A → tên trong code):
 
-| Tệp | Cột |
-|---|---|
-| `topic_share.csv` | `venue_edition, topic_id, topic_name, topic_type, x, n, share` (tỷ lệ 0–1) |
-| `topic_change.csv` | `conference, edition_from, edition_to, topic_id, topic_name, topic_type, x_from, n_from, x_to, n_to, delta_pp, label` |
-| `emerging.csv` | như `topic_change.csv`, không cần `delta_pp`, `label` |
-| `venue_gap_2025.csv` | `topic_id, topic_name, topic_type, x_cvpr, n_cvpr, x_iccv, n_iccv, gap_pp` |
-| `comparability.csv` | `conference, edition_from, edition_to, passed` (true/false), `reason` |
-| `topic_leaders.csv` | `topic_id, venue_edition, community_id` như trang 2b; tùy chọn `n_papers, n_group_papers` để đối soát với Q1b |
-| `trend_q1.cypher` | tham số `$project_id, $topic_id, $venue_edition` (null = mọi kỳ), `$limit`; cột `institution_id, institution_name, country_code, n_papers, n_topic_papers, n_topic_papers_with_affiliation, paper_ids` |
-| `trend_q3.cypher` | cùng tham số; cột `country_a, country_b, n_papers, paper_ids` |
+| Tệp | Đổi tên | Xử lý thêm trong `src/rag/data.py` |
+|---|---|---|
+| `topic_share.csv` | `edition` → `venue_edition` | bỏ hàng có tỷ trọng trống (mẫu số 0) khi xếp hạng |
+| `topic_change.csv`, `emerging.csv` | `before, after` → `edition_from, edition_to`; `x_before, n_before` → `x_from, n_from`; `x_after, n_after` → `x_to, n_to` | `conference` suy từ hai kỳ; cặp khác hội nghị bị bỏ; `emerging` chỉ nhận hàng có `is_candidate` đúng |
+| `comparability.csv` | `before, after` → `edition_from, edition_to`; `gate_passed` → `passed`; `reasons` → `reason` | ô trống hoặc giá trị lạ của `gate_passed` tính là không đạt; danh sách lý do nối bằng dấu chấm phẩy |
+| `venue_gap_2025.csv` | `x_left, n_left` → `x_cvpr, n_cvpr`; `x_right, n_right` → `x_iccv, n_iccv`; `delta_pp` → `gap_pp` | từ chối bảng nếu bên trái không phải CVPR2025 hoặc bên phải không phải ICCV2025 (dấu là CVPR trừ ICCV) |
+| `topic_leaders.csv` | chưa giao | cần `topic_id, venue_edition, community_id`; tùy chọn `n_papers, n_group_papers` để đối soát với Q1b |
+| `trend_q1.cypher` | không | truyền `$project_id, $snapshot_id, $topic_id, $venue_edition, $limit` |
+| `trend_q3.cypher` | `country_a_name, country_b_name` → `country_a, country_b` | cùng tham số như Q1 |
 
-`venue_edition` viết dạng `CVPR2026`, `conference` dạng `CVPR`, `topic_type` là `Task`/`Method`/`Dataset`. Dữ liệu mẫu dựng từ đồ thị bản thử, không phải kết quả.
+`snapshot_id` đọc từ `outputs/trend/sna/summary.json`; nếu `project_id` trong tệp đó khác cấu hình thì truy vấn bị từ chối. Hàng tóm tắt của Q1/Q3 (không có tổ chức hoặc cặp quốc gia) được báo là không có kết quả, kèm lý do.
+
+`venue_edition` viết dạng `CVPR2026`, `conference` dạng `CVPR`, `topic_type` là `Task`/`Method`/`Dataset`.
 
 ```bash
 python -B -X utf8 -m src.rag.eval

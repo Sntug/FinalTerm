@@ -21,7 +21,10 @@ def expected_values(oracle, store):
     if "table" in oracle:
         frame = store.table(oracle["table"])
         if "query" in oracle:
-            frame = frame.query(oracle["query"])
+            query = oracle["query"]
+            if "topic" in oracle:
+                query = query.replace("{topic}", expected_values(oracle["topic"], store)[0])
+            frame = frame.query(query)
         if "sort" in oracle:
             frame = frame.sort_values(oracle["sort"], ascending=False, key=abs if oracle.get("abs") else None,
                                       kind="stable")
@@ -40,7 +43,7 @@ def score(item, store_factory, slm, explain):
     for question in item["turns"]:
         answer = engine.ask(question, context, store=store_factory(), slm=slm, explain=explain)
         context, latency = answer["context"], answer["latency_s"]
-    note, expected, correct = "", [], ""
+    note, expected, correct, sources_ok = "", [], "", int(not answer["violations"])
     try:
         expected = expected_values(item["oracle"], store_factory())
         found = all(value in answer["text"] for value in expected)
@@ -50,12 +53,14 @@ def score(item, store_factory, slm, explain):
             found = False
             note = "oracle trả rỗng"
         correct = int(found and answer["intent"] == item["expected_intent"])
+    except data.NoTable as error:
+        correct, sources_ok, note = "", "", f"chưa chấm được do thiếu {error.source}"
     except Exception as error:
         note = f"không chạy được oracle ({type(error).__name__})"
     row = {"id": item["id"], "group": item["group"], "lang": item["lang"], "question": item["turns"][-1],
            "intent_expected": item["expected_intent"], "intent_got": answer["intent"],
            "expected": " ".join(expected), "correct_auto": correct, "correct_manual": "",
-           "sources_ok_auto": int(not answer["violations"]), "sources_manual": "", "latency_s": latency,
+           "sources_ok_auto": sources_ok, "sources_manual": "", "latency_s": latency,
            "fixture": answer["fixture"], "note": note}
     return row, {"id": item["id"], **{key: value for key, value in answer.items() if key != "graph"}}
 
@@ -78,7 +83,8 @@ def run(questions, out_dir, store_factory=data.Store, slm=None, explain=False):
         group["n"] += 1
         group["auto_correct"] += row["correct_auto"] == 1
     summary = {"n": len(rows), "auto_correct": sum(row["correct_auto"] == 1 for row in rows),
-               "sources_ok": sum(row["sources_ok_auto"] for row in rows), "by_group": groups,
+               "sources_ok": sum(row["sources_ok_auto"] or 0 for row in rows),
+               "not_scored": sum(row["correct_auto"] == "" for row in rows), "by_group": groups,
                "latency_mean_s": round(sum(latencies) / len(latencies), 3), "latency_max_s": max(latencies),
                "any_fixture": any(row["fixture"] for row in rows), "explain": explain}
     (out / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", "utf-8")

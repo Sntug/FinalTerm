@@ -8,7 +8,8 @@ from . import data, router
 SCOPE = ("Hệ thống chỉ trả lời về xu hướng chủ đề, nhóm đồng tác giả, tổ chức và quốc gia trên mẫu bài "
          "CVPR 2024–2026 và ICCV 2023, 2025.")
 LABELS_EN = {"chưa đủ bằng chứng": "insufficient evidence", "chỉ mô tả": "descriptive only",
-             "tăng có bằng chứng": "increase with evidence", "giảm có bằng chứng": "decrease with evidence"}
+             "tăng có bằng chứng": "increase with evidence", "giảm có bằng chứng": "decrease with evidence",
+             "khác biệt mô tả giữa hội nghị": "descriptive difference between conferences"}
 ID_PREFIX = r"cvf:|author:|institution:|task:|method:|dataset:|paper:|\b[LCS]\d{3}\b"
 EXPLAIN = """{instruction}
 Write plain prose, no lists, no IDs. Mention only the first item of DATA and, if present, its evidence label word for word.
@@ -115,7 +116,6 @@ class Turn:
     def pair(self, conference):
         table = self.store.table("comparability")
         table = table[table.conference == conference]
-        table = table.assign(passed=table.passed.astype(str).str.lower().isin(["true", "1"]))
         years = self.parsed["years"]
         if years:
             table = table[table.edition_to == f"{conference}{years[-1]}"]
@@ -125,8 +125,7 @@ class Turn:
             raise data.Missing(f"không có cặp kỳ so sánh {conference} {' '.join(map(str, years))} trong dữ liệu")
         best = table[table.passed] if table.passed.any() else table
         row = best.sort_values(["edition_to", "edition_from"], ascending=False).iloc[0]
-        reason = row.reason if isinstance(row.reason, str) else ""
-        return row.edition_from, row.edition_to, bool(row.passed), reason
+        return row.edition_from, row.edition_to, bool(row.passed), row.reason
 
     def edition(self):
         conference, years = self.conference(), self.parsed["years"]
@@ -185,6 +184,7 @@ class Turn:
         if self.parsed["topic_ids"]:
             table = table[table.topic_id.isin(self.parsed["topic_ids"])]
         if kind == "emerging":
+            table = table[table.is_candidate]
             if not passed or table.empty:
                 self.say("Chưa thấy ứng viên mới nổi nào được xác nhận cho cặp này.",
                          "No confirmed emerging candidate for this pair.")
@@ -192,6 +192,7 @@ class Turn:
                 return
             table = table.sort_values(["x_to", "topic_id"], ascending=[False, True])
         else:
+            table = table.dropna(subset=["delta_pp"])
             if table.empty:
                 raise data.Missing("bảng thay đổi không có chủ đề này cho cặp kỳ đang xét")
             if self.parsed["topic_ids"]:
@@ -228,7 +229,7 @@ class Turn:
         years = self.parsed["years"]
         edition = f"{conference}{years[-1]}" if years else self.pair(conference)[1]
         table = self.store.table("topic_share")
-        table = table[table.venue_edition == edition]
+        table = table[table.venue_edition == edition].dropna(subset=["share"])
         if self.parsed["topic_type"]:
             table = table[table.topic_type == self.parsed["topic_type"]]
         if self.parsed["topic_ids"]:
@@ -250,7 +251,7 @@ class Turn:
         self.source_line(rows[0], edition, rows[0].x)
 
     def venue_gap(self, top_k):
-        table = self.store.table("venue_gap_2025")
+        table = self.store.table("venue_gap_2025").dropna(subset=["gap_pp"])
         if self.parsed["topic_type"]:
             table = table[table.topic_type == self.parsed["topic_type"]]
         if self.parsed["topic_ids"]:
@@ -268,8 +269,8 @@ class Turn:
             self.facts.number(row.gap_pp)
             ref = self.topic_ref(row)
             pair = f"CVPR2025 {row.x_cvpr}/{row.n_cvpr}, ICCV2025 {row.x_iccv}/{row.n_iccv}"
-            self.say(f"- {ref}: {pair}, chênh {row.gap_pp:+.2f} điểm phần trăm",
-                     f"- {ref}: {pair}, gap {row.gap_pp:+.2f} percentage points")
+            self.say(f"- {ref}: {pair}, chênh {row.gap_pp:+.2f} điểm phần trăm, nhãn: {row.label}",
+                     f"- {ref}: {pair}, gap {row.gap_pp:+.2f} percentage points, label: {self.label(row.label)}")
         self.answered = True
         self.updates.update(topic_id=rows[0].topic_id, venue_edition="CVPR2025", edition_to="CVPR2025")
 
@@ -415,6 +416,16 @@ class Turn:
         scope_vi, scope_en = edition or "mọi kỳ", edition or "all editions"
         if not rows:
             raise data.Missing(f"truy vấn không có kết quả cho {name} ({scope_vi})")
+        first = rows[0]
+        if first.get("topic_exists") is False:
+            raise data.Missing(f"snapshot đồ thị không có chủ đề {name} ({topic_id})")
+        if first.get("n_topic_papers") == 0:
+            raise data.Missing(f"không có bài nào về {name} trong phạm vi {scope_vi}")
+        key = "institution_id" if not country else "country_a"
+        rows = [row for row in rows if row.get(key) is not None]
+        if not rows:
+            raise data.Missing(f"có {first['n_topic_papers']} bài về {name} nhưng không bài nào có "
+                               + ("cặp quốc gia" if country else "thông tin tổ chức"))
         if country:
             self.say(f"Cặp quốc gia hợp tác về {name} ({topic_id}), {scope_vi}:",
                      f"Country pairs collaborating on {name} ({topic_id}), {scope_en}:")
@@ -422,28 +433,35 @@ class Turn:
             self.say(f"Tổ chức làm {name} ({topic_id}), {scope_vi}:",
                      f"Institutions working on {name} ({topic_id}), {scope_en}:")
         for row in rows[:self.config["top_k"]]:
-            papers = row.get("paper_ids") or row.get("source_papers") or []
+            papers = row.get("paper_ids") or [{k: p.get(k) for k in ("paper_id", "title", "cvf_url")}
+                                              for p in row.get("source_papers") or []]
             listed = self.cite(papers) if papers else ""
             self.facts.number(row["n_papers"])
+            count = str(row["n_papers"])
             if country:
                 head = f"{row['country_a']} – {row['country_b']}"
-                count = str(row["n_papers"])
             else:
                 self.facts.id(row["institution_id"])
                 self.facts.name(row["institution_name"])
-                head = f"{row['institution_name']} ({row['institution_id']}, {row['country_code']})"
-                count = str(row["n_papers"])
-                if row.get("n_topic_papers") is not None:
-                    self.facts.ratio(row["n_papers"], row["n_topic_papers"])
-                    count = f"{row['n_papers']}/{row['n_topic_papers']}"
+                code = row.get("country_code")
+                head = f"{row['institution_name']} ({row['institution_id']}{f', {code}' if code else ''})"
+            if row.get("n_topic_papers") is not None:
+                self.facts.ratio(row["n_papers"], row["n_topic_papers"])
+                count = f"{row['n_papers']}/{row['n_topic_papers']}"
             self.say(f"- {head}: {count} bài" + (f"; bài: {listed}" if listed else ""),
                      f"- {head}: {count} papers" + (f"; papers: {listed}" if listed else ""))
-        first = rows[0]
         if first.get("n_topic_papers_with_affiliation") is not None:
             self.facts.ratio(first["n_topic_papers_with_affiliation"], first["n_topic_papers"])
             covered = f"{first['n_topic_papers_with_affiliation']}/{first['n_topic_papers']}"
             self.say(f"Độ phủ: {covered} bài về chủ đề có thông tin tổ chức.",
                      f"Coverage: {covered} papers on the topic have affiliation data.")
+        if first.get("n_topic_papers_with_country") is not None:
+            self.facts.ratio(first["n_topic_papers_with_country"], first["n_topic_papers"])
+            self.facts.number(first["n_topic_papers_with_international_pair"])
+            covered = f"{first['n_topic_papers_with_country']}/{first['n_topic_papers']}"
+            pairs = first["n_topic_papers_with_international_pair"]
+            self.say(f"Độ phủ: {covered} bài về chủ đề có thông tin quốc gia; {pairs} bài có cặp quốc gia.",
+                     f"Coverage: {covered} papers on the topic have country data; {pairs} papers have a country pair.")
         self.answered = True
         self.updates.update(topic_id=topic_id, venue_edition=edition)
 

@@ -13,8 +13,8 @@ COUNTS = {"x_from", "n_from", "x_to", "n_to"}
 REQUIRED = {
     "topic_share": TOPIC | {"venue_edition", "x", "n", "share"},
     "topic_change": TOPIC | PAIR | COUNTS | {"delta_pp", "label"},
-    "emerging": TOPIC | PAIR | COUNTS,
-    "venue_gap_2025": TOPIC | {"x_cvpr", "n_cvpr", "x_iccv", "n_iccv", "gap_pp"},
+    "emerging": TOPIC | PAIR | COUNTS | {"is_candidate"},
+    "venue_gap_2025": TOPIC | {"x_cvpr", "n_cvpr", "x_iccv", "n_iccv", "gap_pp", "label"},
     "comparability": PAIR | {"passed", "reason"},
     "topic_leaders": {"venue_edition", "topic_id", "community_id"},
     "communities": {"author_id", "community_id"},
@@ -24,8 +24,32 @@ REQUIRED = {
 }
 
 
+SOURCES = {"topic_leaders": "H10b"}
+H10A = {"topic_share", "topic_change", "emerging", "venue_gap_2025", "comparability"}
+
+
 class Missing(Exception):
     pass
+
+
+class NoTable(Missing):
+    def __init__(self, message, source):
+        super().__init__(message)
+        self.source = source
+
+
+def as_bool(value):
+    return str(value).strip().lower() in {"true", "1", "1.0"}
+
+
+def join_reason(value):
+    if not isinstance(value, str) or not value.strip():
+        return ""
+    try:
+        items = json.loads(value)
+    except ValueError:
+        return value
+    return "; ".join(map(str, items)) if isinstance(items, list) else value
 
 
 def load_config(path=CONFIG_PATH):
@@ -52,18 +76,44 @@ class Store:
         if not path.exists():
             path, fixture = self.fixture(path.name), True
             if path is None:
-                raise Missing(f"chưa có bảng {TABLES[name]}")
+                source = SOURCES.get(name) or ("H10a" if name in H10A else name)
+                raise NoTable(f"chưa có dữ liệu: thiếu bảng {TABLES[name]}"
+                              + (f" ({SOURCES[name]})" if name in SOURCES else ""), source)
         frame = pd.read_csv(path, encoding="utf-8-sig").rename(columns=self.config["columns"].get(name, {}))
+        if PAIR <= REQUIRED[name] and "conference" not in frame and {"edition_from", "edition_to"} <= set(frame):
+            frame["conference"] = frame.edition_from.astype(str).str.replace(r"\d{4}$", "", regex=True)
+            after = frame.edition_to.astype(str).str.replace(r"\d{4}$", "", regex=True)
+            frame = frame[after == frame.conference].copy()
         absent = REQUIRED[name] - set(frame.columns)
         if absent:
             raise Missing(f"bảng {name} thiếu cột {', '.join(sorted(absent))} (khai báo đổi tên trong config/b_rag.json)")
+        for column in {"comparability": ["passed"], "emerging": ["is_candidate"]}.get(name, []):
+            frame[column] = frame[column].map(as_bool)
+        if name == "comparability":
+            frame["reason"] = frame.reason.map(join_reason)
+        if name == "venue_gap_2025" and {"left", "right"} <= set(frame.columns):
+            if not ((frame.left == "CVPR2025") & (frame.right == "ICCV2025")).all():
+                raise Missing("bảng venue_gap_2025 phải có left = CVPR2025 và right = ICCV2025 "
+                              "(gap_pp = CVPR − ICCV); dữ liệu hiện tại khác")
         self.log(name, path, fixture)
         return frame
+
+    def snapshot_id(self):
+        try:
+            snapshot = json.loads((self.root / "outputs/trend/sna/summary.json").read_text("utf-8"))["snapshot"]
+            snapshot_id = snapshot["snapshot_id"]
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            raise Missing("không đọc được snapshot_id từ outputs/trend/sna/summary.json") from error
+        if snapshot.get("project_id") != self.config["project_id"]:
+            raise Missing("snapshot trong outputs/trend/sna/summary.json thuộc dự án khác")
+        return snapshot_id
 
     def query(self, name, **params):
         path = self.root / "queries" / f"{name}.cypher"
         rename = self.config["columns"].get(name, {})
         if path.exists():
+            if "$snapshot_id" in path.read_text("utf-8"):
+                params["snapshot_id"] = self.snapshot_id()
             try:
                 rows = self.runner(name, project_id=self.config["project_id"], **params)
             except Exception as error:
