@@ -1,0 +1,4 @@
+conference,edition_from,edition_to,passed,reason
+CVPR,CVPR2025,CVPR2026,true,
+CVPR,CVPR2024,CVPR2025,true,
+ICCV,ICCV2023,ICCV2025,false,ICCV2023 không đạt điều kiện (a): mẫu chọn khác quy tắc

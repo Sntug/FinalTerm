@@ -97,6 +97,10 @@
 /outputs/trend/h8_audit_readiness/** -text
 /outputs/trend/quality/h8_audit_v1/** -text whitespace=-blank-at-eol,cr-at-eol
 
+# H9 and H12 outputs retain manifest-bound bytes across platforms.
+/outputs/trend/sna/** -text
+/outputs/trend/embed/** -text
+
 # H10a source and deterministic metric bytes must replay on Windows and M1.
 /src/trend/*.py text eol=lf
 /config/trend_metrics.json text eol=lf

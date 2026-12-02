@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-11-28T17:01:08+00:00",
+  "done_reason": "stop",
+  "key": "9c25f807d0434e9ac5c8a7aa8910cc9a3a7e666cbd4f574bb53fac8f5eaaa1c1",
+  "metrics": {
+    "eval_count": 375,
+    "eval_duration": 33671260000,
+    "load_duration": 811875,
+    "prompt_eval_count": 443,
+    "total_duration": 37853612125
+  },
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "params": {
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 1024,
+      "seed": 20261103,
+      "temperature": 0
+    },
+    "schema": null,
+    "system": null,
+    "think": false
+  },
+  "response": "Pair CVPR2025 → CVPR2026 (passes the comparability gate).  \nVision-Language Model (method:vision-language-model): 9/350 → 14/350 papers, Δ +1.43 percentage points, label: insufficient evidence  \nImage Generation (task:image-generation): 6/350 → 9/350 papers, Δ +0.86 percentage points, label: insufficient evidence  \nAction Recognition (task:action-recognition): 1/350 → 4/350 papers, Δ +0.86 percentage points, label: insufficient evidence  \nSource papers for Vision-Language Model at CVPR2026: cvf:CVPR2026:Alawode_MLLM-HWSI_A_Multimodal_Large_Language_Model_for_Hierarchical_Whole_Slide_CVPR_2026, cvf:CVPR2026:Chen_Scaling_the_Long_Video_Understanding_of_Multimodal_Large_Language_Models_CVPR_2026, cvf:CVPR2026:Hasani_Understanding_Counting_Mechanisms_in_Large_Language_and_Vision-Language_Models_CVPR_2026, cvf:CVPR2026:Ji_CausalLens_Sensitivity-Guided_Multi-Head_Causal_Intervention_for_Hallucination_Mitigation_in_Large_CVPR_2026, cvf:CVPR2026:Kim_ZOO-Prune_Training-Free_Token_Pruning_via_Zeroth-Order_Gradient_Estimation_in_Vision-Language_CVPR_2026 (+9)"
+}

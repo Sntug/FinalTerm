@@ -1,0 +1,162 @@
+[
+ {
+  "topic_id": "method:neural-radiance-field",
+  "venue_edition": null,
+  "country_a": "CN",
+  "country_b": "SG",
+  "n_papers": 2,
+  "paper_ids": [
+   "cvf:CVPR2024:Li_GP-NeRF_Generalized_Perception_NeRF_for_Context-Aware_3D_Scene_Understanding_CVPR_2024",
+   "cvf:ICCV2023:Zhang_DeformToon3D_Deformable_Neural_Radiance_Fields_for_3D_Toonification_ICCV_2023"
+  ]
+ },
+ {
+  "topic_id": "method:neural-radiance-field",
+  "venue_edition": null,
+  "country_a": "AE",
+  "country_b": "CN",
+  "n_papers": 1,
+  "paper_ids": [
+   "cvf:CVPR2024:Li_GP-NeRF_Generalized_Perception_NeRF_for_Context-Aware_3D_Scene_Understanding_CVPR_2024"
+  ]
+ },
+ {
+  "topic_id": "method:neural-radiance-field",
+  "venue_edition": null,
+  "country_a": "AE",
+  "country_b": "SG",
+  "n_papers": 1,
+  "paper_ids": [
+   "cvf:CVPR2024:Li_GP-NeRF_Generalized_Perception_NeRF_for_Context-Aware_3D_Scene_Understanding_CVPR_2024"
+  ]
+ },
+ {
+  "topic_id": "method:neural-radiance-field",
+  "venue_edition": null,
+  "country_a": "BG",
+  "country_b": "CH",
+  "n_papers": 1,
+  "paper_ids": [
+   "cvf:CVPR2024:Ma_Continuous_Pose_for_Monocular_Cameras_in_Neural_Implicit_Representation_CVPR_2024"
+  ]
+ },
+ {
+  "topic_id": "method:neural-radiance-field",
+  "venue_edition": null,
+  "country_a": "CA",
+  "country_b": "KR",
+  "n_papers": 1,
+  "paper_ids": [
+   "cvf:ICCV2023:Mirzaei_Reference-guided_Controllable_Inpainting_of_Neural_Radiance_Fields_ICCV_2023"
+  ]
+ },
+ {
+  "topic_id": "method:vision-language-model",
+  "venue_edition": null,
+  "country_a": "CN",
+  "country_b": "SG",
+  "n_papers": 2,
+  "paper_ids": [
+   "cvf:CVPR2025:Dong_Insight-V_Exploring_Long-Chain_Visual_Reasoning_with_Multimodal_Large_Language_Models_CVPR_2025",
+   "cvf:ICCV2023:Li_Gradient-Regulated_Meta-Prompt_Learning_for_Generalizable_Vision-Language_Models_ICCV_2023"
+  ]
+ },
+ {
+  "topic_id": "method:vision-language-model",
+  "venue_edition": null,
+  "country_a": "CN",
+  "country_b": "US",
+  "n_papers": 2,
+  "paper_ids": [
+   "cvf:CVPR2025:Li_4D_LangSplat_4D_Language_Gaussian_Splatting_via_Multimodal_Large_Language_CVPR_2025",
+   "cvf:ICCV2025:Wang_Toward_Fair_and_Accurate_Cross-Domain_Medical_Image_Segmentation_A_VLM-Driven_ICCV_2025"
+  ]
+ },
+ {
+  "topic_id": "method:vision-language-model",
+  "venue_edition": null,
+  "country_a": "AE",
+  "country_b": "AU",
+  "n_papers": 1,
+  "paper_ids": [
+   "cvf:ICCV2025:Chen_One_Last_Attention_for_Your_Vision-Language_Model_ICCV_2025"
+  ]
+ },
+ {
+  "topic_id": "method:vision-language-model",
+  "venue_edition": null,
+  "country_a": "AU",
+  "country_b": "CN",
+  "n_papers": 1,
+  "paper_ids": [
+   "cvf:CVPR2025:Li_DPC_Dual-Prompt_Collaboration_for_Tuning_Vision-Language_Models_CVPR_2025"
+  ]
+ },
+ {
+  "topic_id": "method:vision-language-model",
+  "venue_edition": null,
+  "country_a": "AU",
+  "country_b": "HK",
+  "n_papers": 1,
+  "paper_ids": [
+   "cvf:CVPR2026:Xiao_Universal_3D_Shape_Matching_via_Coarse-to-Fine_Language_Guidance_CVPR_2026"
+  ]
+ },
+ {
+  "topic_id": "method:diffusion-model",
+  "venue_edition": null,
+  "country_a": "CN",
+  "country_b": "HK",
+  "n_papers": 3,
+  "paper_ids": [
+   "cvf:CVPR2025:Zhong_Beyond_Generation_A_Diffusion-based_Low-level_Feature_Extractor_for_Detecting_AI-generated_CVPR_2025",
+   "cvf:ICCV2025:Wang_DiffDoctor_Diagnosing_Image_Diffusion_Models_Before_Treating_ICCV_2025",
+   "cvf:ICCV2025:Zhou_Golden_Noise_for_Diffusion_Models_A_Learning_Framework_ICCV_2025"
+  ]
+ },
+ {
+  "topic_id": "method:diffusion-model",
+  "venue_edition": null,
+  "country_a": "CN",
+  "country_b": "US",
+  "n_papers": 3,
+  "paper_ids": [
+   "cvf:CVPR2024:Chen_Learning_Spatial_Adaptation_and_Temporal_Coherence_in_Diffusion_Models_for_CVPR_2024",
+   "cvf:CVPR2024:Xia_Towards_More_Accurate_Diffusion_Model_Acceleration_with_A_Timestep_Tuner_CVPR_2024",
+   "cvf:CVPR2025:Xiang_DKDM_Data-Free_Knowledge_Distillation_for_Diffusion_Models_with_Any_Architecture_CVPR_2025"
+  ]
+ },
+ {
+  "topic_id": "method:diffusion-model",
+  "venue_edition": null,
+  "country_a": "CA",
+  "country_b": "US",
+  "n_papers": 2,
+  "paper_ids": [
+   "cvf:CVPR2024:Pandey_Diffusion_Handles_Enabling_3D_Edits_for_Diffusion_Models_by_Lifting_CVPR_2024",
+   "cvf:CVPR2025:Taubner_CAP4D_Creating_Animatable_4D_Portrait_Avatars_with_Morphable_Multi-View_Diffusion_CVPR_2025"
+  ]
+ },
+ {
+  "topic_id": "method:diffusion-model",
+  "venue_edition": null,
+  "country_a": "CN",
+  "country_b": "GB",
+  "n_papers": 2,
+  "paper_ids": [
+   "cvf:ICCV2023:Wang_Fg-T2M_Fine-Grained_Text-Driven_Human_Motion_Generation_via_Diffusion_Model_ICCV_2023",
+   "cvf:ICCV2023:Wu_HSR-Diff_Hyperspectral_Image_Super-Resolution_via_Conditional_Diffusion_Models_ICCV_2023"
+  ]
+ },
+ {
+  "topic_id": "method:diffusion-model",
+  "venue_edition": null,
+  "country_a": "CN",
+  "country_b": "SG",
+  "n_papers": 2,
+  "paper_ids": [
+   "cvf:ICCV2023:Guo_Boundary-Aware_Divide_and_Conquer_A_Diffusion-Based_Solution_for_Unsupervised_Shadow_ICCV_2023",
+   "cvf:ICCV2023:Xie_DiffFit_Unlocking_Transferability_of_Large_Diffusion_Models_via_Simple_Parameter-efficient_ICCV_2023"
+  ]
+ }
+]

@@ -1,5 +1,5 @@
 {
-  "input_dir": "data/processed/mxh_cv_700/a8/graph",
+  "input_dir": "data/processed/mxh_cv_trend/graph",
   "output_dir": "outputs/trend/embed",
   "node_labels": ["Paper", "Author", "Task", "Method", "Dataset"],
   "topic_labels": ["Task", "Method", "Dataset"],

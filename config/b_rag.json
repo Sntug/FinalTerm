@@ -1,0 +1,25 @@
+{
+  "project_id": "mxh_cv_trend",
+  "use_fixtures": false,
+  "fixture_dir": "src/rag/fixtures",
+  "default_conference": "CVPR",
+  "top_k": 3,
+  "paper_limit": 5,
+  "lexicon": [
+    "data/processed/mxh_cv_trend/graph/nodes.csv",
+    "data/processed/mxh_cv_trend/nlp/nodes.csv",
+    "data/processed/mxh_cv_trend/graph_dryrun/nodes.csv"
+  ],
+  "slm": {"cache_dir": "outputs/trend/rag/slm_cache"},
+  "columns": {
+    "topic_share": {"edition": "venue_edition"},
+    "topic_change": {"before": "edition_from", "after": "edition_to", "x_before": "x_from", "n_before": "n_from",
+                     "x_after": "x_to", "n_after": "n_to"},
+    "emerging": {"before": "edition_from", "after": "edition_to", "x_before": "x_from", "n_before": "n_from",
+                 "x_after": "x_to", "n_after": "n_to"},
+    "comparability": {"before": "edition_from", "after": "edition_to", "gate_passed": "passed", "reasons": "reason"},
+    "venue_gap_2025": {"x_left": "x_cvpr", "n_left": "n_cvpr", "x_right": "x_iccv", "n_right": "n_iccv",
+                       "delta_pp": "gap_pp"},
+    "trend_q3": {"country_a_name": "country_a", "country_b_name": "country_b"}
+  }
+}
