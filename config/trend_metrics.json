@@ -1,0 +1,33 @@
+{
+  "version": "h10a-1.0.0",
+  "project_id": "mxh_cv_trend",
+  "threshold_source": "docs/SPEC_trend_app.md §6.3; docs/PLAN_trend_app.md C0",
+  "materialization_note": "2026-12-02: materialize the existing SPEC/PLAN thresholds after H8 lock; this file was not frozen at C0. No thresholds selected from H10a results.",
+  "snapshot_manifest": "data/processed/mxh_cv_trend/graph/snapshot_manifest.json",
+  "snapshot_manifest_sha256": "d5b0822ac158d981764fba14d73a9cd3859e262abc9c7e888ec219c2715676d9",
+  "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+  "content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+  "lock_report": "outputs/trend/snapshot_check.json",
+  "lock_report_sha256": "26ed321cfb4d650d12a9257727edb6bb47f38800c12c4589f0545c773a86ebf7",
+  "h7_manifest": "data/processed/mxh_cv_trend/nlp/snapshot_manifest.json",
+  "h7_manifest_sha256": "8b011bdbbd0520acac63c490231896e994c73611118d9d65325baa58ecc3d263",
+  "selection_policy": "config/a_trend_project.json",
+  "selection_locks": {
+    "CVPR2024": "config/a_cvpr2024_350_selection.json",
+    "CVPR2025": "config/a_cvpr2025_350_selection.json",
+    "CVPR2026": "config/a_cvpr2026_350_selection.json",
+    "ICCV2023": "config/b_iccv2023_trend_350_selection.json",
+    "ICCV2025": "config/b_iccv2025_350_selection.json"
+  },
+  "comparisons": [
+    {"pair_id": "CVPR2025_2026", "before": "CVPR2025", "after": "CVPR2026", "priority": "primary"},
+    {"pair_id": "CVPR2024_2025", "before": "CVPR2024", "after": "CVPR2025", "priority": "secondary"},
+    {"pair_id": "ICCV2023_2025", "before": "ICCV2023", "after": "ICCV2025", "priority": "secondary"}
+  ],
+  "venue_gap": {"left": "CVPR2025", "right": "ICCV2025"},
+  "gate": {"min_text_coverage": 0.95, "max_text_coverage_gap_pp": 5.0, "min_nlp_success": 0.95},
+  "alpha": 0.05,
+  "emerging": {"before_share_lt": 0.01, "after_share_ge": 0.03, "after_count_ge": 15},
+  "topic_universe": "all accepted Task/Method/Dataset nodes in the locked H8, including zero counts per edition",
+  "output_dir": "outputs/trend/metrics"
+}
