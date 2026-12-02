@@ -234,8 +234,12 @@ def topic_page():
     bundle, graph, sig = load_page(True)
     topic_nodes = {tid: p for tid, p in graph.nodes.items() if p["label"] in TOPIC_TYPES}
     editions = list(bundle["summary"]["editions"])
-    link = (st.query_params.get("topic_id"), st.query_params.get("venue_edition"))
-    if st.session_state.get("a_topic_link") != link:
+    # Accept legacy topic/edition links; canonical parameters take precedence.
+    link = (st.query_params.get("topic_id", st.query_params.get("topic")),
+            st.query_params.get("venue_edition", st.query_params.get("edition")))
+    if (st.session_state.get("a_topic_link") != link
+            or (link[0] is not None and "a_topic_id" not in st.session_state)
+            or (link[1] is not None and "a_topic_edition" not in st.session_state)):
         st.session_state["a_topic_link"] = link
         if link[0] is not None:
             st.session_state["a_topic_id"] = link[0] if link[0] in topic_nodes else None
@@ -346,9 +350,11 @@ def topic_page():
             else:
                 selected = table_view([dict(r, fraction=f"{r['n_topic_papers']}/{r['n_group_papers']}", proportion=percent(r["share"])) for r in rows],
                                       {"community_id": "Nhóm", "fraction": "Bài chủ đề / bài nhóm", "proportion": "Tỷ trọng trong nhóm"}, "a-related-groups")
-                if (ROOT / "app/pages/2b_Nhom.py").exists():
+                if edition is None:
+                    st.caption("Chọn một kỳ nghiên cứu để mở nhóm ở đúng kỳ đó.")
+                elif (ROOT / "app/pages/2b_Nhom.py").exists():
                     st.page_link("pages/2b_Nhom.py", label="Mở nhóm " + selected["community_id"],
-                                 query_params={"community_id": selected["community_id"], "venue_edition": edition or "all"})
+                                 query_params={"community": selected["community_id"], "edition": edition, "topic": tid})
                 else:
                     st.caption("Trang Nhóm sẽ mở được khi phần giao diện nhóm được bàn giao.")
     source_note(bundle)

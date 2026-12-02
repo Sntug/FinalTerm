@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+  "content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+  "content_unchanged": true,
+  "h10b_manifest_sha256": "cea289a8d77aeb795f4da9f4052fb6f8b4aca8db7db9c4553d15434568368ec7",
+  "rows_checked": {
+    "Author": 4026,
+    "Institution": 1717,
+    "Group": 831
+  },
+  "q1b_group_edition_cases": 1112,
+  "q1b_seconds": 21.206,
+  "comparison": "Exact topic and denominator paper ID sets for all three leader types; all H9 group/edition cases through B Q1b.",
+  "model_calls": 0,
+  "network_scope": "Explicit loopback Neo4j only",
+  "limitation": "A local parity check; does not replace B R1/R6 or audit/gold scores."
+}

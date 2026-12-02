@@ -25,6 +25,9 @@ def expected_values(oracle, store):
             if "topic" in oracle:
                 query = query.replace("{topic}", expected_values(oracle["topic"], store)[0])
             frame = frame.query(query)
+        # Mixed H10b leader types leave community_id null for non-groups.
+        # Missing values are not oracle answers and must not consume top-k.
+        frame = frame.dropna(subset=[oracle["column"]])
         if "sort" in oracle:
             frame = frame.sort_values(oracle["sort"], ascending=False, key=abs if oracle.get("abs") else None,
                                       kind="stable")

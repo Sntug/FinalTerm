@@ -133,9 +133,27 @@ class DataTests(unittest.TestCase):
         target.write_bytes(json_bytes(cfg))
         return cfg
 
-    def test_real_stale_h9_and_unbound_h12_are_not_displayed(self):
-        self.assertEqual(data.related_groups(ROOT, self.graph, "method:diffusion-model", None), ("mismatch", []))
-        self.assertEqual(data.similar_topics(ROOT, self.graph, "method:diffusion-model"), ("missing", []))
+    def test_real_h9_h12_are_ready_on_locked_h8(self):
+        state, groups = data.related_groups(ROOT, self.graph, "method:diffusion-model", "CVPR2025")
+        self.assertEqual(state, "ready")
+        self.assertTrue(groups)
+        state, topics = data.similar_topics(ROOT, self.graph, "method:diffusion-model")
+        self.assertEqual(state, "ready")
+        self.assertTrue(topics)
+
+    def test_missing_and_stale_related_inputs_are_isolated_fixtures(self):
+        with tempfile.TemporaryDirectory(prefix="a-pages-test-", dir=ROOT / ".venv-a4") as folder:
+            root = Path(folder)
+            cfg = self.optional_root(root, self.graph)
+            self.assertEqual(data.related_groups(root, self.graph, "method:diffusion-model", None), ("missing", []))
+            self.assertEqual(data.similar_topics(root, self.graph, "method:diffusion-model"), ("missing", []))
+            for key in ("h9_summary", "h9_members", "h12_manifest"):
+                (root / cfg[key]).parent.mkdir(parents=True, exist_ok=True)
+            (root / cfg["h9_summary"]).write_bytes(json_bytes(dict(snapshot=dict(project_id="old", snapshot_id="old", content_hash="old"))))
+            (root / cfg["h9_members"]).write_text("author_id,community_id\na,L001\n", encoding="utf8")
+            (root / cfg["h12_manifest"]).write_bytes(json_bytes(dict(snapshot_id="old", content_sha256="old")))
+            self.assertEqual(data.related_groups(root, self.graph, "method:diffusion-model", None), ("mismatch", []))
+            self.assertEqual(data.similar_topics(root, self.graph, "method:diffusion-model"), ("mismatch", []))
 
     def test_bound_h9_deduplicates_papers_shared_by_members(self):
         _, _, graph = fixture()
@@ -286,9 +304,92 @@ class PageTests(unittest.TestCase):
         self.assertTrue(any("Chưa thấy bài" in x.value for x in app.info))
 
     def test_stale_related_data_has_empty_state_not_fake_results(self):
-        app = self.app("2a_Chu_de.py", dict(topic_id="method:diffusion-model", venue_edition="CVPR2025"))
+        with patch("app.a.data.similar_topics", return_value=("mismatch", [])), \
+             patch("app.a.data.related_groups", return_value=("mismatch", [])):
+            app = self.app("2a_Chu_de.py", dict(topic_id="method:diffusion-model", venue_edition="CVPR2025"))
         self.assertTrue(any("Chưa có dữ liệu chủ đề tương tự" in x.value for x in app.info))
         self.assertTrue(any("Chưa có phân nhóm" in x.value for x in app.info))
+
+    def test_bound_related_data_has_results_instead_of_missing_messages(self):
+        app = self.app("2a_Chu_de.py", dict(topic_id="method:diffusion-model", venue_edition="CVPR2025"))
+        self.assertFalse(any("Chưa có dữ liệu chủ đề tương tự" in x.value or "Chưa có phân nhóm" in x.value for x in app.info))
+        self.assertTrue(any("Bài chủ đề / bài nhóm" in d.value.columns for d in app.dataframe))
+
+    def test_group_back_link_aliases_preserve_topic_and_period(self):
+        app = self.app("2a_Chu_de.py", dict(topic="method:diffusion-model", edition="CVPR2025"))
+        self.assertEqual(app.selectbox(key="a_topic_id").value, "method:diffusion-model")
+        self.assertEqual(app.selectbox(key="a_topic_edition").value, "CVPR2025")
+        self.assertEqual(app.metric[0].value, "21/350")
+
+    def test_canonical_topic_link_wins_over_legacy_alias(self):
+        app = self.app("2a_Chu_de.py", dict(topic="dataset:ade20k", edition="CVPR2024",
+                                           topic_id="method:diffusion-model", venue_edition="CVPR2025"))
+        self.assertEqual(app.selectbox(key="a_topic_id").value, "method:diffusion-model")
+        self.assertEqual(app.selectbox(key="a_topic_edition").value, "CVPR2025")
+
+    def test_group_link_uses_B_parameters_and_all_editions_do_not_silently_narrow(self):
+        app = self.app("2a_Chu_de.py", dict(topic_id="method:diffusion-model", venue_edition="CVPR2025"))
+        links = [e.proto for e in app.get("page_link") if e.proto.label.startswith("Mở nhóm ")]
+        self.assertEqual(len(links), 1)
+        from urllib.parse import parse_qs
+        params = parse_qs(links[0].query_string)
+        self.assertEqual(params["edition"], ["CVPR2025"])
+        self.assertEqual(params["topic"], ["method:diffusion-model"])
+        self.assertTrue(params["community"][0].startswith(("L", "C", "S")))
+        app = self.app("2a_Chu_de.py", dict(topic_id="method:diffusion-model", venue_edition="all"))
+        self.assertFalse(any(e.proto.label.startswith("Mở nhóm ") for e in app.get("page_link")))
+        self.assertTrue(any("Chọn một kỳ nghiên cứu" in e.value for e in app.caption))
+
+    def test_group_page_receives_the_generated_link_context(self):
+        from urllib.parse import parse_qs
+        from app.test_pages_b import page as group_page
+        app = self.app("2a_Chu_de.py", dict(topic_id="method:diffusion-model", venue_edition="CVPR2025"))
+        link = next(e.proto for e in app.get("page_link") if e.proto.label.startswith("Mở nhóm "))
+        params = {k: v[0] for k, v in parse_qs(link.query_string).items()}
+        with patch("lib.sna.graph_problem", return_value="Offline integration test"):
+            group = group_page("2b_Nhom.py", **params)
+        self.assertEqual([e.value for e in group.exception], [])
+        self.assertEqual(group.selectbox(key="edition").value, "CVPR2025")
+        self.assertEqual(group.selectbox(key="community").value, params["community"])
+        self.assertEqual(group.selectbox(key="topic").value, "method:diffusion-model")
+
+    def test_same_topic_round_trip_restores_widgets_after_page_cleanup(self):
+        from urllib.parse import parse_qs
+        from app import test_pages_b
+        app = self.app("2a_Chu_de.py", dict(topic_id="method:diffusion-model", venue_edition="CVPR2025"))
+        link = next(e.proto for e in app.get("page_link") if e.proto.label.startswith("Mở nhóm "))
+        params = {k: v[0] for k, v in parse_qs(link.query_string).items()}
+        app.switch_page("pages/2b_Nhom.py")
+        app.query_params.clear()
+        app.query_params.update(params)
+        with patch("lib.sna.graph_problem", return_value="Offline integration test"):
+            app.run()
+        app.switch_page("pages/2a_Chu_de.py")
+        app.query_params.clear()
+        app.query_params.update(topic_id="method:diffusion-model", venue_edition="CVPR2025")
+        app.run()
+        self.assertEqual([e.value for e in app.exception], [])
+        self.assertEqual(app.selectbox(key="a_topic_id").value, "method:diffusion-model")
+        self.assertEqual(app.metric[0].value, "21/350")
+
+    def test_requested_topic_outside_group_top_k_keeps_its_evidence_link(self):
+        from app.test_pages_b import page as group_page
+        from urllib.parse import parse_qs
+        calls = []
+        def runner(name, **params):
+            if name != "trend_q1b":
+                return []
+            calls.append(params["limit"])
+            tids = ["task:fixture"] if params["limit"] < 1000 else ["task:fixture", "method:diffusion-model"]
+            return [dict(topic_id=t, topic_name=t, topic_type="Task" if t.startswith("task:") else "Method",
+                         n_topic_papers=1, n_group_text_papers=1, n_group_papers=1, n_total_papers=350,
+                         core_author_id=params["core_author_id"], core_author_name="Core", source_papers=[]) for t in tids]
+        with patch("lib.sna.graph_problem", return_value=None), patch("lib.run_cypher", side_effect=runner):
+            app = group_page("2b_Nhom.py", community="C002", edition="CVPR2025", topic="method:diffusion-model")
+        self.assertEqual([e.value for e in app.exception], [])
+        self.assertEqual(calls, [8, 1000])
+        link = next(e.proto for e in app.get("page_link") if e.proto.label == "Mở trang Chủ đề cho chủ đề này")
+        self.assertEqual(parse_qs(link.query_string), dict(topic_id=["method:diffusion-model"], venue_edition=["CVPR2025"]))
 
     def test_neo4j_failure_does_not_leave_stale_counts_on_screen(self):
         app = self.app("2a_Chu_de.py", dict(topic_id="method:diffusion-model", venue_edition="CVPR2025"))

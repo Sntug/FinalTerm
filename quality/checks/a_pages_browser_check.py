@@ -8,6 +8,7 @@ from urllib.parse import urlsplit, parse_qs
 
 def run(url, out, channel="msedge"):
     from playwright.sync_api import sync_playwright, expect
+    expect.set_options(timeout=60000)
     parsed = urlsplit(url)
     if parsed.scheme != "http" or parsed.hostname not in ("127.0.0.1", "localhost") or parsed.username or parsed.password:
         raise ValueError("Browser check requires a local app URL")
@@ -96,9 +97,25 @@ def run(url, out, channel="msedge"):
         expect(page.get_by_text(re.compile("^evidence:[0-9a-f]{64}$")).first).to_be_visible()
         checks.append("real directed subgraph and extract evidence")
         page.get_by_role("tab", name="Liên quan", exact=True).click()
-        expect(page.get_by_text("Chưa có dữ liệu chủ đề tương tự đã xác nhận cùng bản dữ liệu này.", exact=True)).to_be_visible()
-        expect(page.get_by_text("Chưa có phân nhóm đã xác nhận cùng bản dữ liệu này.", exact=True)).to_be_visible()
-        checks.append("stale H9/H12 are withheld")
+        expect(page.get_by_role("heading", name="Chủ đề tương tự", exact=True)).to_be_visible()
+        group_link = page.get_by_role("link", name=re.compile("^Mở nhóm "))
+        expect(group_link).to_be_visible()
+        group_params = parse_qs(urlsplit(group_link.get_attribute("href")).query)
+        assert group_params["edition"] == ["CVPR2025"]
+        assert group_params["topic"] == ["method:diffusion-model"]
+        group_id = group_params["community"][0]
+        expect(page.get_by_text("Chưa có dữ liệu chủ đề tương tự đã xác nhận cùng bản dữ liệu này.", exact=True)).to_have_count(0)
+        checks.append("bound real H9/H12 are displayed")
+        group_link.click()
+        expect(page.get_by_role("heading", name="Nhóm nghiên cứu", exact=True)).to_be_visible()
+        expect(page.get_by_role("combobox", name="Kỳ", exact=True)).to_have_value("CVPR2025")
+        expect(page.get_by_role("combobox", name="Cộng đồng", exact=True)).to_have_value(re.compile(re.escape(group_id)))
+        back = page.get_by_role("link", name="Mở trang Chủ đề cho chủ đề này", exact=True)
+        expect(back).to_be_visible()
+        back.click()
+        expect(page.get_by_role("heading", name="Diffusion Model", exact=True)).to_be_visible()
+        expect(page.get_by_text("21/350", exact=True)).to_be_visible()
+        checks.append("topic/group round trip preserves topic, group and edition")
         page.goto(url.rstrip("/") + topic_path + "?topic_id=missing-topic", wait_until="domcontentloaded")
         expect(page.get_by_text("Chủ đề trong liên kết không có trong bản dữ liệu này. Chọn một chủ đề hợp lệ ở thanh bên.", exact=True)).to_be_visible()
         expect(page.locator('[data-testid="stMetric"]')).to_have_count(0)

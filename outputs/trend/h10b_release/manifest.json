@@ -1,0 +1,88 @@
+{
+  "version": "h10b-release-1.0.0",
+  "base_commit": "729609bd78fec5edc105b8a3ca16c884da8037ca",
+  "h8_snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+  "h8_content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+  "h10b_manifest_sha256": "cea289a8d77aeb795f4da9f4052fb6f8b4aca8db7db9c4553d15434568368ec7",
+  "rows": {
+    "Author": 4026,
+    "Institution": 1717,
+    "Group": 831
+  },
+  "tests_passed": 129,
+  "tests_skipped": 0,
+  "browser_flows_passed": 13,
+  "q1b_group_edition_cases": 1112,
+  "B02_smoke_auto_correct": 1,
+  "sources": {
+    ".gitattributes": "705e088acb52f4e8c69a0d223566552e37e30cf68b8d0816cdffb3b2302c4b5a",
+    "app/a/ui.py": "54a9e3da9c06962de7a3f1b7e8d0370903f4020e9f46f59eec760500b6ef9033",
+    "app/pages/2b_Nhom.py": "62f12520b306313296228c46f329602e38c3110d3fd36d87168d679379f0e226",
+    "app/test_pages_b.py": "02e5eb1f09af9fddc70bf8bc81f6192c83b36bb32ab028aace46e0814b34e5d8",
+    "src/rag/eval.py": "6e4c5d6878432e884f85360a1345428dce38af9b5861e1e2dcd05743c4a539da",
+    "src/trend/leaders.py": "f58a75e3a1944bff89ce418b4fee36474e315317b0ece20b973b195073fc69dd",
+    "config/a_topic_leaders_v1.json": "51f7f3096450031a30519447aeccf5226c9561c665dc6559b3c9d46d9c887cf1",
+    "quality/checks/test_trend_leaders.py": "0968d6085a6f00288db681f702891b7fff1d5c8e0d273765b17747c357f95e50",
+    "quality/checks/h10b_neo4j_check.py": "7df392df136e84da78dc4146aad12b800bb45686bc59de73a0a57f2544b04f59",
+    "quality/checks/test_a_pages.py": "66c744fdf693301c5c852588d95f6e8fbbfd51319aecd1709593c25dedad15bf",
+    "quality/checks/a_pages_browser_check.py": "574ef1256f48f7eb32cb43278229ca64ea5194f5a89dc1746bff4b87c2f98be2",
+    "docs/H10B_TOPIC_LEADERS.md": "575ec29f57fca9ce368d11493b55c45ac75424202478dc0ca7534574268def4d",
+    "docs/A_PAGES.md": "93475f84a6f6e4903a644e6d6fa0f57a9d47a6b2c895b59a26e50507ed19f364"
+  },
+  "source_hashing": "CRLF-to-LF normalized source files; artifacts byte-exact",
+  "artifacts": [
+    {
+      "path": "browser/browser_check.json",
+      "sha256": "88fe8f2bd98d58d1ba82a6461f8265e55be253bc8d9f215a7e8951fd59b8f5ac"
+    },
+    {
+      "path": "browser/topic_graph.png",
+      "sha256": "0fbb3274b793ac48631eff96fec90f4a2b477ec3e4af452c2dc0f2dacf02279d"
+    },
+    {
+      "path": "browser/topic_mobile.png",
+      "sha256": "1dae9665c5aeb49262874afb3764a36ac7cdb36e8f6393aadb89346577c1f878"
+    },
+    {
+      "path": "browser/topic_overview.png",
+      "sha256": "7409a63dcfcdc1603bc88839c9a24544addef6158699c1c46ed0262cbbebc352"
+    },
+    {
+      "path": "browser/trend_change.png",
+      "sha256": "818658dfb4c4af83a3f22edd07ce0300ad534e80dfe807c8155e3ff39cece237"
+    },
+    {
+      "path": "browser/trend_mobile.png",
+      "sha256": "5a124e631b4ebd24eb2e479b452635e4038e46e8b3099484fb6f3dafd319cf09"
+    },
+    {
+      "path": "browser/trend_overview.png",
+      "sha256": "d959f8470b5575a30b6a0d3ea526586144c88a7e17b3df14681e965ddec5eba1"
+    },
+    {
+      "path": "clean_replay.json",
+      "sha256": "d3b8c09f03e3455b13fff027577651ea07e52618263ba6c69fa79c99c9480884"
+    },
+    {
+      "path": "neo4j_parity.json",
+      "sha256": "fe8709dadfc74a310ada3dd725096fa99f2547252a38ff91c9535707b762278b"
+    },
+    {
+      "path": "preservation.json",
+      "sha256": "93963b5a52c94aeb7598372ad33d5b808288e6db4e2124a3aec0382d5fd492e2"
+    },
+    {
+      "path": "replay_and_B02.json",
+      "sha256": "856e67a648f83ebd2a462bb176e3dc3a24f0567385d4533c706d9f09c7c22932"
+    },
+    {
+      "path": "tests.json",
+      "sha256": "b36796f560a7a8eb757c7141814daaef7e32a342657151430c66f44a78edd0ec"
+    }
+  ],
+  "limits": [
+    "Local A parity/integration check does not replace B official RAG acceptance, R3/R4/R5, R1 or R6.",
+    "H10b counts retain frozen NLP errors and sample/affiliation coverage limitations."
+  ],
+  "clean_replay_passed": true
+}
