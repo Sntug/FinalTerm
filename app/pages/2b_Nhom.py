@@ -108,6 +108,13 @@ if not graph_ok:
 limit = st.slider("Số chủ đề mỗi loại", 3, 20, 8)
 result = run_cypher("trend_q1b", project_id=project_id, author_ids=list(group.author_id), core_author_id=core_id,
                     venue_edition=edition, limit=limit)
+if asked_topic and not any(r["topic_id"] == asked_topic for r in result):
+    requested = run_cypher("trend_q1b", project_id=project_id, author_ids=list(group.author_id), core_author_id=core_id,
+                           venue_edition=edition, limit=1000)
+    requested = [r for r in requested if r["topic_id"] == asked_topic]
+    if requested:
+        result += requested
+        st.caption("Hiển thị thêm chủ đề trong liên kết để giữ ngữ cảnh xem bằng chứng.")
 totals = result[0]
 st.caption(f"Nhóm có {totals['n_group_papers']} bài ({totals['n_group_text_papers']} bài đủ văn bản) "
            f"trên {totals['n_total_papers']} bài của {edition}. Mỗi bài đếm một lần cho mỗi chủ đề.")
@@ -123,6 +130,7 @@ st.dataframe(pd.DataFrame([
 ]), hide_index=True)
 
 selected = st.selectbox("Xem bằng chứng cho chủ đề", list(found_topics),
+                        index=list(found_topics).index(asked_topic) if asked_topic in found_topics else 0,
                         format_func=lambda t: f"{KINDS[found_topics[t]['topic_type']]}: {found_topics[t]['topic_name']}")
 papers = found_topics[selected]["source_papers"]
 evidence = evidence_texts(summary["snapshot"]["path"])
@@ -141,4 +149,4 @@ render_subgraph(run_cypher("trend_group_paths", project_id=project_id, author_id
 st.caption("Đường đi thật trong đồ thị: tác giả của nhóm → bài báo → chủ đề. Bấm node bài báo để mở trang CVF.")
 if TOPIC_PAGE.exists():
     st.page_link("pages/2a_Chu_de.py", label="Mở trang Chủ đề cho chủ đề này",
-                 query_params={"topic": selected, "edition": edition})
+                 query_params={"topic_id": selected, "venue_edition": edition})

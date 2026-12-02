@@ -1,0 +1,29 @@
+{
+  "original_local_files_unchanged": 8973,
+  "local_files_excluded_from_commit": [
+    ".gitignore",
+    "docs/RUN_A.md"
+  ],
+  "protected_tracked_paths_unchanged": [
+    "config/a_h7_freeze_v1.json",
+    "config/a_slm_inference_v1.json",
+    "config/a_h7_runtime_patch_v1.json",
+    "config/trend_nlp.json",
+    "data/gold",
+    "data/processed/mxh_cv_trend/nlp",
+    "data/processed/mxh_cv_trend/graph",
+    "outputs/trend/quality/h8_audit_v1",
+    "outputs/trend/sna",
+    "outputs/trend/embed",
+    "outputs/trend/metrics/topic_share.csv",
+    "outputs/trend/metrics/topic_change.csv",
+    "outputs/trend/metrics/emerging.csv",
+    "outputs/trend/metrics/venue_gap_2025.csv",
+    "outputs/trend/metrics/comparability.csv",
+    "outputs/trend/metrics/summary.json",
+    "outputs/trend/metrics/metrics_manifest.json",
+    "outputs/trend/h11_a"
+  ],
+  "network_or_model_for_export": false,
+  "official_B_RAG_results_or_audit_scores_modified": false
+}

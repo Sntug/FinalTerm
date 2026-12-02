@@ -1,0 +1,64 @@
+{
+  "B02": {
+    "score": {
+      "id": "B02",
+      "group": "multi-hop",
+      "lang": "vi",
+      "question": "Nhóm nào đang làm chủ đề đó?",
+      "intent_expected": "groups_for_topic",
+      "intent_got": "groups_for_topic",
+      "expected": "C065 C213 C516",
+      "correct_auto": 1,
+      "correct_manual": "",
+      "sources_ok_auto": 1,
+      "sources_manual": "",
+      "latency_s": 0.381,
+      "fixture": false,
+      "note": ""
+    },
+    "answered": true,
+    "model_calls": 0,
+    "scope": "A integration smoke only; B official RAG evaluation still required"
+  },
+  "upstream": {
+    "H10a": {
+      "passed": true,
+      "mode": "verify",
+      "deterministic_replay": true,
+      "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+      "row_counts": {
+        "topic_share.csv": 605,
+        "topic_change.csv": 363,
+        "emerging.csv": 363,
+        "venue_gap_2025.csv": 121,
+        "comparability.csv": 3
+      },
+      "model_calls": 0,
+      "network_requests": 0,
+      "manifest_sha256": "fae30c6d2e6d457edc1984c3feb8bc91d7ad6b9397b4397c7c6a176c7661084c"
+    },
+    "H11": {
+      "passed": true,
+      "mode": "verify",
+      "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+      "cases": 10,
+      "manifest_sha256": "185993c9fd8e8abe30753a6fb80320d30ff5e54b7736144b2700fe408dbdb2a9",
+      "network_requests": 0,
+      "model_calls": 0
+    }
+  },
+  "H10b": {
+    "passed": true,
+    "mode": "verify",
+    "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+    "rows": 6574,
+    "rows_by_type": {
+      "Group": 831,
+      "Institution": 1717,
+      "Author": 4026
+    },
+    "network_requests": 0,
+    "model_calls": 0,
+    "manifest_sha256": "cea289a8d77aeb795f4da9f4052fb6f8b4aca8db7db9c4553d15434568368ec7"
+  }
+}

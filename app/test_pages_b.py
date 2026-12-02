@@ -72,7 +72,9 @@ class PageTest(unittest.TestCase):
     def test_group_page_without_h10b(self):
         ranking = load_table("group_ranking")
         top = ranked_groups(ranking, "CVPR2024").iloc[1]
-        at = page("2b_Nhom.py", edition="CVPR2024", community=top.community_id, topic="method:none")
+        with tempfile.TemporaryDirectory(prefix="b-page-test-", dir=APP.parent / "outputs/trend") as tmp:
+            with mock.patch.dict(TABLES, {"topic_leaders": str(Path(tmp) / "missing.csv")}):
+                at = page("2b_Nhom.py", edition="CVPR2024", community=top.community_id, topic="method:none")
         self.assert_clean(at)
         self.assertEqual(at.selectbox(key="edition").value, "CVPR2024")
         self.assertEqual(at.selectbox(key="community").value, top.community_id)

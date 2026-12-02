@@ -29,7 +29,7 @@ Nguồn mặc định là **Bản lưu H8 đã khóa**, dùng bộ đếm file �
 
 ## Gắn H9/H12 sau này
 
-H9 dùng giao ước sẵn có `summary.json.snapshot` (`project_id`, `snapshot_id`, `content_hash`) và `communities.csv`. Chỉ nhận khi binding đúng H8, mỗi tác giả xuất hiện một lần và đủ toàn bộ Author của H8. Bảng nhóm ở 2a đếm DISTINCT paper ID theo thành viên; chưa thay cho gói H10b chính thức. Nếu file `pages/2b_Nhom.py` đã có, liên kết truyền `community_id` và `venue_edition`.
+H9 thật đã được bàn giao qua PR34. Dùng giao ước sẵn có `summary.json.snapshot` (`project_id`, `snapshot_id`, `content_hash`) và `communities.csv`; chỉ nhận khi binding đúng H8, mỗi tác giả xuất hiện một lần và đủ toàn bộ Author của H8. Bảng nhóm ở 2a đếm DISTINCT paper ID theo thành viên và được đối chiếu với gói [H10b](H10B_TOPIC_LEADERS.md). Liên kết sang 2b truyền `community`, `edition`, `topic`; cần chọn một kỳ trước khi mở nhóm. Chiều về dùng `topic_id/venue_edition`; 2a vẫn nhận tên cũ `topic/edition`.
 
 H12 cần receipt `outputs/trend/embed/manifest.json` gắn `snapshot_id`, `content_sha256` của H8 và `files` chứa hash `similar_topics.csv`. Đây là metadata kiểm đầu vào của trang, không sửa schema CSV H12: `topic_id,similar_topic_id,rank,cosine`. Chỉ hiện tối đa 5 hàng, kiểm ID, cosine hữu hạn, thứ hạng/đích không trùng; thiếu hoặc khác binding thì không hiển thị dữ liệu cũ. A không chạy lại thuật toán/đổi cấu hình của B để tạo dữ liệu thay thế.
 
@@ -48,4 +48,4 @@ Không có DB test thì bỏ biến HTTP; test live Neo4j được ghi skip rõ 
 
 Minh chứng và 6 screenshot: [a_pages_release](../outputs/trend/a_pages_release/). 25/25 test A và 3/3 test lib B được chạy cùng đạt, không skip; 12/12 luồng kiểm browser đạt, không có page error. Có một lỗi test B tồn tại sẵn trên Windows ở `app.lib.test_lib.LibTest.test_load_table_registry`: so chuỗi WindowsPath với hậu tố dùng `/`. Đã ghi riêng, không sửa hoặc tuyên bố test đó đạt. Các file B giữ nguyên.
 
-Phần tiếp theo: H10b sau khi nhận H9 đúng H8; tích hợp H9/H12 và trang 2b/3/4 của B; chấm test/audit, nghiệm thu demo và báo cáo theo PLAN. Hai trang này không chứng minh R3/R4 hoặc toàn ứng dụng đã hoàn tất.
+H10b và kiểm liên kết H9/H12 mới có tài liệu/minh chứng riêng ở [H10B_TOPIC_LEADERS.md](H10B_TOPIC_LEADERS.md). Còn kiểm GraphRAG sau H10b, chấm test/audit, nghiệm thu demo và báo cáo theo PLAN. Hai trang này không chứng minh R3/R4 hoặc toàn ứng dụng đã hoàn tất.
