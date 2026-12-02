@@ -1,0 +1,69 @@
+2026-12-02 11:54:17.101 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-02 11:54:17.447 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-02 11:54:17.448 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-02 11:54:17.448 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+2026-12-02 11:54:17.452 WARNING streamlit.runtime.caching.cache_data_api: No runtime found, using MemoryCacheStorageManager
+test_all_605_topic_counts_match_actual_h8 (quality.checks.test_a_pages.DataTests.test_all_605_topic_counts_match_actual_h8) ... ok
+test_all_editions_use_1750_denominator_not_topic_paper_count (quality.checks.test_a_pages.DataTests.test_all_editions_use_1750_denominator_not_topic_paper_count) ... ok
+test_bound_h9_deduplicates_papers_shared_by_members (quality.checks.test_a_pages.DataTests.test_bound_h9_deduplicates_papers_shared_by_members) ... ok
+test_csv_false_is_false_and_zero_denominator_is_null (quality.checks.test_a_pages.DataTests.test_csv_false_is_false_and_zero_denominator_is_null) ... ok
+test_evidence_ids_and_text_match_selected_paper (quality.checks.test_a_pages.DataTests.test_evidence_ids_and_text_match_selected_paper) ... ok
+test_h12_requires_matching_snapshot_hash_and_unique_rank (quality.checks.test_a_pages.DataTests.test_h12_requires_matching_snapshot_hash_and_unique_rank) ... ok
+test_live_neo4j_answers_match_snapshot_mode (quality.checks.test_a_pages.DataTests.test_live_neo4j_answers_match_snapshot_mode) ... ok
+test_metrics_work_without_graph_tables_but_tampering_is_blocked (quality.checks.test_a_pages.DataTests.test_metrics_work_without_graph_tables_but_tampering_is_blocked) ... ok
+test_neo4j_mismatch_is_blocked_and_errors_do_not_echo_secrets (quality.checks.test_a_pages.DataTests.test_neo4j_mismatch_is_blocked_and_errors_do_not_echo_secrets) ... ok
+test_other_snapshot_and_receipt_tamper_are_blocked (quality.checks.test_a_pages.DataTests.test_other_snapshot_and_receipt_tamper_are_blocked) ... ok
+test_paper_subgraph_uses_real_directions_and_same_paper_affiliation (quality.checks.test_a_pages.DataTests.test_paper_subgraph_uses_real_directions_and_same_paper_affiliation) ... ok
+test_real_stale_h9_and_unbound_h12_are_not_displayed (quality.checks.test_a_pages.DataTests.test_real_stale_h9_and_unbound_h12_are_not_displayed) ... ok
+test_ui_filter_never_recomputes_bh_or_denominators (quality.checks.test_a_pages.DataTests.test_ui_filter_never_recomputes_bh_or_denominators) ... ok
+test_back_link_restores_iccv_context (quality.checks.test_a_pages.PageTests.test_back_link_restores_iccv_context) ... 2026-12-02 11:54:23.880 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-02 11:54:23.880 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_change_venue_resets_incompatible_periods (quality.checks.test_a_pages.PageTests.test_change_venue_resets_incompatible_periods) ... 2026-12-02 11:54:24.423 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_gate_fail_and_zero_denominator_render_without_claims (quality.checks.test_a_pages.PageTests.test_gate_fail_and_zero_denominator_render_without_claims) ... 2026-12-02 11:54:24.707 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-02 11:54:24.707 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-02 11:54:24.707 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_invalid_topic_link_does_not_silently_choose_another (quality.checks.test_a_pages.PageTests.test_invalid_topic_link_does_not_silently_choose_another) ... 2026-12-02 11:54:24.868 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_neo4j_failure_does_not_leave_stale_counts_on_screen (quality.checks.test_a_pages.PageTests.test_neo4j_failure_does_not_leave_stale_counts_on_screen) ... 2026-12-02 11:54:28.011 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-02 11:54:28.256 Please replace `st.components.v1.html` with `st.iframe`.
+
+`st.components.v1.html` will be removed after 2026-06-01.
+ok
+test_search_empty_and_emerging_empty_are_honest (quality.checks.test_a_pages.PageTests.test_search_empty_and_emerging_empty_are_honest) ... 2026-12-02 11:54:28.626 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_stale_related_data_has_empty_state_not_fake_results (quality.checks.test_a_pages.PageTests.test_stale_related_data_has_empty_state_not_fake_results) ... 2026-12-02 11:54:28.869 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-02 11:54:29.078 Please replace `st.components.v1.html` with `st.iframe`.
+
+`st.components.v1.html` will be removed after 2026-06-01.
+ok
+test_topic_deep_link_counts_and_scope_change (quality.checks.test_a_pages.PageTests.test_topic_deep_link_counts_and_scope_change) ... 2026-12-02 11:54:29.090 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-02 11:54:29.314 Please replace `st.components.v1.html` with `st.iframe`.
+
+`st.components.v1.html` will be removed after 2026-06-01.
+2026-12-02 11:54:29.446 Please replace `st.components.v1.html` with `st.iframe`.
+
+`st.components.v1.html` will be removed after 2026-06-01.
+ok
+test_topic_link_can_cross_a_previously_selected_type (quality.checks.test_a_pages.PageTests.test_topic_link_can_cross_a_previously_selected_type) ... 2026-12-02 11:54:29.453 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-02 11:54:29.453 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+2026-12-02 11:54:29.667 Please replace `st.components.v1.html` with `st.iframe`.
+
+`st.components.v1.html` will be removed after 2026-06-01.
+ok
+test_topic_zero_papers_keeps_350_denominator (quality.checks.test_a_pages.PageTests.test_topic_zero_papers_keeps_350_denominator) ... 2026-12-02 11:54:29.968 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_trend_default_metrics_and_three_pair_options (quality.checks.test_a_pages.PageTests.test_trend_default_metrics_and_three_pair_options) ... 2026-12-02 11:54:30.128 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_type_and_search_filter_keep_q_value (quality.checks.test_a_pages.PageTests.test_type_and_search_filter_keep_q_value) ... 2026-12-02 11:54:30.311 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_query_name_rejects_paths (app.lib.test_lib.LibTest.test_query_name_rejects_paths) ... ok
+test_render_subgraph_html (app.lib.test_lib.LibTest.test_render_subgraph_html) ... ok
+test_subgraph_dedupes_edges_and_sets_height (app.lib.test_lib.LibTest.test_subgraph_dedupes_edges_and_sets_height) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 13.268s
+
+OK

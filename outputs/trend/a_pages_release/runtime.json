@@ -1,0 +1,15 @@
+{
+  "python": "3.12.10",
+  "ui_environment": "separate venv; frozen NLP environment unchanged",
+  "packages": {
+    "streamlit": "1.67.0",
+    "pandas": "3.1.1",
+    "plotly": "7.1.0",
+    "pyvis": "0.3.2",
+    "neo4j": "5.28.1",
+    "playwright": "1.56.0"
+  },
+  "browser": "158.0.4370.45",
+  "neo4j": "5.26.0 Community, dedicated local H8 copy",
+  "browser_runtime_fallback": "CUA and Sky initialization both failed with trusted Node process exited unexpectedly; validated using headless Edge"
+}

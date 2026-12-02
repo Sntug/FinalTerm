@@ -117,3 +117,14 @@
 /docs/H11_QUERIES_A.md text eol=lf
 /outputs/trend/h11_a/** -text
 /outputs/trend/h11_release/** -text
+
+# A's UI code and verification artifacts.
+/app/a/*.py text eol=lf
+/app/pages/1_Xu_huong.py text eol=lf
+/app/pages/2a_Chu_de.py text eol=lf
+/config/a_pages_v1.json text eol=lf
+/config/requirements_trend_a*.txt text eol=lf
+/quality/checks/test_a_pages.py text eol=lf
+/quality/checks/a_pages_browser_check.py text eol=lf
+/docs/A_PAGES.md text eol=lf
+/outputs/trend/a_pages_release/** -text

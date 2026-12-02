@@ -1,0 +1,6 @@
+# UI environment only. Install separately from the frozen NLP environment.
+streamlit==1.67.0
+pandas==3.1.1
+plotly==7.1.0
+pyvis==0.3.2
+neo4j==5.28.1
