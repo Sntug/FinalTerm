@@ -1,0 +1,14 @@
+{
+  "version": "R3-check-and-session-handoff-v1",
+  "source_B_commit": "7ec03585e29626a813b0962434c294191aa63862",
+  "B_handoff_passed": true,
+  "direct_R5_ready": false,
+  "R5_run": false,
+  "files": {
+    "context_prompt.txt": "c652be3aef746ecfa63e1d0a9f8a7c73bd18e03d95e05df851fd283f69759086",
+    "inputs/B/edge_adjudication.csv": "92f5a7b235ba40d17f72afe0e251865d20fe79ac8c1d53f5338b905ccb6bc442",
+    "inputs/B/edge_sample.csv": "b38b98d1e00720e3cb0bf7c87238d86fe6e5a36fc52a193207926385bedec44a",
+    "inputs/B/node_sample.csv": "b5934eaa10ef8f357fe19683362b7d02b85e6124dfa220a8ea2d293729c81caf",
+    "verification.json": "f94766b9915d03716528afd9a676b59354c86f31a7f235916e5c8cb4b5aefa2a"
+  }
+}

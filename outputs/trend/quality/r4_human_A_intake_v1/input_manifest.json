@@ -1,0 +1,14 @@
+{
+  "dictionary_sha256": "80048b6cc603551dc37c3713e46a88a06eb6ce288f1f0d15f6cc1f79229dce78",
+  "files": {
+    "annotations_A_human.csv": "e5a8e6316eee1b5138989c2fcdc7744699fdd630fcb115d010bd74344023593f",
+    "test_tracking_A_human.csv": "8f7c5b38737214f775164084b291cbf74450940780115d30a8d250b7f03db094"
+  },
+  "kit_manifest_sha256": "89cfbc715053d438f288e720dddc36f888a6682f0745fd3b8ff076e7aa5cdf91",
+  "originals_modified": false,
+  "sealed_at": "2026-12-03T09:27:13+00:00",
+  "source_declaration_file": "A_confirmation.json",
+  "source_folder": "outputs/trend/quality/r4_human_A",
+  "subset_sha256": "2d6bb7eb02e58cbef1d4e1e7579f8ae0a20a4591ebc4158a56b3eb851109513f",
+  "version": "r4-A-intake-inputs-v1"
+}

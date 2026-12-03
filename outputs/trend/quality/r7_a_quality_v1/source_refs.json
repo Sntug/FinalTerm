@@ -1,0 +1,23 @@
+{
+  "model_calls": 0,
+  "project_quality_claim": false,
+  "receipt": {
+    "path": "outputs/trend/quality/r3_delegated_7ec03585_v1/receipt.json",
+    "sha256": "787ea11b072b46bdb3f9f462fd2804b134b8c44bb9764faf7c22cb74bca7913c"
+  },
+  "result": {
+    "path": "outputs/trend/quality/r5_delegated_7ec03585_v1/result.json",
+    "sha256": "b394b87ac15bd43c499358762fd8e196f5541796d721e0ce0670565e54a3a9d5"
+  },
+  "result_manifest": {
+    "path": "outputs/trend/quality/r5_delegated_7ec03585_v1/manifest.json",
+    "sha256": "1f2a92889b110229ab8167c8b20cb894b50cf9b4bf97b020017a8efce477ea60"
+  },
+  "scope": "user_authorized_assisted_audit",
+  "scoring_rerun": false,
+  "section": {
+    "path": "report/trend/sections/a_quality.tex",
+    "sha256": "356fa7afe8ac306197f655ee41d184ab44f2081b1aba7e92c354d5a8726f4743"
+  },
+  "strict_official_AB_complete": false
+}

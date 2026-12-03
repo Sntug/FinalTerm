@@ -1,0 +1,63 @@
+{
+  "H7_predictions_read": false,
+  "Kingsoft_result": "unverifiable/identity retained",
+  "R4_provenance_limitations_preserved": true,
+  "existing_negative_judgments_retained": true,
+  "external_source_recheck": {
+    "Kingsoft_2024_annual_report": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0416/2025041600794.pdf",
+    "ROR_OpenAlex_live_API": "Web tool access failed; no new claim of live alias/relationship completeness. Use pinned raw and existing provenance, retain unverifiable."
+  },
+  "integrity_proof": {
+    "aggregation_policy_sha256": "239a461e7c1ee2ac87fece6ca72f38609a8ea8a83057b56ee01fd5dfa13b00e3",
+    "config_sha256": "061e549daa1ca46965a827977f7d04cde79f977608b4e67b209789745df51f80",
+    "graph_content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+    "integrity_passed": true,
+    "review_input_sha256": {
+      "edge_adjudication.csv": "92f5a7b235ba40d17f72afe0e251865d20fe79ac8c1d53f5338b905ccb6bc442",
+      "edge_sample.csv": "cf69d4653aa2e7a1f5369088cba481335e0ac02d1aec7f2fc496a2136b25fae5",
+      "node_sample.csv": "b15ed7a7b02c740614111ca1159349aa4fd76c7b74ec6f6f9c9bf2b93dc1f87b"
+    },
+    "sample_commit": "84e2c50a39b9a16770b8aa5f95c8ac6b0130d840",
+    "sample_commit_time": "2026-12-01T22:49:22+07:00",
+    "sample_manifest_sha256": "d628c7216c37b3e787bce023de07fd3dfd48929093c068caec8979ab4b83e8be",
+    "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f"
+  },
+  "model_calls": 0,
+  "negative_review_scope": "Reviewed the five B incorrect notes and supplied evidence; A two identity-unverifiable notes and B identity-unverifiable node. No labels changed. Not a claim of a fresh independent human audit of all 245 rows.",
+  "primary_cross_statuses_preserved": true,
+  "raw_Monkey": {
+    "path": "data/raw/cvpr2024/openalex/0c7f23803d014fa6bad76a660b7ae370d1fc1aa99ca76f76f3316ef1a08b5d30.json.gz",
+    "sha256": "9917a3891bb51d3843cdcc9f6cf7c91ce171e1b2d75134b02f31bffbdbe595cb"
+  },
+  "raw_affiliations_checked": [
+    {
+      "affiliations": [
+        "Kingsoft Office"
+      ],
+      "author": "Qiang Liu",
+      "institution_ids": [
+        "https://openalex.org/I4210108461"
+      ]
+    },
+    {
+      "affiliations": [
+        "Kingsoft Office"
+      ],
+      "author": "Jingxu Yang",
+      "institution_ids": [
+        "https://openalex.org/I4210108461"
+      ]
+    },
+    {
+      "affiliations": [
+        "Kingsoft Office"
+      ],
+      "author": "Yabo Sun",
+      "institution_ids": [
+        "https://openalex.org/I4210108461"
+      ]
+    }
+  ],
+  "reason": "The locked raw proves Kingsoft Office affiliations mapped to the Kingsoft (China) ID; the available evidence does not establish same-entity equivalence at the frozen identity granularity. Ownership does not establish identity.",
+  "recorded_at": "2026-12-03T22:19:38.242781+07:00"
+}

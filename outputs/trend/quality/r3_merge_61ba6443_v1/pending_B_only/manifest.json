@@ -1,0 +1,9 @@
+{
+  "A_grades_included": false,
+  "files": {
+    "README.md": "2abe57e0b876f21bbdcbb2e98bb95ba1c7e7e3183e14aa232db69424729677a1",
+    "pending_B_only.csv": "22fc00d90a64048c524dc26d42681dc02b2e41df799fd911ccee4b0edee62bbb",
+    "scope.json": "fd8180d5df18c04d4ccbfb3312aad3c19482864bd0c1f6f5c118bad015b56590"
+  },
+  "version": "R3-B-pending-only-v1"
+}

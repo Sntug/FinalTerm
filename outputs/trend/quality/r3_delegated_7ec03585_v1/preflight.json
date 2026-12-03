@@ -1,0 +1,48 @@
+{
+  "H7_predictions_read": false,
+  "R5_score_run": false,
+  "canonical_forms_changed": false,
+  "delegated_declaration_gate_passed": true,
+  "existing_R5_tests": {
+    "passed": 28,
+    "total": 28
+  },
+  "locked_official_AB_gate_passed": false,
+  "locked_official_AB_gate_rejection": "Official receipt/snapshot/subset bindings required",
+  "model_calls": 0,
+  "negative_receipt_checks": [
+    {
+      "case": "assert_B_final_confirmation",
+      "reason": "Do not assert a new B final confirmation",
+      "rejected": true
+    },
+    {
+      "case": "assert_official_AB",
+      "reason": "Delegated review cannot assert official A/B completion",
+      "rejected": true
+    },
+    {
+      "case": "reviewer_masquerades_human",
+      "reason": "Actual assistant reviewer required",
+      "rejected": true
+    },
+    {
+      "case": "confirmation_predates_completion",
+      "reason": "Review confirmation predates completion",
+      "rejected": true
+    },
+    {
+      "case": "R4_modified",
+      "reason": "R4 declarations must be preserved exactly",
+      "rejected": true
+    }
+  ],
+  "original_packages_verified": true,
+  "protected_existing_files_verified": 9188,
+  "recorded_at": "2026-12-03T22:22:02.352793+07:00",
+  "staged_diff_empty": true,
+  "synthetic_aggregation_tests": {
+    "passed": 8,
+    "total": 8
+  }
+}

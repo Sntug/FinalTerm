@@ -1,0 +1,38 @@
+[
+  {
+    "edge_id": "edge:9b1fa552401b1cadd6bc02c144756b4fdb621a602a323e58963b0d092f079e76",
+    "new_status": "correct",
+    "old_status": "pending_review",
+    "paper_id": "cvf:CVPR2026:Yu_RetFormer_Multimodal_Retrieval_for_Enhancing_Image_Recognition_CVPR_2026",
+    "paper_title": "RetFormer: Multimodal Retrieval for Enhancing Image Recognition",
+    "review_notes": "Abstract ghi đánh giá trên learning with noisy labels; mục 4.1 bài gốc xác nhận.",
+    "reviewed_at": "2026-12-03T19:02:49+07:00",
+    "reviewer_name": "B",
+    "sample_id": "trend-audit:38c6cc43daf9a31f5de9dec257ddc0f7e5fb189ab550dc20478e4fd3eb0dedb9",
+    "target": "Learning with Noisy Labels"
+  },
+  {
+    "edge_id": "edge:703a68cd6618a1d9f430f01d45985cdc30ca52b243346b54452d8c46590b59f0",
+    "new_status": "correct",
+    "old_status": "pending_review",
+    "paper_id": "cvf:CVPR2025:Jeong_Latent_Space_Super-Resolution_for_Higher-Resolution_Image_Generation_with_Diffusion_Models_CVPR_2025",
+    "paper_title": "Latent Space Super-Resolution for Higher-Resolution Image Generation with Diffusion Models",
+    "review_notes": "Câu nguồn nêu higher-resolution image generation; khớp task. Audit-only, ngoài R4 25 bài.",
+    "reviewed_at": "2026-12-03T19:02:49+07:00",
+    "reviewer_name": "B",
+    "sample_id": "trend-audit:8e3bd3f08b42e09f0fdd7db308dbf1bdbcf4b97498348b4f4aa4cf43d8da3248",
+    "target": "Image Generation"
+  },
+  {
+    "edge_id": "edge:e5058c642328df13b93c9d50ababe488a71944d053e6dc53bcff022ed49beccf",
+    "new_status": "incorrect",
+    "old_status": "pending_review",
+    "paper_id": "cvf:CVPR2025:Xu_Satellite_to_GroundScape_-_Large-scale_Consistent_Ground_View_Generation_from_CVPR_2025",
+    "paper_title": "Satellite to GroundScape - Large-scale Consistent Ground View Generation from Satellite Views",
+    "review_notes": "Câu nguồn nêu cross-view synthesis; mục 2.1 bài gốc tách khái niệm này với Novel View Synthesis.",
+    "reviewed_at": "2026-12-03T19:02:49+07:00",
+    "reviewer_name": "B",
+    "sample_id": "trend-audit:d8f42dad05fc751ec824804bf5aec3768df0e877b8f56df85d4b5b50bad295a3",
+    "target": "Novel View Synthesis"
+  }
+]

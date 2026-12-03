@@ -1,0 +1,2456 @@
+{
+  "H8": {
+    "R1_locked": true,
+    "all_table_hashes_and_counts_verified": 12,
+    "content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+    "edge_count": 39359,
+    "node_count": 9141,
+    "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f"
+  },
+  "R6": {
+    "H9_H12_manifests": {
+      "embed": {
+        "binding_passed": true,
+        "files": [
+          {
+            "path": "outputs/trend/embed/similar_topics.csv",
+            "record_count": 458,
+            "sha256": "35d4cfa144b7db39af9396f1ce50643a1877fcc69bbddccf096f1166357312b8"
+          },
+          {
+            "path": "outputs/trend/embed/topic_umap.csv",
+            "record_count": 121,
+            "sha256": "7dfe9e977d14e85b80e4fe45a1e7a9a2027975a8eafdaca33a5509a1ec832f20"
+          }
+        ],
+        "path": "outputs/trend/embed/manifest.json",
+        "rounding_residual_s": 0.0,
+        "sources": []
+      },
+      "sna": {
+        "binding_passed": true,
+        "files": [
+          {
+            "path": "outputs/trend/sna/communities.csv",
+            "record_count": 6555,
+            "sha256": "b4dd868be5cf474772cd6a99bdc2669de77da603850f6cfa49fa568844d0595a"
+          },
+          {
+            "path": "outputs/trend/sna/group_ranking.csv",
+            "record_count": 1112,
+            "sha256": "03d922d83860c7a78b8c6caea01fe5cede0ffb563a5678d7a106f1c24f9b917e"
+          },
+          {
+            "path": "outputs/trend/sna/kcore.csv",
+            "record_count": 6555,
+            "sha256": "5f55d5e26f1acf2582968945362f9b90c558971537007967dd3ddaba8ae9d6f4"
+          },
+          {
+            "path": "outputs/trend/sna/pagerank_author.csv",
+            "record_count": 6555,
+            "sha256": "a989bb023c2ac8e7d88117d58ecd2ca0feff1649b868cfcd4b7b54dece0adfa6"
+          },
+          {
+            "path": "outputs/trend/sna/pagerank_institution.csv",
+            "record_count": 660,
+            "sha256": "b5fcc6321e0d12d60d17b5ced9315082c5faa63a8291efd0ce60b4865a95517e"
+          },
+          {
+            "path": "outputs/trend/sna/summary.json",
+            "record_count": null,
+            "sha256": "e96fa1448361588fb051ab0db51926b18d7e73e4bde3096d9d706b7b799a67ab"
+          }
+        ],
+        "path": "outputs/trend/sna/manifest.json",
+        "rounding_residual_s": -0.001,
+        "sources": []
+      }
+    },
+    "Q1b_current_template_matches_recorded_code_commit": true,
+    "Q1b_template_hash_in_runtime": false,
+    "SNA_steps": {
+      "cites": {
+        "calls": 1,
+        "seconds": 0.016
+      },
+      "communities": {
+        "calls": 1,
+        "seconds": 0.082
+      },
+      "components": {
+        "calls": 1,
+        "seconds": 0.005
+      },
+      "core_authors": {
+        "calls": 1,
+        "seconds": 0.36
+      },
+      "core_numbers": {
+        "calls": 1,
+        "seconds": 0.012
+      },
+      "coverage": {
+        "calls": 1,
+        "seconds": 0.035
+      },
+      "distances": {
+        "calls": 1,
+        "seconds": 0.7
+      },
+      "group_ranking": {
+        "calls": 1,
+        "seconds": 0.024
+      },
+      "load_snapshot": {
+        "calls": 1,
+        "seconds": 1.967
+      },
+      "ordered_graph": {
+        "calls": 2,
+        "seconds": 0.104
+      },
+      "ranked_table": {
+        "calls": 2,
+        "seconds": 0.063
+      },
+      "small_world": {
+        "calls": 1,
+        "seconds": 24.999
+      },
+      "write_csv": {
+        "calls": 5,
+        "seconds": 0.02
+      }
+    },
+    "SNA_total_s": 28.494,
+    "binding_passed": true,
+    "code_checks": [
+      {
+        "code_commit": "f65488e6f385cb86851f298f8654008edd8ebe70",
+        "commit_hash_matched": true,
+        "kind": "sna",
+        "path": "src/analysis/__init__.py",
+        "workspace_LF_matched": true,
+        "workspace_raw_equal": true
+      },
+      {
+        "code_commit": "f65488e6f385cb86851f298f8654008edd8ebe70",
+        "commit_hash_matched": true,
+        "kind": "sna",
+        "path": "src/analysis/__main__.py",
+        "workspace_LF_matched": true,
+        "workspace_raw_equal": false
+      },
+      {
+        "code_commit": "f65488e6f385cb86851f298f8654008edd8ebe70",
+        "commit_hash_matched": true,
+        "kind": "sna",
+        "path": "src/analysis/analyze.py",
+        "workspace_LF_matched": true,
+        "workspace_raw_equal": false
+      },
+      {
+        "code_commit": "f65488e6f385cb86851f298f8654008edd8ebe70",
+        "commit_hash_matched": true,
+        "kind": "sna",
+        "path": "src/analysis/figures.py",
+        "workspace_LF_matched": true,
+        "workspace_raw_equal": false
+      },
+      {
+        "code_commit": "f65488e6f385cb86851f298f8654008edd8ebe70",
+        "commit_hash_matched": true,
+        "kind": "sna",
+        "path": "src/analysis/load.py",
+        "workspace_LF_matched": true,
+        "workspace_raw_equal": false
+      },
+      {
+        "code_commit": "f65488e6f385cb86851f298f8654008edd8ebe70",
+        "commit_hash_matched": true,
+        "kind": "sna",
+        "path": "src/analysis/sna.py",
+        "workspace_LF_matched": true,
+        "workspace_raw_equal": false
+      },
+      {
+        "code_commit": "f65488e6f385cb86851f298f8654008edd8ebe70",
+        "commit_hash_matched": true,
+        "kind": "sna",
+        "path": "src/analysis/runtime.py",
+        "workspace_LF_matched": true,
+        "workspace_raw_equal": false
+      },
+      {
+        "code_commit": "f65488e6f385cb86851f298f8654008edd8ebe70",
+        "commit_hash_matched": true,
+        "kind": "sna",
+        "path": "src/graph/load_neo4j.py",
+        "workspace_LF_matched": true,
+        "workspace_raw_equal": false
+      },
+      {
+        "code_commit": "f65488e6f385cb86851f298f8654008edd8ebe70",
+        "commit_hash_matched": true,
+        "kind": "sna",
+        "path": "handoff/mxh_contract_v2/contract_v2/__init__.py",
+        "workspace_LF_matched": true,
+        "workspace_raw_equal": true
+      },
+      {
+        "code_commit": "f65488e6f385cb86851f298f8654008edd8ebe70",
+        "commit_hash_matched": true,
+        "kind": "sna",
+        "path": "handoff/mxh_contract_v2/contract_v2/migrate.py",
+        "workspace_LF_matched": true,
+        "workspace_raw_equal": true
+      },
+      {
+        "code_commit": "f65488e6f385cb86851f298f8654008edd8ebe70",
+        "commit_hash_matched": true,
+        "kind": "sna",
+        "path": "handoff/mxh_contract_v2/contract_v2/model.py",
+        "workspace_LF_matched": true,
+        "workspace_raw_equal": true
+      },
+      {
+        "code_commit": "f65488e6f385cb86851f298f8654008edd8ebe70",
+        "commit_hash_matched": true,
+        "kind": "sna",
+        "path": "handoff/mxh_contract_v2/contract_v2/text.py",
+        "workspace_LF_matched": true,
+        "workspace_raw_equal": true
+      },
+      {
+        "code_commit": "f65488e6f385cb86851f298f8654008edd8ebe70",
+        "commit_hash_matched": true,
+        "kind": "sna",
+        "path": "config/trend_sna.json",
+        "workspace_LF_matched": true,
+        "workspace_raw_equal": false
+      },
+      {
+        "code_commit": "f65488e6f385cb86851f298f8654008edd8ebe70",
+        "commit_hash_matched": true,
+        "kind": "embed",
+        "path": "src/embed/__init__.py",
+        "workspace_LF_matched": true,
+        "workspace_raw_equal": true
+      },
+      {
+        "code_commit": "f65488e6f385cb86851f298f8654008edd8ebe70",
+        "commit_hash_matched": true,
+        "kind": "embed",
+        "path": "src/embed/embed.py",
+        "workspace_LF_matched": true,
+        "workspace_raw_equal": true
+      },
+      {
+        "code_commit": "f65488e6f385cb86851f298f8654008edd8ebe70",
+        "commit_hash_matched": true,
+        "kind": "embed",
+        "path": "src/analysis/runtime.py",
+        "workspace_LF_matched": true,
+        "workspace_raw_equal": false
+      },
+      {
+        "code_commit": "f65488e6f385cb86851f298f8654008edd8ebe70",
+        "commit_hash_matched": true,
+        "kind": "embed",
+        "path": "config/b_embed.json",
+        "workspace_LF_matched": true,
+        "workspace_raw_equal": false
+      }
+    ],
+    "embedding_steps": {
+      "fastrp": {
+        "calls": 8,
+        "seconds": 7.87
+      },
+      "nearest": {
+        "calls": 1,
+        "seconds": 0.058
+      },
+      "project_2d": {
+        "calls": 1,
+        "seconds": 7.271
+      },
+      "read_graph": {
+        "calls": 1,
+        "seconds": 0.514
+      },
+      "write_csv": {
+        "calls": 2,
+        "seconds": 0.002
+      }
+    },
+    "embedding_total_s": 15.74,
+    "environment": {
+      "content_hash": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+      "cpu": "Apple M1",
+      "libraries": {
+        "neo4j": "5.28.8",
+        "networkx": "3.4.2",
+        "numba": "0.68.1",
+        "numpy": "2.2.6",
+        "pynndescent": "0.7.0",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.14.1",
+        "umap-learn": "0.6.0"
+      },
+      "measured_at": "2026-12-02T06:28:03Z",
+      "neo4j": "Neo4j Kernel 2026.10.1",
+      "project_id": "mxh_cv_trend",
+      "python": "3.12.7",
+      "ram_bytes": 17179869184,
+      "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f"
+    },
+    "independent_coauthor_recount": {
+      "components": 751,
+      "edges": 18798,
+      "isolated_authors": 17,
+      "lcc_edges": 7392,
+      "lcc_nodes": 1959,
+      "nodes": 6555
+    },
+    "independent_embed_input_recount": {
+      "edges": 8489,
+      "nodes": 8426,
+      "topics": 121
+    },
+    "input_sizes": {
+      "coauthor": {
+        "edges": 18798,
+        "nodes": 6555
+      },
+      "embed": {
+        "edges": 8489,
+        "nodes": 8426,
+        "topics": 121
+      },
+      "h8_edges": 39359,
+      "h8_nodes": 9141,
+      "h8_nodes_by_label": {
+        "Author": 6555,
+        "Country": 50,
+        "Dataset": 23,
+        "Institution": 660,
+        "Method": 49,
+        "Paper": 1750,
+        "Task": 49,
+        "VenueEdition": 5
+      },
+      "institution": {
+        "edges": 2138,
+        "nodes": 660
+      },
+      "lcc": {
+        "edges": 7392,
+        "nodes": 1959
+      }
+    },
+    "limitations": [
+      "Measured on the recorded Apple M1/16 GiB environment, not the current Windows machine.",
+      "Raw five-run timing samples are absent; only min/median/max and rounded aggregate receipts can be checked.",
+      "Q1b runtime does not record its own query template SHA; current query matches the manifest code commit, and counts were reproduced offline."
+    ],
+    "live_Neo4j_replayed": false,
+    "measured_repeats_per_case": 5,
+    "measurement_rerun": false,
+    "q1b_cases": [
+      {
+        "author_ids": 86,
+        "case_id": "CVPR2024",
+        "community_id": "L003",
+        "limit": 8,
+        "max_s": 0.007,
+        "median_s": 0.005,
+        "min_s": 0.004,
+        "n_group_papers": 12,
+        "offline_H8_rows_match": true,
+        "query": "Q1b",
+        "repeats": 5,
+        "rows": 7
+      },
+      {
+        "author_ids": 79,
+        "case_id": "CVPR2025",
+        "community_id": "L007",
+        "limit": 8,
+        "max_s": 0.004,
+        "median_s": 0.004,
+        "min_s": 0.004,
+        "n_group_papers": 8,
+        "offline_H8_rows_match": true,
+        "query": "Q1b",
+        "repeats": 5,
+        "rows": 2
+      },
+      {
+        "author_ids": 83,
+        "case_id": "CVPR2026",
+        "community_id": "L005",
+        "limit": 8,
+        "max_s": 0.004,
+        "median_s": 0.004,
+        "min_s": 0.004,
+        "n_group_papers": 4,
+        "offline_H8_rows_match": true,
+        "query": "Q1b",
+        "repeats": 5,
+        "rows": 1
+      },
+      {
+        "author_ids": 72,
+        "case_id": "ICCV2023",
+        "community_id": "L009",
+        "limit": 8,
+        "max_s": 0.005,
+        "median_s": 0.004,
+        "min_s": 0.004,
+        "n_group_papers": 11,
+        "offline_H8_rows_match": true,
+        "query": "Q1b",
+        "repeats": 5,
+        "rows": 9
+      },
+      {
+        "author_ids": 86,
+        "case_id": "ICCV2025",
+        "community_id": "L003",
+        "limit": 8,
+        "max_s": 0.005,
+        "median_s": 0.005,
+        "min_s": 0.004,
+        "n_group_papers": 7,
+        "offline_H8_rows_match": true,
+        "query": "Q1b",
+        "repeats": 5,
+        "rows": 2
+      }
+    ],
+    "query_cases": [
+      {
+        "case_id": "q1_dataset",
+        "limit": 10,
+        "max_s": 0.002,
+        "median_s": 0.002,
+        "min_s": 0.002,
+        "offline_H8_rows_match": true,
+        "query": "Q1",
+        "repeats": 5,
+        "rows": 3,
+        "rows_match_example": true,
+        "topic_id": "dataset:nuscenes",
+        "venue_edition": "ICCV2025"
+      },
+      {
+        "case_id": "q1_en",
+        "limit": 10,
+        "max_s": 0.007,
+        "median_s": 0.006,
+        "min_s": 0.006,
+        "offline_H8_rows_match": true,
+        "query": "Q1",
+        "repeats": 5,
+        "rows": 10,
+        "rows_match_example": true,
+        "topic_id": "task:image-generation",
+        "venue_edition": null
+      },
+      {
+        "case_id": "q1_method",
+        "limit": 10,
+        "max_s": 0.001,
+        "median_s": 0.001,
+        "min_s": 0.001,
+        "offline_H8_rows_match": true,
+        "query": "Q1",
+        "repeats": 5,
+        "rows": 1,
+        "rows_match_example": true,
+        "topic_id": "method:diffusion-model",
+        "venue_edition": "CVPR2026"
+      },
+      {
+        "case_id": "q1_unknown",
+        "limit": 10,
+        "max_s": 0.001,
+        "median_s": 0.001,
+        "min_s": 0.001,
+        "offline_H8_rows_match": true,
+        "query": "Q1",
+        "repeats": 5,
+        "rows": 1,
+        "rows_match_example": true,
+        "topic_id": "task:h11-no-such-topic",
+        "venue_edition": null
+      },
+      {
+        "case_id": "q1_vi",
+        "limit": 10,
+        "max_s": 0.007,
+        "median_s": 0.007,
+        "min_s": 0.006,
+        "offline_H8_rows_match": true,
+        "query": "Q1",
+        "repeats": 5,
+        "rows": 10,
+        "rows_match_example": true,
+        "topic_id": "task:image-generation",
+        "venue_edition": null
+      },
+      {
+        "case_id": "q3_dataset",
+        "limit": 10,
+        "max_s": 0.005,
+        "median_s": 0.004,
+        "min_s": 0.004,
+        "offline_H8_rows_match": true,
+        "query": "Q3",
+        "repeats": 5,
+        "rows": 5,
+        "rows_match_example": true,
+        "topic_id": "dataset:nuscenes",
+        "venue_edition": "ICCV2023"
+      },
+      {
+        "case_id": "q3_empty_edition",
+        "limit": 10,
+        "max_s": 0.001,
+        "median_s": 0.001,
+        "min_s": 0.001,
+        "offline_H8_rows_match": true,
+        "query": "Q3",
+        "repeats": 5,
+        "rows": 1,
+        "rows_match_example": true,
+        "topic_id": "dataset:ade20k",
+        "venue_edition": "CVPR2024"
+      },
+      {
+        "case_id": "q3_en",
+        "limit": 10,
+        "max_s": 0.003,
+        "median_s": 0.003,
+        "min_s": 0.003,
+        "offline_H8_rows_match": true,
+        "query": "Q3",
+        "repeats": 5,
+        "rows": 2,
+        "rows_match_example": true,
+        "topic_id": "task:image-generation",
+        "venue_edition": "CVPR2025"
+      },
+      {
+        "case_id": "q3_method",
+        "limit": 10,
+        "max_s": 0.022,
+        "median_s": 0.013,
+        "min_s": 0.012,
+        "offline_H8_rows_match": true,
+        "query": "Q3",
+        "repeats": 5,
+        "rows": 10,
+        "rows_match_example": true,
+        "topic_id": "method:diffusion-model",
+        "venue_edition": null
+      },
+      {
+        "case_id": "q3_vi",
+        "limit": 10,
+        "max_s": 0.003,
+        "median_s": 0.003,
+        "min_s": 0.003,
+        "offline_H8_rows_match": true,
+        "query": "Q3",
+        "repeats": 5,
+        "rows": 2,
+        "rows_match_example": true,
+        "topic_id": "task:image-generation",
+        "venue_edition": "CVPR2025"
+      }
+    ],
+    "query_warmups_per_case": 1,
+    "status": "saved_receipts_and_offline_H8_crosschecks_passed",
+    "timing_trials_raw_available": false
+  },
+  "RAG": {
+    "artifact_commit": "da01f5284906077de09440a4821760dd3049be2f",
+    "auto_correct_on_scored": 9,
+    "auto_correct_rubric": "Expected oracle IDs appear in answer text and intent matches; empty cases require abstention/no paper IDs. Not full semantic correctness.",
+    "by_group_with_scoring_denominators": {
+      "1-hop": {
+        "auto_correct": 2,
+        "n": 2,
+        "scored": 2,
+        "unscored": 0
+      },
+      "aggregate": {
+        "auto_correct": 2,
+        "n": 2,
+        "scored": 2,
+        "unscored": 0
+      },
+      "empty": {
+        "auto_correct": 2,
+        "n": 2,
+        "scored": 2,
+        "unscored": 0
+      },
+      "multi-hop": {
+        "auto_correct": 3,
+        "n": 4,
+        "scored": 3,
+        "unscored": 1
+      }
+    },
+    "case_checks": [
+      {
+        "counts": [
+          "4",
+          "350",
+          "7",
+          "350"
+        ],
+        "id": "B01",
+        "result": "matches_current_locked_H8",
+        "top_id": "task:3d-reconstruction"
+      },
+      {
+        "counts": [
+          "4",
+          "350",
+          "7",
+          "350"
+        ],
+        "id": "B03",
+        "result": "matches_current_locked_H8",
+        "top_id": "task:3d-reconstruction"
+      },
+      {
+        "count": "11",
+        "denominator": "350",
+        "id": "B04",
+        "result": "matches_current_locked_H8",
+        "top_id": "task:image-generation"
+      },
+      {
+        "counts": [
+          "21",
+          "350",
+          "7",
+          "350"
+        ],
+        "id": "B05",
+        "result": "matches_current_locked_H8",
+        "top_id": "method:diffusion-model"
+      },
+      {
+        "id": "B06",
+        "reference_rows": [
+          {
+            "affiliation_coverage": 0.8888888888888888,
+            "authorship_affiliation_coverage": 1.0,
+            "institution_id": "institution:openalex:I35440088",
+            "institution_name": "ETH Zurich",
+            "n_authorships": 39,
+            "n_authorships_with_affiliation": 39,
+            "n_papers": 2,
+            "n_topic_papers": 9,
+            "n_topic_papers_with_affiliation": 8,
+            "n_topic_papers_without_affiliation": 1,
+            "project_id": "mxh_cv_trend",
+            "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+            "topic_exists": true,
+            "topic_id": "method:neural-radiance-field",
+            "topic_name": "Neural Radiance Field",
+            "venue_edition": null
+          },
+          {
+            "affiliation_coverage": 0.8888888888888888,
+            "authorship_affiliation_coverage": 1.0,
+            "institution_id": "institution:openalex:I1291425158",
+            "institution_name": "Google (United States)",
+            "n_authorships": 39,
+            "n_authorships_with_affiliation": 39,
+            "n_papers": 1,
+            "n_topic_papers": 9,
+            "n_topic_papers_with_affiliation": 8,
+            "n_topic_papers_without_affiliation": 1,
+            "project_id": "mxh_cv_trend",
+            "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+            "topic_exists": true,
+            "topic_id": "method:neural-radiance-field",
+            "topic_name": "Neural Radiance Field",
+            "venue_edition": null
+          },
+          {
+            "affiliation_coverage": 0.8888888888888888,
+            "authorship_affiliation_coverage": 1.0,
+            "institution_id": "institution:openalex:I157485424",
+            "institution_name": "Korea Advanced Institute of Science and Technology",
+            "n_authorships": 39,
+            "n_authorships_with_affiliation": 39,
+            "n_papers": 1,
+            "n_topic_papers": 9,
+            "n_topic_papers_with_affiliation": 8,
+            "n_topic_papers_without_affiliation": 1,
+            "project_id": "mxh_cv_trend",
+            "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+            "topic_exists": true,
+            "topic_id": "method:neural-radiance-field",
+            "topic_name": "Neural Radiance Field",
+            "venue_edition": null
+          }
+        ],
+        "result": "matches_current_locked_H8"
+      },
+      {
+        "id": "B07",
+        "reference_rows": [
+          {
+            "authorship_country_coverage": 1.0,
+            "country_a_id": "country:AE",
+            "country_a_name": "AE",
+            "country_b_id": "country:CN",
+            "country_b_name": "CN",
+            "country_coverage": 0.8888888888888888,
+            "n_authorships": 39,
+            "n_authorships_with_country": 39,
+            "n_papers": 1,
+            "n_topic_papers": 9,
+            "n_topic_papers_with_country": 8,
+            "n_topic_papers_with_international_pair": 4,
+            "project_id": "mxh_cv_trend",
+            "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+            "topic_exists": true,
+            "topic_id": "method:neural-radiance-field",
+            "topic_name": "Neural Radiance Field",
+            "venue_edition": null
+          },
+          {
+            "authorship_country_coverage": 1.0,
+            "country_a_id": "country:AE",
+            "country_a_name": "AE",
+            "country_b_id": "country:SG",
+            "country_b_name": "SG",
+            "country_coverage": 0.8888888888888888,
+            "n_authorships": 39,
+            "n_authorships_with_country": 39,
+            "n_papers": 1,
+            "n_topic_papers": 9,
+            "n_topic_papers_with_country": 8,
+            "n_topic_papers_with_international_pair": 4,
+            "project_id": "mxh_cv_trend",
+            "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+            "topic_exists": true,
+            "topic_id": "method:neural-radiance-field",
+            "topic_name": "Neural Radiance Field",
+            "venue_edition": null
+          },
+          {
+            "authorship_country_coverage": 1.0,
+            "country_a_id": "country:BG",
+            "country_a_name": "BG",
+            "country_b_id": "country:CH",
+            "country_b_name": "CH",
+            "country_coverage": 0.8888888888888888,
+            "n_authorships": 39,
+            "n_authorships_with_country": 39,
+            "n_papers": 1,
+            "n_topic_papers": 9,
+            "n_topic_papers_with_country": 8,
+            "n_topic_papers_with_international_pair": 4,
+            "project_id": "mxh_cv_trend",
+            "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+            "topic_exists": true,
+            "topic_id": "method:neural-radiance-field",
+            "topic_name": "Neural Radiance Field",
+            "venue_edition": null
+          }
+        ],
+        "result": "matches_current_locked_H8"
+      },
+      {
+        "group_id": "L003",
+        "id": "B08",
+        "members": 86,
+        "reference": {
+          "n_group_papers": 30,
+          "n_group_text_papers": 30,
+          "rows": 6,
+          "topics": [
+            {
+              "n_topic_papers": 2,
+              "source_paper_ids": [
+                "cvf:CVPR2024:Cao_Deep_Equilibrium_Diffusion_Restoration_with_Parallel_Sampling_CVPR_2024",
+                "cvf:CVPR2024:Flepp_Real-World_Mobile_Image_Denoising_Dataset_with_Efficient_Baselines_CVPR_2024"
+              ],
+              "topic_id": "task:image-restoration",
+              "topic_name": "Image Restoration",
+              "topic_type": "Task"
+            },
+            {
+              "n_topic_papers": 1,
+              "source_paper_ids": [
+                "cvf:CVPR2024:Chen_Text-to-3D_using_Gaussian_Splatting_CVPR_2024"
+              ],
+              "topic_id": "task:3d-generation",
+              "topic_name": "3D Generation",
+              "topic_type": "Task"
+            },
+            {
+              "n_topic_papers": 1,
+              "source_paper_ids": [
+                "cvf:CVPR2025:Zhang_FLARE_Feed-forward_Geometry_Appearance_and_Camera_Estimation_from_Uncalibrated_Sparse_CVPR_2025"
+              ],
+              "topic_id": "task:camera-pose-estimation",
+              "topic_name": "Camera Pose Estimation",
+              "topic_type": "Task"
+            },
+            {
+              "n_topic_papers": 1,
+              "source_paper_ids": [
+                "cvf:CVPR2024:Chen_Text-to-3D_using_Gaussian_Splatting_CVPR_2024"
+              ],
+              "topic_id": "method:3d-gaussian-splatting",
+              "topic_name": "3D Gaussian Splatting",
+              "topic_type": "Method"
+            },
+            {
+              "n_topic_papers": 1,
+              "source_paper_ids": [
+                "cvf:CVPR2024:Cao_Deep_Equilibrium_Diffusion_Restoration_with_Parallel_Sampling_CVPR_2024"
+              ],
+              "topic_id": "method:diffusion-model",
+              "topic_name": "Diffusion Model",
+              "topic_type": "Method"
+            },
+            {
+              "n_topic_papers": 1,
+              "source_paper_ids": [
+                "cvf:CVPR2024:Ma_Continuous_Pose_for_Monocular_Cameras_in_Neural_Implicit_Representation_CVPR_2024"
+              ],
+              "topic_id": "method:neural-radiance-field",
+              "topic_name": "Neural Radiance Field",
+              "topic_type": "Method"
+            }
+          ]
+        },
+        "result": "matches_current_locked_H8"
+      },
+      {
+        "has_sources": false,
+        "id": "B09",
+        "result": "saved_abstention_consistent_with_scope"
+      },
+      {
+        "has_sources": false,
+        "id": "B10",
+        "result": "saved_abstention_consistent_with_scope"
+      },
+      {
+        "H10b_now_present_and_bound": true,
+        "current_reference_only": [
+          {
+            "community_id": "C065",
+            "n_papers": "1",
+            "rank": "1"
+          },
+          {
+            "community_id": "C213",
+            "n_papers": "1",
+            "rank": "2"
+          },
+          {
+            "community_id": "C516",
+            "n_papers": "1",
+            "rank": "3"
+          }
+        ],
+        "id": "B02",
+        "old_score_changed": false,
+        "result": "saved_unscored_missing_H10b_preserved"
+      }
+    ],
+    "cited_paper_occurrences_checked": 26,
+    "current_source_paths_checked": [
+      "outputs/trend/metrics/comparability.csv",
+      "outputs/trend/metrics/topic_change.csv",
+      "outputs/trend/metrics/topic_share.csv",
+      "outputs/trend/metrics/venue_gap_2025.csv",
+      "outputs/trend/sna/communities.csv",
+      "outputs/trend/sna/group_ranking.csv",
+      "outputs/trend/sna/kcore.csv",
+      "queries/rag_topic_papers.cypher",
+      "queries/trend_q1.cypher",
+      "queries/trend_q1b.cypher",
+      "queries/trend_q3.cypher"
+    ],
+    "evaluator_change_note": {
+      "artifact_commit": "da01f5284906077de09440a4821760dd3049be2f",
+      "change": "Drop rows where the oracle target column is null before ranking mixed H10b leader types.",
+      "current_code_does_not_imply_current_saved_scores": true,
+      "later_evaluator_commit": "d8919ec94c9b31bf61bc7472d2f3863436d0e0fd",
+      "old_output_regenerated": false
+    },
+    "explicit_H8_snapshot_query_records": [
+      "B06",
+      "B07"
+    ],
+    "fixture_records": 0,
+    "full_acceptance_complete": false,
+    "latency_max_s": 0.339,
+    "latency_mean_s": 0.239,
+    "latency_median_s": 0.20500000000000002,
+    "latency_min_s": 0.19,
+    "latency_records": 10,
+    "latency_scope": "Last turn only, rules/template run with explain=false; includes unscored B02; no recorded RAG machine or model latency.",
+    "limitations": [
+      "Only 10 B questions in this saved bundle versus at least 20 required; no A set is included in these outputs.",
+      "B02 is still the old abstention due to missing H10b; current H10b availability does not create a new answer.",
+      "correct_manual/sources_manual remain blank for 10/10 records.",
+      "sources_ok_auto checks absence of recorded ID/number violations; it does not certify paper-source semantic support.",
+      "All saved routes are rules and explanation is empty, so these times do not measure SLM generation or the full intended GraphRAG pipeline.",
+      "Only B06/B07 source query params explicitly carry H8 snapshot_id. Other paths/counts are consistent with current bound tables/H8 but no complete RAG run input hash manifest was stored."
+    ],
+    "manual_correct_completed": 0,
+    "manual_sources_completed": 0,
+    "nonempty_explanations": 0,
+    "original_input_manifest_present": false,
+    "paper_checks": [
+      {
+        "answer_id": "B01",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2026:Chen_GIFSplat_Generative_Prior-Guided_Iterative_Feed-Forward_3D_Gaussian_Splatting_from_Sparse_CVPR_2026"
+      },
+      {
+        "answer_id": "B01",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2026:Ernst_Rewis3d_Reconstruction_Improves_Weakly-Supervised_Semantic_Segmentation_CVPR_2026"
+      },
+      {
+        "answer_id": "B01",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2026:Fan_SMVRT_Implicit_Human_3D_Modeling_Using_Sparse_Multi-View_Volumetric_Reconstruction_CVPR_2026"
+      },
+      {
+        "answer_id": "B01",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2026:Han_Emergent_Outlier_View_Rejection_in_Visual_Geometry_Grounded_Transformers_CVPR_2026"
+      },
+      {
+        "answer_id": "B01",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2026:Wang_PoInit-of-View_Poisoning_Initialization_of_Views_Transfers_Across_Multiple_3D_Reconstruction_CVPR_2026"
+      },
+      {
+        "answer_id": "B03",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2026:Chen_GIFSplat_Generative_Prior-Guided_Iterative_Feed-Forward_3D_Gaussian_Splatting_from_Sparse_CVPR_2026"
+      },
+      {
+        "answer_id": "B03",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2026:Ernst_Rewis3d_Reconstruction_Improves_Weakly-Supervised_Semantic_Segmentation_CVPR_2026"
+      },
+      {
+        "answer_id": "B03",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2026:Fan_SMVRT_Implicit_Human_3D_Modeling_Using_Sparse_Multi-View_Volumetric_Reconstruction_CVPR_2026"
+      },
+      {
+        "answer_id": "B03",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2026:Han_Emergent_Outlier_View_Rejection_in_Visual_Geometry_Grounded_Transformers_CVPR_2026"
+      },
+      {
+        "answer_id": "B03",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2026:Wang_PoInit-of-View_Poisoning_Initialization_of_Views_Transfers_Across_Multiple_3D_Reconstruction_CVPR_2026"
+      },
+      {
+        "answer_id": "B04",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2026:Butt_GenColorBench_A_Color_Evaluation_Benchmark_for_Text-to-Image_Generation_CVPR_2026"
+      },
+      {
+        "answer_id": "B04",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2026:Feng_Breaking_Semantic_Boundaries_Distribution-Guided_Semantic_Exploration_for_Creative_Generation_CVPR_2026"
+      },
+      {
+        "answer_id": "B04",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2026:Lai_PixelRush_Ultra-Fast_Training-Free_High-Resolution_Image_Generation_via_One-step_Diffusion_CVPR_2026"
+      },
+      {
+        "answer_id": "B04",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2026:Liu_DiverseGRPO_Mitigating_Mode_Collapse_in_Image_Generation_via_Diversity-Aware_GRPO_CVPR_2026"
+      },
+      {
+        "answer_id": "B04",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2026:Ma_Pluggable_Pruning_with_Contiguous_Layer_Distillation_for_Diffusion_Transformers_CVPR_2026"
+      },
+      {
+        "answer_id": "B06",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2024:Ma_Continuous_Pose_for_Monocular_Cameras_in_Neural_Implicit_Representation_CVPR_2024"
+      },
+      {
+        "answer_id": "B06",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2024:Zhu_SNI-SLAM_Semantic_Neural_Implicit_SLAM_CVPR_2024"
+      },
+      {
+        "answer_id": "B06",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:ICCV2023:Raj_DreamBooth3D_Subject-Driven_Text-to-3D_Generation_ICCV_2023"
+      },
+      {
+        "answer_id": "B06",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2024:Nam_Contrastive_Denoising_Score_for_Text-guided_Latent_Diffusion_Image_Editing_CVPR_2024"
+      },
+      {
+        "answer_id": "B07",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2024:Li_GP-NeRF_Generalized_Perception_NeRF_for_Context-Aware_3D_Scene_Understanding_CVPR_2024"
+      },
+      {
+        "answer_id": "B07",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2024:Ma_Continuous_Pose_for_Monocular_Cameras_in_Neural_Implicit_Representation_CVPR_2024"
+      },
+      {
+        "answer_id": "B08",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2024:Chen_Text-to-3D_using_Gaussian_Splatting_CVPR_2024"
+      },
+      {
+        "answer_id": "B08",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2024:Cao_Deep_Equilibrium_Diffusion_Restoration_with_Parallel_Sampling_CVPR_2024"
+      },
+      {
+        "answer_id": "B08",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2024:Ma_Continuous_Pose_for_Monocular_Cameras_in_Neural_Implicit_Representation_CVPR_2024"
+      },
+      {
+        "answer_id": "B08",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2024:Flepp_Real-World_Mobile_Image_Denoising_Dataset_with_Efficient_Baselines_CVPR_2024"
+      },
+      {
+        "answer_id": "B08",
+        "metadata_and_existing_H8_paths_match": true,
+        "paper_id": "cvf:CVPR2025:Zhang_FLARE_Feed-forward_Geometry_Appearance_and_Camera_Estimation_from_Uncalibrated_Sparse_CVPR_2025"
+      }
+    ],
+    "posthoc_code_and_config_history": [
+      {
+        "path": "config/b_rag.json",
+        "same_LF_at_artifact_commit": true
+      },
+      {
+        "path": "src/rag/engine.py",
+        "same_LF_at_artifact_commit": true
+      },
+      {
+        "path": "src/rag/router.py",
+        "same_LF_at_artifact_commit": true
+      },
+      {
+        "path": "src/rag/data.py",
+        "same_LF_at_artifact_commit": true
+      },
+      {
+        "path": "src/rag/eval.py",
+        "same_LF_at_artifact_commit": false
+      },
+      {
+        "path": "src/rag/questions_B.jsonl",
+        "same_LF_at_artifact_commit": true
+      }
+    ],
+    "posthoc_source_history": [
+      {
+        "path": "outputs/trend/metrics/comparability.csv",
+        "same_LF_at_artifact_commit": true
+      },
+      {
+        "path": "outputs/trend/metrics/topic_change.csv",
+        "same_LF_at_artifact_commit": true
+      },
+      {
+        "path": "outputs/trend/metrics/topic_share.csv",
+        "same_LF_at_artifact_commit": true
+      },
+      {
+        "path": "outputs/trend/metrics/venue_gap_2025.csv",
+        "same_LF_at_artifact_commit": true
+      },
+      {
+        "path": "outputs/trend/sna/communities.csv",
+        "same_LF_at_artifact_commit": true
+      },
+      {
+        "path": "outputs/trend/sna/group_ranking.csv",
+        "same_LF_at_artifact_commit": true
+      },
+      {
+        "path": "outputs/trend/sna/kcore.csv",
+        "same_LF_at_artifact_commit": true
+      },
+      {
+        "path": "queries/rag_topic_papers.cypher",
+        "same_LF_at_artifact_commit": true
+      },
+      {
+        "path": "queries/trend_q1.cypher",
+        "same_LF_at_artifact_commit": true
+      },
+      {
+        "path": "queries/trend_q1b.cypher",
+        "same_LF_at_artifact_commit": true
+      },
+      {
+        "path": "queries/trend_q3.cypher",
+        "same_LF_at_artifact_commit": true
+      }
+    ],
+    "query_records_without_snapshot_param": [
+      {
+        "id": "B01",
+        "source": "queries/rag_topic_papers.cypher"
+      },
+      {
+        "id": "B03",
+        "source": "queries/rag_topic_papers.cypher"
+      },
+      {
+        "id": "B04",
+        "source": "queries/rag_topic_papers.cypher"
+      },
+      {
+        "id": "B08",
+        "source": "queries/trend_q1b.cypher"
+      }
+    ],
+    "recorded_questions": 10,
+    "recorded_summary": {
+      "any_fixture": false,
+      "auto_correct": 9,
+      "by_group": {
+        "1-hop": {
+          "auto_correct": 2,
+          "n": 2
+        },
+        "aggregate": {
+          "auto_correct": 2,
+          "n": 2
+        },
+        "empty": {
+          "auto_correct": 2,
+          "n": 2
+        },
+        "multi-hop": {
+          "auto_correct": 3,
+          "n": 4
+        }
+      },
+      "explain": false,
+      "latency_max_s": 0.339,
+      "latency_mean_s": 0.239,
+      "n": 10,
+      "not_scored": 1,
+      "sources_ok": 9
+    },
+    "remaining_acceptance_gaps": [
+      "At least 20 questions versus 10 saved.",
+      "Manual correctness and paper-source review, both 0/10 completed.",
+      "Current successful B01-to-B02 demo follow-up; saved B02 still abstains.",
+      "Evidence for model-assisted routing/explanation when claiming full SLM GraphRAG.",
+      "A run-level hash binding of RAG code/config/input/snapshot; current binding is partly reconstructed."
+    ],
+    "required_demo_followup_answered": false,
+    "required_question_minimum": 20,
+    "route_rules": 10,
+    "scored_questions": 9,
+    "status": "saved_10_question_subset_consistent_but_full_RAG_acceptance_incomplete",
+    "summary_arithmetic_passed": true,
+    "technical_check_is_not_manual_semantic_scoring": true,
+    "unique_cited_papers": 19,
+    "unscored_question_ids": [
+      "B02"
+    ]
+  },
+  "RAG_engine_rerun": false,
+  "SNA_or_embedding_rerun": false,
+  "bound_A_artifacts": {
+    "H10a": {
+      "binding_passed": true,
+      "files": [
+        {
+          "path": "outputs/trend/metrics/topic_share.csv",
+          "record_count": 605,
+          "sha256": "95188028b3a053f7e499c2cd78397e9c26546a099b77883472705bc128eee56c"
+        },
+        {
+          "path": "outputs/trend/metrics/topic_change.csv",
+          "record_count": 363,
+          "sha256": "66db6e7f4bf6f00226a3e4f1df4a3448f67d82bf6bbb7d9f04f137bdbf15f5db"
+        },
+        {
+          "path": "outputs/trend/metrics/emerging.csv",
+          "record_count": 363,
+          "sha256": "e90c84603dcc197db40fd6ae527a98286d08e7b92509d046f792c323018af268"
+        },
+        {
+          "path": "outputs/trend/metrics/venue_gap_2025.csv",
+          "record_count": 121,
+          "sha256": "c0c0c4b7117de8cc81f75f489554647e3a54d66f5450a498f00226f79317a8fa"
+        },
+        {
+          "path": "outputs/trend/metrics/comparability.csv",
+          "record_count": 3,
+          "sha256": "8a8a64adb81410405531a5e64c207f3512a7d9ce66f959c70ddaebaa11ab2441"
+        },
+        {
+          "path": "outputs/trend/metrics/summary.json",
+          "record_count": null,
+          "sha256": "0c9a6079982b9ff4edfc597d287d201524c5b06aa6e5046f87facfdf2f37ee3a"
+        }
+      ],
+      "path": "outputs/trend/metrics/metrics_manifest.json",
+      "sources": [
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/a_cvpr2024_350_registry.csv"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/a_cvpr2024_350_selection.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/a_cvpr2025_350_selection.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/a_cvpr2026_350_selection.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/a_h7_freeze_v1.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/a_h7_runtime_patch_v1.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/a_slm_inference_v1.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/a_trend_project.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/b_iccv2023_trend_350_selection.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/b_iccv2025_350_selection.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/alias_map_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/authorships_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/data_contract.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/data_contract_v1_archive.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/edges_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/evidence_jsonl.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/field_provenance_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/merge_log_jsonl.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/needs_review_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/nodes_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/paper_registry_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/papers_jsonl.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/source_records_jsonl.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/text_versions_jsonl.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/trend_metrics.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "data/processed/cvpr2025/input_registry.csv"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "data/processed/cvpr2026/input_registry.csv"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "data/processed/iccv2023/trend/input_registry.csv"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "data/processed/iccv2025/input_registry.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/alias_map.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/authorships.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/edges.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/evidence.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/field_provenance.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/merge_log.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/needs_review.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/nodes.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/paper_registry.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/papers.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/snapshot_manifest.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/source_records.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/text_versions.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/edges.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/evidence.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/inference_provenance.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/needs_review.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/ner_predictions.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/nodes.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/postprocess_audit.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/relation_predictions.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/snapshot_manifest.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/summary.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/raw/cvpr2024/http/720265923ad5cc65224d2ce1cd9cea868c6e4589ae51c05d1493f1f9d9aea03c.html.gz"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/raw/cvpr2025/http/2f08dc191b870530993ba6a5a79e8c8ae812f158b6a30b21a96f3b190af96bfa.html.gz"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/raw/cvpr2026/http/8af49e25ae802a5150596890723adbca037730365503682aa4cb1b3735ab6c74.html.gz"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/raw/iccv2023/http/ba112ee3d3bc0111322a32faa874aa9d9b74f7a074de99994cfb6a335f1c58ed.html.gz"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/raw/iccv2025/http/e684fe760c417a35c2f1e9a5acb3015a192fce10e566086e2d4bf7f78cbb97fe.html.gz"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "handoff/mxh_contract_v2/contract_v2/migrate.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "handoff/mxh_contract_v2/contract_v2/model.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "handoff/mxh_contract_v2/contract_v2/text.py"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "outputs/trend/snapshot_check.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/clean/text.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/collect/common.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/collect/contract.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/collect/cvf.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/collect/pilot.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/graph/load_neo4j.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/__init__.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/__main__.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/inputs.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/pipeline.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/stats.py"
+        }
+      ]
+    },
+    "H10b": {
+      "binding_passed": true,
+      "files": [
+        {
+          "path": "outputs/trend/metrics/topic_leaders.csv",
+          "record_count": 6574,
+          "sha256": "6ea08869167356642485c8e48989ee434e6a01f657767920ad817cc4396b1e44"
+        },
+        {
+          "path": "outputs/trend/metrics/topic_leader_evidence.jsonl",
+          "record_count": 6574,
+          "sha256": "9273d0666184758ac21bb1ce2f9762fe886a7be14bc223d9fab11549bef93220"
+        },
+        {
+          "path": "outputs/trend/metrics/h10b_summary.json",
+          "record_count": null,
+          "sha256": "ecd2f9c02beb83cc0e3230ae26bc71523a0d7f73e9376cd8dd4eb307f56c99b7"
+        }
+      ],
+      "path": "outputs/trend/metrics/topic_leaders_manifest.json",
+      "sources": [
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/a_cvpr2024_350_registry.csv"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/a_cvpr2024_350_selection.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/a_cvpr2025_350_selection.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/a_cvpr2026_350_selection.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/a_h7_freeze_v1.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/a_h7_runtime_patch_v1.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/a_slm_inference_v1.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/a_topic_leaders_v1.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/a_trend_project.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/a_trend_queries_v1.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/b_iccv2023_trend_350_selection.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/b_iccv2025_350_selection.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/alias_map_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/authorships_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/data_contract.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/data_contract_v1_archive.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/edges_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/evidence_jsonl.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/field_provenance_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/merge_log_jsonl.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/needs_review_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/nodes_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/paper_registry_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/papers_jsonl.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/source_records_jsonl.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/text_versions_jsonl.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/trend_metrics.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "data/processed/cvpr2025/input_registry.csv"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "data/processed/cvpr2026/input_registry.csv"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "data/processed/iccv2023/trend/input_registry.csv"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "data/processed/iccv2025/input_registry.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/alias_map.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/authorships.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/edges.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/evidence.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/field_provenance.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/merge_log.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/needs_review.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/nodes.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/paper_registry.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/papers.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/snapshot_manifest.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/source_records.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/text_versions.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/edges.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/evidence.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/inference_provenance.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/needs_review.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/ner_predictions.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/nodes.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/postprocess_audit.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/relation_predictions.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/snapshot_manifest.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/summary.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/raw/cvpr2024/http/720265923ad5cc65224d2ce1cd9cea868c6e4589ae51c05d1493f1f9d9aea03c.html.gz"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/raw/cvpr2025/http/2f08dc191b870530993ba6a5a79e8c8ae812f158b6a30b21a96f3b190af96bfa.html.gz"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/raw/cvpr2026/http/8af49e25ae802a5150596890723adbca037730365503682aa4cb1b3735ab6c74.html.gz"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/raw/iccv2023/http/ba112ee3d3bc0111322a32faa874aa9d9b74f7a074de99994cfb6a335f1c58ed.html.gz"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/raw/iccv2025/http/e684fe760c417a35c2f1e9a5acb3015a192fce10e566086e2d4bf7f78cbb97fe.html.gz"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "handoff/mxh_contract_v2/contract_v2/migrate.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "handoff/mxh_contract_v2/contract_v2/model.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "handoff/mxh_contract_v2/contract_v2/text.py"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "outputs/trend/metrics/metrics_manifest.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "outputs/trend/sna/communities.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "outputs/trend/sna/group_ranking.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "outputs/trend/sna/kcore.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "outputs/trend/sna/manifest.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "outputs/trend/sna/pagerank_author.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "outputs/trend/sna/pagerank_institution.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "outputs/trend/sna/runtime_h8.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "outputs/trend/sna/summary.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "outputs/trend/snapshot_check.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/clean/text.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/collect/common.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/collect/contract.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/collect/cvf.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/collect/pilot.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/graph/load_neo4j.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/__init__.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/__main__.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/inputs.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/leaders.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/pipeline.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/query_check.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/query_reference.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/stats.py"
+        }
+      ]
+    },
+    "H11": {
+      "binding_passed": true,
+      "files": [
+        {
+          "path": "outputs/trend/h11_a/examples.jsonl",
+          "record_count": 10,
+          "sha256": "8dee8a7ca1bce90957788aed0dd778a03d2e0280ccbdca3ce04dd521c5032eaa"
+        }
+      ],
+      "path": "outputs/trend/h11_a/manifest.json",
+      "sources": [
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/a_cvpr2024_350_registry.csv"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/a_cvpr2024_350_selection.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/a_cvpr2025_350_selection.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/a_cvpr2026_350_selection.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/a_h7_freeze_v1.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/a_h7_runtime_patch_v1.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/a_slm_inference_v1.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/a_trend_project.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/a_trend_queries_v1.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/b_iccv2023_trend_350_selection.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "config/b_iccv2025_350_selection.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/alias_map_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/authorships_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/data_contract.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/data_contract_v1_archive.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/edges_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/evidence_jsonl.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/field_provenance_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/merge_log_jsonl.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/needs_review_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/nodes_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/paper_registry_csv.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/papers_jsonl.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/source_records_jsonl.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/contracts/v2/text_versions_jsonl.schema.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "config/trend_metrics.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "data/processed/cvpr2025/input_registry.csv"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "data/processed/cvpr2026/input_registry.csv"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "data/processed/iccv2023/trend/input_registry.csv"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "data/processed/iccv2025/input_registry.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/alias_map.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/authorships.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/edges.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/evidence.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/field_provenance.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/merge_log.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/needs_review.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/nodes.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/paper_registry.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/papers.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/snapshot_manifest.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/source_records.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/graph/text_versions.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/edges.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/evidence.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/inference_provenance.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/needs_review.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/ner_predictions.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/nodes.csv"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/postprocess_audit.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/relation_predictions.jsonl"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/snapshot_manifest.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/processed/mxh_cv_trend/nlp/summary.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/raw/cvpr2024/http/720265923ad5cc65224d2ce1cd9cea868c6e4589ae51c05d1493f1f9d9aea03c.html.gz"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/raw/cvpr2025/http/2f08dc191b870530993ba6a5a79e8c8ae812f158b6a30b21a96f3b190af96bfa.html.gz"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/raw/cvpr2026/http/8af49e25ae802a5150596890723adbca037730365503682aa4cb1b3735ab6c74.html.gz"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/raw/iccv2023/http/ba112ee3d3bc0111322a32faa874aa9d9b74f7a074de99994cfb6a335f1c58ed.html.gz"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "data/raw/iccv2025/http/e684fe760c417a35c2f1e9a5acb3015a192fce10e566086e2d4bf7f78cbb97fe.html.gz"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "handoff/mxh_contract_v2/contract_v2/migrate.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "handoff/mxh_contract_v2/contract_v2/model.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "handoff/mxh_contract_v2/contract_v2/text.py"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "outputs/trend/metrics/metrics_manifest.json"
+        },
+        {
+          "hash_mode": "raw",
+          "matched": true,
+          "path": "outputs/trend/snapshot_check.json"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "queries/trend_q1.cypher"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "queries/trend_q3.cypher"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/clean/text.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/collect/common.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/collect/contract.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/collect/cvf.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/collect/pilot.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/graph/load_neo4j.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/__init__.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/__main__.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/inputs.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/pipeline.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/query_check.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/query_reference.py"
+        },
+        {
+          "hash_mode": "LF",
+          "matched": true,
+          "path": "src/trend/stats.py"
+        }
+      ]
+    }
+  },
+  "live_Neo4j_queries": 0,
+  "model_calls": 0,
+  "network_requests": 0,
+  "original_B_files_changed": false,
+  "recorded_at": "2026-12-03T22:49:23.713328+07:00",
+  "version": "R6-RAG-readonly-H8-check-v1"
+}

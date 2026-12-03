@@ -1,0 +1,113 @@
+{
+  "adjudication": {
+    "annotations": {
+      "path": "outputs/trend/quality/r4_reconciliation_07f7485f_v2/test_adjudicated.csv",
+      "sha256": "c018b372cf6441c6d70ca2932c2b1b9dc4f447cb2a067a062e7c0a47b2cc32dd"
+    },
+    "completed_at": "2026-12-03T10:33:15+00:00",
+    "confirmations": {
+      "A": {
+        "at": "2026-12-03T10:33:15+00:00",
+        "confirmed": true,
+        "evidence": {
+          "path": "outputs/trend/quality/r4_reconciliation_07f7485f_v2/review_receipt.json",
+          "sha256": "7cf11409027b92f5080178de60889bfc74d5ba199865dbd2fbb5731a6000c1f7"
+        },
+        "name": "A (user)",
+        "time_basis": "Actual time reported content confirmation was recorded; original human event time not provided"
+      },
+      "B": {
+        "at": "2026-12-03T10:33:15+00:00",
+        "confirmed": true,
+        "evidence": {
+          "path": "outputs/trend/quality/r4_reconciliation_07f7485f_v2/review_receipt.json",
+          "sha256": "7cf11409027b92f5080178de60889bfc74d5ba199865dbd2fbb5731a6000c1f7"
+        },
+        "name": "B / Sntug",
+        "time_basis": "Actual time reported content confirmation was recorded; original human event time not provided"
+      }
+    },
+    "log": {
+      "path": "outputs/trend/quality/r4_reconciliation_07f7485f_v2/decisions.json",
+      "sha256": "d282e53a8964937b815cd0ccf85c143cd68d09f8b403ef5fe3864f069c86e5d4"
+    },
+    "status": "complete",
+    "tracking": {
+      "path": "outputs/trend/quality/r4_reconciliation_07f7485f_v2/test_tracking_adjudicated.csv",
+      "sha256": "9ff44baa89afb68ceec238bc591ce1ad77c61397f6ca7e415c81b2c89b147421"
+    }
+  },
+  "audit": {
+    "completed_at": "",
+    "confirmations": {
+      "A": {
+        "at": "",
+        "confirmed": false,
+        "name": ""
+      },
+      "B": {
+        "at": "",
+        "confirmed": false,
+        "name": ""
+      }
+    },
+    "forms": {
+      "edge_adjudication.csv": {
+        "path": "outputs/trend/quality/h8_audit_v1/edge_adjudication.csv",
+        "sha256": ""
+      },
+      "edge_sample.csv": {
+        "path": "outputs/trend/quality/h8_audit_v1/edge_sample.csv",
+        "sha256": ""
+      },
+      "node_sample.csv": {
+        "path": "outputs/trend/quality/h8_audit_v1/node_sample.csv",
+        "sha256": ""
+      }
+    },
+    "sample_manifest_sha256": "d628c7216c37b3e787bce023de07fd3dfd48929093c068caec8979ab4b83e8be",
+    "status": "pending"
+  },
+  "bindings": {
+    "graph_content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+    "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+    "test_subset_sha256": "2d6bb7eb02e58cbef1d4e1e7579f8ae0a20a4591ebc4158a56b3eb851109513f"
+  },
+  "independent": {
+    "A": {
+      "annotations": {
+        "path": "outputs/trend/quality/r4_reconciliation_07f7485f_v2/inputs/A/annotations_A_human.csv",
+        "sha256": "e5a8e6316eee1b5138989c2fcdc7744699fdd630fcb115d010bd74344023593f"
+      },
+      "completed": true,
+      "confirmation_basis": "A user explicitly self-attested the independently completed pass in the prior conversation",
+      "confirmed": true,
+      "name": "A (user)",
+      "origin": "manual_independent",
+      "sealed_at": "2026-12-03T09:27:13+00:00",
+      "tracking": {
+        "path": "outputs/trend/quality/r4_reconciliation_07f7485f_v2/inputs/A/test_tracking_A_human.csv",
+        "sha256": "8f7c5b38737214f775164084b291cbf74450940780115d30a8d250b7f03db094"
+      }
+    },
+    "B": {
+      "annotations": {
+        "path": "outputs/trend/quality/r4_reconciliation_07f7485f_v2/inputs/B/test_annotations_B.csv",
+        "sha256": "fdc8365c2f5fdcba339bce5aaba5154138eadb770c72bf4987fddfde6b01b18e"
+      },
+      "completed": true,
+      "confirmation_basis": "B commit 07f7485f; user explicitly reported B reannotated independently; current relayed B review received",
+      "confirmed": true,
+      "name": "B / Sntug",
+      "origin": "manual_independent",
+      "sealed_at": "2026-12-03T09:51:34+00:00",
+      "tracking": {
+        "path": "outputs/trend/quality/r4_reconciliation_07f7485f_v2/inputs/B/test_tracking_B.csv",
+        "sha256": "5a6da524286a8868b28cae9d70e1eb8ca00d2f7959b0636c65f012fd2b096ec5"
+      }
+    }
+  },
+  "scope": "official",
+  "synthetic": false,
+  "version": "r5-receipt-v1"
+}

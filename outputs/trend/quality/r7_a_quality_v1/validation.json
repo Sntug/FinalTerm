@@ -1,0 +1,38 @@
+{
+  "B_and_local_files_unchanged": true,
+  "R5_scoring_rerun": false,
+  "coverage_and_denominators_verified": true,
+  "delegated_review_and_independence_limits_explicit": true,
+  "internal_references_resolved": 3,
+  "labels_unique": 4,
+  "latex_compile_passed": true,
+  "latex_layout_or_missing_glyph_warnings": [],
+  "model_calls": 0,
+  "new_report_integration": "From report/trend/main.tex: \\input{sections/a_quality}; the B-owned main was not created or edited.",
+  "preexisting_files_unchanged": 21134,
+  "preview_only_not_full_B_report": true,
+  "preview_pdf": {
+    "layout_defects_found": 0,
+    "pages": 3,
+    "path": "outputs/trend/quality/r7_a_quality_v1/a_quality_preview.pdf",
+    "sha256": "b90b39fc5230356f9ee83e8609d87250a5e449856a2bd0b60686ac630ea13928",
+    "text_extraction_checked": true,
+    "visually_inspected_pages": [
+      1,
+      2,
+      3
+    ]
+  },
+  "recorded_at": "2026-12-03T22:38:19.786925+07:00",
+  "scope": "R7 A quality report section only",
+  "section": {
+    "path": "report/trend/sections/a_quality.tex",
+    "sha256": "356fa7afe8ac306197f655ee41d184ab44f2081b1aba7e92c354d5a8726f4743"
+  },
+  "source_result": {
+    "path": "outputs/trend/quality/r5_delegated_7ec03585_v1/result.json",
+    "sha256": "b394b87ac15bd43c499358762fd8e196f5541796d721e0ce0670565e54a3a9d5"
+  },
+  "staged_diff_unchanged": true,
+  "table_rows_verified": 20
+}

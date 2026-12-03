@@ -1,0 +1,46 @@
+{
+  "AB_comparison_run": false,
+  "B_test_input_received": false,
+  "H7_predictions_read": false,
+  "NLP_configuration_changed": false,
+  "R5_score_run": false,
+  "adjudicated_gold_created": false,
+  "annotation_rows": 289,
+  "by_type": {
+    "Dataset": 17,
+    "Method": 207,
+    "Task": 65
+  },
+  "independence_certified_by_tool": false,
+  "limitation": "The checker final_ready flag means structural completion of one pass only. It is not final R4/R5 readiness or a guarantee of independent or correct labels.",
+  "papers": 25,
+  "pending": [
+    "Correct B test annotations/tracking and provenance",
+    "A/B comparison and adjudication log",
+    "A/B confirmation of final labels",
+    "Complete R3 audit and confirmations before R5"
+  ],
+  "per_edition": {
+    "CVPR2024": 5,
+    "CVPR2025": 5,
+    "CVPR2026": 5,
+    "ICCV2023": 5,
+    "ICCV2025": 5
+  },
+  "rows_with_relation": 202,
+  "semantic_correctness_certified": false,
+  "source_declaration": "manual_independent in submitted CSV; reaffirmed by user",
+  "status": "A_received_structurally_valid_self_attested_manual",
+  "validation": {
+    "annotation_rows": 289,
+    "annotator": "A",
+    "completed": 25,
+    "final_ready": true,
+    "papers": 25,
+    "semantic_correctness_checked": false,
+    "structural_checks_passed": true
+  },
+  "version": "r4-A-intake-v1",
+  "with_frozen_dictionary_ID": 127,
+  "without_ID": 162
+}

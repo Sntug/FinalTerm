@@ -1,0 +1,57 @@
+{
+  "A_B_confirmations_written": false,
+  "H7_or_Ollama_model_calls": 0,
+  "H7_predictions_read": false,
+  "R3_audit_closed": false,
+  "R5_score_run": false,
+  "all_required_keys_have_proposals": true,
+  "counts": {
+    "A_only_keys": 17,
+    "A_rows": 289,
+    "B_only_keys": 33,
+    "B_rows": 305,
+    "by_type": {
+      "Dataset": 17,
+      "Method": 225,
+      "Task": 67
+    },
+    "common_span_type_keys": 272,
+    "high_attention_decision_keys": 42,
+    "identical_semantic_keys": 229,
+    "papers": 25,
+    "proposed_decisions": 93,
+    "proposed_excluded_disagreement_keys": 13,
+    "proposed_included_disagreement_keys": 80,
+    "proposed_rows": 309,
+    "required_decision_keys": 93,
+    "same_key_different_attributes": 43,
+    "union_span_type_keys": 322
+  },
+  "final_R4_gold": false,
+  "input_checks": {
+    "A": {
+      "annotation_rows": 289,
+      "annotator": "A",
+      "completed": 25,
+      "final_ready": true,
+      "papers": 25,
+      "semantic_correctness_checked": false,
+      "structural_checks_passed": true
+    },
+    "B": {
+      "annotation_rows": 305,
+      "annotator": "B",
+      "completed": 25,
+      "final_ready": true,
+      "papers": 25,
+      "semantic_correctness_checked": false,
+      "structural_checks_passed": true
+    }
+  },
+  "limitation": "Counts compare submitted labels, not H7 performance. Shared labels remain provisional and may share errors. No human confirmations are fabricated.",
+  "proposal_has_all_25_papers": true,
+  "proposal_has_overlapping_spans": false,
+  "proposal_schema_span_ID_tracking_passed": true,
+  "status": "proposal_complete_pending_A_B_confirmation",
+  "strict_final_gate_expected_rejection": "Reconciliation requires reason, adjudicator and A|B"
+}

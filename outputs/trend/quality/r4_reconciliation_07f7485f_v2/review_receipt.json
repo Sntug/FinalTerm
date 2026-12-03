@@ -1,0 +1,35 @@
+{
+  "AI_assistance": "Agent proposed the original reconciliation and verified/applied the relayed human review.",
+  "A_action": "Checked all 3 changes and 7 relations against pinned abstracts/dictionary; applied exactly B requested content changes",
+  "B_scope": {
+    "accepted_unchanged_decisions": 90,
+    "requested_changes": [
+      "R4D024",
+      "R4D025",
+      "R4D077"
+    ],
+    "seven_relations_recheck": [
+      "R4D037",
+      "R4D049",
+      "R4D054",
+      "R4D066",
+      "R4D076",
+      "R4D078",
+      "R4D080"
+    ]
+  },
+  "confirmation_interpretation": "Records the reported B content approval plus A instruction to apply it; no direct B digital signature or final-byte-hash signature is claimed.",
+  "content_confirmed_by": "A|B",
+  "evidence_files": {
+    "evidence/B_review.png": "1a1632132382253274412d4bd719c8d0de0fc2c6a21c6ff95f301e7637519e25",
+    "evidence/B_review_message.txt": "2b51367712d030fa59e6005f971e95ea46acd32ded04ee79440feb042172168e"
+  },
+  "original_gold_inputs_unchanged": true,
+  "recorded_at": "2026-12-03T10:33:15+00:00",
+  "source_A": "User instruction: B review như dưới bạn hãy check rồi làm theo",
+  "source_B": "B review quoted by the user in the current conversation; original B event timestamp not supplied",
+  "source_independence": "Self-attested/reported by user in previous A/B intake; not independently certified by a tool",
+  "time_basis": "All recorded timestamps denote actual recording/application by the agent, not invented historical human review times.",
+  "v1_package_manifest_sha256": "542a9091cfe29f0f13c71c215081b999a5a567f8ff8e9a2de32adbc04016d0f4",
+  "version": "r4-v2-content-review-receipt"
+}

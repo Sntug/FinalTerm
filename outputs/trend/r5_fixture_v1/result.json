@@ -1,0 +1,558 @@
+{
+  "actual_project_scored": false,
+  "agreement": {
+    "concept_presence_kappa": {
+      "candidates": 75,
+      "expected_agreement": 0.9109333333333333,
+      "limitation": "Not span/type kappa; negative prevalence can dominate; unmapped concepts excluded",
+      "observed_agreement": 0.9866666666666667,
+      "positive_A": 3,
+      "positive_B": 4,
+      "undefined_reason": null,
+      "universe": "locked 25 paper IDs x all frozen dictionary IDs; binary concept presence",
+      "unmapped_mentions": {
+        "A": 1,
+        "B": 1
+      },
+      "value": 0.8502994011976052
+    },
+    "span_F1": {
+      "f1": 0.8,
+      "fn": 1,
+      "fp": 1,
+      "gold": 5,
+      "precision": 0.8,
+      "precision_defined": true,
+      "predicted": 5,
+      "recall": 0.8,
+      "recall_defined": true,
+      "tp": 4
+    }
+  },
+  "annotation_rows": 5,
+  "configurations": {
+    "synthetic_H7": {
+      "NER": {
+        "by_type": {
+          "Dataset": {
+            "f1": 0.6666666666666666,
+            "fn": 1,
+            "fp": 0,
+            "gold": 2,
+            "precision": 1.0,
+            "precision_defined": true,
+            "predicted": 1,
+            "recall": 0.5,
+            "recall_defined": true,
+            "tp": 1
+          },
+          "Method": {
+            "f1": 0.8,
+            "fn": 0,
+            "fp": 1,
+            "gold": 2,
+            "precision": 0.6666666666666666,
+            "precision_defined": true,
+            "predicted": 3,
+            "recall": 1.0,
+            "recall_defined": true,
+            "tp": 2
+          },
+          "Task": {
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 1,
+            "gold": 1,
+            "precision": 0.0,
+            "precision_defined": true,
+            "predicted": 1,
+            "recall": 0.0,
+            "recall_defined": true,
+            "tp": 0
+          }
+        },
+        "micro": {
+          "f1": 0.6,
+          "fn": 2,
+          "fp": 2,
+          "gold": 5,
+          "precision": 0.6,
+          "precision_defined": true,
+          "predicted": 5,
+          "recall": 0.6,
+          "recall_defined": true,
+          "tp": 3
+        }
+      },
+      "RE_coverage": {
+        "full_gold_RE_available": false,
+        "gold_relation_mentions": 5,
+        "limitation": "RE recall/F1 conditional on gold mentions with frozen IDs; no IDs invented",
+        "mapped_fraction": 0.8,
+        "mapped_mentions": 4,
+        "unmapped_gold": [
+          {
+            "end_char": "25",
+            "entity_id": "",
+            "entity_name": "UnknownSet",
+            "entity_type": "Dataset",
+            "evidence_text": "UnknownSet",
+            "normalized_text_sha256": "5f1d1fe2cc67338ffeadc13db2b8126cc47f58dbac8e991b1c9430349a28e679",
+            "paper_id": "fixture:0:1",
+            "relation_type": "EVALUATED_ON",
+            "split": "test",
+            "start_char": "15",
+            "text_version_id": "fixture:text:0:1",
+            "venue_edition": "fixture-edition-0"
+          }
+        ],
+        "unmapped_mentions": 1
+      },
+      "RE_known_ID": {
+        "by_type": {
+          "EVALUATED_ON": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "gold": 1,
+            "precision": 1.0,
+            "precision_defined": true,
+            "predicted": 1,
+            "recall": 1.0,
+            "recall_defined": true,
+            "tp": 1
+          },
+          "STUDIES_TASK": {
+            "f1": 0.0,
+            "fn": 1,
+            "fp": 0,
+            "gold": 1,
+            "precision": 0.0,
+            "precision_defined": false,
+            "predicted": 0,
+            "recall": 0.0,
+            "recall_defined": true,
+            "tp": 0
+          },
+          "USES_METHOD": {
+            "f1": 0.6666666666666666,
+            "fn": 0,
+            "fp": 1,
+            "gold": 1,
+            "precision": 0.5,
+            "precision_defined": true,
+            "predicted": 2,
+            "recall": 1.0,
+            "recall_defined": true,
+            "tp": 1
+          }
+        },
+        "micro": {
+          "f1": 0.6666666666666666,
+          "fn": 1,
+          "fp": 1,
+          "gold": 3,
+          "precision": 0.6666666666666666,
+          "precision_defined": true,
+          "predicted": 3,
+          "recall": 0.6666666666666666,
+          "recall_defined": true,
+          "tp": 2
+        }
+      },
+      "errors": {
+        "NER_fn": [
+          [
+            "fixture:0:0",
+            "fixture:text:0:0",
+            2,
+            7,
+            "Task"
+          ],
+          [
+            "fixture:0:1",
+            "fixture:text:0:1",
+            15,
+            25,
+            "Dataset"
+          ]
+        ],
+        "NER_fp": [
+          [
+            "fixture:0:0",
+            "fixture:text:0:0",
+            2,
+            12,
+            "Task"
+          ],
+          [
+            "fixture:0:2",
+            "fixture:text:0:2",
+            0,
+            6,
+            "Method"
+          ]
+        ],
+        "RE_fn": [
+          [
+            "fixture:0:0",
+            "STUDIES_TASK",
+            "fixture:task"
+          ]
+        ],
+        "RE_fp": [
+          [
+            "fixture:0:2",
+            "USES_METHOD",
+            "fixture:method"
+          ]
+        ]
+      }
+    },
+    "synthetic_T1": {
+      "NER": {
+        "by_type": {
+          "Dataset": {
+            "f1": 0.6666666666666666,
+            "fn": 1,
+            "fp": 0,
+            "gold": 2,
+            "precision": 1.0,
+            "precision_defined": true,
+            "predicted": 1,
+            "recall": 0.5,
+            "recall_defined": true,
+            "tp": 1
+          },
+          "Method": {
+            "f1": 0.6666666666666666,
+            "fn": 1,
+            "fp": 0,
+            "gold": 2,
+            "precision": 1.0,
+            "precision_defined": true,
+            "predicted": 1,
+            "recall": 0.5,
+            "recall_defined": true,
+            "tp": 1
+          },
+          "Task": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "gold": 1,
+            "precision": 1.0,
+            "precision_defined": true,
+            "predicted": 1,
+            "recall": 1.0,
+            "recall_defined": true,
+            "tp": 1
+          }
+        },
+        "micro": {
+          "f1": 0.75,
+          "fn": 2,
+          "fp": 0,
+          "gold": 5,
+          "precision": 1.0,
+          "precision_defined": true,
+          "predicted": 3,
+          "recall": 0.6,
+          "recall_defined": true,
+          "tp": 3
+        }
+      },
+      "RE_coverage": {
+        "full_gold_RE_available": false,
+        "gold_relation_mentions": 5,
+        "limitation": "RE recall/F1 conditional on gold mentions with frozen IDs; no IDs invented",
+        "mapped_fraction": 0.8,
+        "mapped_mentions": 4,
+        "unmapped_gold": [
+          {
+            "end_char": "25",
+            "entity_id": "",
+            "entity_name": "UnknownSet",
+            "entity_type": "Dataset",
+            "evidence_text": "UnknownSet",
+            "normalized_text_sha256": "5f1d1fe2cc67338ffeadc13db2b8126cc47f58dbac8e991b1c9430349a28e679",
+            "paper_id": "fixture:0:1",
+            "relation_type": "EVALUATED_ON",
+            "split": "test",
+            "start_char": "15",
+            "text_version_id": "fixture:text:0:1",
+            "venue_edition": "fixture-edition-0"
+          }
+        ],
+        "unmapped_mentions": 1
+      },
+      "RE_known_ID": {
+        "by_type": {
+          "EVALUATED_ON": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "gold": 1,
+            "precision": 1.0,
+            "precision_defined": true,
+            "predicted": 1,
+            "recall": 1.0,
+            "recall_defined": true,
+            "tp": 1
+          },
+          "STUDIES_TASK": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "gold": 1,
+            "precision": 1.0,
+            "precision_defined": true,
+            "predicted": 1,
+            "recall": 1.0,
+            "recall_defined": true,
+            "tp": 1
+          },
+          "USES_METHOD": {
+            "f1": 1.0,
+            "fn": 0,
+            "fp": 0,
+            "gold": 1,
+            "precision": 1.0,
+            "precision_defined": true,
+            "predicted": 1,
+            "recall": 1.0,
+            "recall_defined": true,
+            "tp": 1
+          }
+        },
+        "micro": {
+          "f1": 1.0,
+          "fn": 0,
+          "fp": 0,
+          "gold": 3,
+          "precision": 1.0,
+          "precision_defined": true,
+          "predicted": 3,
+          "recall": 1.0,
+          "recall_defined": true,
+          "tp": 3
+        }
+      },
+      "errors": {
+        "NER_fn": [
+          [
+            "fixture:0:0",
+            "fixture:text:0:0",
+            31,
+            38,
+            "Method"
+          ],
+          [
+            "fixture:0:1",
+            "fixture:text:0:1",
+            15,
+            25,
+            "Dataset"
+          ]
+        ],
+        "NER_fp": [],
+        "RE_fn": [],
+        "RE_fp": []
+      }
+    }
+  },
+  "graph_audit": {
+    "P_NLP": 0.55,
+    "P_graph": 0.955,
+    "aggregate_ci95": null,
+    "by_type": {
+      "AUTHORED": {
+        "N_t": 900,
+        "census": false,
+        "correct": 2,
+        "incorrect": 0,
+        "n_t": 2,
+        "precision": 1.0,
+        "unverifiable": 0,
+        "wilson95": [
+          0.34238022750665303,
+          1.0
+        ]
+      },
+      "EVALUATED_ON": {
+        "N_t": 10,
+        "census": false,
+        "correct": 2,
+        "incorrect": 0,
+        "n_t": 2,
+        "precision": 1.0,
+        "unverifiable": 0,
+        "wilson95": [
+          0.34238022750665303,
+          1.0
+        ]
+      },
+      "STUDIES_TASK": {
+        "N_t": 30,
+        "census": false,
+        "correct": 1,
+        "incorrect": 1,
+        "n_t": 2,
+        "precision": 0.5,
+        "unverifiable": 0,
+        "wilson95": [
+          0.09453120573423074,
+          0.9054687942657693
+        ]
+      },
+      "USES_METHOD": {
+        "N_t": 60,
+        "census": false,
+        "correct": 1,
+        "incorrect": 0,
+        "n_t": 2,
+        "precision": 0.5,
+        "unverifiable": 1,
+        "wilson95": [
+          0.09453120573423074,
+          0.9054687942657693
+        ]
+      }
+    },
+    "cross_disagreements_resolved": 1,
+    "cross_review_rows": 1,
+    "denominator_policy": "Primary edges counted once; unverifiable counts as not correct; cross only for reconciliation",
+    "final_edge_labels": [
+      {
+        "edge_id": "fixture-edge:AUTHORED0",
+        "final_status": "correct",
+        "label_source": "adjudicated",
+        "type": "AUTHORED"
+      },
+      {
+        "edge_id": "fixture-edge:AUTHORED1",
+        "final_status": "correct",
+        "label_source": "primary",
+        "type": "AUTHORED"
+      },
+      {
+        "edge_id": "fixture-edge:STUDIES_TASK0",
+        "final_status": "correct",
+        "label_source": "primary",
+        "type": "STUDIES_TASK"
+      },
+      {
+        "edge_id": "fixture-edge:STUDIES_TASK1",
+        "final_status": "incorrect",
+        "label_source": "primary",
+        "type": "STUDIES_TASK"
+      },
+      {
+        "edge_id": "fixture-edge:USES_METHOD0",
+        "final_status": "correct",
+        "label_source": "primary",
+        "type": "USES_METHOD"
+      },
+      {
+        "edge_id": "fixture-edge:USES_METHOD1",
+        "final_status": "unverifiable",
+        "label_source": "primary",
+        "type": "USES_METHOD"
+      },
+      {
+        "edge_id": "fixture-edge:EVALUATED_ON0",
+        "final_status": "correct",
+        "label_source": "primary",
+        "type": "EVALUATED_ON"
+      },
+      {
+        "edge_id": "fixture-edge:EVALUATED_ON1",
+        "final_status": "correct",
+        "label_source": "primary",
+        "type": "EVALUATED_ON"
+      }
+    ],
+    "graph_point_estimate_exceeds_90": true,
+    "interval_policy": "Wilson 95% per type only; no aggregate 95% claim",
+    "node_identity_audit": {
+      "conservative_precision": 0.5,
+      "correct": 1,
+      "graded": 2,
+      "incorrect": 1,
+      "pending": 0,
+      "total": 2,
+      "unverifiable": 0
+    },
+    "node_identity_by_type": {
+      "Author": {
+        "correct": 1,
+        "incorrect": 0,
+        "precision": 1.0,
+        "sampled": 1,
+        "unverifiable": 0,
+        "wilson95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "Institution": {
+        "correct": 0,
+        "incorrect": 1,
+        "precision": 0.0,
+        "sampled": 1,
+        "unverifiable": 0,
+        "wilson95": [
+          0.0,
+          0.7934506856227626
+        ]
+      }
+    },
+    "node_scope": "Identity audit of sampled Author/Institution only, not all graph node labels",
+    "primary_unique_edges": 8,
+    "status": "complete_after_adjudication"
+  },
+  "metric_policy": {
+    "NER": "exact paper/text version/span/type",
+    "RE": "distinct paper/relation/frozen entity ID",
+    "interval": "Wilson per audit stratum only; no aggregate 95% claim",
+    "zero_division": 0
+  },
+  "model_calls": 0,
+  "papers": 25,
+  "per_edition": {
+    "fixture-edition-0": 5,
+    "fixture-edition-1": 5,
+    "fixture-edition-2": 5,
+    "fixture-edition-3": 5,
+    "fixture-edition-4": 5
+  },
+  "project_quality_claim": false,
+  "provenance": {
+    "expected": {
+      "NER_fn": 2,
+      "NER_fp": 2,
+      "NER_tp": 3,
+      "P_NLP": 0.55,
+      "P_graph": 0.955,
+      "RE_fn": 1,
+      "RE_fp": 1,
+      "RE_tp": 2,
+      "cross": 1,
+      "primary": 8
+    },
+    "project_inputs_read": false,
+    "synthetic": true,
+    "tool_sha256_lf": {
+      "src/gold/r5.py": "755e2523d670dd6242b7dbc08c7a3873614aff833f47cfe0e9732fbd7c698bb6",
+      "src/gold/r5_fixture.py": "f05b4e1254760799334232bb33f098d7741aa9fe7a9b933876202174aa8433b2",
+      "src/gold/r5_metrics.py": "eba368d62d024816ce4dd93d56046031579f11c218284498910a18b80513a228",
+      "src/gold/verify_test_labels.py": "71bbaf82293db1dd29388a74b3e4f8f716536e1a314416ed83f7e6fa120834c8"
+    }
+  },
+  "reconciliation": {
+    "disagreements_or_overrides": 2,
+    "resolved": 2
+  },
+  "scope": "fixture_not_project_quality",
+  "version": "r5-result-v1"
+}

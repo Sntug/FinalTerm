@@ -1,0 +1,48 @@
+{
+  "H7_or_Ollama_calls": 0,
+  "H7_predictions_read": false,
+  "NLP_rules_or_dictionary_changed": false,
+  "R3_complete": false,
+  "R4_reconciliation_check_passed": true,
+  "R5_gate_expected_rejection": "R3/R4 reconciliation is pending; no real scores may be computed",
+  "R5_ready": false,
+  "R5_score_run": false,
+  "all_seven_sensitive_relations_kept": true,
+  "annotation_rows": 309,
+  "by_type": {
+    "Dataset": 17,
+    "Method": 225,
+    "Task": 67
+  },
+  "confirmations_recorded_from_review_and_user_instruction": true,
+  "exactly_three_semantic_rows_changed": true,
+  "final_schema_span_ID_tracking_passed": true,
+  "human_event_timestamps_not_invented": true,
+  "independence_certified_by_tool": false,
+  "input_checks": {
+    "A": {
+      "annotation_rows": 289,
+      "annotator": "A",
+      "completed": 25,
+      "final_ready": true,
+      "papers": 25,
+      "semantic_correctness_checked": false,
+      "structural_checks_passed": true
+    },
+    "B": {
+      "annotation_rows": 305,
+      "annotator": "B",
+      "completed": 25,
+      "final_ready": true,
+      "papers": 25,
+      "semantic_correctness_checked": false,
+      "structural_checks_passed": true
+    }
+  },
+  "papers": 25,
+  "required_decision_keys": 93,
+  "resolved_decision_keys": 93,
+  "semantic_accuracy_certified": false,
+  "status": "R4_content_review_applied_R3_pending",
+  "with_ID": 131
+}

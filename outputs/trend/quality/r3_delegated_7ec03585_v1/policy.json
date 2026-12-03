@@ -1,0 +1,22 @@
+{
+  "canonical_forms_modified_by_this_review": false,
+  "declared_at": "2026-12-03T22:19:38.242781+07:00",
+  "declared_before_prediction_reads": true,
+  "denominator": "all primary edges once; unverifiable not correct; cross rows never added",
+  "intervals": "same Wilson95 per stratum; no aggregate CI",
+  "no_model_calls": true,
+  "no_relabeling_from_test_predictions": true,
+  "process_change": "Only final R3 joint human confirmation is replaced by the user-authorized assistant review. R4 prior content confirmations, sample, all hashes, spans, tracking and metric definitions remain mandatory.",
+  "scope": "user_authorized_assisted_audit",
+  "source_evaluation_config": {
+    "path": "config/a_r5_evaluation_v1.json",
+    "sha256": "4ec66a32e62426569a03d58829ae8fb0bc59adda78abcc45851093cbcd295abe"
+  },
+  "source_sampling_policy": {
+    "path": "config/a_trend_audit_summary_v1.json",
+    "sha256": "239a461e7c1ee2ac87fece6ca72f38609a8ea8a83057b56ee01fd5dfa13b00e3"
+  },
+  "strict_official_AB_gate_accepted": false,
+  "version": "R5-user-delegated-review-policy-v1",
+  "weights": "same N_t*p_t / sum(N_t), NLP renormalized within three frozen NLP types"
+}

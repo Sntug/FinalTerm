@@ -1,0 +1,38 @@
+{
+  "B_reports_full_abstract_read": false,
+  "B_reports_original_paper_read": false,
+  "NER_RE_gold_added": false,
+  "R4_papers_added": 0,
+  "agent_review_scope_this_step": "Only the fixed R3 evidence sentence was displayed for Latent, not its abstract/full paper",
+  "cohort": "50 H4 test papers outside the fixed R4 25",
+  "date": "2026-12-03",
+  "early_view_preserved": true,
+  "events": [
+    {
+      "before_explicit_permission_as_reported": true,
+      "event": "Evidence sentence became visible while checking form",
+      "precision": "approximate minute; exact seconds unknown",
+      "reported_local_time": "approximately 17:51",
+      "scope": "sampled evidence sentence"
+    },
+    {
+      "event": "Deliberate reading for R3 grading began",
+      "precision": "minute; exact seconds unknown",
+      "reported_local_time": "18:40",
+      "scope": "sampled evidence sentence"
+    },
+    {
+      "event": "Grading timestamp stored in submitted CSV",
+      "recorded_time": "2026-12-03T19:02:49+07:00",
+      "scope": "CSV recording time, not assumed first access time"
+    }
+  ],
+  "independently_verified_history": false,
+  "limitation": "Record the early exposure rather than resetting the first access to 18:40. No claim this paper remained completely unseen for a future blind evaluation. This report alone does not change the locked R4 25-paper set or determine a protocol violation.",
+  "model_or_rules_retuned": false,
+  "paper_id": "cvf:CVPR2025:Jeong_Latent_Space_Super-Resolution_for_Higher-Resolution_Image_Generation_with_Diffusion_Models_CVPR_2025",
+  "reporter": "B, relayed by user in current message",
+  "sample_id": "trend-audit:8e3bd3f08b42e09f0fdd7db308dbf1bdbcf4b97498348b4f4aa4cf43d8da3248",
+  "timezone": "+07:00 (consistent with B audit timestamps)",
+  "version": "R3-heldout-access-history-v1"
+}

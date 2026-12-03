@@ -1,0 +1,13 @@
+{
+  "B_commit": "6031268dd41abbf56c1de7d63eb32ca64c2098b9",
+  "B_hashes": {
+    "edge_sample.csv": "b38b98d1e00720e3cb0bf7c87238d86fe6e5a36fc52a193207926385bedec44a",
+    "node_sample.csv": "520d03d72febed3931df28b5b2f8f353c771e63d3c185dfb56e820c53f1f1178"
+  },
+  "R4_v2_package_manifest_sha256": "71d2a65d09bf75b1eb6b393a833ac7615ae0a65e1be32991a9ed2f45a1de4af2",
+  "canonical_sample_manifest_sha256": "d628c7216c37b3e787bce023de07fd3dfd48929093c068caec8979ab4b83e8be",
+  "generated_at": "2026-12-03T14:04:29+00:00",
+  "parent_folder": "outputs/trend/quality/r3_merge_61ba6443_v1",
+  "parent_manifest_sha256": "ab583c31a0e6d5522ffa58d9ba266106d8f3b3583286ae0864c5fc547389a7dc",
+  "sample_commit": "84e2c50a39b9a16770b8aa5f95c8ac6b0130d840"
+}

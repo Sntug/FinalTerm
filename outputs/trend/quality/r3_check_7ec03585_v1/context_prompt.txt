@@ -1,0 +1,70 @@
+Tiếp tục chốt R3 và chuẩn bị/chạy R5 cho project D:\UET_Projects\PTMXH\FinalTerm.
+Đọc AGENTS.md trước. Tự kiểm theo code/schema hiện hành, giữ nguyên thay đổi local, H7/H8, cấu hình NLP, từ điển và các gói lịch sử. Không gọi lại model hoặc chỉnh luật theo test. Không tạo nhánh/commit/PR có tên công cụ AI, không thêm co-author. Không tự merge/checkout nhánh Tung đè local.
+
+1. Trạng thái vừa kiểm
+- Checkout hiện tại: a/r5-evaluation, HEAD 1b85ecbff7ff1e37b2d7caaf4503eedd8df8597c (công cụ R5, PR37).
+- Hai tracked file đã có thay đổi local: .gitignore và docs/RUN_A.md; phải giữ nguyên, không stage nhầm. Còn nhiều untracked dữ liệu/gói lịch sử cần giữ.
+- origin/Tung đã fetch commit B 7ec03585e29626a813b0962434c294191aa63862, nối sau 6031268dd41abbf56c1de7d63eb32ca64c2098b9.
+- Kết quả kiểm mới: outputs/trend/quality/r3_check_7ec03585_v1/verification.json. Ba blob B nguyên byte đã lưu dưới inputs/B/ cùng thư mục này.
+- Bàn giao B đạt: chỉ 1 dòng node Kingsoft thay đổi 4 trường review hợp lệ; immutable fields/fingerprint đều khớp. Nhãn cũ và thời gian cũ được giữ trong ghi chú, thời gian sửa mới 2026-12-03T21:29:27+07:00.
+- B đủ 107/107 cạnh (102 correct, 5 incorrect), 15/15 nút (14 correct, 1 unverifiable).
+- Khi ghép A+B trong bộ nhớ: đủ 195 primary + 20 cross + 30 nút. Nút 29 correct, 1 unverifiable. Đây là số dòng, chưa phải P_graph hay điểm R5.
+- 20 cross có 19 đồng thuận, 1 bất đồng Kingsoft. edge_adjudication.csv phía B vẫn 195 slot pending; chỉ slot bất đồng bắt buộc có quyết định, 194 slot còn lại có thể giữ pending nếu không cần override.
+- H8/R1, cấu hình lấy mẫu/tổng hợp, fingerprint cả 3 phiếu và hash mọi file trong gói R3 v2/R4 v2 đã kiểm đạt.
+- CHƯA sửa phiếu canonical; CHƯA ghi hòa giải cuối; CHƯA tạo receipt R3 complete; CHƯA chạy R5 thật, chưa xuất P_graph/P_NLP hoặc đọc dự đoán H7 để chấm.
+
+2. Mốc khóa và hash
+- SAMPLE_COMMIT: 84e2c50a39b9a16770b8aa5f95c8ac6b0130d840.
+- Phiếu canonical: outputs/trend/quality/h8_audit_v1/{edge_sample.csv,node_sample.csv,edge_adjudication.csv}; sample_manifest.json giữ nguyên.
+- H8 snapshot: snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f.
+- graph_content_sha256: 95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6.
+- H8 manifest: d5b0822ac158d981764fba14d73a9cd3859e262abc9c7e888ec219c2715676d9.
+- R1 outputs/trend/snapshot_check.json: 26ed321cfb4d650d12a9257727edb6bb47f38800c12c4589f0545c773a86ebf7.
+- B edge_sample.csv ở 7ec03585: b38b98d1e00720e3cb0bf7c87238d86fe6e5a36fc52a193207926385bedec44a (không đổi so với 6031268d).
+- B node_sample.csv mới: b5934eaa10ef8f357fe19683362b7d02b85e6124dfa220a8ea2d293729c81caf.
+- B edge_adjudication.csv: 92f5a7b235ba40d17f72afe0e251865d20fe79ac8c1d53f5338b905ccb6bc442 (vẫn trắng).
+
+3. R3: nguồn A và điểm cần chốt
+- Bản ghép cũ: outputs/trend/quality/r3_merge_6031268d_v2/. Đây là gói lịch sử niêm phong, không sửa tại chỗ. B node input trong gói này là bản CŨ correct, phải dùng node mới 7ec03585 khi ghép tiếp.
+- Nguồn A được giữ dưới inputs/A/ của gói này; A có 108 cạnh + 15 nút, nguồn audit hỗ trợ có reviewer_name='Rà soát tự động (trợ lý)'.
+- Người dùng đã nói rõ: 'Tôi chấp thuận bản audit hỗ trợ của A.' Sidecar outputs/trend/quality/r3_A_adoption_6031268d_v1.json ghi accepted=true, scope=123, giữ nguồn trợ lý, không đổi thành tự chấm từ đầu.
+- Gói R3 v2 và A_adoption.template.json vẫn ghi pending ở thời điểm cũ; đọc sidecar chấp thuận mới ở trên, không sửa lịch sử hoặc hỏi lại việc chấp thuận bộ A đã được xác nhận.
+- Kingsoft edge_id: edge:bee1e2616410293aad44537442aa82c63d1c72353782d96f7fd38a62322ecaed, COLLABORATED_WITH, Kingsoft (China) -> HUST, bài Monkey CVPR2024.
+- Primary A: trend-audit:3bcdd6eca5d64a383cf762504881e5ce7fae41d2a56531aa8f097d1e34ca6eca, unverifiable.
+- Cross B: trend-audit:b5e4c13f32938035ad2a1c33d717d69fbd1566b0d2b15ecc54c9a749bfcf7c38, correct ban đầu. PHẢI giữ nhãn cross ban đầu để bảo toàn chấm độc lập; quyết định cuối vào slot primary trong edge_adjudication.csv.
+- B nhắn qua người dùng: 'Mình đề xuất chốt cạnh Kingsoft (China)–HUST là unverifiable.' B đồng thời đề xuất sửa node và đã thực sự push node correction ở 7ec03585. A đã kiểm và thấy nhãn unverifiable hợp lý. Commit này không chứa quyết định hòa giải cạnh hoặc receipt xác nhận audit cuối.
+- Node B đã sửa: trend-audit-node:5bc6ebd47d2e6c666c17a75035aa46334605cde8e7521a69d2dcd908932b6d9e, institution:openalex:I4210108461, unverifiable/identity.
+- Lý do đã đối chiếu: ba tác giả Monkey chỉ ghi Kingsoft Office, OpenAlex W4402716330 gắn vào I4210108461. ROR 01stnfn33 / OpenAlex institution chỉ có Kingsoft (China), 金山软件, Cheetah Mobile, không có Kingsoft Office hoặc quan hệ mẹ-con. Báo cáo Kingsoft 2024 ghi Office là công ty con, sở hữu gián tiếp 52%; quan hệ sở hữu chưa chứng minh cùng thực thể. Không có quy tắc đã khóa gộp con vào mẹ. Không khẳng định nút không tồn tại hoặc đã gộp sai, nên unverifiable thay vì incorrect.
+- Nguồn: https://api.ror.org/v2/organizations/01stnfn33 ; https://api.openalex.org/institutions/I4210108461 ; https://www.hkexnews.hk/listedco/listconews/sehk/2025/0416/2025041600794.pdf (bảng trang in 79, glossary trang in 191).
+- A còn một unverifiable AFFILIATED_WITH của Wayne Zhang / Key Laboratory of Guangdong Province; đó là nhãn primary không bất đồng, giữ nguyên theo bộ A đã được chấp thuận.
+- Latent Space Super-Resolution: chỉ audit R3, ngoài 25 bài R4. Lịch sử B tự báo câu nguồn hiện khoảng 17:51 trước cho phép, chủ ý đọc để chấm từ 18:40; giữ latent_access_history.json, không gọi lại là hoàn toàn chưa xem, không thêm vào gold R4 hoặc chỉnh luật.
+
+4. R4 đã hòa giải nội dung
+- Gói cuối: outputs/trend/quality/r4_reconciliation_07f7485f_v2/.
+- test_adjudicated.csv: 309 nhãn / 25 bài, 93 quyết định trong decisions.json; tracking đủ 25.
+- Đã sửa đúng 3 mục B yêu cầu: R4D024 -> Navigation; R4D025 -> Exploration-and-Reasoning; R4D077 -> Instance Segmentation, task:instance-segmentation, giữ STUDIES_TASK.
+- Đã đọc lại và giữ 7 quan hệ R4D037/049/054/066/076/078/080.
+- review_receipt.json ghi đồng thuận nội dung B được người dùng chuyển tiếp và lệnh A áp dụng; là chứng từ chuyển tiếp, không phải chữ ký số hoặc chứng nhận công cụ về việc đọc độc lập.
+- A tự khai đã gán từ phiếu trắng độc lập hai lần. Tuy nhiên bộ nộp trùng 289/289 nhãn và ghi chú bản trợ lý cũ; giữ minh bạch lịch sử này. B trước có nháp mô hình 305 nhãn, sau người dùng xác nhận B tự gán lại độc lập từ phiếu trắng. Không đổi khai báo hoặc che mất giới hạn provenance; công cụ không tự chứng minh tính độc lập.
+- r5_receipt.pending_R3.json đã khai R4 complete và giữ A/B gốc riêng, nhưng phần audit vẫn pending. Sao chép sang receipt mới khi chốt R3, không sửa gói v2 đã niêm phong.
+
+5. Làm tiếp theo thứ tự
+a) Đọc docs/QUALITY_PLAN_A.md, docs/TEST_ANNOTATION.md, docs/R5_EVALUATION.md, config/a_r5_evaluation_v1.json và các chứng từ kể trên. Kiểm Git/local trước khi chỉnh.
+b) Ghép đủ phiếu A+B theo sample_id, chỉ 5 REVIEW_FIELDS. Dùng A từ gói R3 v2 và B từ 7ec03585; kiểm không mất dòng/đổi trường bất biến. Giữ input gốc, các phiên bản cũ và sidecar chấp thuận A.
+c) Chuẩn bị/ghi slot hòa giải Kingsoft final_status=unverifiable, lý do identity, thời gian thực tế, tên người hòa giải và confirmed_by=A|B CHỈ khi có xác nhận người thật phù hợp. Dẫn đúng bằng chứng chấp thuận A và đề xuất B, không tự tạo đồng ý hay giờ xác nhận cho người khác. Nếu còn thiếu xác nhận cuối thì đưa bản đã chuẩn bị cho người dùng/B xác nhận; chưa tính điểm.
+d) Chốt receipt audit mới: hash 3 phiếu hiện hành và sample_manifest; completed_at sau lần sửa cuối; xác nhận A/B thật sau completion. Không tự đặt completed/confirmed để vượt cổng. B đã nộp đủ không tự động có nghĩa receipt audit cuối đã hoàn tất.
+e) Kiểm chỉ đọc bằng trend_summary.verify(...), fingerprint và r5.gate(...). Khi toàn bộ R3/R4 và receipt thực sự đạt mới chạy R5 thật. Không chạy trước để xem thử điểm.
+f) Lệnh dự kiến: .venv-a4/python.exe -B -m src.gold.r5 score --receipt outputs/trend/quality/r5_receipt.json --out outputs/trend/quality/r5_final (dùng thư mục output mới/rỗng nếu đã có bản khác).
+g) Báo NER/RE (RE có ID và coverage), agreement trước hòa giải, P_graph/P_NLP theo N_t, audit nút riêng; unverifiable tính chưa đúng và không bỏ khỏi mẫu số. Không tuyên bố toàn dự án >90% chỉ vì một chỉ số đạt. Giữ mọi giới hạn/provenance và không sửa luật từ lỗi test.
+
+6. Môi trường/công cụ kiểm
+- .venv-a4/python.exe: Python 3.12.10, spaCy 3.8.18; giữ môi trường NLP khóa, không cài/đổi thư viện.
+- PYTHONPATH=.;quality/checks;handoff/mxh_contract_v2;src/graph ; dùng -B -X utf8.
+- src/audit/trend_forms.py: parse_csv, fingerprint, ADJ_FIELDS, ADJ_MUTABLE.
+- src/audit/sampling.py: REVIEW_FIELDS, EDGE_FIELDS, NODE_FIELDS, csv_bytes.
+- src/audit/trend_summary.py: verify là chỉ đọc; CLI --check-only vẫn ghi integrity_check.json vào phiếu nên tránh ghi đè bằng chứng cũ.
+- Đã thử aggregate trên bản ghép bộ nhớ với slot còn trắng: dừng đúng 'Unresolved cross-review disagreement: edge:bee1...'. r5.gate với receipt pending: dừng đúng 'R3/R4 reconciliation is pending; no real scores may be computed'. Chưa có điểm thật.
+- Helper kiểm vừa chạy thành công: .venv-a4/r3_merge_work/check_7ec03585.py. Helper cố ý không ghi đè thư mục báo cáo đã tồn tại; đừng chạy lại nguyên trạng vào cùng output, kiểm đọc/đặt phiên bản mới khi cần.
+- Baseline inventory local cũ: .venv-a4/r5_work/workspace_before.json. Không dọn untracked, không sửa .gitignore/RUN_A.md có sẵn.
+
+Mục tiêu session mới: hoàn tất hồ sơ hòa giải R3 và các xác nhận thực tế, rồi chạy R5 khi đủ cổng; báo rõ đã làm gì, còn thiếu gì. Không khẳng định H7/H8 hoặc nhãn độc lập đã thay đổi vì việc kiểm này.

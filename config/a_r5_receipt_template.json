@@ -1,0 +1,101 @@
+{
+  "version": "r5-receipt-v1",
+  "scope": "official",
+  "synthetic": false,
+  "bindings": {
+    "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+    "graph_content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+    "test_subset_sha256": "2d6bb7eb02e58cbef1d4e1e7579f8ae0a20a4591ebc4158a56b3eb851109513f"
+  },
+  "independent": {
+    "A": {
+      "name": "",
+      "completed": false,
+      "confirmed": false,
+      "origin": "",
+      "sealed_at": "",
+      "annotations": {
+        "path": "",
+        "sha256": ""
+      },
+      "tracking": {
+        "path": "",
+        "sha256": ""
+      }
+    },
+    "B": {
+      "name": "",
+      "completed": false,
+      "confirmed": false,
+      "origin": "",
+      "sealed_at": "",
+      "annotations": {
+        "path": "",
+        "sha256": ""
+      },
+      "tracking": {
+        "path": "",
+        "sha256": ""
+      }
+    }
+  },
+  "adjudication": {
+    "status": "pending",
+    "completed_at": "",
+    "confirmations": {
+      "A": {
+        "name": "",
+        "confirmed": false,
+        "at": ""
+      },
+      "B": {
+        "name": "",
+        "confirmed": false,
+        "at": ""
+      }
+    },
+    "annotations": {
+      "path": "",
+      "sha256": ""
+    },
+    "tracking": {
+      "path": "",
+      "sha256": ""
+    },
+    "log": {
+      "path": "",
+      "sha256": ""
+    }
+  },
+  "audit": {
+    "status": "pending",
+    "completed_at": "",
+    "confirmations": {
+      "A": {
+        "name": "",
+        "confirmed": false,
+        "at": ""
+      },
+      "B": {
+        "name": "",
+        "confirmed": false,
+        "at": ""
+      }
+    },
+    "sample_manifest_sha256": "d628c7216c37b3e787bce023de07fd3dfd48929093c068caec8979ab4b83e8be",
+    "forms": {
+      "edge_sample.csv": {
+        "path": "outputs/trend/quality/h8_audit_v1/edge_sample.csv",
+        "sha256": ""
+      },
+      "node_sample.csv": {
+        "path": "outputs/trend/quality/h8_audit_v1/node_sample.csv",
+        "sha256": ""
+      },
+      "edge_adjudication.csv": {
+        "path": "outputs/trend/quality/h8_audit_v1/edge_adjudication.csv",
+        "sha256": ""
+      }
+    }
+  }
+}

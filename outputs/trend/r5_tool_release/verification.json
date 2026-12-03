@@ -1,0 +1,62 @@
+{
+  "version": "r5-tool-checks-v1",
+  "status": "passed_fixture_only",
+  "base_commit": "ea537819348c5cc1f8b649c29ee68b84cc416e6a",
+  "branch": "a/r5-evaluation",
+  "actual_project_scored": false,
+  "real_score_command_run": false,
+  "slm_calls": 0,
+  "validation": {
+    "command": "python -B -m unittest -q src.gold.test_r5 src.gold.test_test_subset src.audit.test_trend_sampling src.audit.test_trend_summary test_a6_audit",
+    "PYTHONPATH": ".;quality/checks;handoff/mxh_contract_v2;src/graph",
+    "tests": 67,
+    "failures": 0,
+    "errors": 0,
+    "result": "OK",
+    "runtime_python": "3.12.10",
+    "spacy_adapter": "3.8.18, synthetic dictionary/text only"
+  },
+  "fixture": {
+    "command": "python -B -m src.gold.r5 fixture --out outputs/trend/r5_fixture_v1",
+    "runs": 2,
+    "byte_identical_replay": true,
+    "manifest_sha256": "33a602cd8cd7e6b49ec697e8c7b5b6cc232b96a2fa07dcf4ae49b8995d3434c5",
+    "result_sha256": "6b22bfceebde897347dc9ace1174c22cc56f4c7b6ab105156f6494f8ae4dc17c"
+  },
+  "preservation": {
+    "original_local_files_verified": 8973,
+    "changed_original_files": [],
+    "protected_tracked_paths_unchanged": [
+      "src/nlp",
+      "src/slm",
+      "data/gold",
+      "data/processed/mxh_cv_trend",
+      "config/a_h7_freeze_v1.json",
+      "config/a_h7_runtime_patch_v1.json",
+      "config/a_slm_inference_v1.json",
+      "config/a_trend_dictionary_v3.json",
+      "outputs/trend/pre_h7_review",
+      "outputs/trend/quality/h8_audit_v1",
+      "outputs/trend/test_annotation_25",
+      "src/audit",
+      "config/a_trend_audit_v1.json",
+      "config/a_trend_audit_summary_v1.json"
+    ],
+    "dirty_tracked_files_excluded": [
+      ".gitignore",
+      "docs/RUN_A.md"
+    ]
+  },
+  "files_sha256_lf": {
+    "src/gold/r5.py": "755e2523d670dd6242b7dbc08c7a3873614aff833f47cfe0e9732fbd7c698bb6",
+    "src/gold/r5_metrics.py": "eba368d62d024816ce4dd93d56046031579f11c218284498910a18b80513a228",
+    "src/gold/r5_fixture.py": "f05b4e1254760799334232bb33f098d7741aa9fe7a9b933876202174aa8433b2",
+    "src/gold/test_r5.py": "a922e7d5475e085fdd253ca76e397fef7d18eabda420bc9e4c241a3cd39d6404",
+    "config/a_r5_evaluation_v1.json": "4ec66a32e62426569a03d58829ae8fb0bc59adda78abcc45851093cbcd295abe",
+    "config/a_r5_receipt_template.json": "92f566d209f75c52ed23fab64b8e57c7db37af5cf123610105bba08c113ad178",
+    "docs/R5_EVALUATION.md": "518d0a8b9e5c552db3091d4978604ddc4d495adcb2b5b92eff5b392f5a627f5f",
+    "docs/QUALITY_PLAN_A.md": "ef7edcefb5ac522368cd69c1d487fb617c04068138797b4ea048d8d1d384c1be",
+    ".gitattributes": "ec8b673c298faf4f28f219edaceb507bc9e570aa13ebdb1957501f1cd14bcb0a"
+  },
+  "limitation": "Fixture verification only. Actual R3/R4 reconciliation, semantic correctness of human labels and final project quality are not certified."
+}

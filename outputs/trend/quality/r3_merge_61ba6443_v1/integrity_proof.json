@@ -1,0 +1,15 @@
+{
+  "aggregation_policy_sha256": "239a461e7c1ee2ac87fece6ca72f38609a8ea8a83057b56ee01fd5dfa13b00e3",
+  "config_sha256": "061e549daa1ca46965a827977f7d04cde79f977608b4e67b209789745df51f80",
+  "graph_content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+  "integrity_passed": true,
+  "review_input_sha256": {
+    "edge_adjudication.csv": "92f5a7b235ba40d17f72afe0e251865d20fe79ac8c1d53f5338b905ccb6bc442",
+    "edge_sample.csv": "d2d8e9b18da455b09546234035ffd27d40f5f040e36ffbaa716251b171bf287c",
+    "node_sample.csv": "864a6a1a86484ff5f51f6ede5aa1b7b5361c6a8e3577ba201f19a22380ba439b"
+  },
+  "sample_commit": "84e2c50a39b9a16770b8aa5f95c8ac6b0130d840",
+  "sample_commit_time": "2026-12-01T22:49:22+07:00",
+  "sample_manifest_sha256": "d628c7216c37b3e787bce023de07fd3dfd48929093c068caec8979ab4b83e8be",
+  "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f"
+}

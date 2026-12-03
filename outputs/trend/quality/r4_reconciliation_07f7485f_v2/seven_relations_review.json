@@ -1,0 +1,162 @@
+{
+  "all_seven_kept_from_v1": true,
+  "cases": [
+    {
+      "confidence_note": "Supported by abstract context and frozen dictionary definition",
+      "decision_id": "R4D037",
+      "final": {
+        "annotation_origin": "manual_adjudicated",
+        "annotator": "A|B",
+        "end_char": "610",
+        "entity_id": "task:image-generation",
+        "entity_name": "Image Generation",
+        "entity_type": "Task",
+        "evidence_text": "fake image synthesis",
+        "normalized_text_sha256": "9c7f6efd58e181f1f426d62795cb85dc6164a92fa63d183fd9ee1bc0cf739f2b",
+        "paper_id": "cvf:CVPR2026:Leng_When_Understanding_Becomes_a_Risk_Authenticity_and_Safety_Risks_in_CVPR_2026",
+        "relation_type": "STUDIES_TASK",
+        "split": "test",
+        "start_char": "590",
+        "text_version_id": "text:v2:1ab0a75dcc8973e6d641a8f8eb8abc6889be375f1c07784207b475893346895e",
+        "venue_edition": "CVPR2026"
+      },
+      "paper_id": "cvf:CVPR2026:Leng_When_Understanding_Becomes_a_Risk_Authenticity_and_Safety_Risks_in_CVPR_2026",
+      "reason": "Giữ Image Generation/STUDIES_TASK: bài nói trực tiếp systematically analyze and compare ... fake image synthesis, rồi báo quan sát sinh ảnh trên benchmark. Đây là Task biến thể được phép về mục cha."
+    },
+    {
+      "confidence_note": "Supported by abstract context and frozen dictionary definition",
+      "decision_id": "R4D049",
+      "final": {
+        "annotation_origin": "manual_adjudicated",
+        "annotator": "A|B",
+        "end_char": "1401",
+        "entity_id": "task:image-classification",
+        "entity_name": "Image Classification",
+        "entity_type": "Task",
+        "evidence_text": "long-tailed recognition",
+        "normalized_text_sha256": "2128088e3c0b5ba4c5457ed20c9fcc0035ebf6093ee1d8de57d8190ba20ea4c6",
+        "paper_id": "cvf:CVPR2026:Yu_RetFormer_Multimodal_Retrieval_for_Enhancing_Image_Recognition_CVPR_2026",
+        "relation_type": "STUDIES_TASK",
+        "split": "test",
+        "start_char": "1378",
+        "text_version_id": "text:v2:c814bd7f70b204d9d62caa0cf79177b0a5cf3525cb4b93c233a6d1eeb6a1dc6b",
+        "venue_edition": "CVPR2026"
+      },
+      "paper_id": "cvf:CVPR2026:Yu_RetFormer_Multimodal_Retrieval_for_Enhancing_Image_Recognition_CVPR_2026",
+      "reason": "Giữ Image Classification/STUDIES_TASK: tác giả nêu We have evaluated our approach on ... long-tailed recognition trong ngữ cảnh image-text datasets và image modalities; không phải một mô hình chỉ được nhắc làm baseline."
+    },
+    {
+      "confidence_note": "Supported by abstract context and frozen dictionary definition",
+      "decision_id": "R4D054",
+      "final": {
+        "annotation_origin": "manual_adjudicated",
+        "annotator": "A|B",
+        "end_char": "436",
+        "entity_id": "task:3d-reconstruction",
+        "entity_name": "3D Reconstruction",
+        "entity_type": "Task",
+        "evidence_text": "dynamic head reconstruction",
+        "normalized_text_sha256": "c7fe47111ab2a58be11cb55dac026c78e531f396f84bb890dbd42ae420b87c22",
+        "paper_id": "cvf:ICCV2023:Li_Efficient_Region-Aware_Neural_Radiance_Fields_for_High-Fidelity_Talking_Portrait_Synthesis_ICCV_2023",
+        "relation_type": "STUDIES_TASK",
+        "split": "test",
+        "start_char": "409",
+        "text_version_id": "text:v2:7a680b0ef80b1e8ee684adb0b480b30cf4fdaafaea089177953be8c43a09ad98",
+        "venue_edition": "ICCV2023"
+      },
+      "paper_id": "cvf:ICCV2023:Li_Efficient_Region-Aware_Neural_Radiance_Fields_for_High-Fidelity_Talking_Portrait_Synthesis_ICCV_2023",
+      "reason": "Giữ 3D Reconstruction/STUDIES_TASK: ER-NeRF cải thiện dynamic head reconstruction bằng NeRF-based Tri-Plane Hash Representation; ngữ cảnh hình học 3D đủ cho ánh xạ Task cha."
+    },
+    {
+      "confidence_note": "Supported by abstract context and frozen dictionary definition",
+      "decision_id": "R4D066",
+      "final": {
+        "annotation_origin": "manual_adjudicated",
+        "annotator": "A|B",
+        "end_char": "133",
+        "entity_id": "method:vision-language-model",
+        "entity_name": "Vision-Language Model",
+        "entity_type": "Method",
+        "evidence_text": "language-image pre-trained models",
+        "normalized_text_sha256": "580316b8c9fc2b179599e048575382489af7e7b7e469d4ab37abbad5d5be0edc",
+        "paper_id": "cvf:ICCV2023:Wu_TinyCLIP_CLIP_Distillation_via_Affinity_Mimicking_and_Weight_Inheritance_ICCV_2023",
+        "relation_type": "USES_METHOD",
+        "split": "test",
+        "start_char": "100",
+        "text_version_id": "text:v2:24a60439e4968c1c3cc2811bdcc4ebcf87800e4e02cd5d3840867d668e59bd73",
+        "venue_edition": "ICCV2023"
+      },
+      "paper_id": "cvf:ICCV2023:Wu_TinyCLIP_CLIP_Distillation_via_Affinity_Mimicking_and_Weight_Inheritance_ICCV_2023",
+      "reason": "Giữ Vision-Language Model/USES_METHOD: TinyCLIP thực sự triển khai teacher-student distillation và weight inheritance trên language-image pretrained models, có thí nghiệm nén CLIP. Đây là sửa/triển khai mô hình, không chỉ khảo sát mô hình như đối tượng phân tích."
+    },
+    {
+      "confidence_note": "Supported by abstract context and frozen dictionary definition",
+      "decision_id": "R4D076",
+      "final": {
+        "annotation_origin": "manual_adjudicated",
+        "annotator": "A|B",
+        "end_char": "1037",
+        "entity_id": "method:attention-mechanism",
+        "entity_name": "Attention Mechanism",
+        "entity_type": "Method",
+        "evidence_text": "cross-modal attention",
+        "normalized_text_sha256": "8e342076ad7701aa662a7da4cc0c07289fd855927649e7c0b842e0d40280c0b7",
+        "paper_id": "cvf:ICCV2025:Gao_Knowledge_Transfer_from_Interaction_Learning_ICCV_2025",
+        "relation_type": "USES_METHOD",
+        "split": "test",
+        "start_char": "1016",
+        "text_version_id": "text:v2:ad9ef43c66c75bf0113beee34cb29f78d61809bbb152d2d562d9809093b26cef",
+        "venue_edition": "ICCV2025"
+      },
+      "paper_id": "cvf:ICCV2025:Gao_Knowledge_Transfer_from_Interaction_Learning_ICCV_2025",
+      "reason": "Giữ Attention Mechanism/USES_METHOD: kỹ thuật supervision của bài được lấy từ cross-modal attention patterns của VLMs. Cross-modal attention phù hợp định nghĩa v3 về trọng số theo độ liên quan; không phải tên riêng một mô hình khác."
+    },
+    {
+      "confidence_note": "Supported by abstract context and frozen dictionary definition",
+      "decision_id": "R4D078",
+      "final": {
+        "annotation_origin": "manual_adjudicated",
+        "annotator": "A|B",
+        "end_char": "740",
+        "entity_id": "method:diffusion-model",
+        "entity_name": "Diffusion Model",
+        "entity_type": "Method",
+        "evidence_text": "video diffusion model",
+        "normalized_text_sha256": "462df1a43b27774b4226889edbf59340236a335644e5256cb69963f459014679",
+        "paper_id": "cvf:ICCV2025:Ji_Prompt-A-Video_Prompt_Your_Video_Diffusion_Model_via_Preference-Aligned_LLM_ICCV_2025",
+        "relation_type": "USES_METHOD",
+        "split": "test",
+        "start_char": "719",
+        "text_version_id": "text:v2:79c6c954ff0bf733993c84a3e79b733be9a820be20d68902c4c5a49d508bbd81",
+        "venue_edition": "ICCV2025"
+      },
+      "paper_id": "cvf:ICCV2025:Ji_Prompt-A-Video_Prompt_Your_Video_Diffusion_Model_via_Preference-Aligned_LLM_ICCV_2025",
+      "reason": "Giữ Diffusion Model/USES_METHOD: Prompt-A-Video tạo prompt cho video diffusion model và xác nhận thực nghiệm trên các generation models. Vai trò là mô hình được chạy trong pipeline/thí nghiệm, không phải baseline chỉ so sánh."
+    },
+    {
+      "confidence_note": "Less explicit; accepted from full experimental sentence, not potential alone",
+      "decision_id": "R4D080",
+      "final": {
+        "annotation_origin": "manual_adjudicated",
+        "annotator": "A|B",
+        "end_char": "1411",
+        "entity_id": "task:video-generation",
+        "entity_name": "Video Generation",
+        "entity_type": "Task",
+        "evidence_text": "video generation",
+        "normalized_text_sha256": "462df1a43b27774b4226889edbf59340236a335644e5256cb69963f459014679",
+        "paper_id": "cvf:ICCV2025:Ji_Prompt-A-Video_Prompt_Your_Video_Diffusion_Model_via_Preference-Aligned_LLM_ICCV_2025",
+        "relation_type": "STUDIES_TASK",
+        "split": "test",
+        "start_char": "1395",
+        "text_version_id": "text:v2:79c6c954ff0bf733993c84a3e79b733be9a820be20d68902c4c5a49d508bbd81",
+        "venue_edition": "ICCV2025"
+      },
+      "paper_id": "cvf:ICCV2025:Ji_Prompt-A-Video_Prompt_Your_Video_Diffusion_Model_via_Preference-Aligned_LLM_ICCV_2025",
+      "reason": "Giữ Video Generation/STUDIES_TASK khi đọc cả câu: tác giả báo extensive experimentation và validate effectiveness ... across diverse generation models; potential nói về triển vọng cải tiến, không phủ định việc bài đã thực nghiệm tác vụ sinh video. Đây là ca ít tường minh hơn, được ghi riêng; không dựa vào riêng cụm potential."
+    }
+  ],
+  "note": "These 7 labels already carried known-ID relations in v1 and A. Their retention is not 7 newly added v2 relations; the one added known-ID relation vs v1 is R4D077.",
+  "reviewed_at": "2026-12-03T10:33:15+00:00",
+  "scope": "Gold label review only, not H7 performance"
+}

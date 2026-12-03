@@ -1,0 +1,9 @@
+{
+  "CSV_declared_origin": "manual_independent",
+  "clarification_question": "B đã tự gán lại từ phiếu trắng, hay chỉ rà/sửa bản mô hình?",
+  "declaration_source": "Current user reporting B reannotation; no additional direct B signature was created",
+  "independently_verified_by_tool": false,
+  "prior_context": "B previously described 305 model-generated labels.",
+  "source_commit": "07f7485f86085e330e3ed74f89f6b5eecddd2967",
+  "user_answer": "B đã tự gán lại độc lập từ phiếu trắng"
+}

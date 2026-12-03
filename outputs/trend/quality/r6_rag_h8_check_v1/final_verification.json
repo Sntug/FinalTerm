@@ -1,0 +1,17 @@
+{
+  "B_files_and_local_changes_unchanged": true,
+  "R6_saved_binding_hash_and_offline_counts_passed": true,
+  "R7_A_section_unchanged": true,
+  "RAG_full_acceptance_complete": false,
+  "RAG_summary_arithmetic_and_available_facts_passed": true,
+  "SNA_embedding_RAG_rerun": false,
+  "live_Neo4j_queries": 0,
+  "model_calls": 0,
+  "network_requests": 0,
+  "only_new_check_output": "?? outputs/trend/quality/r6_rag_h8_check_v1/",
+  "preexisting_files_unchanged": 21141,
+  "readme_numeric_scope_and_links_verified": true,
+  "recorded_at": "2026-12-03T22:54:33.797632+07:00",
+  "source_files_hash_verified": 131,
+  "staged_diff_unchanged": true
+}

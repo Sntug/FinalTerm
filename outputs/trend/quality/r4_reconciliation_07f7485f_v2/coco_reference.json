@@ -1,0 +1,9 @@
+{
+  "inference": "Together with COCO detection/segmentation and AP^ mask explicitly present in the locked abstract, this supports the requested Instance Segmentation mapping for R4D077.",
+  "scope": "Generic metric definition only; no additional paper abstracts/full texts or H7 predictions consulted",
+  "sources": [
+    "https://github.com/cocodataset/cocodataset.github.io/blob/master/dataset/detection-eval.htm",
+    "https://github.com/cocodataset/cocoapi/blob/master/PythonAPI/pycocotools/cocoeval.py"
+  ],
+  "support": "COCO uses the same detection AP metrics for boxes and individual segmentation masks, changing IoU geometry. COCOeval segm matches object-mask detections."
+}

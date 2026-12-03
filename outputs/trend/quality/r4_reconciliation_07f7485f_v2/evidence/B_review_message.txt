@@ -1,0 +1,9 @@
+Mình đã đọc gói r4_reconciliation_07f7485f_v1. Đồng ý 90 mục, xin sửa 3 mục:
+
+R4D077: đổi thành Instance Segmentation, ID task:instance-segmentation, giữ STUDIES_TASK. Bằng chứng: "COCO detection/segmentation" và "AP^ mask".
+R4D024: đổi tên thành Navigation, vì abstract chỉ ghi "navigation tasks".
+R4D025: đổi tên thành Exploration-and-Reasoning, vì span không có "framework".
+
+Bạn nên đọc kỹ 7 mục này:
+So với nhãn của bạn, 7 mục này thêm quan hệ được tính điểm: R4D037, R4D049, R4D054, R4D066, R4D076, R4D078, R4D080.
+Mình nghiêng về đồng ý cả 7. R4D080 yếu nhất, vì câu gốc chỉ nói "potential to push the boundaries of video generation"

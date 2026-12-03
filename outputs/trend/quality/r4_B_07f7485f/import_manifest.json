@@ -1,0 +1,19 @@
+{
+  "version": "r4-B-git-import-v1",
+  "source_commit": "07f7485f86085e330e3ed74f89f6b5eecddd2967",
+  "source_branch": "Tung",
+  "files": {
+    "test_annotations_B.csv": {
+      "git_path": "data/gold/test_annotations_B.csv",
+      "sha256": "fdc8365c2f5fdcba339bce5aaba5154138eadb770c72bf4987fddfde6b01b18e",
+      "bytes": 104869,
+      "rows": 305
+    },
+    "test_tracking_B.csv": {
+      "git_path": "data/gold/test_tracking_B.csv",
+      "sha256": "5a6da524286a8868b28cae9d70e1eb8ca00d2f7959b0636c65f012fd2b096ec5",
+      "bytes": 7761,
+      "rows": 25
+    }
+  }
+}

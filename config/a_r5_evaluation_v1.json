@@ -1,0 +1,85 @@
+{
+  "version": "r5-evaluation-v1",
+  "bindings": {
+    "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+    "graph_content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+    "test_subset_sha256": "2d6bb7eb02e58cbef1d4e1e7579f8ae0a20a4591ebc4158a56b3eb851109513f"
+  },
+  "sources": {
+    "h7_manifest": {
+      "path": "data/processed/mxh_cv_trend/nlp/snapshot_manifest.json",
+      "sha256": "8b011bdbbd0520acac63c490231896e994c73611118d9d65325baa58ecc3d263"
+    },
+    "h8_manifest": {
+      "path": "data/processed/mxh_cv_trend/graph/snapshot_manifest.json",
+      "sha256": "d5b0822ac158d981764fba14d73a9cd3859e262abc9c7e888ec219c2715676d9"
+    },
+    "R1": {
+      "path": "outputs/trend/snapshot_check.json",
+      "sha256": "26ed321cfb4d650d12a9257727edb6bb47f38800c12c4589f0545c773a86ebf7"
+    },
+    "freeze": {
+      "path": "config/a_h7_freeze_v1.json",
+      "sha256": "796ec5ddd66f749679183fff00cb25f14fa86b5d3779729ec53a99de611a7fcf"
+    },
+    "protocol": {
+      "path": "config/a_slm_inference_v1.json",
+      "sha256": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab"
+    },
+    "runtime_patch": {
+      "path": "config/a_h7_runtime_patch_v1.json",
+      "sha256": "e55ee0741d18e7719978840d0340883f8ff44cb1504b68901a8326febc88bbcb"
+    },
+    "subset": {
+      "path": "data/gold/test_subset_25.csv",
+      "sha256": "2d6bb7eb02e58cbef1d4e1e7579f8ae0a20a4591ebc4158a56b3eb851109513f"
+    },
+    "subset_manifest": {
+      "path": "data/gold/test_subset_25_manifest.json",
+      "sha256": "5f8e05beeb77940eed332e1e01ebc0e64c01dcc97ae72fd3f1a9cc384ce6e391"
+    },
+    "kit_A": {
+      "path": "outputs/trend/test_annotation_25/A/package_manifest.json",
+      "sha256": "89cfbc715053d438f288e720dddc36f888a6682f0745fd3b8ff076e7aa5cdf91"
+    },
+    "kit_B": {
+      "path": "outputs/trend/test_annotation_25/B/package_manifest.json",
+      "sha256": "ff8f622cd9c96dbf06a74376c60d398a114e95f3d5f5ffc4a155445da530510a"
+    }
+  },
+  "sample_commit": "84e2c50a39b9a16770b8aa5f95c8ac6b0130d840",
+  "sample_manifest": {
+    "path": "outputs/trend/quality/h8_audit_v1/sample_manifest.json",
+    "sha256": "d628c7216c37b3e787bce023de07fd3dfd48929093c068caec8979ab4b83e8be"
+  },
+  "audit_dir": "outputs/trend/quality/h8_audit_v1",
+  "spacy_version": "3.8.18",
+  "baseline_code": [
+    {
+      "path": "src/nlp/rules.py",
+      "sha256": "1d5ad76a9a1947cb554f3fba768c7659f9ab524cea2bd50c94e4d72d47aac40b"
+    },
+    {
+      "path": "src/nlp/v3_terms.py",
+      "sha256": "692a76f2ed76ac976afada7f6e16c14f323e178f008ff99bbed951469ac81353"
+    },
+    {
+      "path": "src/nlp/evaluate_dev.py",
+      "sha256": "9beec645e3f759d042c440d80738ebe0a86d1c3d2c24621ae9eefdcde96779f6"
+    }
+  ],
+  "agreement_policy": {
+    "candidate_universe": "25 locked test paper IDs x all frozen dictionary IDs",
+    "classification": "binary concept presence, independent of model predictions",
+    "timing": "Operational definition documented for R5; not claimed to precede R4 annotation",
+    "report_separately": "span F1, concept presence kappa, unmapped counts"
+  },
+  "policy": {
+    "NER": "exact paper/text version/start/end/type; all gold spans",
+    "RE": "distinct paper/relation/entity ID; known-ID conditional metrics with explicit unmapped coverage",
+    "zero_division": 0,
+    "audit": "reuse precommitted trend_summary; no aggregate confidence claim",
+    "node_scope": "sampled Author and Institution identity only",
+    "baseline": "frozen T1_v3 blank rules, same 25 abstracts, no model calls"
+  }
+}

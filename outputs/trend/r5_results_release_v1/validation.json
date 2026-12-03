@@ -1,0 +1,18 @@
+{
+  "H8_restored_from_tracked_locked_ZIP": true,
+  "R5_replay_from_staged_snapshot_byte_identical": true,
+  "delegated_review_tests_passed": 8,
+  "local_edits_excluded": [
+    ".gitignore",
+    "docs/RUN_A.md"
+  ],
+  "model_calls": 0,
+  "official_AB_acceptance_claim": false,
+  "preexisting_files_preserved_except_authorized_gitattributes": 21147,
+  "published_file_hashes_checked_before_metadata": 129,
+  "recorded_at": "2026-12-03T23:18:00.427942+07:00",
+  "regression_tests_passed": 49,
+  "result_sha256": "b394b87ac15bd43c499358762fd8e196f5541796d721e0ce0670565e54a3a9d5",
+  "staged_whitespace_check_passed": true,
+  "workspace_inventories_excluded": true
+}

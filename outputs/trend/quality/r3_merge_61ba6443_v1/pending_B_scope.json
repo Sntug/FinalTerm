@@ -1,0 +1,59 @@
+[
+  {
+    "B_access_timestamp_not_yet_received": true,
+    "assigned_reviewer": "B",
+    "edge_id": "edge:9b1fa552401b1cadd6bc02c144756b4fdb621a602a323e58963b0d092f079e76",
+    "evidence_ids": [
+      "evidence:6d50f9b75008f24140672447321c285558254ceb54eda570b5d00210c48ff081"
+    ],
+    "gold_split": "test",
+    "in_R4_25": true,
+    "in_remaining_50_test": false,
+    "paper_id": "cvf:CVPR2026:Yu_RetFormer_Multimodal_Retrieval_for_Enhancing_Image_Recognition_CVPR_2026",
+    "paper_title": "RetFormer: Multimodal Retrieval for Enhancing Image Recognition",
+    "relation": "STUDIES_TASK",
+    "review_phase": "primary",
+    "sample_id": "trend-audit:38c6cc43daf9a31f5de9dec257ddc0f7e5fb189ab550dc20478e4fd3eb0dedb9",
+    "scope": "May inspect only as the already selected R3 edge and its source evidence; do not add NER/RE gold, score heldout 50 or tune frozen NLP",
+    "target_id": "task:learning-with-noisy-labels",
+    "target_name": "Learning with Noisy Labels"
+  },
+  {
+    "B_access_timestamp_not_yet_received": true,
+    "assigned_reviewer": "B",
+    "edge_id": "edge:703a68cd6618a1d9f430f01d45985cdc30ca52b243346b54452d8c46590b59f0",
+    "evidence_ids": [
+      "evidence:fb8bd979e6530e4cd722506ae4887e945515bf06eb5c0271a7545321da1ff2f8"
+    ],
+    "gold_split": "test",
+    "in_R4_25": false,
+    "in_remaining_50_test": true,
+    "paper_id": "cvf:CVPR2025:Jeong_Latent_Space_Super-Resolution_for_Higher-Resolution_Image_Generation_with_Diffusion_Models_CVPR_2025",
+    "paper_title": "Latent Space Super-Resolution for Higher-Resolution Image Generation with Diffusion Models",
+    "relation": "STUDIES_TASK",
+    "review_phase": "primary",
+    "sample_id": "trend-audit:8e3bd3f08b42e09f0fdd7db308dbf1bdbcf4b97498348b4f4aa4cf43d8da3248",
+    "scope": "May inspect only as the already selected R3 edge and its source evidence; do not add NER/RE gold, score heldout 50 or tune frozen NLP",
+    "target_id": "task:image-generation",
+    "target_name": "Image Generation"
+  },
+  {
+    "B_access_timestamp_not_yet_received": true,
+    "assigned_reviewer": "B",
+    "edge_id": "edge:e5058c642328df13b93c9d50ababe488a71944d053e6dc53bcff022ed49beccf",
+    "evidence_ids": [
+      "evidence:4bf494eac67eaa8c18f1bd88acf6f7b3e6b2569eeb24621afaca6dc1a5844967"
+    ],
+    "gold_split": "test",
+    "in_R4_25": true,
+    "in_remaining_50_test": false,
+    "paper_id": "cvf:CVPR2025:Xu_Satellite_to_GroundScape_-_Large-scale_Consistent_Ground_View_Generation_from_CVPR_2025",
+    "paper_title": "Satellite to GroundScape - Large-scale Consistent Ground View Generation from Satellite Views",
+    "relation": "STUDIES_TASK",
+    "review_phase": "primary",
+    "sample_id": "trend-audit:d8f42dad05fc751ec824804bf5aec3768df0e877b8f56df85d4b5b50bad295a3",
+    "scope": "May inspect only as the already selected R3 edge and its source evidence; do not add NER/RE gold, score heldout 50 or tune frozen NLP",
+    "target_id": "task:novel-view-synthesis",
+    "target_name": "Novel View Synthesis"
+  }
+]

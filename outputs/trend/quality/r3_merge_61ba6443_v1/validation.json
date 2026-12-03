@@ -1,0 +1,55 @@
+{
+  "A_assisted_rows": 123,
+  "A_human_adoption_recorded": false,
+  "B_packet_excludes_A_grades": true,
+  "B_pending_rows": 3,
+  "B_sha256": {
+    "edge_sample.csv": "58e515f79c78b18514036047bb462ba051377594a4792ad40bc4a4ed5320fd2e",
+    "node_sample.csv": "520d03d72febed3931df28b5b2f8f353c771e63d3c185dfb56e820c53f1f1178"
+  },
+  "P_NLP_computed": false,
+  "P_graph_computed": false,
+  "R5_run": false,
+  "additional_heldout_abstracts_semantically_reviewed_in_this_step": 0,
+  "counts": {
+    "edges": {
+      "by_status": {
+        "correct": 206,
+        "incorrect": 4,
+        "pending_review": 3,
+        "unverifiable": 2
+      },
+      "total": 215
+    },
+    "nodes": {
+      "by_status": {
+        "correct": 30
+      },
+      "total": 30
+    }
+  },
+  "cross_pairs_by_status": {
+    "agree": 19,
+    "needs_adjudication": 1
+  },
+  "cross_rows": 20,
+  "formal_R3_complete": false,
+  "immutable_fingerprints_match": true,
+  "limitation": "The A inputs are historical automated assistance, not an A human audit confirmation. Do not present interim counts as precision or audit acceptance.",
+  "merge_key": "sample_id",
+  "mutable_fields": [
+    "review_status",
+    "error_group",
+    "review_notes",
+    "reviewer_name",
+    "reviewed_at"
+  ],
+  "official_canonical_forms_modified": false,
+  "primary_rows": 195,
+  "sample_commit": "84e2c50a39b9a16770b8aa5f95c8ac6b0130d840",
+  "source_B_commit": "61ba644340df3d252075652573788a955b031481",
+  "source_assignments_unchanged": true,
+  "source_membership_unchanged": true,
+  "status": "merged_draft_pending_B_and_A_adoption",
+  "version": "r3-merge-by-sample-id-v1"
+}

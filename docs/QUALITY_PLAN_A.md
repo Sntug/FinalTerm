@@ -130,6 +130,8 @@ Snapshot ID của bản assemble offline có thể khác bản thử B vì manif
 
 ## Kiểm tra và bàn giao
 
+Công cụ R5 tích hợp NER/RE test và audit sau hòa giải: xem [R5_EVALUATION.md](R5_EVALUATION.md). Bàn giao công cụ chỉ có fixture; chưa phải điểm chất lượng thật.
+
 Từ gốc repo, dùng Python 3.12, PYTHONPATH gồm gốc repo, quality/checks, handoff/mxh_contract_v2 và src/graph.
 
 ```sh
