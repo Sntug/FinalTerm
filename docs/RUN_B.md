@@ -104,7 +104,7 @@ Cấu hình ở `config/b_rag.json`. Bộ định tuyến ý định chạy bằ
 
 Nguồn: bảng H10a/H10b trong `outputs/trend/metrics/`, bảng H9, `queries/trend_q1.cypher`, `trend_q3.cypher`, `trend_q1b.cypher` và `rag_topic_papers.cypher` (Neo4j, chỉ đọc, theo `project_id` trong config). Thiếu Neo4j thì câu trả lời vẫn có số liệu bảng và ghi rõ phần chưa liệt kê được.
 
-Tệp thật luôn được ưu tiên. `use_fixtures` đang là `false`: bảng còn thiếu không bị thay bằng dữ liệu mẫu, câu trả lời ghi rõ chưa có dữ liệu. Dữ liệu mẫu trong `src/rag/fixtures/` chỉ dùng cho kiểm thử. Hiện chỉ thiếu `topic_leaders.csv` (H10b), nên câu hỏi về nhóm làm chủ đề (B02) được ghi "chưa chấm được do thiếu H10b". Khi có H10b, chạy lại kiểm thử và `src.rag.eval`.
+Tệp thật luôn được ưu tiên. `use_fixtures` đang là `false`: bảng còn thiếu không bị thay bằng dữ liệu mẫu, câu trả lời ghi rõ chưa có dữ liệu. Dữ liệu mẫu trong `src/rag/fixtures/` chỉ dùng cho kiểm thử. Đã có đủ bảng, gồm `topic_leaders.csv` (H10b).
 
 Cột của bảng H10a và Q1/Q3 được nối bằng `columns` trong `config/b_rag.json` (tên của A → tên trong code):
 
@@ -114,7 +114,7 @@ Cột của bảng H10a và Q1/Q3 được nối bằng `columns` trong `config/
 | `topic_change.csv`, `emerging.csv` | `before, after` → `edition_from, edition_to`; `x_before, n_before` → `x_from, n_from`; `x_after, n_after` → `x_to, n_to` | `conference` suy từ hai kỳ; cặp khác hội nghị bị bỏ; `emerging` chỉ nhận hàng có `is_candidate` đúng |
 | `comparability.csv` | `before, after` → `edition_from, edition_to`; `gate_passed` → `passed`; `reasons` → `reason` | ô trống hoặc giá trị lạ của `gate_passed` tính là không đạt; danh sách lý do nối bằng dấu chấm phẩy |
 | `venue_gap_2025.csv` | `x_left, n_left` → `x_cvpr, n_cvpr`; `x_right, n_right` → `x_iccv, n_iccv`; `delta_pp` → `gap_pp` | từ chối bảng nếu bên trái không phải CVPR2025 hoặc bên phải không phải ICCV2025 (dấu là CVPR trừ ICCV) |
-| `topic_leaders.csv` | chưa giao | cần `topic_id, venue_edition, community_id`; tùy chọn `n_papers, n_group_papers` để đối soát với Q1b |
+| `topic_leaders.csv` | không | chỉ lấy hàng có `community_id` (`leader_type` là `Group`); cần `topic_id, venue_edition, community_id`; tùy chọn `n_papers, n_group_papers` để đối soát với Q1b |
 | `trend_q1.cypher` | không | truyền `$project_id, $snapshot_id, $topic_id, $venue_edition, $limit` |
 | `trend_q3.cypher` | `country_a_name, country_b_name` → `country_a, country_b` | cùng tham số như Q1 |
 
@@ -131,6 +131,8 @@ python -B -X utf8 -m src.rag.eval --explain
 ```
 
 Lệnh ghi `outputs/trend/rag/` (định dạng ở `outputs/trend/rag/README.md`); `--explain` gọi thêm SLM và cần Ollama.
+
+Lệnh mặc định chỉ chạy 10 câu B. Bộ 20 câu A+B, oracle Cypher, input đã khóa và cách chấm tay ở [RAG_QUESTIONS_A.md](RAG_QUESTIONS_A.md); ghi lượt kiểm chung vào thư mục riêng để giữ nguyên kết quả B.
 
 ## Kiểm thử
 

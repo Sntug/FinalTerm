@@ -11,7 +11,7 @@ APP = Path(__file__).resolve().parent
 sys.path.insert(0, str(APP))
 from lib import load_table
 from lib.data import TABLES
-from lib.sna import leader_rows, members, ranked_groups
+from lib.sna import leader_rows, leader_view, members, ranked_groups
 
 RANKING = pd.DataFrame(
     [["E1", "C002", 2, 3, "a3"], ["E1", "L001", 5, 4, "a1"], ["E1", "C001", 2, 3, "a2"], ["E2", "L001", 1, 1, "a1"]],
@@ -51,6 +51,16 @@ class HelperTest(unittest.TestCase):
             leader_rows(leaders.drop(columns="community_id"), "E1")
         self.assertIn("community_id", str(cm.exception))
 
+    def test_leader_view_hides_provenance_and_preserves_counts(self):
+        frame = pd.DataFrame(dict(rank=[1], community_id=["C065"], n_papers=[1], n_group_papers=[1.0],
+                                  share=[1.0], leader_id=["C065"], snapshot_id=["s"], first_observed_year=[None]))
+        before = frame.copy(deep=True)
+        view = leader_view(frame)
+        self.assertEqual(list(view), ["Hạng", "Nhóm", "Bài có chủ đề", "Tổng bài của nhóm", "Tỷ trọng trong nhóm"])
+        self.assertEqual(view.iloc[0].tolist(), [1, "C065", 1, 1, "100.0%"])
+        pd.testing.assert_frame_equal(frame, before)
+        self.assertEqual(list(leader_view(frame[["community_id"]])), ["Nhóm"])
+
 
 class PageTest(unittest.TestCase):
     def assert_clean(self, at):
@@ -87,6 +97,23 @@ class PageTest(unittest.TestCase):
         at = page("2b_Nhom.py", community=ids[0])
         self.assert_clean(at)
         self.assertEqual(at.selectbox(key="community").value, ids[0])
+
+    def test_group_page_has_five_readable_h10b_columns(self):
+        with mock.patch("lib.sna.graph_problem", return_value="Offline view test"):
+            at = page("2b_Nhom.py", edition="CVPR2026", topic="task:3d-reconstruction", community="C065")
+        self.assert_clean(at)
+        frame = next(d.value for d in at.dataframe if "Bài có chủ đề" in d.value.columns)
+        self.assertEqual(list(frame.columns), ["Hạng", "Nhóm", "Bài có chủ đề", "Tổng bài của nhóm", "Tỷ trọng trong nhóm"])
+        self.assertEqual(list(frame["Nhóm"])[:3], ["C065", "C213", "C516"])
+        self.assertTrue(all(frame["Bài có chủ đề"].iloc[:3] == 1))
+        self.assertTrue(all(frame["Tổng bài của nhóm"].iloc[:3] == 1))
+        original = load_table("topic_leaders")
+        original = original[(original.venue_edition == "CVPR2026") & (original.topic_id == "task:3d-reconstruction")]
+        original = original.dropna(subset=["community_id"]).set_index("community_id")
+        self.assertEqual(set(frame["Nhóm"]), set(original.index))
+        for row in frame.to_dict("records"):
+            self.assertEqual(row["Bài có chủ đề"], int(original.loc[row["Nhóm"], "n_papers"]))
+            self.assertEqual(row["Tổng bài của nhóm"], int(original.loc[row["Nhóm"], "n_group_papers"]))
 
     def test_group_page_unknown_community(self):
         at = page("2b_Nhom.py", community="L999")

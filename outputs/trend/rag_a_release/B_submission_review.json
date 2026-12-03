@@ -1,0 +1,78 @@
+{
+  "B_submission": "3b82083661f3204928b11d17beca97e905c19db7",
+  "B_summary_verified": {
+    "n": 10,
+    "auto_correct": 10,
+    "sources_ok": 10,
+    "not_scored": 0,
+    "by_group": {
+      "1-hop": {
+        "n": 2,
+        "auto_correct": 2
+      },
+      "multi-hop": {
+        "n": 4,
+        "auto_correct": 4
+      },
+      "aggregate": {
+        "n": 2,
+        "auto_correct": 2
+      },
+      "empty": {
+        "n": 2,
+        "auto_correct": 2
+      }
+    },
+    "latency_mean_s": 0.248,
+    "latency_max_s": 0.532,
+    "any_fixture": false,
+    "explain": false
+  },
+  "B_manual_columns_blank": true,
+  "C3_reference": {
+    "topic_id": "task:3d-reconstruction",
+    "before": "CVPR2025",
+    "after": "CVPR2026",
+    "x_before": 4,
+    "x_after": 7,
+    "n_before": 350,
+    "n_after": 350,
+    "label": "chưa đủ bằng chứng",
+    "groups": [
+      {
+        "community_id": "C065",
+        "n_papers": 1,
+        "n_group_papers": 1,
+        "paper_ids": [
+          "cvf:CVPR2026:Wang_PoInit-of-View_Poisoning_Initialization_of_Views_Transfers_Across_Multiple_3D_Reconstruction_CVPR_2026"
+        ],
+        "evidence_ids": [
+          "evidence:d462b8cf96d614a095f44417ecd9c8179921c641499c5cf84af63cf74e62bf9b"
+        ]
+      },
+      {
+        "community_id": "C213",
+        "n_papers": 1,
+        "n_group_papers": 1,
+        "paper_ids": [
+          "cvf:CVPR2026:Chen_GIFSplat_Generative_Prior-Guided_Iterative_Feed-Forward_3D_Gaussian_Splatting_from_Sparse_CVPR_2026"
+        ],
+        "evidence_ids": [
+          "evidence:a61620ce0cb7193f31ef17990daf216894c329912a5dfc15d83eaf63b5c56ca4"
+        ]
+      },
+      {
+        "community_id": "C516",
+        "n_papers": 1,
+        "n_group_papers": 1,
+        "paper_ids": [
+          "cvf:CVPR2026:Yang_RAP_Fast_Feedforward_Rendering-Free_Attribute-Guided_Primitive_Importance_Score_Prediction_for_CVPR_2026"
+        ],
+        "evidence_ids": [
+          "evidence:97468b218055ceda2efcfad93a01d5e5cdfe90bbd8eec8b6e4e570c8ea6b23d0"
+        ]
+      }
+    ]
+  },
+  "verification_scope": "Stored receipt and data/evidence-ID consistency, not human semantic grading or a rerun of the M1-specific test suite."
+}

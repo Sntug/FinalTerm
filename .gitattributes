@@ -152,3 +152,11 @@
 /outputs/trend/quality/r7_a_quality_v1/** -text whitespace=cr-at-eol
 /outputs/trend/r5_results_release_v1/** -text whitespace=cr-at-eol
 /report/trend/sections/a_quality.tex -text whitespace=cr-at-eol
+
+# Frozen A RAG question definitions and separate acceptance receipts.
+/quality/rag/** -text
+/quality/checks/test_rag_acceptance.py text eol=lf
+/docs/RAG_QUESTIONS_A.md text eol=lf
+/outputs/trend/rag_20_check/** -text whitespace=cr-at-eol
+/outputs/trend/rag_a_release/** -text
+/quality/checks/rag_demo_browser_check.py text eol=lf

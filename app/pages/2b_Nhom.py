@@ -6,7 +6,7 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lib import apply_theme, load_table, render_subgraph, run_cypher
-from lib.sna import edition_order, evidence_texts, leader_rows, members, ranked_groups, snapshot_header
+from lib.sna import edition_order, evidence_texts, leader_rows, leader_view, members, ranked_groups, snapshot_header
 
 TOPIC_PAGE = Path(__file__).with_name("2a_Chu_de.py")
 KINDS = {"Task": "Bài toán", "Method": "Phương pháp", "Dataset": "Bộ dữ liệu"}
@@ -50,7 +50,8 @@ else:
                          index=topics.index(asked_topic) + 1 if asked_topic in topics else 0)
     if topic != NO_TOPIC:
         found = rows[rows.topic_id == topic]
-        st.dataframe(found, hide_index=True)
+        st.dataframe(leader_view(found), hide_index=True)
+        st.caption("Mỗi bài chỉ tính một lần. Tỷ trọng = bài có chủ đề / tổng bài của nhóm trong kỳ.")
         topic_groups = list(dict.fromkeys(found.community_id))
 
 st.subheader("Nhóm")

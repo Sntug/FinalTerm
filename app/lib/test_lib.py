@@ -1,10 +1,11 @@
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lib import load_table
-from lib.data import query_path, table_path
+from lib.data import TABLES, query_path, table_path
 from lib.subgraph import subgraph_html
 from lib.theme import THEME
 
@@ -23,10 +24,11 @@ class LibTest(unittest.TestCase):
         self.assertTrue(query_path("count_by_type").exists())
 
     def test_load_table_registry(self):
-        self.assertTrue(str(table_path("communities")).endswith("outputs/trend/sna/communities.csv"))
+        self.assertTrue(table_path("communities").as_posix().endswith("outputs/trend/sna/communities.csv"))
         with self.assertRaises(KeyError):
             load_table("nope")
-        with self.assertRaises(FileNotFoundError) as cm:
+        with mock.patch.dict(TABLES, {"topic_leaders": "outputs/trend/metrics/missing.csv"}), \
+                self.assertRaises(FileNotFoundError) as cm:
             load_table("topic_leaders")
         self.assertIn("not available yet", str(cm.exception))
 

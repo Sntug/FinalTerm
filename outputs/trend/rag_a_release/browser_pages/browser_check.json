@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "browser_channel": "msedge",
+  "browser_version": "158.0.4370.45",
+  "checks": [
+    "trend default: counts, Wilson chart, period labels",
+    "emerging empty state",
+    "fixed 2025 cross-venue comparison",
+    "venue change updates comparison and period",
+    "search exact ID retains change labels and q",
+    "trend-to-topic link preserves exact topic/period",
+    "Neo4j mode: H8 binding and identical counts",
+    "real directed subgraph and extract evidence",
+    "bound real H9/H12 are displayed",
+    "topic/group round trip preserves topic, group and edition",
+    "unknown topic link does not show unrelated data",
+    "known topic with zero papers keeps full sample denominator",
+    "390px mobile: both pages without document overflow"
+  ],
+  "checks_passed": 13,
+  "page_errors": [],
+  "external_hosts_blocked": [
+    "cdn.jsdelivr.net"
+  ],
+  "graph_nodes": 6,
+  "screenshots": [
+    "group_leaders.png",
+    "topic_graph.png",
+    "topic_mobile.png",
+    "topic_overview.png",
+    "trend_change.png",
+    "trend_mobile.png",
+    "trend_overview.png"
+  ]
+}

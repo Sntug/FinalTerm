@@ -1,0 +1,51 @@
+{
+  "version": "rag-a-acceptance-1.0.0",
+  "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+  "content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+  "questions_A": "quality/rag/questions_A.jsonl",
+  "questions_B": "src/rag/questions_B.jsonl",
+  "A_count": 10,
+  "combined_count": 20,
+  "A_groups": {
+    "multi-hop": 5,
+    "1-hop": 2,
+    "aggregate": 1,
+    "empty": 2
+  },
+  "combined_groups": {
+    "multi-hop": 9,
+    "1-hop": 4,
+    "aggregate": 3,
+    "empty": 4
+  },
+  "inputs": {
+    "quality/rag/questions_A.jsonl": {
+      "sha256": "e00566af32e49f4bf4328611797a2311d8fc0995838cf8cec151de7b2e70eed0"
+    },
+    "src/rag/questions_B.jsonl": {
+      "sha256": "dc302d07ceffa57bd0ba7db820b8db769ae666a1623a0ce9fa5c91f23d276546",
+      "lf_normalized": true
+    },
+    "data/processed/mxh_cv_trend/graph/snapshot_manifest.json": {
+      "sha256": "d5b0822ac158d981764fba14d73a9cd3859e262abc9c7e888ec219c2715676d9"
+    },
+    "outputs/trend/snapshot_check.json": {
+      "sha256": "26ed321cfb4d650d12a9257727edb6bb47f38800c12c4589f0545c773a86ebf7"
+    },
+    "outputs/trend/sna/manifest.json": {
+      "sha256": "1b69827987d348c2cf6fc5449adbf8b6656fcb20d083a98dbb5b617492615f7d"
+    },
+    "outputs/trend/metrics/metrics_manifest.json": {
+      "sha256": "fae30c6d2e6d457edc1984c3feb8bc91d7ad6b9397b4397c7c6a176c7661084c"
+    },
+    "outputs/trend/metrics/topic_leaders_manifest.json": {
+      "sha256": "cea289a8d77aeb795f4da9f4052fb6f8b4aca8db7db9c4553d15434568368ec7"
+    },
+    "config/b_rag.json": {
+      "sha256": "da8d6bb1e55e60fd51c54cb6cfcc83660e425c5208ce918f608fa86c730df79b",
+      "lf_normalized": true
+    }
+  },
+  "freeze_note": "Question and oracle definitions locked before the first A/combined RAG evaluation. This is a functional acceptance set, not a blind generalization benchmark.",
+  "manual_grading": "Not performed; original B scores and gold/audit labels are separate and unchanged."
+}

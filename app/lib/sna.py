@@ -35,6 +35,19 @@ def leader_rows(leaders, edition):
     return leaders[leaders.venue_edition == edition].dropna(subset=["topic_id", "community_id"])
 
 
+def leader_view(rows):
+    """Project H10b to user-facing columns without changing source counts."""
+    labels = {"rank": "Hạng", "community_id": "Nhóm", "n_papers": "Bài có chủ đề",
+              "n_group_papers": "Tổng bài của nhóm", "share": "Tỷ trọng trong nhóm"}
+    view = rows[[column for column in labels if column in rows]].copy()
+    for column in ("rank", "n_papers", "n_group_papers"):
+        if column in view:
+            view[column] = view[column].astype("Int64")
+    if "share" in view:
+        view["share"] = view["share"].map(lambda v: "" if pd.isna(v) else f"{v:.1%}")
+    return view.rename(columns=labels)
+
+
 @st.cache_data(show_spinner=False)
 def _evidence(path, mtime):
     with open(path, encoding="utf-8") as f:
