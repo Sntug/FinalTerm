@@ -1,0 +1,73 @@
+{
+  "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+  "content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+  "content_unchanged": true,
+  "questions_A": 10,
+  "questions_B": 10,
+  "definitions_manifest_sha256": "3de8246cc454eb9d4907da37fc474b438eeb0b5152fcec550a1efd120834fd46",
+  "code_hashing": "CRLF-to-LF normalized",
+  "code_sha256": {
+    "src/trend/rag_acceptance.py": "394ff184946e2898a33a0fc9103b04e66d8fb77ee81647a6d0c6652752039b39",
+    "src/rag/engine.py": "ead26c7e6db0910e679baa8376ffe0a41378e9658cc0e456cfbcf5e7f656de0e",
+    "src/rag/router.py": "775332184f86080b99e03be5091b3aefb1d125d3ddb6924cf4ebfb7cad4fc80e",
+    "src/rag/data.py": "58f76dad2e1300efc3c65b9ab1737ab2172af0d7153e006769e6cdde7f04eed7",
+    "src/rag/eval.py": "6e4c5d6878432e884f85360a1345428dce38af9b5861e1e2dcd05743c4a539da",
+    "app/lib/data.py": "77a764b56a8a740506b49042137becaf8934912df0c2a1576457c1054f08b425",
+    "config/b_rag.json": "da8d6bb1e55e60fd51c54cb6cfcc83660e425c5208ce918f608fa86c730df79b"
+  },
+  "automatic_summary": {
+    "n": 20,
+    "auto_correct": 20,
+    "sources_ok": 20,
+    "not_scored": 0,
+    "by_group": {
+      "multi-hop": {
+        "n": 9,
+        "auto_correct": 9
+      },
+      "1-hop": {
+        "n": 4,
+        "auto_correct": 4
+      },
+      "aggregate": {
+        "n": 3,
+        "auto_correct": 3
+      },
+      "empty": {
+        "n": 4,
+        "auto_correct": 4
+      }
+    },
+    "latency_mean_s": 0.424,
+    "latency_max_s": 0.781,
+    "any_fixture": false,
+    "explain": false
+  },
+  "model_calls": 0,
+  "slm_enabled": false,
+  "human_review_complete": false,
+  "latency_policy": "Existing B evaluator records the last turn latency of each case, not the full conversation sum.",
+  "limitations": [
+    "Functional acceptance cases on a known frozen sample, not a random or blind generalization benchmark.",
+    "Auto source checks are data consistency checks, not human evidence relevance judgments.",
+    "Manual grading and SLM-enabled evaluation remain separate B/group work."
+  ],
+  "files": [
+    {
+      "path": "answers.jsonl",
+      "sha256": "becb4a8fc334b5d5f667a1414493dfcb9aa99fcbdbcf988606264cbbee4e7b46"
+    },
+    {
+      "path": "expected_A.json",
+      "sha256": "2b5653e9dd223aae7dfa3e6b1bb4759262279ed785a47db5bf2811ad6b4f42ad"
+    },
+    {
+      "path": "scores.csv",
+      "sha256": "88a2b4611b89b30a42c133994b108a907db61ebcde60a5abe74d64b93acbb774"
+    },
+    {
+      "path": "summary.json",
+      "sha256": "9c5b57fdfdc61265b13463c80d710fdd8c963e4720ba5848e247d5e6c41c5c3a"
+    }
+  ]
+}

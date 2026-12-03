@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "run": 140,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0,
+  "seconds": 128.906,
+  "modules": [
+    "quality.checks.test_trend_metrics",
+    "quality.checks.test_trend_queries",
+    "quality.checks.test_trend_leaders",
+    "quality.checks.test_a_pages",
+    "quality.checks.test_rag_acceptance",
+    "app.test_pages_b",
+    "app.lib.test_lib",
+    "src.rag.test_rag"
+  ],
+  "python": "3.12.10",
+  "libraries": {
+    "streamlit": "1.67.0",
+    "pandas": "3.1.1",
+    "neo4j": "5.28.1"
+  },
+  "environment": "Separate Windows UI venv; local Neo4j copy of H8; NLP environment unchanged."
+}

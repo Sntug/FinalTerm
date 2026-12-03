@@ -140,5 +140,6 @@
 /quality/rag/** -text
 /quality/checks/test_rag_acceptance.py text eol=lf
 /docs/RAG_QUESTIONS_A.md text eol=lf
-/outputs/trend/rag_20_check/** -text
+/outputs/trend/rag_20_check/** -text whitespace=cr-at-eol
 /outputs/trend/rag_a_release/** -text
+/quality/checks/rag_demo_browser_check.py text eol=lf

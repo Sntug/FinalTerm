@@ -1,0 +1,1389 @@
+[
+  {
+    "id": "A01",
+    "expected": [
+      "institution:openalex:I193775966",
+      "institution:openalex:I126520041",
+      "institution:openalex:I149704539"
+    ],
+    "table_rows": null,
+    "cypher_rows": [
+      {
+        "id": "institution:openalex:I193775966",
+        "name": "Yonsei University",
+        "n": 2,
+        "paper_ids": [
+          "cvf:CVPR2025:Jeong_Latent_Space_Super-Resolution_for_Higher-Resolution_Image_Generation_with_Diffusion_Models_CVPR_2025",
+          "cvf:CVPR2025:Lee_EditSplat_Multi-View_Fusion_and_Attention-Guided_Optimization_for_View-Consistent_3D_Scene_CVPR_2025"
+        ]
+      },
+      {
+        "id": "institution:openalex:I126520041",
+        "name": "University of Science and Technology of China",
+        "n": 1,
+        "paper_ids": [
+          "cvf:CVPR2025:Zhang_BooW-VTON_Boosting_In-the-Wild_Virtual_Try-On_via_Mask-Free_Pseudo_Data_Training_CVPR_2025"
+        ]
+      },
+      {
+        "id": "institution:openalex:I149704539",
+        "name": "Deakin University",
+        "n": 1,
+        "paper_ids": [
+          "cvf:CVPR2025:Shum_Color_Alignment_in_Diffusion_CVPR_2025"
+        ]
+      }
+    ],
+    "source_paths": [
+      {
+        "project_id": "mxh_cv_trend",
+        "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+        "venue_edition": "CVPR2025",
+        "topic_id": "method:diffusion-model",
+        "topic_name": "Diffusion Model",
+        "topic_exists": true,
+        "institution_id": "institution:openalex:I193775966",
+        "institution_name": "Yonsei University",
+        "n_papers": 2,
+        "n_topic_papers": 21,
+        "n_topic_papers_with_affiliation": 19,
+        "n_topic_papers_without_affiliation": 2,
+        "affiliation_coverage": 0.9047619047619048,
+        "n_authorships": 102,
+        "n_authorships_with_affiliation": 91,
+        "authorship_affiliation_coverage": 0.8921568627450981,
+        "source_papers": [
+          {
+            "paper_id": "cvf:CVPR2025:Jeong_Latent_Space_Super-Resolution_for_Higher-Resolution_Image_Generation_with_Diffusion_Models_CVPR_2025",
+            "title": "Latent Space Super-Resolution for Higher-Resolution Image Generation with Diffusion Models",
+            "venue_edition": "CVPR2025",
+            "cvf_url": "https://openaccess.thecvf.com/content/CVPR2025/html/Jeong_Latent_Space_Super-Resolution_for_Higher-Resolution_Image_Generation_with_Diffusion_Models_CVPR_2025_paper.html",
+            "topic_edges": [
+              {
+                "edge_id": "edge:329bd2c572d68eea0ff642544d4dc7ecc1ade757ffbdcb7a4c095592d424d8e9",
+                "type": "USES_METHOD",
+                "evidence_ids": [
+                  "evidence:9d5a5be1ad2f8bfd6f1bfcc4fbb6b73bc51247f1eea5bad1250f6617478afc97"
+                ]
+              }
+            ],
+            "witness_paths": [
+              {
+                "author_id": "author:openalex:A5103036411",
+                "author_name": "Seon Joo Kim",
+                "node_ids": [
+                  "cvf:CVPR2025:Jeong_Latent_Space_Super-Resolution_for_Higher-Resolution_Image_Generation_with_Diffusion_Models_CVPR_2025",
+                  "author:openalex:A5103036411",
+                  "institution:openalex:I193775966"
+                ],
+                "edge_ids": [
+                  "edge:981f061731decaf8c9873dd21d56681dd0d26d5aaa9f26022955d22a80a0f09b",
+                  "edge:b92cf518dcba1d7f468d06e95ad614366d784a239ed3dcda5dc4f68a0bd8cfb4"
+                ],
+                "edge_types": [
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "directions": [
+                  "in",
+                  "out"
+                ],
+                "affiliation_source_origin": [
+                  "OpenAlex"
+                ]
+              },
+              {
+                "author_id": "author:openalex:A5103876725",
+                "author_name": "Jinho Jeong",
+                "node_ids": [
+                  "cvf:CVPR2025:Jeong_Latent_Space_Super-Resolution_for_Higher-Resolution_Image_Generation_with_Diffusion_Models_CVPR_2025",
+                  "author:openalex:A5103876725",
+                  "institution:openalex:I193775966"
+                ],
+                "edge_ids": [
+                  "edge:0d264229591b9079318b6537a74f0d497af1fdf6cd10eb0a87c933c8af69f633",
+                  "edge:b487be70423c9664e3b8407a0bb40c03dccca4c262fc45cccf660b61c36543ec"
+                ],
+                "edge_types": [
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "directions": [
+                  "in",
+                  "out"
+                ],
+                "affiliation_source_origin": [
+                  "OpenAlex"
+                ]
+              }
+            ]
+          },
+          {
+            "paper_id": "cvf:CVPR2025:Lee_EditSplat_Multi-View_Fusion_and_Attention-Guided_Optimization_for_View-Consistent_3D_Scene_CVPR_2025",
+            "title": "EditSplat: Multi-View Fusion and Attention-Guided Optimization for View-Consistent 3D Scene Editing with 3D Gaussian Splatting",
+            "venue_edition": "CVPR2025",
+            "cvf_url": "https://openaccess.thecvf.com/content/CVPR2025/html/Lee_EditSplat_Multi-View_Fusion_and_Attention-Guided_Optimization_for_View-Consistent_3D_Scene_CVPR_2025_paper.html",
+            "topic_edges": [
+              {
+                "edge_id": "edge:cca1fe96a2c06e64bd9368451348e477fbcdcab72647236f47ffbb3f8317933d",
+                "type": "USES_METHOD",
+                "evidence_ids": [
+                  "evidence:2b8da3d3c3a6a3ef2f2de6feeb90a9d553ac8ecb4ce74a8cc892fc02617bfcce"
+                ]
+              }
+            ],
+            "witness_paths": [
+              {
+                "author_id": "author:openalex:A5013897558",
+                "author_name": "Eunbyung Park",
+                "node_ids": [
+                  "cvf:CVPR2025:Lee_EditSplat_Multi-View_Fusion_and_Attention-Guided_Optimization_for_View-Consistent_3D_Scene_CVPR_2025",
+                  "author:openalex:A5013897558",
+                  "institution:openalex:I193775966"
+                ],
+                "edge_ids": [
+                  "edge:a7436cf730c509f21e644bc6b1917bfc9ca8e6263f746e8d617501ac744bb8b8",
+                  "edge:1901d3bc0671d1cf2c9d12807bf5e49887d9a6b470f6ebf7798ea6b6070b1402"
+                ],
+                "edge_types": [
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "directions": [
+                  "in",
+                  "out"
+                ],
+                "affiliation_source_origin": [
+                  "OpenAlex"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "project_id": "mxh_cv_trend",
+        "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+        "venue_edition": "CVPR2025",
+        "topic_id": "method:diffusion-model",
+        "topic_name": "Diffusion Model",
+        "topic_exists": true,
+        "institution_id": "institution:openalex:I126520041",
+        "institution_name": "University of Science and Technology of China",
+        "n_papers": 1,
+        "n_topic_papers": 21,
+        "n_topic_papers_with_affiliation": 19,
+        "n_topic_papers_without_affiliation": 2,
+        "affiliation_coverage": 0.9047619047619048,
+        "n_authorships": 102,
+        "n_authorships_with_affiliation": 91,
+        "authorship_affiliation_coverage": 0.8921568627450981,
+        "source_papers": [
+          {
+            "paper_id": "cvf:CVPR2025:Zhang_BooW-VTON_Boosting_In-the-Wild_Virtual_Try-On_via_Mask-Free_Pseudo_Data_Training_CVPR_2025",
+            "title": "BooW-VTON: Boosting In-the-Wild Virtual Try-On via Mask-Free Pseudo Data Training",
+            "venue_edition": "CVPR2025",
+            "cvf_url": "https://openaccess.thecvf.com/content/CVPR2025/html/Zhang_BooW-VTON_Boosting_In-the-Wild_Virtual_Try-On_via_Mask-Free_Pseudo_Data_Training_CVPR_2025_paper.html",
+            "topic_edges": [
+              {
+                "edge_id": "edge:b941912c613c2ca87e900929284ff41bed5281bf834cea24337d1ae5149d3e74",
+                "type": "USES_METHOD",
+                "evidence_ids": [
+                  "evidence:9648613422e8eedc4a7bcb61b5d25b7cd1f1b5c494efc5b7d16a43dee36160b8"
+                ]
+              }
+            ],
+            "witness_paths": [
+              {
+                "author_id": "author:openalex:A5036178792",
+                "author_name": "Tianyu Chang",
+                "node_ids": [
+                  "cvf:CVPR2025:Zhang_BooW-VTON_Boosting_In-the-Wild_Virtual_Try-On_via_Mask-Free_Pseudo_Data_Training_CVPR_2025",
+                  "author:openalex:A5036178792",
+                  "institution:openalex:I126520041"
+                ],
+                "edge_ids": [
+                  "edge:c2a40a3904bb9a40d247ff65866c0256666f163c532f69bb4dcb4d159c8eed50",
+                  "edge:e1ce04218b994779a90049197ec21113aed2421fc9ca1ecd3b404089d013cf60"
+                ],
+                "edge_types": [
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "directions": [
+                  "in",
+                  "out"
+                ],
+                "affiliation_source_origin": [
+                  "OpenAlex"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "project_id": "mxh_cv_trend",
+        "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+        "venue_edition": "CVPR2025",
+        "topic_id": "method:diffusion-model",
+        "topic_name": "Diffusion Model",
+        "topic_exists": true,
+        "institution_id": "institution:openalex:I149704539",
+        "institution_name": "Deakin University",
+        "n_papers": 1,
+        "n_topic_papers": 21,
+        "n_topic_papers_with_affiliation": 19,
+        "n_topic_papers_without_affiliation": 2,
+        "affiliation_coverage": 0.9047619047619048,
+        "n_authorships": 102,
+        "n_authorships_with_affiliation": 91,
+        "authorship_affiliation_coverage": 0.8921568627450981,
+        "source_papers": [
+          {
+            "paper_id": "cvf:CVPR2025:Shum_Color_Alignment_in_Diffusion_CVPR_2025",
+            "title": "Color Alignment in Diffusion",
+            "venue_edition": "CVPR2025",
+            "cvf_url": "https://openaccess.thecvf.com/content/CVPR2025/html/Shum_Color_Alignment_in_Diffusion_CVPR_2025_paper.html",
+            "topic_edges": [
+              {
+                "edge_id": "edge:d6a9d7eb80b79fdc96c4c1a899a71d0fa660f4ce0e2bea284e2d9828333b9e31",
+                "type": "USES_METHOD",
+                "evidence_ids": [
+                  "evidence:5d72d53f62afbd14fcbcf870285dbcbe2182297ef07ded75085235ee6f146dfe"
+                ]
+              }
+            ],
+            "witness_paths": [
+              {
+                "author_id": "author:openalex:A5024634557",
+                "author_name": "Duc Thanh Nguyen",
+                "node_ids": [
+                  "cvf:CVPR2025:Shum_Color_Alignment_in_Diffusion_CVPR_2025",
+                  "author:openalex:A5024634557",
+                  "institution:openalex:I149704539"
+                ],
+                "edge_ids": [
+                  "edge:445620a24f3f592cca358dfb7dfd1bfb56fad4488e685dac9850e1f8f4fbcf81",
+                  "edge:724d147bd57aff85b82543659604e7c0b4fe00a4a59d2c1f956ccff1f0d5d426"
+                ],
+                "edge_types": [
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "directions": [
+                  "in",
+                  "out"
+                ],
+                "affiliation_source_origin": [
+                  "OpenAlex"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "manual_reviewed": false,
+    "scope_rule": null
+  },
+  {
+    "id": "A02",
+    "expected": [
+      "institution:openalex:I193775966",
+      "institution:openalex:I126520041",
+      "institution:openalex:I149704539"
+    ],
+    "table_rows": null,
+    "cypher_rows": [
+      {
+        "id": "institution:openalex:I193775966",
+        "name": "Yonsei University",
+        "n": 2,
+        "paper_ids": [
+          "cvf:CVPR2025:Jeong_Latent_Space_Super-Resolution_for_Higher-Resolution_Image_Generation_with_Diffusion_Models_CVPR_2025",
+          "cvf:CVPR2025:Lee_EditSplat_Multi-View_Fusion_and_Attention-Guided_Optimization_for_View-Consistent_3D_Scene_CVPR_2025"
+        ]
+      },
+      {
+        "id": "institution:openalex:I126520041",
+        "name": "University of Science and Technology of China",
+        "n": 1,
+        "paper_ids": [
+          "cvf:CVPR2025:Zhang_BooW-VTON_Boosting_In-the-Wild_Virtual_Try-On_via_Mask-Free_Pseudo_Data_Training_CVPR_2025"
+        ]
+      },
+      {
+        "id": "institution:openalex:I149704539",
+        "name": "Deakin University",
+        "n": 1,
+        "paper_ids": [
+          "cvf:CVPR2025:Shum_Color_Alignment_in_Diffusion_CVPR_2025"
+        ]
+      }
+    ],
+    "source_paths": [
+      {
+        "project_id": "mxh_cv_trend",
+        "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+        "venue_edition": "CVPR2025",
+        "topic_id": "method:diffusion-model",
+        "topic_name": "Diffusion Model",
+        "topic_exists": true,
+        "institution_id": "institution:openalex:I193775966",
+        "institution_name": "Yonsei University",
+        "n_papers": 2,
+        "n_topic_papers": 21,
+        "n_topic_papers_with_affiliation": 19,
+        "n_topic_papers_without_affiliation": 2,
+        "affiliation_coverage": 0.9047619047619048,
+        "n_authorships": 102,
+        "n_authorships_with_affiliation": 91,
+        "authorship_affiliation_coverage": 0.8921568627450981,
+        "source_papers": [
+          {
+            "paper_id": "cvf:CVPR2025:Jeong_Latent_Space_Super-Resolution_for_Higher-Resolution_Image_Generation_with_Diffusion_Models_CVPR_2025",
+            "title": "Latent Space Super-Resolution for Higher-Resolution Image Generation with Diffusion Models",
+            "venue_edition": "CVPR2025",
+            "cvf_url": "https://openaccess.thecvf.com/content/CVPR2025/html/Jeong_Latent_Space_Super-Resolution_for_Higher-Resolution_Image_Generation_with_Diffusion_Models_CVPR_2025_paper.html",
+            "topic_edges": [
+              {
+                "edge_id": "edge:329bd2c572d68eea0ff642544d4dc7ecc1ade757ffbdcb7a4c095592d424d8e9",
+                "type": "USES_METHOD",
+                "evidence_ids": [
+                  "evidence:9d5a5be1ad2f8bfd6f1bfcc4fbb6b73bc51247f1eea5bad1250f6617478afc97"
+                ]
+              }
+            ],
+            "witness_paths": [
+              {
+                "author_id": "author:openalex:A5103036411",
+                "author_name": "Seon Joo Kim",
+                "node_ids": [
+                  "cvf:CVPR2025:Jeong_Latent_Space_Super-Resolution_for_Higher-Resolution_Image_Generation_with_Diffusion_Models_CVPR_2025",
+                  "author:openalex:A5103036411",
+                  "institution:openalex:I193775966"
+                ],
+                "edge_ids": [
+                  "edge:981f061731decaf8c9873dd21d56681dd0d26d5aaa9f26022955d22a80a0f09b",
+                  "edge:b92cf518dcba1d7f468d06e95ad614366d784a239ed3dcda5dc4f68a0bd8cfb4"
+                ],
+                "edge_types": [
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "directions": [
+                  "in",
+                  "out"
+                ],
+                "affiliation_source_origin": [
+                  "OpenAlex"
+                ]
+              },
+              {
+                "author_id": "author:openalex:A5103876725",
+                "author_name": "Jinho Jeong",
+                "node_ids": [
+                  "cvf:CVPR2025:Jeong_Latent_Space_Super-Resolution_for_Higher-Resolution_Image_Generation_with_Diffusion_Models_CVPR_2025",
+                  "author:openalex:A5103876725",
+                  "institution:openalex:I193775966"
+                ],
+                "edge_ids": [
+                  "edge:0d264229591b9079318b6537a74f0d497af1fdf6cd10eb0a87c933c8af69f633",
+                  "edge:b487be70423c9664e3b8407a0bb40c03dccca4c262fc45cccf660b61c36543ec"
+                ],
+                "edge_types": [
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "directions": [
+                  "in",
+                  "out"
+                ],
+                "affiliation_source_origin": [
+                  "OpenAlex"
+                ]
+              }
+            ]
+          },
+          {
+            "paper_id": "cvf:CVPR2025:Lee_EditSplat_Multi-View_Fusion_and_Attention-Guided_Optimization_for_View-Consistent_3D_Scene_CVPR_2025",
+            "title": "EditSplat: Multi-View Fusion and Attention-Guided Optimization for View-Consistent 3D Scene Editing with 3D Gaussian Splatting",
+            "venue_edition": "CVPR2025",
+            "cvf_url": "https://openaccess.thecvf.com/content/CVPR2025/html/Lee_EditSplat_Multi-View_Fusion_and_Attention-Guided_Optimization_for_View-Consistent_3D_Scene_CVPR_2025_paper.html",
+            "topic_edges": [
+              {
+                "edge_id": "edge:cca1fe96a2c06e64bd9368451348e477fbcdcab72647236f47ffbb3f8317933d",
+                "type": "USES_METHOD",
+                "evidence_ids": [
+                  "evidence:2b8da3d3c3a6a3ef2f2de6feeb90a9d553ac8ecb4ce74a8cc892fc02617bfcce"
+                ]
+              }
+            ],
+            "witness_paths": [
+              {
+                "author_id": "author:openalex:A5013897558",
+                "author_name": "Eunbyung Park",
+                "node_ids": [
+                  "cvf:CVPR2025:Lee_EditSplat_Multi-View_Fusion_and_Attention-Guided_Optimization_for_View-Consistent_3D_Scene_CVPR_2025",
+                  "author:openalex:A5013897558",
+                  "institution:openalex:I193775966"
+                ],
+                "edge_ids": [
+                  "edge:a7436cf730c509f21e644bc6b1917bfc9ca8e6263f746e8d617501ac744bb8b8",
+                  "edge:1901d3bc0671d1cf2c9d12807bf5e49887d9a6b470f6ebf7798ea6b6070b1402"
+                ],
+                "edge_types": [
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "directions": [
+                  "in",
+                  "out"
+                ],
+                "affiliation_source_origin": [
+                  "OpenAlex"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "project_id": "mxh_cv_trend",
+        "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+        "venue_edition": "CVPR2025",
+        "topic_id": "method:diffusion-model",
+        "topic_name": "Diffusion Model",
+        "topic_exists": true,
+        "institution_id": "institution:openalex:I126520041",
+        "institution_name": "University of Science and Technology of China",
+        "n_papers": 1,
+        "n_topic_papers": 21,
+        "n_topic_papers_with_affiliation": 19,
+        "n_topic_papers_without_affiliation": 2,
+        "affiliation_coverage": 0.9047619047619048,
+        "n_authorships": 102,
+        "n_authorships_with_affiliation": 91,
+        "authorship_affiliation_coverage": 0.8921568627450981,
+        "source_papers": [
+          {
+            "paper_id": "cvf:CVPR2025:Zhang_BooW-VTON_Boosting_In-the-Wild_Virtual_Try-On_via_Mask-Free_Pseudo_Data_Training_CVPR_2025",
+            "title": "BooW-VTON: Boosting In-the-Wild Virtual Try-On via Mask-Free Pseudo Data Training",
+            "venue_edition": "CVPR2025",
+            "cvf_url": "https://openaccess.thecvf.com/content/CVPR2025/html/Zhang_BooW-VTON_Boosting_In-the-Wild_Virtual_Try-On_via_Mask-Free_Pseudo_Data_Training_CVPR_2025_paper.html",
+            "topic_edges": [
+              {
+                "edge_id": "edge:b941912c613c2ca87e900929284ff41bed5281bf834cea24337d1ae5149d3e74",
+                "type": "USES_METHOD",
+                "evidence_ids": [
+                  "evidence:9648613422e8eedc4a7bcb61b5d25b7cd1f1b5c494efc5b7d16a43dee36160b8"
+                ]
+              }
+            ],
+            "witness_paths": [
+              {
+                "author_id": "author:openalex:A5036178792",
+                "author_name": "Tianyu Chang",
+                "node_ids": [
+                  "cvf:CVPR2025:Zhang_BooW-VTON_Boosting_In-the-Wild_Virtual_Try-On_via_Mask-Free_Pseudo_Data_Training_CVPR_2025",
+                  "author:openalex:A5036178792",
+                  "institution:openalex:I126520041"
+                ],
+                "edge_ids": [
+                  "edge:c2a40a3904bb9a40d247ff65866c0256666f163c532f69bb4dcb4d159c8eed50",
+                  "edge:e1ce04218b994779a90049197ec21113aed2421fc9ca1ecd3b404089d013cf60"
+                ],
+                "edge_types": [
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "directions": [
+                  "in",
+                  "out"
+                ],
+                "affiliation_source_origin": [
+                  "OpenAlex"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "project_id": "mxh_cv_trend",
+        "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+        "venue_edition": "CVPR2025",
+        "topic_id": "method:diffusion-model",
+        "topic_name": "Diffusion Model",
+        "topic_exists": true,
+        "institution_id": "institution:openalex:I149704539",
+        "institution_name": "Deakin University",
+        "n_papers": 1,
+        "n_topic_papers": 21,
+        "n_topic_papers_with_affiliation": 19,
+        "n_topic_papers_without_affiliation": 2,
+        "affiliation_coverage": 0.9047619047619048,
+        "n_authorships": 102,
+        "n_authorships_with_affiliation": 91,
+        "authorship_affiliation_coverage": 0.8921568627450981,
+        "source_papers": [
+          {
+            "paper_id": "cvf:CVPR2025:Shum_Color_Alignment_in_Diffusion_CVPR_2025",
+            "title": "Color Alignment in Diffusion",
+            "venue_edition": "CVPR2025",
+            "cvf_url": "https://openaccess.thecvf.com/content/CVPR2025/html/Shum_Color_Alignment_in_Diffusion_CVPR_2025_paper.html",
+            "topic_edges": [
+              {
+                "edge_id": "edge:d6a9d7eb80b79fdc96c4c1a899a71d0fa660f4ce0e2bea284e2d9828333b9e31",
+                "type": "USES_METHOD",
+                "evidence_ids": [
+                  "evidence:5d72d53f62afbd14fcbcf870285dbcbe2182297ef07ded75085235ee6f146dfe"
+                ]
+              }
+            ],
+            "witness_paths": [
+              {
+                "author_id": "author:openalex:A5024634557",
+                "author_name": "Duc Thanh Nguyen",
+                "node_ids": [
+                  "cvf:CVPR2025:Shum_Color_Alignment_in_Diffusion_CVPR_2025",
+                  "author:openalex:A5024634557",
+                  "institution:openalex:I149704539"
+                ],
+                "edge_ids": [
+                  "edge:445620a24f3f592cca358dfb7dfd1bfb56fad4488e685dac9850e1f8f4fbcf81",
+                  "edge:724d147bd57aff85b82543659604e7c0b4fe00a4a59d2c1f956ccff1f0d5d426"
+                ],
+                "edge_types": [
+                  "AUTHORED",
+                  "AFFILIATED_WITH"
+                ],
+                "directions": [
+                  "in",
+                  "out"
+                ],
+                "affiliation_source_origin": [
+                  "OpenAlex"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "manual_reviewed": false,
+    "scope_rule": null
+  },
+  {
+    "id": "A03",
+    "expected": [
+      "task:image-generation"
+    ],
+    "table_rows": [
+      {
+        "venue_edition": "ICCV2025",
+        "topic_id": "task:image-generation",
+        "topic_type": "Task",
+        "topic_name": "Image Generation",
+        "x": 10,
+        "n": 350,
+        "selected_count": 350,
+        "share": 0.0285714286,
+        "wilson95_low": 0.0155920641,
+        "wilson95_high": 0.0517868657,
+        "analyzable_fraction": 1.0,
+        "text_count": 350,
+        "nlp_success_count": 350,
+        "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f"
+      }
+    ],
+    "cypher_rows": [
+      {
+        "topic_id": "task:image-generation",
+        "x": 10,
+        "paper_ids": [
+          "cvf:ICCV2025:Junhao_Disrupting_Model_Merging_A_Parameter-Level_Defense_Without_Sacrificing_Accuracy_ICCV_2025",
+          "cvf:ICCV2025:Susladkar_ViCTr_Vital_Consistency_Transfer_for_Pathology_Aware_Image_Synthesis_ICCV_2025",
+          "cvf:ICCV2025:Hu_Anchor_Token_Matching_Implicit_Structure_Locking_for_Training-free_AR_Image_ICCV_2025",
+          "cvf:ICCV2025:Lin_RealGeneral_Unifying_Visual_Generation_via_Temporal_In-Context_Learning_with_Video_ICCV_2025",
+          "cvf:ICCV2025:Wu_DC-AR_Efficient_Masked_Autoregressive_Image_Generation_with_Deep_Compression_Hybrid_ICCV_2025",
+          "cvf:ICCV2025:Song_Progressive_Artwork_Outpainting_via_Latent_Diffusion_Models_ICCV_2025",
+          "cvf:ICCV2025:Wang_CharaConsist_Fine-Grained_Consistent_Character_Generation_ICCV_2025",
+          "cvf:ICCV2025:Lee_DMQ_Dissecting_Outliers_of_Diffusion_Models_for_Post-Training_Quantization_ICCV_2025",
+          "cvf:ICCV2025:Sharma_Preserve_Anything_Controllable_Image_Synthesis_with_Object_Preservation_ICCV_2025",
+          "cvf:ICCV2025:Wang_FairHuman_Boosting_Hand_and_Face_Quality_in_Human_Image_Generation_ICCV_2025"
+        ]
+      }
+    ],
+    "source_paths": null,
+    "manual_reviewed": false,
+    "scope_rule": null
+  },
+  {
+    "id": "A04",
+    "expected": [
+      "task:image-generation"
+    ],
+    "table_rows": [
+      {
+        "venue_edition": "ICCV2025",
+        "topic_id": "task:image-generation",
+        "topic_type": "Task",
+        "topic_name": "Image Generation",
+        "x": 10,
+        "n": 350,
+        "selected_count": 350,
+        "share": 0.0285714286,
+        "wilson95_low": 0.0155920641,
+        "wilson95_high": 0.0517868657,
+        "analyzable_fraction": 1.0,
+        "text_count": 350,
+        "nlp_success_count": 350,
+        "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f"
+      }
+    ],
+    "cypher_rows": [
+      {
+        "topic_id": "task:image-generation",
+        "x": 10,
+        "paper_ids": [
+          "cvf:ICCV2025:Junhao_Disrupting_Model_Merging_A_Parameter-Level_Defense_Without_Sacrificing_Accuracy_ICCV_2025",
+          "cvf:ICCV2025:Susladkar_ViCTr_Vital_Consistency_Transfer_for_Pathology_Aware_Image_Synthesis_ICCV_2025",
+          "cvf:ICCV2025:Hu_Anchor_Token_Matching_Implicit_Structure_Locking_for_Training-free_AR_Image_ICCV_2025",
+          "cvf:ICCV2025:Lin_RealGeneral_Unifying_Visual_Generation_via_Temporal_In-Context_Learning_with_Video_ICCV_2025",
+          "cvf:ICCV2025:Wu_DC-AR_Efficient_Masked_Autoregressive_Image_Generation_with_Deep_Compression_Hybrid_ICCV_2025",
+          "cvf:ICCV2025:Song_Progressive_Artwork_Outpainting_via_Latent_Diffusion_Models_ICCV_2025",
+          "cvf:ICCV2025:Wang_CharaConsist_Fine-Grained_Consistent_Character_Generation_ICCV_2025",
+          "cvf:ICCV2025:Lee_DMQ_Dissecting_Outliers_of_Diffusion_Models_for_Post-Training_Quantization_ICCV_2025",
+          "cvf:ICCV2025:Sharma_Preserve_Anything_Controllable_Image_Synthesis_with_Object_Preservation_ICCV_2025",
+          "cvf:ICCV2025:Wang_FairHuman_Boosting_Hand_and_Face_Quality_in_Human_Image_Generation_ICCV_2025"
+        ]
+      }
+    ],
+    "source_paths": null,
+    "manual_reviewed": false,
+    "scope_rule": null
+  },
+  {
+    "id": "A05",
+    "expected": [
+      "task:3d-reconstruction"
+    ],
+    "table_rows": null,
+    "cypher_rows": [
+      {
+        "id": "task:3d-reconstruction",
+        "n": 1,
+        "paper_ids": [
+          "cvf:CVPR2026:Wang_PoInit-of-View_Poisoning_Initialization_of_Views_Transfers_Across_Multiple_3D_Reconstruction_CVPR_2026"
+        ]
+      }
+    ],
+    "source_paths": null,
+    "manual_reviewed": false,
+    "scope_rule": null
+  },
+  {
+    "id": "A06",
+    "expected": [
+      "CZ",
+      "GB",
+      "HK"
+    ],
+    "table_rows": null,
+    "cypher_rows": [
+      {
+        "country_a": "AE",
+        "country_b": "CZ",
+        "n": 1,
+        "paper_ids": [
+          "cvf:CVPR2025:Soucek_ShowHowTo_Generating_Scene-Conditioned_Step-by-Step_Visual_Instructions_CVPR_2025"
+        ]
+      },
+      {
+        "country_a": "AE",
+        "country_b": "GB",
+        "n": 1,
+        "paper_ids": [
+          "cvf:CVPR2025:Soucek_ShowHowTo_Generating_Scene-Conditioned_Step-by-Step_Visual_Instructions_CVPR_2025"
+        ]
+      },
+      {
+        "country_a": "AU",
+        "country_b": "HK",
+        "n": 1,
+        "paper_ids": [
+          "cvf:CVPR2025:Shum_Color_Alignment_in_Diffusion_CVPR_2025"
+        ]
+      }
+    ],
+    "source_paths": [
+      {
+        "project_id": "mxh_cv_trend",
+        "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+        "venue_edition": "CVPR2025",
+        "topic_id": "method:diffusion-model",
+        "topic_name": "Diffusion Model",
+        "topic_exists": true,
+        "country_a_id": "country:AE",
+        "country_a_name": "AE",
+        "country_b_id": "country:CZ",
+        "country_b_name": "CZ",
+        "n_papers": 1,
+        "n_topic_papers": 21,
+        "n_topic_papers_with_country": 19,
+        "n_topic_papers_with_international_pair": 5,
+        "country_coverage": 0.9047619047619048,
+        "n_authorships": 102,
+        "n_authorships_with_country": 91,
+        "authorship_country_coverage": 0.8921568627450981,
+        "source_papers": [
+          {
+            "paper_id": "cvf:CVPR2025:Soucek_ShowHowTo_Generating_Scene-Conditioned_Step-by-Step_Visual_Instructions_CVPR_2025",
+            "title": "ShowHowTo: Generating Scene-Conditioned Step-by-Step Visual Instructions",
+            "venue_edition": "CVPR2025",
+            "cvf_url": "https://openaccess.thecvf.com/content/CVPR2025/html/Soucek_ShowHowTo_Generating_Scene-Conditioned_Step-by-Step_Visual_Instructions_CVPR_2025_paper.html",
+            "topic_edges": [
+              {
+                "edge_id": "edge:a120c1403298b388e8193eab6d7f3593e3d8c7838b712ed805cdd8626afede11",
+                "type": "USES_METHOD",
+                "evidence_ids": [
+                  "evidence:c4f10979528f431c1ef43bb7bb3b69af784d4a590dc8452997ac96244f08322c"
+                ]
+              }
+            ],
+            "witness_paths": [
+              {
+                "left": {
+                  "author_id": "author:openalex:A5087781064",
+                  "author_name": "Ivan Laptev",
+                  "institution_id": "institution:openalex:I4210113480",
+                  "node_ids": [
+                    "cvf:CVPR2025:Soucek_ShowHowTo_Generating_Scene-Conditioned_Step-by-Step_Visual_Instructions_CVPR_2025",
+                    "author:openalex:A5087781064",
+                    "institution:openalex:I4210113480",
+                    "country:AE"
+                  ],
+                  "edge_ids": [
+                    "edge:4ba21db2f4512cc84b614e8769df7df63638ab9e25ddf5576db99df7a384ff75",
+                    "edge:cb2ef5e4731e17736cb8a6a0347d70c4774b6f5365d9ad4258efbed04b506057",
+                    "edge:e73e64bc0422597f517e7b77576c533d9120b5c92b9462cf5336c53c250c7066"
+                  ],
+                  "edge_types": [
+                    "AUTHORED",
+                    "AFFILIATED_WITH",
+                    "BASED_IN"
+                  ],
+                  "directions": [
+                    "in",
+                    "out",
+                    "out"
+                  ],
+                  "affiliation_source_origin": [
+                    "OpenAlex"
+                  ]
+                },
+                "right": {
+                  "author_id": "author:openalex:A5114549498",
+                  "author_name": "Tomáš Souček",
+                  "institution_id": "institution:openalex:I44504214",
+                  "node_ids": [
+                    "cvf:CVPR2025:Soucek_ShowHowTo_Generating_Scene-Conditioned_Step-by-Step_Visual_Instructions_CVPR_2025",
+                    "author:openalex:A5114549498",
+                    "institution:openalex:I44504214",
+                    "country:CZ"
+                  ],
+                  "edge_ids": [
+                    "edge:d4b0719b8c7798fe409fc2f074b68225fe967832666af2a4a34c2a44d06dbc11",
+                    "edge:41a1fb2fa57205c1c271c114947aceaa68840cab16cff98caabc229e708895c1",
+                    "edge:d1d6b525b79455ee50688efd91853eb2739d01d6e7b2352917e251f3dc40b3a7"
+                  ],
+                  "edge_types": [
+                    "AUTHORED",
+                    "AFFILIATED_WITH",
+                    "BASED_IN"
+                  ],
+                  "directions": [
+                    "in",
+                    "out",
+                    "out"
+                  ],
+                  "affiliation_source_origin": [
+                    "OpenAlex"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "project_id": "mxh_cv_trend",
+        "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+        "venue_edition": "CVPR2025",
+        "topic_id": "method:diffusion-model",
+        "topic_name": "Diffusion Model",
+        "topic_exists": true,
+        "country_a_id": "country:AE",
+        "country_a_name": "AE",
+        "country_b_id": "country:GB",
+        "country_b_name": "GB",
+        "n_papers": 1,
+        "n_topic_papers": 21,
+        "n_topic_papers_with_country": 19,
+        "n_topic_papers_with_international_pair": 5,
+        "country_coverage": 0.9047619047619048,
+        "n_authorships": 102,
+        "n_authorships_with_country": 91,
+        "authorship_country_coverage": 0.8921568627450981,
+        "source_papers": [
+          {
+            "paper_id": "cvf:CVPR2025:Soucek_ShowHowTo_Generating_Scene-Conditioned_Step-by-Step_Visual_Instructions_CVPR_2025",
+            "title": "ShowHowTo: Generating Scene-Conditioned Step-by-Step Visual Instructions",
+            "venue_edition": "CVPR2025",
+            "cvf_url": "https://openaccess.thecvf.com/content/CVPR2025/html/Soucek_ShowHowTo_Generating_Scene-Conditioned_Step-by-Step_Visual_Instructions_CVPR_2025_paper.html",
+            "topic_edges": [
+              {
+                "edge_id": "edge:a120c1403298b388e8193eab6d7f3593e3d8c7838b712ed805cdd8626afede11",
+                "type": "USES_METHOD",
+                "evidence_ids": [
+                  "evidence:c4f10979528f431c1ef43bb7bb3b69af784d4a590dc8452997ac96244f08322c"
+                ]
+              }
+            ],
+            "witness_paths": [
+              {
+                "left": {
+                  "author_id": "author:openalex:A5087781064",
+                  "author_name": "Ivan Laptev",
+                  "institution_id": "institution:openalex:I4210113480",
+                  "node_ids": [
+                    "cvf:CVPR2025:Soucek_ShowHowTo_Generating_Scene-Conditioned_Step-by-Step_Visual_Instructions_CVPR_2025",
+                    "author:openalex:A5087781064",
+                    "institution:openalex:I4210113480",
+                    "country:AE"
+                  ],
+                  "edge_ids": [
+                    "edge:4ba21db2f4512cc84b614e8769df7df63638ab9e25ddf5576db99df7a384ff75",
+                    "edge:cb2ef5e4731e17736cb8a6a0347d70c4774b6f5365d9ad4258efbed04b506057",
+                    "edge:e73e64bc0422597f517e7b77576c533d9120b5c92b9462cf5336c53c250c7066"
+                  ],
+                  "edge_types": [
+                    "AUTHORED",
+                    "AFFILIATED_WITH",
+                    "BASED_IN"
+                  ],
+                  "directions": [
+                    "in",
+                    "out",
+                    "out"
+                  ],
+                  "affiliation_source_origin": [
+                    "OpenAlex"
+                  ]
+                },
+                "right": {
+                  "author_id": "author:openalex:A5003103666",
+                  "author_name": "Dima Damen",
+                  "institution_id": "institution:openalex:I36234482",
+                  "node_ids": [
+                    "cvf:CVPR2025:Soucek_ShowHowTo_Generating_Scene-Conditioned_Step-by-Step_Visual_Instructions_CVPR_2025",
+                    "author:openalex:A5003103666",
+                    "institution:openalex:I36234482",
+                    "country:GB"
+                  ],
+                  "edge_ids": [
+                    "edge:870ea56affdae2ef6923b40b7910ae1b74a103c7c322e9f3a53b344075d67446",
+                    "edge:7572fd15ff688cdd58ce76da4338526b230297d030afd04dd5dc0a3f51685b40",
+                    "edge:4580f5d107da7d2bb568dcfae59bf3a704d53d2b9bc7840c919f92a3ff88733e"
+                  ],
+                  "edge_types": [
+                    "AUTHORED",
+                    "AFFILIATED_WITH",
+                    "BASED_IN"
+                  ],
+                  "directions": [
+                    "in",
+                    "out",
+                    "out"
+                  ],
+                  "affiliation_source_origin": [
+                    "OpenAlex"
+                  ]
+                }
+              },
+              {
+                "left": {
+                  "author_id": "author:openalex:A5087781064",
+                  "author_name": "Ivan Laptev",
+                  "institution_id": "institution:openalex:I4210113480",
+                  "node_ids": [
+                    "cvf:CVPR2025:Soucek_ShowHowTo_Generating_Scene-Conditioned_Step-by-Step_Visual_Instructions_CVPR_2025",
+                    "author:openalex:A5087781064",
+                    "institution:openalex:I4210113480",
+                    "country:AE"
+                  ],
+                  "edge_ids": [
+                    "edge:4ba21db2f4512cc84b614e8769df7df63638ab9e25ddf5576db99df7a384ff75",
+                    "edge:cb2ef5e4731e17736cb8a6a0347d70c4774b6f5365d9ad4258efbed04b506057",
+                    "edge:e73e64bc0422597f517e7b77576c533d9120b5c92b9462cf5336c53c250c7066"
+                  ],
+                  "edge_types": [
+                    "AUTHORED",
+                    "AFFILIATED_WITH",
+                    "BASED_IN"
+                  ],
+                  "directions": [
+                    "in",
+                    "out",
+                    "out"
+                  ],
+                  "affiliation_source_origin": [
+                    "OpenAlex"
+                  ]
+                },
+                "right": {
+                  "author_id": "author:openalex:A5013597720",
+                  "author_name": "Prajwal Gatti",
+                  "institution_id": "institution:openalex:I36234482",
+                  "node_ids": [
+                    "cvf:CVPR2025:Soucek_ShowHowTo_Generating_Scene-Conditioned_Step-by-Step_Visual_Instructions_CVPR_2025",
+                    "author:openalex:A5013597720",
+                    "institution:openalex:I36234482",
+                    "country:GB"
+                  ],
+                  "edge_ids": [
+                    "edge:0304a329ec00ccdff0ea7ef8a84a406cfd70eaed33a22604bef05074e7224d45",
+                    "edge:abd53e4e4259a6aa990256d1c91ae8bcedea067edb0f1e587fb963287fd3ad8b",
+                    "edge:4580f5d107da7d2bb568dcfae59bf3a704d53d2b9bc7840c919f92a3ff88733e"
+                  ],
+                  "edge_types": [
+                    "AUTHORED",
+                    "AFFILIATED_WITH",
+                    "BASED_IN"
+                  ],
+                  "directions": [
+                    "in",
+                    "out",
+                    "out"
+                  ],
+                  "affiliation_source_origin": [
+                    "OpenAlex"
+                  ]
+                }
+              },
+              {
+                "left": {
+                  "author_id": "author:openalex:A5087781064",
+                  "author_name": "Ivan Laptev",
+                  "institution_id": "institution:openalex:I4210113480",
+                  "node_ids": [
+                    "cvf:CVPR2025:Soucek_ShowHowTo_Generating_Scene-Conditioned_Step-by-Step_Visual_Instructions_CVPR_2025",
+                    "author:openalex:A5087781064",
+                    "institution:openalex:I4210113480",
+                    "country:AE"
+                  ],
+                  "edge_ids": [
+                    "edge:4ba21db2f4512cc84b614e8769df7df63638ab9e25ddf5576db99df7a384ff75",
+                    "edge:cb2ef5e4731e17736cb8a6a0347d70c4774b6f5365d9ad4258efbed04b506057",
+                    "edge:e73e64bc0422597f517e7b77576c533d9120b5c92b9462cf5336c53c250c7066"
+                  ],
+                  "edge_types": [
+                    "AUTHORED",
+                    "AFFILIATED_WITH",
+                    "BASED_IN"
+                  ],
+                  "directions": [
+                    "in",
+                    "out",
+                    "out"
+                  ],
+                  "affiliation_source_origin": [
+                    "OpenAlex"
+                  ]
+                },
+                "right": {
+                  "author_id": "author:openalex:A5049284007",
+                  "author_name": "Michael Wray",
+                  "institution_id": "institution:openalex:I36234482",
+                  "node_ids": [
+                    "cvf:CVPR2025:Soucek_ShowHowTo_Generating_Scene-Conditioned_Step-by-Step_Visual_Instructions_CVPR_2025",
+                    "author:openalex:A5049284007",
+                    "institution:openalex:I36234482",
+                    "country:GB"
+                  ],
+                  "edge_ids": [
+                    "edge:d97c21487158b654e679d449849eee42461e4a7ac558a1e096c5f87b0f1bd6df",
+                    "edge:1771bb81c834adf3ff8e48b221e722d221acf8f4a5896b732d8415b17e7a72f0",
+                    "edge:4580f5d107da7d2bb568dcfae59bf3a704d53d2b9bc7840c919f92a3ff88733e"
+                  ],
+                  "edge_types": [
+                    "AUTHORED",
+                    "AFFILIATED_WITH",
+                    "BASED_IN"
+                  ],
+                  "directions": [
+                    "in",
+                    "out",
+                    "out"
+                  ],
+                  "affiliation_source_origin": [
+                    "OpenAlex"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "project_id": "mxh_cv_trend",
+        "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+        "venue_edition": "CVPR2025",
+        "topic_id": "method:diffusion-model",
+        "topic_name": "Diffusion Model",
+        "topic_exists": true,
+        "country_a_id": "country:AU",
+        "country_a_name": "AU",
+        "country_b_id": "country:HK",
+        "country_b_name": "HK",
+        "n_papers": 1,
+        "n_topic_papers": 21,
+        "n_topic_papers_with_country": 19,
+        "n_topic_papers_with_international_pair": 5,
+        "country_coverage": 0.9047619047619048,
+        "n_authorships": 102,
+        "n_authorships_with_country": 91,
+        "authorship_country_coverage": 0.8921568627450981,
+        "source_papers": [
+          {
+            "paper_id": "cvf:CVPR2025:Shum_Color_Alignment_in_Diffusion_CVPR_2025",
+            "title": "Color Alignment in Diffusion",
+            "venue_edition": "CVPR2025",
+            "cvf_url": "https://openaccess.thecvf.com/content/CVPR2025/html/Shum_Color_Alignment_in_Diffusion_CVPR_2025_paper.html",
+            "topic_edges": [
+              {
+                "edge_id": "edge:d6a9d7eb80b79fdc96c4c1a899a71d0fa660f4ce0e2bea284e2d9828333b9e31",
+                "type": "USES_METHOD",
+                "evidence_ids": [
+                  "evidence:5d72d53f62afbd14fcbcf870285dbcbe2182297ef07ded75085235ee6f146dfe"
+                ]
+              }
+            ],
+            "witness_paths": [
+              {
+                "left": {
+                  "author_id": "author:openalex:A5024634557",
+                  "author_name": "Duc Thanh Nguyen",
+                  "institution_id": "institution:openalex:I149704539",
+                  "node_ids": [
+                    "cvf:CVPR2025:Shum_Color_Alignment_in_Diffusion_CVPR_2025",
+                    "author:openalex:A5024634557",
+                    "institution:openalex:I149704539",
+                    "country:AU"
+                  ],
+                  "edge_ids": [
+                    "edge:445620a24f3f592cca358dfb7dfd1bfb56fad4488e685dac9850e1f8f4fbcf81",
+                    "edge:724d147bd57aff85b82543659604e7c0b4fe00a4a59d2c1f956ccff1f0d5d426",
+                    "edge:f4f83da46e655101f5e7f6c568fb403629d7bf340f043ca59593d3b70fed7997"
+                  ],
+                  "edge_types": [
+                    "AUTHORED",
+                    "AFFILIATED_WITH",
+                    "BASED_IN"
+                  ],
+                  "directions": [
+                    "in",
+                    "out",
+                    "out"
+                  ],
+                  "affiliation_source_origin": [
+                    "OpenAlex"
+                  ]
+                },
+                "right": {
+                  "author_id": "author:openalex:A5027689970",
+                  "author_name": "Sai-Kit Yeung",
+                  "institution_id": "institution:openalex:I200769079",
+                  "node_ids": [
+                    "cvf:CVPR2025:Shum_Color_Alignment_in_Diffusion_CVPR_2025",
+                    "author:openalex:A5027689970",
+                    "institution:openalex:I200769079",
+                    "country:HK"
+                  ],
+                  "edge_ids": [
+                    "edge:8b5c10d4ba0cd192ee7d9f4cb4bc751f8b9a237335ed7bf2797a90985f39206e",
+                    "edge:0624d798b2350122e574ebe7aa8bbbd43e404ad41b220b15e4291333747e6086",
+                    "edge:0198f889bfc05792c0677b63903e7ef04d7fb33839185ee43536bc2af0ec8064"
+                  ],
+                  "edge_types": [
+                    "AUTHORED",
+                    "AFFILIATED_WITH",
+                    "BASED_IN"
+                  ],
+                  "directions": [
+                    "in",
+                    "out",
+                    "out"
+                  ],
+                  "affiliation_source_origin": [
+                    "OpenAlex"
+                  ]
+                }
+              },
+              {
+                "left": {
+                  "author_id": "author:openalex:A5024634557",
+                  "author_name": "Duc Thanh Nguyen",
+                  "institution_id": "institution:openalex:I149704539",
+                  "node_ids": [
+                    "cvf:CVPR2025:Shum_Color_Alignment_in_Diffusion_CVPR_2025",
+                    "author:openalex:A5024634557",
+                    "institution:openalex:I149704539",
+                    "country:AU"
+                  ],
+                  "edge_ids": [
+                    "edge:445620a24f3f592cca358dfb7dfd1bfb56fad4488e685dac9850e1f8f4fbcf81",
+                    "edge:724d147bd57aff85b82543659604e7c0b4fe00a4a59d2c1f956ccff1f0d5d426",
+                    "edge:f4f83da46e655101f5e7f6c568fb403629d7bf340f043ca59593d3b70fed7997"
+                  ],
+                  "edge_types": [
+                    "AUTHORED",
+                    "AFFILIATED_WITH",
+                    "BASED_IN"
+                  ],
+                  "directions": [
+                    "in",
+                    "out",
+                    "out"
+                  ],
+                  "affiliation_source_origin": [
+                    "OpenAlex"
+                  ]
+                },
+                "right": {
+                  "author_id": "author:openalex:A5092506210",
+                  "author_name": "Ka Chun Shum",
+                  "institution_id": "institution:openalex:I200769079",
+                  "node_ids": [
+                    "cvf:CVPR2025:Shum_Color_Alignment_in_Diffusion_CVPR_2025",
+                    "author:openalex:A5092506210",
+                    "institution:openalex:I200769079",
+                    "country:HK"
+                  ],
+                  "edge_ids": [
+                    "edge:3f745d76091b561398effa7e1c2e4c5fb9098d96918a9a7c12a34ca1fb6b3a01",
+                    "edge:d88ac939d15de829ba57420f05c143024ef4698226972729a2b7eed51a5fb5a2",
+                    "edge:0198f889bfc05792c0677b63903e7ef04d7fb33839185ee43536bc2af0ec8064"
+                  ],
+                  "edge_types": [
+                    "AUTHORED",
+                    "AFFILIATED_WITH",
+                    "BASED_IN"
+                  ],
+                  "directions": [
+                    "in",
+                    "out",
+                    "out"
+                  ],
+                  "affiliation_source_origin": [
+                    "OpenAlex"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "manual_reviewed": false,
+    "scope_rule": null
+  },
+  {
+    "id": "A07",
+    "expected": [
+      "method:diffusion-model"
+    ],
+    "table_rows": [
+      {
+        "pair_id": "CVPR2025_2026",
+        "priority": "primary",
+        "edition_from": "CVPR2025",
+        "edition_to": "CVPR2026",
+        "topic_id": "method:diffusion-model",
+        "topic_type": "Method",
+        "topic_name": "Diffusion Model",
+        "x_from": 21,
+        "n_from": 350,
+        "share_before": 0.06,
+        "x_to": 2,
+        "n_to": 350,
+        "share_after": 0.0057142857,
+        "delta_pp": -5.4285714286,
+        "gate_passed": true,
+        "reasons": "[]",
+        "p_value": 5.11893e-05,
+        "q_value": 0.0061939087,
+        "bh_family_size": 121,
+        "label": "giảm có bằng chứng",
+        "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+        "conference": "CVPR"
+      }
+    ],
+    "cypher_rows": [
+      {
+        "topic_id": "method:diffusion-model",
+        "x_before": 21,
+        "x_after": 2,
+        "n_before": 350,
+        "n_after": 350,
+        "delta_pp": -5.428571428571429,
+        "before_ids": [
+          "cvf:CVPR2025:Ma_Diffusion_Model_is_Effectively_Its_Own_Teacher_CVPR_2025",
+          "cvf:CVPR2025:Wang_VidSeg_Training-free_Video_Semantic_Segmentation_based_on_Diffusion_Models_CVPR_2025",
+          "cvf:CVPR2025:Hou_Directional_Label_Diffusion_Model_for_Learning_from_Noisy_Labels_CVPR_2025",
+          "cvf:CVPR2025:Li_One-for-More_Continual_Diffusion_Model_for_Anomaly_Detection_CVPR_2025",
+          "cvf:CVPR2025:Soucek_ShowHowTo_Generating_Scene-Conditioned_Step-by-Step_Visual_Instructions_CVPR_2025",
+          "cvf:CVPR2025:Shum_Color_Alignment_in_Diffusion_CVPR_2025",
+          "cvf:CVPR2025:Mao_SIR-DIFF_Sparse_Image_Sets_Restoration_with_Multi-View_Diffusion_Model_CVPR_2025",
+          "cvf:CVPR2025:Lee_Generative_Omnimatte_Learning_to_Decompose_Video_into_Layers_CVPR_2025",
+          "cvf:CVPR2025:Liu_CacheQuant_Comprehensively_Accelerated_Diffusion_Models_CVPR_2025",
+          "cvf:CVPR2025:Lee_EditSplat_Multi-View_Fusion_and_Attention-Guided_Optimization_for_View-Consistent_3D_Scene_CVPR_2025",
+          "cvf:CVPR2025:Ye_BEVDiffuser_Plug-and-Play_Diffusion_Model_for_BEV_Denoising_with_Ground-Truth_Guidance_CVPR_2025",
+          "cvf:CVPR2025:Zhong_Beyond_Generation_A_Diffusion-based_Low-level_Feature_Extractor_for_Detecting_AI-generated_CVPR_2025",
+          "cvf:CVPR2025:Cha_VerbDiff_Text-Only_Diffusion_Models_with_Enhanced_Interaction_Awareness_CVPR_2025",
+          "cvf:CVPR2025:Wu_WeatherGen_A_Unified_Diverse_Weather_Generator_for_LiDAR_Point_Clouds_CVPR_2025",
+          "cvf:CVPR2025:Zhang_BooW-VTON_Boosting_In-the-Wild_Virtual_Try-On_via_Mask-Free_Pseudo_Data_Training_CVPR_2025",
+          "cvf:CVPR2025:Lee_REWIND_Real-Time_Egocentric_Whole-Body_Motion_Diffusion_with_Exemplar-Based_Identity_Conditioning_CVPR_2025",
+          "cvf:CVPR2025:Zhang_Robust-MVTON_Learning_Cross-Pose_Feature_Alignment_and_Fusion_for_Robust_Multi-View_CVPR_2025",
+          "cvf:CVPR2025:Gomez-Villa_The_Art_of_Deception_Color_Visual_Illusions_and_Diffusion_Models_CVPR_2025",
+          "cvf:CVPR2025:Zhao_TASTE-Rob_Advancing_Video_Generation_of_Task-Oriented_Hand-Object_Interaction_for_Generalizable_CVPR_2025",
+          "cvf:CVPR2025:Xing_Dual-Granularity_Semantic_Guided_Sparse_Routing_Diffusion_Model_for_General_Pansharpening_CVPR_2025",
+          "cvf:CVPR2025:Jeong_Latent_Space_Super-Resolution_for_Higher-Resolution_Image_Generation_with_Diffusion_Models_CVPR_2025"
+        ],
+        "after_ids": [
+          "cvf:CVPR2026:Wang_Hear_What_You_See_Video-to-Audio_Generation_with_Diffusion_Transformer_and_CVPR_2026",
+          "cvf:CVPR2026:Huang_Occluded_Human_Body_Capture_with_Frequency_Domain_Denoising_Prior_CVPR_2026"
+        ]
+      }
+    ],
+    "source_paths": null,
+    "manual_reviewed": false,
+    "scope_rule": null
+  },
+  {
+    "id": "A08",
+    "expected": [
+      "C002",
+      "C003",
+      "C004"
+    ],
+    "table_rows": [
+      {
+        "venue_edition": "CVPR2025",
+        "topic_id": "method:diffusion-model",
+        "topic_name": "Diffusion Model",
+        "topic_type": "Method",
+        "leader_type": "Group",
+        "leader_id": "C002",
+        "leader_name": "C002",
+        "community_id": "C002",
+        "institution_id": null,
+        "author_id": null,
+        "n_papers": 1,
+        "n_leader_papers": 5,
+        "n_group_papers": 5.0,
+        "share": 0.2,
+        "rank": 1,
+        "first_observed_year": null,
+        "first_observed_editions": null,
+        "observation_note": null
+      },
+      {
+        "venue_edition": "CVPR2025",
+        "topic_id": "method:diffusion-model",
+        "topic_name": "Diffusion Model",
+        "topic_type": "Method",
+        "leader_type": "Group",
+        "leader_id": "C003",
+        "leader_name": "C003",
+        "community_id": "C003",
+        "institution_id": null,
+        "author_id": null,
+        "n_papers": 1,
+        "n_leader_papers": 2,
+        "n_group_papers": 2.0,
+        "share": 0.5,
+        "rank": 2,
+        "first_observed_year": null,
+        "first_observed_editions": null,
+        "observation_note": null
+      },
+      {
+        "venue_edition": "CVPR2025",
+        "topic_id": "method:diffusion-model",
+        "topic_name": "Diffusion Model",
+        "topic_type": "Method",
+        "leader_type": "Group",
+        "leader_id": "C004",
+        "leader_name": "C004",
+        "community_id": "C004",
+        "institution_id": null,
+        "author_id": null,
+        "n_papers": 1,
+        "n_leader_papers": 1,
+        "n_group_papers": 1.0,
+        "share": 1.0,
+        "rank": 3,
+        "first_observed_year": null,
+        "first_observed_editions": null,
+        "observation_note": null
+      }
+    ],
+    "cypher_rows": [
+      {
+        "community_id": "C002",
+        "n": 1,
+        "paper_ids": [
+          "cvf:CVPR2025:Li_One-for-More_Continual_Diffusion_Model_for_Anomaly_Detection_CVPR_2025"
+        ]
+      },
+      {
+        "community_id": "C003",
+        "n": 1,
+        "paper_ids": [
+          "cvf:CVPR2025:Wu_WeatherGen_A_Unified_Diverse_Weather_Generator_for_LiDAR_Point_Clouds_CVPR_2025"
+        ]
+      },
+      {
+        "community_id": "C004",
+        "n": 1,
+        "paper_ids": [
+          "cvf:CVPR2025:Lee_EditSplat_Multi-View_Fusion_and_Attention-Guided_Optimization_for_View-Consistent_3D_Scene_CVPR_2025"
+        ]
+      }
+    ],
+    "source_paths": null,
+    "manual_reviewed": false,
+    "scope_rule": null
+  },
+  {
+    "id": "A09",
+    "expected": [],
+    "table_rows": null,
+    "cypher_rows": [],
+    "source_paths": null,
+    "manual_reviewed": false,
+    "scope_rule": null
+  },
+  {
+    "id": "A10",
+    "expected": [],
+    "table_rows": null,
+    "cypher_rows": [],
+    "source_paths": null,
+    "manual_reviewed": false,
+    "scope_rule": "SPEC §6.2: citation ranking is outside the supported RAG intents; no fabricated answer or paper citation."
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "index_files_checked": 12034,
+  "index_files_overlaid": 4539,
+  "scope": "All Git index file blobs verified; H8 tables restored with checked hashes; original local changes excluded.",
+  "question_pack": {
+    "passed": true,
+    "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+    "questions_A": 10,
+    "questions_B": 10,
+    "total": 20,
+    "groups": {
+      "multi-hop": 9,
+      "1-hop": 4,
+      "aggregate": 3,
+      "empty": 4
+    },
+    "model_calls": 0
+  },
+  "secret_scan_sources": "passed",
+  "NLP_or_model_calls": 0
+}

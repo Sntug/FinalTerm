@@ -24,7 +24,7 @@ class LibTest(unittest.TestCase):
         self.assertTrue(query_path("count_by_type").exists())
 
     def test_load_table_registry(self):
-        self.assertTrue(str(table_path("communities")).endswith("outputs/trend/sna/communities.csv"))
+        self.assertTrue(table_path("communities").as_posix().endswith("outputs/trend/sna/communities.csv"))
         with self.assertRaises(KeyError):
             load_table("nope")
         with mock.patch.dict(TABLES, {"topic_leaders": "outputs/trend/metrics/missing.csv"}), \
