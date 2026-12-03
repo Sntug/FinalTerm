@@ -135,3 +135,10 @@
 /quality/checks/h10b_neo4j_check.py text eol=lf
 /docs/H10B_TOPIC_LEADERS.md text eol=lf
 /outputs/trend/h10b_release/** -text
+
+# Frozen A RAG question definitions and separate acceptance receipts.
+/quality/rag/** -text
+/quality/checks/test_rag_acceptance.py text eol=lf
+/docs/RAG_QUESTIONS_A.md text eol=lf
+/outputs/trend/rag_20_check/** -text
+/outputs/trend/rag_a_release/** -text
