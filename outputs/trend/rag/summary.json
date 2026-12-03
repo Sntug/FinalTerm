@@ -1,8 +1,8 @@
 {
   "n": 10,
-  "auto_correct": 9,
-  "sources_ok": 9,
-  "not_scored": 1,
+  "auto_correct": 10,
+  "sources_ok": 10,
+  "not_scored": 0,
   "by_group": {
     "1-hop": {
       "n": 2,
@@ -10,7 +10,7 @@
     },
     "multi-hop": {
       "n": 4,
-      "auto_correct": 3
+      "auto_correct": 4
     },
     "aggregate": {
       "n": 2,
@@ -21,8 +21,8 @@
       "auto_correct": 2
     }
   },
-  "latency_mean_s": 0.239,
-  "latency_max_s": 0.339,
+  "latency_mean_s": 0.248,
+  "latency_max_s": 0.532,
   "any_fixture": false,
   "explain": false
 }
