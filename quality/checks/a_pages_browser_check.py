@@ -110,6 +110,7 @@ def run(url, out, channel="msedge"):
         expect(page.get_by_role("heading", name="Nhóm nghiên cứu", exact=True)).to_be_visible()
         expect(page.get_by_role("combobox", name="Kỳ", exact=True)).to_have_value("CVPR2025")
         expect(page.get_by_role("combobox", name="Cộng đồng", exact=True)).to_have_value(re.compile(re.escape(group_id)))
+        capture(page, "group_leaders.png")
         back = page.get_by_role("link", name="Mở trang Chủ đề cho chủ đề này", exact=True)
         expect(back).to_be_visible()
         back.click()

@@ -132,6 +132,8 @@ python -B -X utf8 -m src.rag.eval --explain
 
 Lệnh ghi `outputs/trend/rag/` (định dạng ở `outputs/trend/rag/README.md`); `--explain` gọi thêm SLM và cần Ollama.
 
+Lệnh mặc định chỉ chạy 10 câu B. Bộ 20 câu A+B, oracle Cypher, input đã khóa và cách chấm tay ở [RAG_QUESTIONS_A.md](RAG_QUESTIONS_A.md); ghi lượt kiểm chung vào thư mục riêng để giữ nguyên kết quả B.
+
 ## Kiểm thử
 
 ```bash

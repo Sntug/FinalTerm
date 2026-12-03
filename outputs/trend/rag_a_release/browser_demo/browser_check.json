@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "checks": [
+    "trend: fixed CVPR2025 to CVPR2026 context",
+    "topic: 3D Reconstruction 7/350 at CVPR2026",
+    "group: C065 and same period, 1/1 source paper",
+    "two-turn RAG: descriptive label and three real 1/1 groups, SLM off",
+    "RAG to group: same topic, group, edition and denominator",
+    "group to topic round trip retains 3D Reconstruction and 7/350"
+  ],
+  "checks_passed": 6,
+  "page_errors": [],
+  "browser_channel": "msedge",
+  "browser_version": "158.0.4370.45",
+  "slm_enabled": false,
+  "external_hosts_blocked": [
+    "cdn.jsdelivr.net"
+  ],
+  "screenshots": [
+    "c3_back_to_topic.png",
+    "c3_group.png",
+    "c3_group_from_rag.png",
+    "c3_rag.png",
+    "c3_topic.png",
+    "c3_trend.png"
+  ],
+  "limitation": "A browser integration check; manual grading and SLM-enabled acceptance remain separate."
+}

@@ -1,0 +1,164 @@
+{
+  "version": "rag-a-release-1.0.0",
+  "main_base": "ea537819348c5cc1f8b649c29ee68b84cc416e6a",
+  "B_submission": "3b82083661f3204928b11d17beca97e905c19db7",
+  "A_definitions_commit": "06fd28571bfa91c6846e01abc6b350b6909aeaeb",
+  "definitions_manifest_sha256": "3de8246cc454eb9d4907da37fc474b438eeb0b5152fcec550a1efd120834fd46",
+  "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+  "content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+  "automatic_score": {
+    "correct": 20,
+    "total": 20,
+    "fixtures": false,
+    "slm_enabled": false,
+    "human_graded": false
+  },
+  "tests": {
+    "passed": true,
+    "run": 140,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "seconds": 128.906,
+    "modules": [
+      "quality.checks.test_trend_metrics",
+      "quality.checks.test_trend_queries",
+      "quality.checks.test_trend_leaders",
+      "quality.checks.test_a_pages",
+      "quality.checks.test_rag_acceptance",
+      "app.test_pages_b",
+      "app.lib.test_lib",
+      "src.rag.test_rag"
+    ],
+    "python": "3.12.10",
+    "libraries": {
+      "streamlit": "1.67.0",
+      "pandas": "3.1.1",
+      "neo4j": "5.28.1"
+    },
+    "environment": "Separate Windows UI venv; local Neo4j copy of H8; NLP environment unchanged."
+  },
+  "browser_pages_flows": 13,
+  "browser_demo_steps": 6,
+  "sources_hashing": "CRLF-to-LF normalized",
+  "sources": {
+    "app/lib/sna.py": "cfdd0dfdcd7048278b9379dc5195c806a60412de40534d71cb6fc16c69d2895d",
+    "app/lib/test_lib.py": "d6003383df192e14c5b77d601c1ebc52600154dd12db049b8667a6aeeed91c6f",
+    "app/pages/2b_Nhom.py": "4ded1c4ee0f4a40777a961abb71ddcc909e9227af7e11ae896ebcf4d79c68747",
+    "app/test_pages_b.py": "84653d903e66265f92043222996a112838e1c7e1b24c2cab2d8ff2f8b6c86b19",
+    "src/trend/rag_acceptance.py": "394ff184946e2898a33a0fc9103b04e66d8fb77ee81647a6d0c6652752039b39",
+    "quality/rag/questions_A.jsonl": "e00566af32e49f4bf4328611797a2311d8fc0995838cf8cec151de7b2e70eed0",
+    "quality/rag/questions_A_manifest.json": "3de8246cc454eb9d4907da37fc474b438eeb0b5152fcec550a1efd120834fd46",
+    "quality/checks/test_rag_acceptance.py": "5a538123ee68887e8653634c63aef6519c5f2b68d1d267296397725eceda6411",
+    "quality/checks/rag_demo_browser_check.py": "7a1bd4a1ffbafa829b04fbd4f66ac5661ab11eb50177d0b9d0a339f2649f8f0a",
+    "quality/checks/a_pages_browser_check.py": "e522553012bf3b934eee4ba79b69b844db2689d0aa64ce8effe0dee1cae77882",
+    "docs/RAG_QUESTIONS_A.md": "6c5699e24d92b255084be841bcaa70d51d7272185ff5a497197f5bb0dbfe53d8",
+    "docs/RUN_B.md": "8cc7776badcf6bc90568cc84ed3b4f4e9fda29b799195ad7e7286270adf7f098",
+    ".gitattributes": "af571d78d4138237c3bc13623294d18cf10dcf0cd38ba34752f2131aaefcc677"
+  },
+  "acceptance_files": [
+    {
+      "path": "outputs/trend/rag_20_check/answers.jsonl",
+      "sha256": "becb4a8fc334b5d5f667a1414493dfcb9aa99fcbdbcf988606264cbbee4e7b46"
+    },
+    {
+      "path": "outputs/trend/rag_20_check/expected_A.json",
+      "sha256": "2b5653e9dd223aae7dfa3e6b1bb4759262279ed785a47db5bf2811ad6b4f42ad"
+    },
+    {
+      "path": "outputs/trend/rag_20_check/receipt.json",
+      "sha256": "098f6634082e7764416df7221996fd452dd11d8595c3173a8654ca229d0731d1"
+    },
+    {
+      "path": "outputs/trend/rag_20_check/scores.csv",
+      "sha256": "88a2b4611b89b30a42c133994b108a907db61ebcde60a5abe74d64b93acbb774"
+    },
+    {
+      "path": "outputs/trend/rag_20_check/summary.json",
+      "sha256": "9c5b57fdfdc61265b13463c80d710fdd8c963e4720ba5848e247d5e6c41c5c3a"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "B_submission_review.json",
+      "sha256": "1c207fae509b2308c3877917b81ecca7f87d05ecc8f5b239a600e66bc60dcdc5"
+    },
+    {
+      "path": "browser_demo/browser_check.json",
+      "sha256": "ccabc989ac2a00be63ec3b678b974afb919d1fdf4827db16af6bbef99bedc57c"
+    },
+    {
+      "path": "browser_demo/c3_back_to_topic.png",
+      "sha256": "84ca8739a7232077d3cddb95fa5c6cf411d84cfce86f3d78a546a2f88d7b2836"
+    },
+    {
+      "path": "browser_demo/c3_group.png",
+      "sha256": "d5d81d85b796e7cfff692df968ceb8aa44d13bc3a62142b63e9a97eb831aa21e"
+    },
+    {
+      "path": "browser_demo/c3_group_from_rag.png",
+      "sha256": "d5d81d85b796e7cfff692df968ceb8aa44d13bc3a62142b63e9a97eb831aa21e"
+    },
+    {
+      "path": "browser_demo/c3_rag.png",
+      "sha256": "56ee66e7e5ef3fe56c847eb9f963db6718bd0656d0205fe1856404c6ff576532"
+    },
+    {
+      "path": "browser_demo/c3_topic.png",
+      "sha256": "9c901a241973a172c899c284bfb3a8cfda72a0522de4ca8e6e7a8e8540988864"
+    },
+    {
+      "path": "browser_demo/c3_trend.png",
+      "sha256": "76e35cf5c1b99319a9e04d3028ff05bbcf5d79b1662b32f9b9779819e854c2f5"
+    },
+    {
+      "path": "browser_pages/browser_check.json",
+      "sha256": "fc09f4504c9301c57d6d10af968fdf7f0b1a4bb74d9d4192e5a9205940979bfe"
+    },
+    {
+      "path": "browser_pages/group_leaders.png",
+      "sha256": "2fc2bc9226f99dd8309e86a8895eeacde31ae2e99f936887f0edc6941c2f40e7"
+    },
+    {
+      "path": "browser_pages/topic_graph.png",
+      "sha256": "135342cd14b91457517be18acb6ab4b49b3a87dd90f4737ca0b020c0d2fa501e"
+    },
+    {
+      "path": "browser_pages/topic_mobile.png",
+      "sha256": "1dae9665c5aeb49262874afb3764a36ac7cdb36e8f6393aadb89346577c1f878"
+    },
+    {
+      "path": "browser_pages/topic_overview.png",
+      "sha256": "7409a63dcfcdc1603bc88839c9a24544addef6158699c1c46ed0262cbbebc352"
+    },
+    {
+      "path": "browser_pages/trend_change.png",
+      "sha256": "4bd6c4ecbde279f47591ff8f776e00079d96795b26e7c911ebbcb891e59151d6"
+    },
+    {
+      "path": "browser_pages/trend_mobile.png",
+      "sha256": "5a124e631b4ebd24eb2e479b452635e4038e46e8b3099484fb6f3dafd319cf09"
+    },
+    {
+      "path": "browser_pages/trend_overview.png",
+      "sha256": "d959f8470b5575a30b6a0d3ea526586144c88a7e17b3df14681e965ddec5eba1"
+    },
+    {
+      "path": "clean_verify.json",
+      "sha256": "485b5022d762690ea617231fc57cd066067b0b7a5c74e2619d7617936b8304c2"
+    },
+    {
+      "path": "preservation.json",
+      "sha256": "39169104e27ca66f3bd5bbe3621c8ffba079a6bb744b7eec5b727912b08d5cfc"
+    },
+    {
+      "path": "tests.json",
+      "sha256": "a7f3e0b3374b86fac618dbca27e5afa7782dba584d152e9c97665026bb2db1a1"
+    }
+  ],
+  "limits": [
+    "Automatic functional checks on a known fixed snapshot; human grading and SLM-enabled evaluation remain pending.",
+    "Local browser integration does not complete joint C3 or NLP audit/gold R3-R5."
+  ],
+  "clean_verify_passed": true
+}
