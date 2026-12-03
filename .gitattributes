@@ -135,3 +135,9 @@
 /quality/checks/h10b_neo4j_check.py text eol=lf
 /docs/H10B_TOPIC_LEADERS.md text eol=lf
 /outputs/trend/h10b_release/** -text
+
+# R5 tool, synthetic evidence and pending receipt preserve reproducible bytes.
+/config/a_r5*.json text eol=lf
+/docs/R5_EVALUATION.md text eol=lf
+/outputs/trend/r5_fixture_v1/** -text
+/outputs/trend/r5_tool_release/** -text
