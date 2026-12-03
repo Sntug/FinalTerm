@@ -1,0 +1,23 @@
+{
+  "H7_predictions_read_for_scoring": true,
+  "R3_complete_under_user_delegation": true,
+  "R5_real_data_scored": true,
+  "all_input_and_result_hashes_verified": true,
+  "canonical_forms_unchanged_since_merge": true,
+  "canonical_sample_manifest_unchanged": true,
+  "limitations": "User-authorized assisted final audit review, no new B confirmation; original R4 provenance/independence limits remain. No tuning from test.",
+  "model_calls": 0,
+  "project_quality_claim": false,
+  "protected_existing_files_unchanged": 9188,
+  "recorded_at": "2026-12-03T22:24:36.962783+07:00",
+  "result_sha256": "b394b87ac15bd43c499358762fd8e196f5541796d721e0ce0670565e54a3a9d5",
+  "staged_files": [],
+  "strict_official_AB_complete": false,
+  "tracked_changes": [
+    ".gitignore",
+    "docs/R5_EVALUATION.md",
+    "docs/RUN_A.md",
+    "outputs/trend/quality/h8_audit_v1/edge_sample.csv",
+    "outputs/trend/quality/h8_audit_v1/node_sample.csv"
+  ]
+}

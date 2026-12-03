@@ -1,0 +1,50 @@
+{
+  "A_assisted_rows": 123,
+  "A_human_adoption_recorded": false,
+  "B_correct": 102,
+  "B_delta_rows": 3,
+  "B_edge_rows": 107,
+  "B_incorrect": 5,
+  "B_nodes": 15,
+  "B_pending": 0,
+  "NLP_or_H8_modified": false,
+  "P_NLP_computed": false,
+  "P_graph_computed": false,
+  "R4_25_and_final_gold_unchanged": true,
+  "R5_run": false,
+  "aggregate_gate_expected_rejection": "Unresolved cross-review disagreement: edge:bee1e2616410293aad44537442aa82c63d1c72353782d96f7fd38a62322ecaed",
+  "counts": {
+    "edges": {
+      "by_status": {
+        "correct": 208,
+        "incorrect": 5,
+        "unverifiable": 2
+      },
+      "total": 215
+    },
+    "nodes": {
+      "by_status": {
+        "correct": 30
+      },
+      "total": 30
+    }
+  },
+  "cross_agreements": 19,
+  "cross_disagreements": 1,
+  "cross_rows": 20,
+  "formal_R3_complete": false,
+  "immutable_fingerprints_match": true,
+  "joint_adjudication_confirmations_written": false,
+  "node_file_byte_identical": true,
+  "note": "All rows now have supplied judgments, but that is not final human acceptance or adjudication. No aggregate quality result is released.",
+  "official_forms_modified": false,
+  "only_previous_pending_rows_changed": true,
+  "primary_rows": 195,
+  "sample_commit": "84e2c50a39b9a16770b8aa5f95c8ac6b0130d840",
+  "source_B_commit": "6031268dd41abbf56c1de7d63eb32ca64c2098b9",
+  "source_B_sha256": {
+    "edge_sample.csv": "b38b98d1e00720e3cb0bf7c87238d86fe6e5a36fc52a193207926385bedec44a",
+    "node_sample.csv": "520d03d72febed3931df28b5b2f8f353c771e63d3c185dfb56e820c53f1f1178"
+  },
+  "version": "R3-B-complete-merge-v2"
+}

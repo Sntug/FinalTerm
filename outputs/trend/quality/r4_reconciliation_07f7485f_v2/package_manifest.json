@@ -1,0 +1,45 @@
+{
+  "R5_ready": false,
+  "R5_run": false,
+  "annotation_rows": 309,
+  "applied_patch_ids": [
+    "R4D024",
+    "R4D025",
+    "R4D077"
+  ],
+  "decision_keys": 93,
+  "files": {
+    "README.md": "a86ce139167ca28ca4714fff2c71fa100a105aee4cf98362060bdf31fc4ba3d9",
+    "changes_from_v1.json": "4a849ad8831220a6b98d5109f6b02964962e5da5e17d4bb320e0424caad5d326",
+    "coco_reference.json": "57bccc9c96ee26c3cc18266b7f81f9a28aba4086e3a091e6030cc86987a63c3a",
+    "comparison.json": "bdb4a50a967f9653dfbf04c4eb4828f92e0f575ec339bff86b8ae36e6092fefa",
+    "decisions.json": "d282e53a8964937b815cd0ccf85c143cd68d09f8b403ef5fe3864f069c86e5d4",
+    "evidence/B_review.png": "1a1632132382253274412d4bd719c8d0de0fc2c6a21c6ff95f301e7637519e25",
+    "evidence/B_review_message.txt": "2b51367712d030fa59e6005f971e95ea46acd32ded04ee79440feb042172168e",
+    "inputs/A/annotations_A_human.csv": "e5a8e6316eee1b5138989c2fcdc7744699fdd630fcb115d010bd74344023593f",
+    "inputs/A/test_tracking_A_human.csv": "8f7c5b38737214f775164084b291cbf74450940780115d30a8d250b7f03db094",
+    "inputs/B/test_annotations_B.csv": "fdc8365c2f5fdcba339bce5aaba5154138eadb770c72bf4987fddfde6b01b18e",
+    "inputs/B/test_tracking_B.csv": "5a6da524286a8868b28cae9d70e1eb8ca00d2f7959b0636c65f012fd2b096ec5",
+    "r5_receipt.pending_R3.json": "8e20437261dd6de3fe5a0f2a63d8e2ab110150fc7bf8f92262ef839a1e66fb50",
+    "review.html": "50502856041fff61b1f7de458695d92591904bb7b12be55675169f07fd5d35a4",
+    "review_receipt.json": "7cf11409027b92f5080178de60889bfc74d5ba199865dbd2fbb5731a6000c1f7",
+    "seven_relations_review.json": "b7031efb4e9d2adda2549298de01c6786c4779c3daa513e7579827d3734067a9",
+    "source_manifest.json": "30b2570af1156afe89ad5cb97462c22da5a177ae63bf9036714914863a861f37",
+    "test_adjudicated.csv": "c018b372cf6441c6d70ca2932c2b1b9dc4f447cb2a067a062e7c0a47b2cc32dd",
+    "test_tracking_adjudicated.csv": "9ff44baa89afb68ceec238bc591ce1ad77c61397f6ca7e415c81b2c89b147421",
+    "validation.json": "41d6997e082a62a7e3d3cd705ec3f5d209a1ff35e04b5e364c230304615e630e"
+  },
+  "papers": 25,
+  "parent_package_manifest_sha256": "542a9091cfe29f0f13c71c215081b999a5a567f8ff8e9a2de32adbc04016d0f4",
+  "seven_relations_kept": [
+    "R4D037",
+    "R4D049",
+    "R4D054",
+    "R4D066",
+    "R4D076",
+    "R4D078",
+    "R4D080"
+  ],
+  "status": "content_adjudicated_R3_pending",
+  "version": "r4-reviewed-v2"
+}

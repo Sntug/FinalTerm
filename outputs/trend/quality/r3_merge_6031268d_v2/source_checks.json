@@ -1,0 +1,24 @@
+{
+  "Latent": {
+    "end": 188,
+    "evidence_id": "evidence:fb8bd979e6530e4cd722506ae4887e945515bf06eb5c0271a7545321da1ff2f8",
+    "evidence_text": "In this paper, we propose LSRNA, a novel framework for higher-resolution (exceeding 1K) image generation using diffusion models by leveraging super-resolution directly in the latent space.",
+    "start": 0,
+    "status": "B correct supported by sampled evidence sentence only",
+    "text_version_id": "text:v2:7d6099863c49fbd8a2021b6ba262ed5990112fff0c564a65ac74e662eddee870"
+  },
+  "RetFormer": {
+    "note": "Task Learning with Noisy Labels is stated in the experimental abstract. B additional section 4.1 claim was not independently reopened in this step.",
+    "status": "B correct supported by locked R4 abstract"
+  },
+  "Satellite": {
+    "error_group": "nlp_relation",
+    "finding": "The paper discusses cross-view generation separately and explains why conventional NeRF/Gaussian NVS methods are ineffective at that domain gap.",
+    "interpretation_limit": "This supports B terminology-based judgment; inapplicability of a method alone is not a universal proof that two task definitions cannot overlap. No frozen ontology, dictionary, R4 gold or H8 edge was changed.",
+    "review_status": "incorrect",
+    "section": "2.1 Cross-view synthesis",
+    "source_url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Xu_Satellite_to_GroundScape_-_Large-scale_Consistent_Ground_View_Generation_from_CVPR_2025_paper.pdf#page=2",
+    "status": "B incorrect primary judgment retained; terminology distinction is supported"
+  },
+  "scope": "R3 evidence review; no H7 performance evaluation"
+}

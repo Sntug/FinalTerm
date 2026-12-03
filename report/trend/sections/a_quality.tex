@@ -1,0 +1,208 @@
+% R7, A-owned section. Include from report/trend/main.tex with:
+% \input{sections/a_quality}
+% Requires: Vietnamese-capable font setup, booktabs, url (or hyperref).
+% Source result: outputs/trend/quality/r5_delegated_7ec03585_v1/result.json
+% Source SHA256: b394b87ac15bd43c499358762fd8e196f5541796d721e0ce0670565e54a3a9d5
+% No source labels, locked policies, B files, or historical reports changed.
+\section{Đánh giá chất lượng dữ liệu và trích xuất}
+\label{sec:a-r7-quality}
+
+\subsection{Phạm vi và nguồn đánh giá}
+Kết quả R5 ngày 03/12/2026 được tính trên dữ liệu thật, theo chế độ
+\texttt{user\_authorized\_assisted\_audit}: A ủy quyền cho trợ lý rà soát và xác nhận
+bước audit cuối, không yêu cầu thêm xác nhận B. Vì vậy, kết quả này ghi nhận
+một lần đánh giá có hỗ trợ theo ủy quyền; chưa xác nhận hoàn tất nghiệm thu
+A/B theo cổng chuẩn. Receipt giữ
+\texttt{actual\_project\_scored=true},
+\texttt{project\_quality\_claim=false} và
+\texttt{strict\_official\_AB\_complete=false}.
+
+Tập đánh giá gồm 25/75 bài test đã khóa: 5 bài cho mỗi kỳ CVPR 2024, CVPR 2025,
+CVPR 2026, ICCV 2023 và ICCV 2025. Sau hòa giải có 309 span thực thể
+(67 Task, 225 Method, 17 Dataset), tracking đủ 25/25 bài cho mỗi bên và
+93/93 quyết định bất đồng hoặc chỉnh nhãn có log.
+T1\_v3 là baseline từ điển và luật dùng spaCy 3.8.18 với pipeline
+\texttt{blank}; H7 là cấu hình đã khóa, đọc lại đầu ra đã xuất.
+Lần đánh giá không gọi lại mô hình, không sửa từ điển, prompt, ngưỡng hoặc luật
+theo test, và không chấm thêm 50 bài test còn lại.
+
+Nguồn số liệu duy nhất của mục này là
+\path{outputs/trend/quality/r5_delegated_7ec03585_v1/result.json},
+được đối chiếu SHA256 với manifest đi kèm. Receipt, quyết định Kingsoft và
+văn bản ủy quyền nằm trong
+\path{outputs/trend/quality/r3_delegated_7ec03585_v1/}.
+Các đường dẫn tính từ gốc kho mã; số phần trăm trong các bảng được làm tròn
+đến hai chữ số thập phân.
+
+\subsection{NER, RE và độ phủ ID}
+NER so khớp chính xác bài, phiên bản văn bản, span Unicode $[start,end)$ và
+loại thực thể; tính cả nhãn gold chưa có ID. RE so khớp tập khóa phân biệt
+(bài, loại quan hệ, ID thực thể); nhiều mention cùng khóa chỉ tính một lần.
+Với $TP$, $FP$, $FN$ lần lượt là số đúng, số dự đoán dư và số bỏ sót,
+$P=TP/(TP+FP)$, $R=TP/(TP+FN)$ và $F1=2TP/(2TP+FP+FN)$.
+Tập gold có 309 span NER và 46 khóa RE phân biệt có ID.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Kết quả micro trên cùng 25 bài test. P, R, F1 tính theo phần trăm;
+RE chỉ tính phần gold có ID.}
+\label{tab:a-r7-micro}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Cấu hình & Thước đo & TP/FP/FN & P & R & F1 \\
+\midrule
+T1\_v3 & NER & 60/29/249 & 67,42 & 19,42 & 30,15 \\
+T1\_v3 & RE có ID & 1/1/45 & 50,00 & 2,17 & 4,17 \\
+H7 & NER & 157/43/152 & 78,50 & 50,81 & 61,69 \\
+H7 & RE có ID & 9/2/37 & 81,82 & 19,57 & 31,58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+H7 tăng F1 so với baseline trên cả hai thước đo ở
+Bảng~\ref{tab:a-r7-micro}, nhưng vẫn chưa đạt mục tiêu nội bộ NER F1
+$\geq 0{,}80$ và RE precision $\geq 0{,}85$.
+H7 dự đoán 200 span NER, khớp 157/309 span gold và bỏ sót 152 span;
+110/152 ca bỏ sót thuộc Method, 41/152 thuộc Task và 1/152 thuộc Dataset.
+RE có ID chỉ tìm đúng 9/46 khóa gold, bỏ sót 37/46 khóa; precision
+$9/11=81{,}82\%$ cao hơn recall $9/46=19{,}57\%$.
+Kết quả theo từng loại của H7 được tách ở Bảng~\ref{tab:a-r7-h7-types}.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\caption{H7 theo loại thực thể và quan hệ. Gold của NER đếm span;
+gold của RE đếm khóa có ID phân biệt. P, R, F1 tính theo phần trăm.}
+\label{tab:a-r7-h7-types}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Phần & Loại & Gold & TP/FP/FN & P & R & F1 \\
+\midrule
+NER & Task & 67 & 26/10/41 & 72,22 & 38,81 & 50,49 \\
+NER & Method & 225 & 115/31/110 & 78,77 & 51,11 & 61,99 \\
+NER & Dataset & 17 & 16/2/1 & 88,89 & 94,12 & 91,43 \\
+RE & STUDIES\_TASK & 17 & 2/1/15 & 66,67 & 11,76 & 20,00 \\
+RE & USES\_METHOD & 23 & 5/1/18 & 83,33 & 21,74 & 34,48 \\
+RE & EVALUATED\_ON & 6 & 2/0/4 & 100,00 & 33,33 & 50,00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Độ phủ ID và mẫu số RE.}
+Gold có 200 mention thực sự mang quan hệ, trong đó 71/200 có ID
+($35{,}50\%$), 129/200 chưa có ID ($64{,}50\%$).
+Sau khử lặp, 71 mention có ID tạo thành 46 khóa gold dùng để chấm RE.
+Do đó recall và F1 RE ở các bảng chỉ có điều kiện trên phần gold có ID,
+không đo khả năng tìm đủ quan hệ của toàn bộ 200 mention hoặc toàn bộ khái niệm.
+ID thiếu vẫn để rỗng; không tạo ID hoặc ép ánh xạ vào khái niệm gần nghĩa
+để tăng coverage. NER vẫn bao gồm các span chưa có ID.
+
+\subsection{Đồng thuận trước hòa giải}
+Hai bộ nhãn gốc có 289 span của A và 305 span của B; 272 span khớp chính xác,
+cho span-F1 A/B là $91{,}58\%$. Cohen $\kappa=0{,}917586$ được tính cho
+quyết định có/không khái niệm trên danh sách cố định
+$25\times137=3425$ cặp (bài, ID từ điển), không phải cho span hoặc loại thực thể.
+A/B có lần lượt 58/53 cặp dương; agreement quan sát là $99{,}74\%$,
+agreement kỳ vọng là $96{,}81\%$.
+162 mention chưa có ID của A và 184 của B không tham gia $\kappa$.
+Nhiều cặp âm có thể ảnh hưởng cách diễn giải; định nghĩa thao tác của
+$\kappa$ được ghi ở mốc R5, không được coi là đã đăng ký trước khi R4 bắt đầu.
+
+Các số đồng thuận không tự chứng minh hai lượt gán nhãn độc lập.
+A tự khai đã gán lại từ phiếu trắng, nhưng bộ nộp có 289/289 nhãn và ghi chú
+trùng bản hỗ trợ trước đó. B từng có nháp mô hình, sau đó được người dùng
+xác nhận đã gán lại độc lập từ phiếu trắng. Hồ sơ giữ nguyên các khai báo
+và lịch sử này; công cụ chỉ kiểm cấu trúc, binding và log, không chứng nhận
+được tính độc lập thực tế.
+
+\subsection{Audit cạnh theo trọng số H8}
+Mẫu cố định gồm 195 cạnh primary, 20 dòng chấm chéo và 30 nút;
+metadata và suy diễn có 15 cạnh/loại, ba loại NLP có 30 cạnh/loại.
+Mẫu đã được khóa trước chấm tại commit \texttt{84e2c50a}\footnote{SAMPLE\_COMMIT đầy đủ:
+\path{84e2c50a39b9a16770b8aa5f95c8ac6b0130d840}.}; không thay cạnh,
+giảm mẫu hoặc đổi seed sau khi thấy lỗi.
+Mỗi cạnh primary chỉ tính một lần; dòng chấm chéo không cộng mẫu số.
+Nhãn \texttt{unverifiable} nằm trong mẫu số và không tính là đúng.
+
+Với $N_t$ là số cạnh thực của loại $t$ trên H8, $n_t$ là cỡ mẫu và
+$c_t$ là số cạnh đúng theo nhãn cuối, các ước lượng dùng:
+\[
+p_t=\frac{c_t}{n_t},\qquad
+P_{\mathrm{graph}}=\frac{\sum_t N_t p_t}{\sum_t N_t},\qquad
+P_{\mathrm{NLP}}=\frac{\sum_{t\in\mathcal{T}_{\mathrm{NLP}}}N_t p_t}
+{\sum_{t\in\mathcal{T}_{\mathrm{NLP}}}N_t}.
+\]
+Ba loại quan hệ trong $\mathcal{T}_{\mathrm{NLP}}$ là
+\texttt{STUDIES\_TASK}, \texttt{USES\_METHOD} và \texttt{EVALUATED\_ON}.
+Trọng số tổng hợp lấy theo $N_t$, không lấy theo trọng số của từng cạnh.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.1}
+\caption{Audit cạnh H8: Đ = correct, S = incorrect, K = unverifiable.
+Tỷ lệ $p_t$ và khoảng Wilson hai phía 95\% tính theo phần trăm.}
+\label{tab:a-r7-edge-audit}
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+Loại cạnh & $N_t$ & $n_t$ & Đ & S & K & $p_t$ & Wilson 95\% \\
+\midrule
+AFFILIATED\_WITH & 6831 & 15 & 14 & 0 & 1 & 93,33 & 70,18--98,81 \\
+AUTHORED & 7583 & 15 & 15 & 0 & 0 & 100,00 & 79,61--100,00 \\
+BASED\_IN & 660 & 15 & 15 & 0 & 0 & 100,00 & 79,61--100,00 \\
+CITES & 693 & 15 & 15 & 0 & 0 & 100,00 & 79,61--100,00 \\
+COAUTHORED\_WITH & 18798 & 15 & 15 & 0 & 0 & 100,00 & 79,61--100,00 \\
+COLLABORATED\_WITH & 2138 & 15 & 14 & 0 & 1 & 93,33 & 70,18--98,81 \\
+EVALUATED\_ON & 124 & 30 & 29 & 1 & 0 & 96,67 & 83,33--99,41 \\
+PUBLISHED\_IN & 1750 & 15 & 15 & 0 & 0 & 100,00 & 79,61--100,00 \\
+STUDIES\_TASK & 464 & 30 & 29 & 1 & 0 & 96,67 & 83,33--99,41 \\
+USES\_METHOD & 318 & 30 & 27 & 3 & 0 & 90,00 & 74,38--96,54 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tổng quần thể là 39359 cạnh; mẫu primary gồm 188 correct, 5 incorrect và
+2 unverifiable trên 195 cạnh.
+Ước lượng có trọng số là $P_{\mathrm{graph}}=98{,}350229\%$;
+riêng NLP có 906 cạnh và 90 mẫu, cho $P_{\mathrm{NLP}}=94{,}326711\%$.
+38453/39359 cạnh ($97{,}70\%$) thuộc metadata hoặc suy diễn, nên cần đọc
+$P_{\mathrm{graph}}$ cùng $P_{\mathrm{NLP}}$ và kết quả NER/RE.
+Khoảng Wilson trong Bảng~\ref{tab:a-r7-edge-audit} chỉ áp dụng cho từng loại;
+không có CI 95\% chung cho $P_{\mathrm{graph}}$ hoặc $P_{\mathrm{NLP}}$.
+
+\paragraph{Bất đồng Kingsoft và rà soát theo ủy quyền.}
+Chấm chéo ban đầu đồng thuận 19/20 cặp. Cặp còn lại là
+COLLABORATED\_WITH giữa Kingsoft (China) và HUST trong bài Monkey:
+primary A là \texttt{unverifiable}, cross B ban đầu là \texttt{correct}.
+Theo ủy quyền A, trợ lý chốt \texttt{unverifiable/identity} vì bằng chứng
+Kingsoft Office chưa đủ để đồng nhất với node Kingsoft (China);
+quan hệ sở hữu không tự chứng minh cùng thực thể.
+Quyết định riêng được áp vào ledger của lần chạy theo ủy quyền, giữ nguyên
+hai nhãn ban đầu và các slot canonical theo quy trình A/B.
+Bộ audit hỗ trợ A đã được A chấp thuận nhưng vẫn giữ nguồn trợ lý;
+B đã sửa node Kingsoft tại commit \path{7ec03585}.
+Không có xác nhận audit cuối mới từ B, và không gán lời xác nhận của trợ lý
+thành xác nhận của B. Cổng A/B chuẩn giữ nguyên, chưa đạt.
+
+\subsection{Audit danh tính nút và giới hạn diễn giải}
+Mẫu nút phân tầng theo seed đã khóa gồm 20 Author và 10 Institution. Author đúng 20/20
+(Wilson 95\%: $83{,}89$--$100{,}00\%$);
+Institution đúng 9/10, còn 1/10 unverifiable
+(Wilson 95\%: $59{,}58$--$98{,}21\%$).
+Tổng cộng 29/30 nút đúng; mẫu này không đại diện mọi loại nút trong đồ thị
+và không được gộp vào precision cạnh.
+
+Kết quả chỉ phản ánh 25/75 bài test, văn bản abstract và mẫu audit đã khai.
+50 bài test còn lại không được đưa vào điểm R5; lịch sử xem sớm câu nguồn
+của Latent Space Super-Resolution khi audit R3 được giữ riêng, nên không
+khẳng định toàn bộ phần còn lại hoàn toàn chưa từng được xem.
+Các tỷ lệ audit là ước lượng precision trên cạnh đã có, không đo recall
+hoặc độ đầy đủ của toàn đồ thị.
+
+Đối với bảng xu hướng và demo, recall thấp và coverage ID hạn chế có thể
+làm thiếu bài hoặc khái niệm, còn lỗi quan hệ có thể đưa bài vào sai chủ đề.
+Đây là giới hạn cần đi kèm kết quả; điểm đánh giá hiện tại không chứng minh
+thứ hạng hay chênh lệch xu hướng không bị ảnh hưởng.
+$P_{\mathrm{graph}}>90\%$ chỉ là ước lượng điểm theo cách diễn giải của nhóm,
+chưa chứng minh độ chính xác thật vượt 90\% với độ tin cậy 95\%, và không
+suy ra toàn dự án đã đạt yêu cầu chất lượng.

@@ -1,0 +1,12 @@
+{
+  "agent_manifest_sha256": "2e3e0119a42e917c2d34709035f8d1568e04082cda22be39e2da7c80f3ba8e82",
+  "agent_only_keys": 0,
+  "agent_rows": 289,
+  "comparison": "Submitted human A vs previously sealed agent A; not A/B agreement or H7 accuracy",
+  "human_only_keys": 0,
+  "human_rows": 289,
+  "identical_semantic_rows": 289,
+  "interpretation": "Exact content equality does not establish labeling provenance or semantic accuracy. User explicitly reaffirmed a new independent manual pass; this is retained as a declaration, not a tool-certified fact.",
+  "matching_span_type_keys": 289,
+  "notes_matching_after_agent_prefix_removed": 25
+}

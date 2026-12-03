@@ -1,0 +1,41 @@
+{
+  "R4_final": false,
+  "R5_score_run": false,
+  "counts": {
+    "A_only_keys": 17,
+    "A_rows": 289,
+    "B_only_keys": 33,
+    "B_rows": 305,
+    "by_type": {
+      "Dataset": 17,
+      "Method": 225,
+      "Task": 67
+    },
+    "common_span_type_keys": 272,
+    "high_attention_decision_keys": 42,
+    "identical_semantic_keys": 229,
+    "papers": 25,
+    "proposed_decisions": 93,
+    "proposed_excluded_disagreement_keys": 13,
+    "proposed_included_disagreement_keys": 80,
+    "proposed_rows": 309,
+    "required_decision_keys": 93,
+    "same_key_different_attributes": 43,
+    "union_span_type_keys": 322
+  },
+  "files": {
+    "B_source_declaration.json": "f1b5058b1d95a66b6872211a15a319e5c4fe2a79e60512448e1fd7d12d5f7905",
+    "README.md": "8e8c2ea399fb82a933b68faf4ecf2c17c681b538117a1984a60aee8d5c96d78b",
+    "comparison.json": "843df2cca8879151f5720456dbb55dac8ac1f4889275d50730b1ca24d47e1d6c",
+    "decisions.proposed.json": "8c9c3d759a0a9989b151447f9f1f359c92498de1891a65251e1df826d27c6d32",
+    "review.html": "7ebcccbe5c07b85381892f5e7705e541ef9e90af68b6c436ea79b788a40cad75",
+    "source_manifest.json": "76811e344a23e493530221554707491c70e36aca622235c3ef2f14d569c109c7",
+    "test_adjudicated.proposed.csv": "ff8cc5fa974cae10015ad0ff5010df77688b7ab9d0543db3b5cbd0d2d25268ea",
+    "test_tracking_adjudicated.proposed.csv": "429e8195fffd3fa7b8a4bd00f8b12d5e1f03d23e8e8e23960d08951b736058a3",
+    "validation.json": "0c723fb32c778b471aa9c7c6cfd4fd457a0e9bdb43c9d14981de6935929e6170"
+  },
+  "proposal_builder_sha256": "f59484688f930150c9e2d68bfab5e17f01d457d4050e98827ebacc40d6e24d78",
+  "source_B_commit": "07f7485f86085e330e3ed74f89f6b5eecddd2967",
+  "status": "pending_A_B_confirmation",
+  "version": "r4-reconciliation-proposal-v1"
+}

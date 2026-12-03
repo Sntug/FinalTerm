@@ -1,0 +1,75 @@
+{
+  "NER_keys_unchanged": true,
+  "added_known_ID_RE_keys": [
+    [
+      "cvf:ICCV2025:Gao_Knowledge_Transfer_from_Interaction_Learning_ICCV_2025",
+      "STUDIES_TASK",
+      "task:instance-segmentation"
+    ]
+  ],
+  "changes": [
+    {
+      "after": {
+        "entity_name": "Navigation"
+      },
+      "before": {
+        "entity_name": "GUI Navigation"
+      },
+      "decision_id": "R4D024",
+      "key": [
+        "cvf:CVPR2025:Sun_GUI-Xplore_Empowering_Generalizable_GUI_Agents_with_One_Exploration_CVPR_2025",
+        "text:v2:729fbd7fcc25770f27d5707e89d8332ee75c3086921ac737b8fdb7f58d91e524",
+        470,
+        480,
+        "Task"
+      ]
+    },
+    {
+      "after": {
+        "entity_name": "Exploration-and-Reasoning"
+      },
+      "before": {
+        "entity_name": "Exploration-and-Reasoning Framework"
+      },
+      "decision_id": "R4D025",
+      "key": [
+        "cvf:CVPR2025:Sun_GUI-Xplore_Empowering_Generalizable_GUI_Agents_with_One_Exploration_CVPR_2025",
+        "text:v2:729fbd7fcc25770f27d5707e89d8332ee75c3086921ac737b8fdb7f58d91e524",
+        752,
+        777,
+        "Method"
+      ]
+    },
+    {
+      "after": {
+        "entity_id": "task:instance-segmentation",
+        "entity_name": "Instance Segmentation"
+      },
+      "before": {
+        "entity_id": "",
+        "entity_name": "Segmentation"
+      },
+      "decision_id": "R4D077",
+      "key": [
+        "cvf:ICCV2025:Gao_Knowledge_Transfer_from_Interaction_Learning_ICCV_2025",
+        "text:v2:ad9ef43c66c75bf0113beee34cb29f78d61809bbb152d2d562d9809093b26cef",
+        1245,
+        1257,
+        "Task"
+      ]
+    }
+  ],
+  "note": "These are gold inventory differences, not precision/recall/F1 or an estimate of model quality.",
+  "only_three_semantic_rows_changed": true,
+  "removed_known_ID_RE_keys": [],
+  "spans_and_text_binding_unchanged": true,
+  "unchanged_relations_rechecked": [
+    "R4D037",
+    "R4D049",
+    "R4D054",
+    "R4D066",
+    "R4D076",
+    "R4D078",
+    "R4D080"
+  ]
+}

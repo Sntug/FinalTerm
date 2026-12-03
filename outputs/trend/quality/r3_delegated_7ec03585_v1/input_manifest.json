@@ -1,0 +1,14 @@
+{
+  "files": {
+    "authorization.json": "dd8f7ed57aa164bbd078049e2e90021358b3de3153d0aea4d464d516d6f3cfe5",
+    "evaluate.py": "c777b19a7a308160243529724d887757b93653f7ce1ad8955f6bf34da79ad184",
+    "kingsoft_decision.json": "895e901452e7163d9ab94ca1c02d6418af7c29ab30b42afd2a917b23f5736c09",
+    "policy.json": "120e56c6c2ee6749eabe40eb8cd7ac3fe75f95a7e454535aa777e7df6f835fe3",
+    "preflight.json": "18709f2062cee513b5c7ee6fb59ed38f77fa711428c433241bed5feb3b8bde40",
+    "receipt.json": "787ea11b072b46bdb3f9f462fd2804b134b8c44bb9764faf7c22cb74bca7913c",
+    "review_checks.json": "4929956e588747d92a978b8b35cb27791f01f6559c4e231f253884da462da75b",
+    "test_evaluate.py": "0c514c22793f609101c91a3670acf2fc95c7b2c963fb99d3558fe458f929364f"
+  },
+  "scope": "user_authorized_assisted_audit",
+  "sealed_before_prediction_reads": true
+}

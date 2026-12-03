@@ -1,0 +1,18 @@
+{
+  "R4_v2_manifest_sha256": "71d2a65d09bf75b1eb6b393a833ac7615ae0a65e1be32991a9ed2f45a1de4af2",
+  "fingerprints": {
+    "edge_form": "19ea6d73872e882a01efeaa795795c6d2adc34cc14310d0f5867cd87039c4b31",
+    "node_form": "7e62fc0f882b70dc92f62cd37fdfef524bcaaa0fd1ca6308add4ba924f1c0a8c"
+  },
+  "generated_at": "2026-12-03T11:02:37+00:00",
+  "sample_commit": "84e2c50a39b9a16770b8aa5f95c8ac6b0130d840",
+  "sample_manifest_sha256": "d628c7216c37b3e787bce023de07fd3dfd48929093c068caec8979ab4b83e8be",
+  "source_A_folder": "outputs/trend/quality/h8_assisted_A_2026-12-01",
+  "source_B_commit": "61ba644340df3d252075652573788a955b031481",
+  "source_hashes": {
+    "inputs/A/edge_sample.csv": "7bd6aa0c5687f1b9d7612176921af0efa7236b7ea7cb037a92d04c02c37c5d84",
+    "inputs/A/node_sample.csv": "795a09abdc0cef9571f9f2545310e27f1aac27d0561f7666fe0a0ac535e94bc6",
+    "inputs/B/edge_sample.csv": "58e515f79c78b18514036047bb462ba051377594a4792ad40bc4a4ed5320fd2e",
+    "inputs/B/node_sample.csv": "520d03d72febed3931df28b5b2f8f353c771e63d3c185dfb56e820c53f1f1178"
+  }
+}

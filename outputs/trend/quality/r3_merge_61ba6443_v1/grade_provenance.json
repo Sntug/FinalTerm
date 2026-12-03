@@ -1,0 +1,1962 @@
+[
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:db7b82f1abc5df388ab0d2685111ed03d4b91397f9e901db119dfd9da50597fb",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:1af4d920b906b9324055d7e37c86b8242e712019cfaf10c0658677fcc8108a84",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:2b511caf270976fdc1387b29f3193eae141062ada07e339342ab9e3f627163f9",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:57ff3b7b75fa87169ce5d0299d112e3bc78dc4d37f7052b7e2c23f69822a407d",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:3684b41d48027d9ed17e622eb37af38c962aac4ad051f0cfb67d7c8de93199a9",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:9fb72c20a1f545e29381a50efdd73648f8163c97c18e411878353400d699da9c",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "unverifiable",
+    "sample_id": "trend-audit:af79ec2581103bf3f5d51aa33d9e97350b81863552c65b0f5f47ed064d137ba4",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:61d47d383f116cf8d9a2a3bca63541d59177c56c36a7dbe6c84c015bbb401b86",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:09e95cf478b4fa13058b8a6ab5b7c5720f49964ce7fa8e10d822c05283f0ef91",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:cf0f553a10ac12d870496bd6b554528576fb8d36e1ef02dd776a7d0bd1733e9b",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:cf9d9aed05dd13db23fc9406df81d69b92984ab7b5a71b70dbddbd3b08ce5f32",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:79b34654fd2287eda3e075fa62cbca8b3426680f5f9f09bac2390fa763082e36",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:8a19913774006628ec800f141125acc45c937f4a4731cf8684c169040282f956",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:0994e1e295d73ddf7bb5175cd9c2dd3b97e36db00ec80c23491ec1a797f45670",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:faf03a8fe422053fe5dc72cd498d6c16fa59aa4d4c90d8100276d1f5d46e46ff",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:e0728f909f777ca9906c9570b245fd39ed01f1e5b72a93d7b4f60f5623ab0cc5",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:7900bb8183865ed85da714be0a4972fe62ff8784ca8af28757925d00cfe32a84",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:5468920686cecd6e4b7b849c8d2f4873a45f60df8827c631f345f20653e056b4",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:2b0ba07f8c4a86318217f9c06a5b92c64832d57ca05c8ccaaa8ad5de48e3cf64",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:89549843f12620a79580001ca9819bbfe07ca5129a2825670e47062380fb3223",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:1549fea0e89a2028df88b09cf0e44a2b44a5a119d386d3166b037d87a25131da",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:a08a57174a0319c673e497ca7439f8f261cc4e3717e1798adaf66ab62d72aa8e",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:4399fb25c1241f58e00b521b5ac9d9c84f6ed318e86841bbb6f8d54b13473a6b",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:f200b0074d214382b7afed3adf66e8b4564dd43c382bc68a97b677b87d1745c8",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:d3a758e6b2c75554554696f5a841be267805128dc684a5e6cd80ee60d7ab867a",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:ddf40742276e44fdf331786685a286c60ba3ed5b94c52c88f6040d476380d53f",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:cce824381c491e203924be5b60857ebedbdf697700f946fad7585edf432113cb",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:cab1e85052bb1a176473cfd4bbdf60347cc0995cda2a3fc20a5a5b4cbf0583ca",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:a41f51c077e041777d4594eb5779de1cf820eda24b198286d9975a95dd6cc4b2",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:f4d532914f7a14e0281271998f0412e8ac5fb1f77ba96afad08c9c173640747b",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:5c83e6ddab44e064e25220c92267559ab84a3a9123f0a8257119c0c92148e4d7",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:2e7b7b0a809bb962f7a7102612866e50ebb88c93a5df5c2a0f5149ee86d39c35",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:bf5ddbee5cd172e433d253ea8ed48935359d8a2e9facc9f4d1d5045559419798",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:1c6ee06911b8e679e72f7d6751d24d0bf2466cffe4bcb54cdbd49fe2543e30e2",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:bc39c1e5de5bc36e549af9cd265358f8d0fa3c9a3a86168ce730edbd15fc6ac9",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:212106415be4d9506a5eb38cbc4c26854532b51ce2925635374bbded61522441",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:d04342e91385be22b6ab240a1ff34729c5ba55f40181d3152ce9d1bf5be38d9e",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:fe44e680f5f4649e6f94b2a48338fc79d7080546172d3005a11331cd113228bb",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:589f4768bb914484ed48f0d31455a3df2a506e8cd9e642f6a931da9e40f64020",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:dabeaacc9d6edd5456d5e961888f8b335af55d8ff361676486a35754eea6b94a",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:bcaf0d32243ec956ad0fbc91218e4abb7cf712f95a2375ad0a23b962f36b7b8a",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:8ba65e48dbdb6429c35fef6fb68052220ca9ae3290432f287b999347936029b0",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:5bf471fd6fb7400008098893d9d53e814477eecc6bf700bc40f4019fe5808c9c",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:8e394545929ac5667019350ed883338506f39b299b96a8df9940d11217bbcd15",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:22149717cffef90901ccc2351433e8da43f00f4c44ecba10affbe09a9341ad2e",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:53549e3f97f7a9b46e3cae2e47be043d52e3657bbfd19c15b2084f80dde61531",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:6bad82fa432221747e745a0b4a4db4d25bc6a8068450d6c3ee2a1c26b1e7166c",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:f0ad2169620d23f89d531f795251998ed7683f00080869aa5b745b8d17ccbe01",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:2a19f937ab8293022d8f2e5c649a34b2f86e9689544e63777ee7d0404c4f534b",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:5639ba76f8cf922e494d6f63a124335b56b94e7a25ecfa84d90519e6f792828f",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:8e7bede08b48b8b3f0f46189d50022c3f7f47a4b77d807020f43d6415178b7be",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:779ba12204e1bcc00c1876eac998101a0b220221686328ddaf91a2bcd0ae0671",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:2ec00a739d9aeab41f9094b02ffca50171f09080ac783b9527bf744e74692fad",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:33a1de498396fbe64a94b5df94b20989ee240e487725865d96e075d6cd5893ae",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:ce31a72d23707cd64ef6c54cc6ae1708e4eeb7863ae5fb2f00f9dbc2911ae94e",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:200039703b3109a72122af36fdbe4dc9ff4ecaa9ac4c589d4fc6ade102520a8e",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:b59e6760d8c4bc6db5cc2e104efb8436ec87f1183dc426fb90d469da42c54446",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:e1ece1b98846650ef3bc6c9fdf0621977b8613ce1e39e10dc739df764a41dbe5",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:039264f2c8fd3693e70ed99f7afdd81daa5cb1537543c3a4699d75bdc473b8cb",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:a2e0bf2d5800ce7c7b5b2589c8a8180cf245ea86244eb152752dbe9a206782c0",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:e710131337431394f09ba2344e9ecc88e8afba445c022810a4ace9d62377ddbb",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:4d52320056b256791797af33943e3f4cfd327d987adc4198a073d3736db08822",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:48469ee83571ee968de00947f5e8b1807fb0bd9b359f197c5d6933778218ab4c",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:b268b49ec5a69db42de7956569273ca2c5c841c770d571ebe1ce35eb39bae3ed",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:e544d08155cefbb3f9fec0bba4e660327bba17261449cab29ec4a1f8676d9661",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:24756b5ff745ef65620e35db85b10a285b7d30453dff408c51d04b25522cb985",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:eb5ad5025581d39ee148608906c2ef833198d05262e75577471afd2bf10340c1",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:6e6fec954ec0d9847bc4f20b1d3de3f00bafccba26e2dbf1f7fe1efefa406a83",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:e0f958242b44ac2a12125eb8bb746190a8a61dbb4ee49ea0fd49379e482e1d9f",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:84633b12edc0ac02020f196045bb2006abb6975d3b373140bfe82d227948b6a4",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:6d26f2b2ea0d0db435b1fa704a2908c7eb37fe3abf0dad8e6735f2917e24bf41",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:ceefe1549c651b628bf63761975aa758df40da91b937fa32011e1af66d4358b0",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:d3356e9a708e2ea1d94e93106a654539d9ad441250404ae62ec822618405241e",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:3e131f0b874d9c47fe00a13e00aa3255186863a6d6b4ed7875127641d59ea54c",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:15f34ed8f25a9eb4db7f108dbfdf77234c5fb1f106c6a8a337723f70fbd4e11c",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:32a6a73f88a50e23f5c190f43af2448aa328529d154d14abeafeb0d3bac6225b",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:db2ed272a719ff3d2651282888899ff7f2313fad1efed4b0e1d1fe3286395870",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:eed703248b6a42c2a4290ef5eb4ba3c80dec9461865559a40686b306b1220c1d",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:f421afae3bb8f38b04c251a0ea4f91736730e87ab4908d59528df11920a62eba",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:415255b9123064a0fa125d45491c789926e93626979c3fb7609f1b85b9825af5",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:56c8a2372bb32dff03a8cb4e03c37dadf167d100759c973ff99de9c3d7a9bbc8",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:a63b78cb3abe1553128d8f11e718dfa471f04f960f3a2ba16f19c155e78a62f6",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:e3488754bda80a6895ce7d116a94b58ecfff8115112d476d960413bc5564c8fe",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:66268e06a8b9d11e49c40d36b9e9d940d88b8c4da3c2b6826b666610d7679b98",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:79c11b9568c245ec5c9a8ede38106ab6326a990fe338e75da48c32555677bd74",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:e8f074dcef8a0a2bb6948ab4787944a1c4547f85b81bc921a506356da29c7d3c",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "unverifiable",
+    "sample_id": "trend-audit:3bcdd6eca5d64a383cf762504881e5ce7fae41d2a56531aa8f097d1e34ca6eca",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:d58d08ee49c25f54decf04b9a3021c6b82f6ea42e8f31dea99e3f10199501aa9",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:f88f97c2c2de18039af509f73f463c18dc197dd9217f3d2148107c54c4b49def",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:de124ab327645c5cb7a031aa2ab374024837ae49738c0c4601d517412dbac4c1",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:b264a95d163cec22449271c4e0075896ec8209343ff446ceade8509031570d84",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:d7a854262c2621f05b8dc2a4d98ba483d440e1debfe492aca042c0c2e833af51",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:a09f410c6ca0854bfd37bf83120b0ce6a4fe120370619512397b9c6d8d6413b0",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:97693d47abf2d4094a019c3b7d6a77f6b5d534341572163f4e1d2ecb325bd0fe",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:e9c8f71c501d2756c68f8fd17438653efdbdd516d7194e6466ecc5147dc54ff2",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:f8a4ad80185b58ff90e2dbee07949ad0f4d3cc88f79ccef95c1e79a38e3fccf1",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:22c7587e8744a5cc02b2a051ba90754244d7f10d9854a6f01f12a8f7df87f8f2",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:5223063cdaad0eb57037ac362470456f3a8ee49d95845d5acd23c74e25f7bbb1",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:385cc81b3d978ab9a612de343496096b9d7d10afc494f81f7f4b9e13b62b9a7c",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:f7aeb003afcc9d47adc5e777284ed78fb32927c65cb736730387f338e571722a",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:4e83b9420783c8d3aa1984675d074d6c354cd840506e139db32f079102a66c78",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:67253c807c33cb48709115807ce29cfe3d30d06ad19e7e6688f5bef28b4274fb",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:d6b519018d44e32698c8f5b8744ba085564713ba92fc4297f17553a2f40b484c",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:e553ad05159d731e1fd8b7fb973477a01b1407fb47066247f6e62ffde8289c35",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:9ac0d8af49462d3f54197d8d953ca60d1772aeb877e9387f1ab4b1dcf57ee9db",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:395205ae66e1c7e1c478b01efc5d8a64f717231edff4e995e7930afa66e7bebd",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:fce99c866b8ace7a53b7f5ec8bc247a53ad35dcf16d72e6347bbb8184d85cdda",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:107987f265de11396000140acdcb5f0025ed285e3222cbc03e9e12f17dfa3278",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:8c56b8a9604c4a77a54bafc3a9fb8ba1256e4a9723244bf8ce9bcd9d4dd0609d",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "incorrect",
+    "sample_id": "trend-audit:f597da5af47f28bd330daae9889a1e398fa4a7a619b49f3bb84929cab8830ae6",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:06daa163a3de18c8a66874a4e6f8d2daf03eb8df83a7d6eb60a41fc69927ad3d",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:e6c5fad311056cd87d0cdc6c2cedc3b8b9670f2b98fc9682202648ad1bbd30cf",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:0d4ee37aa174c96d4c2823e0678430469432f9289ea80368e38d45bdf19f092f",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:50a0847284a3490561ffb51eb17c8232733faf0448822a512ac2e87dbe5c7fe2",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:dcb0ad207915461416e77100f3b16803e5cb58f2559a4686030f98c4425fb7eb",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:f7137f78a878364f51ae95d5f6d28d739fb423a81102a987cb40cbc54b6bac49",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:73a798c540083836f626178cf72a7e3c475d584faa86cf8f50761df667970146",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:4bfbe26671da84d52d4af3a98a53551656dd1fc3c0cd58881f728cc89bef637c",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:b7d117562ca51e3302baaff28d0efd8897aa7b8b15f4d70032af266cb3b62631",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:86c846e852de46be68916608180fec315f765cc304add2d225224e01944a622c",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:df17d763a423137d809eaacb88efbf2cc6e745fb6c2feeaebfab8b1dce9ea69d",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:d7352ab1ebbdf03f33934cc63b299008854b79c67c4f887fb000d32822bafbcb",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:ee6ba5310ec5789f8535ce726b3601aaacfcff092f539a37f06224002579b985",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:a68df7b0a73e2c3c19b89e4325fd444af9cd32f2bab3cd60383978580b72a7b6",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:a49a8443ec6f81ccfcab098548f9cabd3ebb0e415b5deafad87de660eccf949d",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:a10c49309411808b157e54b7d7433962f71e098903c8558d59d3f508882a5680",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:528e95a686adf464ea4b88579d50f96a540a4d8ba36edcc63bb38bc254970e2b",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:f37d9db8b1d92487e0980d89a994063037798a26a98f0c962ed0e4e1bc7eb751",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:54ea653d988a72d17644468dab9a4221a7ded58bcdefcf72291a103b40ec69d5",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:d64663f53493cb7a65f0356a8b9c65c97632493f8124de338640d1818e308dfb",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:0482c71543bec2b9b8e5e27cfad2b64cb0e085dd8f29144a07e3fa0715d16200",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:183fddf767f2ff059ee810a45e4bbd39eea8220446c993a68d116272617dea08",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:1f3bb3bcfa7cb3eb3bd5440438d6d9be69c61aaaef108063cd40698cbf9a2978",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:f8aea229766600050393ceb655d9438ed949f7fcabbc318523a837dab284ca4a",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:9a5b71df1e66580eeedb5be7e72cbd97187f0d45fc558dfe0e5ecf30a3c08b87",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:6d2f99090b1d3bd2d0aaa07a933e20eeaaa8efaad7469d9ce39191191d59b4e1",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:115730f3534c2d6564d21df7d1e0ad9136f4433c25aa5006f6feb2bef836c9fc",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "",
+    "review_status": "pending_review",
+    "sample_id": "trend-audit:38c6cc43daf9a31f5de9dec257ddc0f7e5fb189ab550dc20478e4fd3eb0dedb9",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:c530d3588a105c48c17669f0260f23b1529e358d980ff291391b379737d47b98",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:a58c37b7fcd59728b1b8982073ff0a33755b5afa2ef37e75d4e7a9c32fbe614b",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:c62e3b623f6b69fea784745807ef2390bdc5b75d1237a3915d146722ba6a3e0e",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "",
+    "review_status": "pending_review",
+    "sample_id": "trend-audit:8e3bd3f08b42e09f0fdd7db308dbf1bdbcf4b97498348b4f4aa4cf43d8da3248",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:f07a1bfd18851e170eec8bdb0257ce02119ab5d3ff324943af96e6b5a6657781",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:c830e379cf7dab61d2991827e455adfab89f001f835d5170184ee37c570d3886",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:eeb383728e09dd51f5aadbb4b7a55f0e355fbc67d7aa8966208d98f19d3229f3",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:83df51dac4111f7dbed380382ab426126fd14eb2e8b952abe0ef6c51371de07e",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:bf70d76d0d72024e6420d5b6fb083362312e7329178c535eebd7e49ca3a3a7d4",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:1ac52bb00c7d6e5882872217b34b5fd4903b8b727f6896f0c48ef09b4b3c1a6f",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:237a404c06cf4b5dcddd36b2eeb5e720bd0dee310616964bff6e59f835f2ab5f",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:5438dc82d62b2e61f4510d9b79f32ca0f26d0c79038ad67967bba8e27c7a7c82",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:8c0a7bde984c586cd52b2c5fcc959f594501084440832822120fbeb85c34e3f3",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:fa9b0f9107cba428dce1fb15ee4b07671a88622717f75bdc203bd8d84b7d0f99",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:dc33f0a910164006957c714f919ec12c5ffd1aa0f170b473024113f2274e0010",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:e62eed59c9a6df525bd953d8d939bc964b328f330d7f859a5c2486a764f60f6d",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:832ebf844ed09f05468e97c243bbcbff9ad16dd11cbe2d4d352d2cf5f20654ce",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "",
+    "review_status": "pending_review",
+    "sample_id": "trend-audit:d8f42dad05fc751ec824804bf5aec3768df0e877b8f56df85d4b5b50bad295a3",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:91da5b93bc717ef2dcad51a11c23642cb9b63706a607ccc95c704d7d4f43f53b",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:1fad78e65675876fe6bac3fc7983456566ecc4163aaa25a6fa68c2313bbd1832",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:f13887de787079a6c6ba369e51c18960fea0c9273c8cbd71d8188bc5c2f70a6a",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:f66baed174b781325491fd0da0b48ebb7b0e48c06feee8252e0dddae90bafcf0",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:2df1da0aab0db96fb5f5db041e93c731d871596737e1a0c93cae01ea7955f822",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:6b4991e72ab7e2232a5570a1f04c957be2f84d9bc87300b6af3f371eca7cdcb6",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:5623929c96e38734b69da701fb0e923237e5d188081c8a68b7d35d8029ee2079",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:ed92b7ae560cbce7c9cbc5bb057d5aec07538bbad868b6c6c2304c2150a18aea",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:03e3c66a1f6c0041851968374e9bf9b417090d98ac9673af720aa7dfee4fbd38",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:8ecc6d5c4b1fcc02731d6da9c670362e1e6f84bd8066594bca804d7985701abe",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:b46d7d7cd12c124c7bf8cef908c7cb706aadaee5f7f6149d004dcf51e7e3e021",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:fca3cba680dd49a004b298dfd9eebbf15af902af9cdbe82862abedc145c1961c",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:5c8219ba8ba08ee7fc87dbcebeaba38bb77e7ec7068ac7857325848862930858",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:fbc8b91c522f18ed2c6911d086f9841b80c402d57ad68abd8f284ae73dd6574c",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:8ead1c33eff7367c23bd801dda68831cf34cd02de40a080aea01dc7fc14d1f31",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:d8ceb066a46ed5f27d86046c3b3986da9fe5b13e8fd0a83dcd1222e966912340",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:c359bf0f57e19034e20f30032e958fd8bec64ddbb21e8897c195683b536c2e51",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:bb3f70cd0a5d89dd6778a8371ce664aaeb5fe39c0f261186f7042820915b9892",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:2f351cf1398ca6c9f285ba36cf2460f6b7a27f705c26b41506d71f3bebd9def2",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:11696bc1d9cbb458d5c7e2ccf8d65c5c6a6e1d122f574908a3825388ced3a06f",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:ef243a4088c5a4495c061a4aa1206b642fbf73b420f39237fd9554294c82b914",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:030bb070d56d8ae81d2eba90e9dbf1e45a872807a93ca699503a0d2f9083c664",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:f287b6a9e3b59c9287076f38cbed9bfbd511b4a5751a6ec9d6db89088449d28d",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "incorrect",
+    "sample_id": "trend-audit:991a4c1c5e32c8f9d64563c83d63140fe83431b55ccd502219426d2a70e4bf54",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:3d33d59985fe6ff8faefe65bcea50d4208546dbb631fd257d78544f6f849da34",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "incorrect",
+    "sample_id": "trend-audit:50fb5a40feca1eeda2f091af5a681a4a2028352a957fd5b0fc4fb15a9bbe7032",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:f47bf72ddb619c205b20e7c33d58cee9200c931efc697d998ac43ff0962bb696",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:2cb967cc660cae56d814a1a07eeb815f06eb7f62367c76dd4e8556ebfe1cf408",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:f97e98655527722c53fb6bb56a02e326e0fc7f8e96f04d530df9f8f0ed7515de",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "incorrect",
+    "sample_id": "trend-audit:c8eaa47be81d6fed1e85bf94a414305d5f27b9dc6272624c839b484e58fc13c9",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:5f09193d672be74139b974de4cca14a015e11cca7c5d190489a883aff3e38b2c",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:486bb56e28efcc37d4282aca7994dd124a83b8ae302507a454d43969eec9bcac",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:6234e1d2cd4ae0859ec2a714e1a5831b033def690e5e8fcf176db02360bdb1c9",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:45ed81ceacfc7a694ce3a1b2ef8acbd391325f69ef1afb0f50960e0df2dbbae0",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:25604c5a62753c8e21b86fb8867a00dfd80becdd0d8d8d97d133ed727fa76468",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:fa7171b14f23f8e7dc6e077b69a7f80e0af6faf9a19cdef054b178cd7bcae854",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:4c83b3fba314e7ff8ab2dd21ba456132aa5086039aaecc79399cdcf2a3eabf18",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:dc6e8cef57ba13cb3bd32c9d4d04526a72ced2fe0907e912694e0761a1e1d054",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:f2c2754f02a0e75e96c574b83552417f7f0f16b08d48cb2aff3d0067c801a55c",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:4dd04ad3d289579198b1607b3ba732a0c9bdc7741756dd540778d8e9ac513e88",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:95d1b969fbbfbd25696f4c36703ce7432c68116470a4ca4da55d9db145ed98d8",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:27d737b5e750b4a44558841a7054cacda04e19d5fe763074b3874042fd5f4214",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:c121c1ec183bc024f6f0be3b02b701c90879de7a79ebdf581dcb4793c85c8444",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:b2cee176cc2402118772cc5f622a3b9897ac23fd095b7a850f8d0cb75cfcf938",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:b5e4c13f32938035ad2a1c33d717d69fbd1566b0d2b15ecc54c9a749bfcf7c38",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:7f2c5b0d9bf9d8f766be7d00d348595623e499f9d67b78f87edb17d5c1c55784",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:4cbae451a553190f8f10016fd88b98da88c9fb4cffb20688699c82a502033f65",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:ac0fedd0711c1d2b4a96c2377e317b45eb162a730453bcf0bf0000dd7412002b",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "edges",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit:d6020252c0f1b3093a7cd06adf23210ba0f9294e0180a0e385cde171d140a548",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:60320f43faeb0b09df79c646bda096755e8bb9e770610f8968d1b1a06de1b275",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:ddac22b7c55fbfa5f129b046ba4b4bcf8cb33e59b4775b2d37783574cba818ca",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:ed3827a2e9d506e3774f5d182d20f4d3d05f54aae3da6cf1c903979039d67b64",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:a5beccd58aafef34b2d5329523cdc9e1826dd361967ba033618312bc0f3534ef",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:b98f20ac9332ae3ad1ab17d54d4d199d061d320040e22e8b505176a2bae9c32e",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:5d86a96dea827f6d3713b649d22e6ac3aaa84d846e93cc614dcd0b2a6acade74",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:101b1d802ad4e9915e9ad396857726ee66404ee3185144c016c62d0dec377af1",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:3a53d7c98301618e05c4854d35b5bfc9f96e6d2db953fe71a21573105f589e70",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:af051fdf0e806cd842ac1721ac51e726d46d3567fe1f39b026ed588fbff5e86e",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "edges",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit:01cec99e68149297bc86416d4fa35911ea63171b34a781624e43d6bee0e7411d",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "nodes",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:30664f2ae3c067637af7071f3717d1abe931e7e599b1d53aa50b33d12073c56a",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "nodes",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:a06b8f9af29b7ea543619771de49ab27afa97f2240ba9da4f5ceb101d34630a7",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "nodes",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:3121901d8066b696d1f5a6363a4b5bcb3410b4f9df7594aed419437f67f2644b",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "nodes",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:95bc3c16832f40ecf3f42a1c9bd28d86d0180cdd97ade3cdac737bd691ea74bb",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "nodes",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:b9d69c8483502049d07cc190ebdabd587e3cf6ef7acbd56cb2922dee6c43d97c",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "nodes",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:8bc91e5158b31e58425fc2934991210cbc7c2e8daf72103c26427b6c217fd645",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "nodes",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:0dd9e50246d107d2c3e657a8f3f39230065755f550ef58fc1ee5da25d8859f33",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "nodes",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:9f7465e140a44f2cd3c21226947fe8389df1034e03db5bc01f1a78c71b152dd5",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "nodes",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:e50998f7e9f57472a89bd9ed2145b2bd683ea2b354cbaf07e1cea8fab186c3e0",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "nodes",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:d316216e8797445ba3074275a51192f7ba467f0faa10e9d37e058ad931c8eb80",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "nodes",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:8ac43e03b83470182875629e6e75f978e0df10da8d2a409bdfb35f8641d5469b",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "nodes",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:6472b03a1ede60ed14cd1469f877a549ddf047c0f1742b3ea042c3722de9d538",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "nodes",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:b4da230fd27aed15e76f54d57924a1f51fbfaff9d5648f53c0e6d9c832ef53ff",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "nodes",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:38e9dd39054990ee12fbd03d80b23e1e21adba37f1cfc305257ea8a5c20739e8",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "nodes",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:0450cc4b7fd89646a1334d2ee952f7ca1885f0e4dc523566c24a7513a278de13",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "nodes",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:2d56fdb5a9a965d2885fc320b9dfeb6e5218fd5da7ebfe09c8b0d2635821262b",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "nodes",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:e7315aaec801005afd2af4efac710c59a15346ae667bc7843cfa0b2bdba39d4f",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "nodes",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:9c79a93915d12caad759898d1e76912715da7e6b4cdf57ffc40eb102bef6db6e",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "nodes",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:79d9bb615925d1c63bea17aad74933bd667bb2d74043fb772a2b73d853b6cc25",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "nodes",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:939ee03a18ee20154c8a7dd246e18e7f47da336ab8e231b6bceed5b45992d4df",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "nodes",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:3f592e1077286f3cffc1f2df94a7757b3f7b8d75eb144db4e6f1f4f1f3c1d2ef",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "nodes",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:01f6ca01eb34c7eef234860a50ec60841097f504d659acc77b67beb116fb8633",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "nodes",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:7514b577181f90984be28653131da791937362c1bb43eed41599c8d70b63a79c",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "nodes",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:5bc6ebd47d2e6c666c17a75035aa46334605cde8e7521a69d2dcd908932b6d9e",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "nodes",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:eb4d54d159ec9047a8fb0747fd27d8b91071d211560251a2bbbda992eb7fd446",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "nodes",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:026418c667338a304d617e13368c474da6d624c7f0ab09f6a090e2dfffecb75e",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "nodes",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:58792465af7643c123edfa8837ec2d1766d22643b7bc2c44ab4f2c8782d6f6e0",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "nodes",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:96fd2a467d69f133c9ec56d386606a1f000272cf6df2bb58ba92dda25123671d",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  },
+  {
+    "assigned_reviewer": "A",
+    "kind": "nodes",
+    "original_reviewer_name": "Rà soát tự động (trợ lý)",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:46e62dd427e90213199a1fbedc0336c20b8b2fc1a4916ca04c694725305c07fe",
+    "source": "historical_assisted_A_review_not_human_confirmation"
+  },
+  {
+    "assigned_reviewer": "B",
+    "kind": "nodes",
+    "original_reviewer_name": "B",
+    "review_status": "correct",
+    "sample_id": "trend-audit-node:fc4cbf84aa9faabecdca1d06c5b9ac41cf115c51c922b321659ab22e46355cba",
+    "source": "B_commit_61ba644340df3d252075652573788a955b031481"
+  }
+]

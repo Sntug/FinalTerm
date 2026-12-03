@@ -1,0 +1,17 @@
+{
+  "R5_manual_gate_eligible": false,
+  "annotation_rows": 289,
+  "counts_by_type": {
+    "Dataset": 17,
+    "Method": 207,
+    "Task": 65
+  },
+  "human_confirmed": false,
+  "manual_checker_expected_rejection": "Annotation origin must state the actual independent manual protocol",
+  "mapped_rows": 127,
+  "official_R4_manual_complete": false,
+  "papers": 25,
+  "relation_rows": 202,
+  "semantic_accuracy_certified": false,
+  "structural_checks_passed": true
+}

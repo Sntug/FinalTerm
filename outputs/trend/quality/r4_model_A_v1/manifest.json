@@ -1,0 +1,28 @@
+{
+  "B_labels_read": false,
+  "H7_predictions_read": false,
+  "additional_Ollama_calls": 0,
+  "annotation_origin": "model_generated",
+  "annotator": "A",
+  "dictionary_sha256": "80048b6cc603551dc37c3713e46a88a06eb6ce288f1f0d15f6cc1f79229dce78",
+  "files": {
+    "README.md": "1b86fdf7990443cab8d7b2aa54b74dc44e682f83441037ca4fd11332f7879937",
+    "annotation_plan_A.json": "ecfe0392d08a32865cfba7d792c292c95e9b61de80dec38e4868ac1c85a3d4fd",
+    "annotations_A_model.csv": "99a6a1671df874b607a4814d35ff6228ab1791d783312f273ec88d7b3d8b5033",
+    "review_A.html": "ac62f547b7b316a61531b2f5c0ed0c4fc31099426b86159ad17ac226f2c2c61a",
+    "review_notes_A.json": "a50a06fb810b547d09308a2a13f7718680eb561a3fb08e72aaae403930751e53",
+    "structural_check.json": "f7745d357b54e9d382d31816e6714c6ca5e6df0a9c76e6bd030e52cc0263c8ae",
+    "test_tracking_A_model.csv": "fe82becf6b9321a02ad4fcf062f515fbe97901d5558997b56910a5fe10afbb7d"
+  },
+  "human_confirmed": false,
+  "kit_manifest_sha256": "89cfbc715053d438f288e720dddc36f888a6682f0745fd3b8ff076e7aa5cdf91",
+  "limitation": "Independent execution of A is not proof of independent model errors. Agreement is not accuracy. All paper notes remain review pending.",
+  "method": "Current session agent generated labels from abstract text and performed a context/span review",
+  "official_R5_score_run": false,
+  "original_manual_protocol_satisfied": false,
+  "scope": "AI-assisted reference draft, not manual independent gold",
+  "sealed_at": "2026-12-03T08:51:51+00:00",
+  "structural_validation": "passed; semantics and human confirmations not certified",
+  "subset_sha256": "2d6bb7eb02e58cbef1d4e1e7579f8ae0a20a4591ebc4158a56b3eb851109513f",
+  "version": "r4-model-A-v1"
+}

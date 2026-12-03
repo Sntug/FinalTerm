@@ -1,0 +1,12 @@
+{
+  "delegates_final_R3_review_to_assistant": true,
+  "does_not_claim_B_confirmation": true,
+  "does_not_waive_R4_input_or_integrity_checks": true,
+  "human_message_exact_time": null,
+  "quote": "Bạn tự check lại rồi xác nhận là được, không cần qua B, làm tiếp công việc tiếp theo để phục vụ chạy R5",
+  "recorded_at": "2026-12-03T22:19:38.242781+07:00",
+  "source": "Current user message in this conversation",
+  "time_basis": "Actual recording time, not an invented human event time",
+  "version": "user-delegated-R3-review-authorization-v1",
+  "waives_new_B_final_confirmation": true
+}

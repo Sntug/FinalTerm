@@ -1,0 +1,13 @@
+{
+  "files": {
+    "A_confirmation.json": "0b7c08006eb4c65ebfd1b148c51b3ec4e5d81db0d972a8441ea3e4fe43847826",
+    "NEXT_STEPS.md": "f464efa82dfd442f879a65adfe759ac2948fd635c810119691369457ad5d192c",
+    "input_manifest.json": "06452ba997bbe07dd9687dd5886c355605bc81d1ca1f905b2e9423118b1ddafc",
+    "inputs/annotations_A_human.csv": "e5a8e6316eee1b5138989c2fcdc7744699fdd630fcb115d010bd74344023593f",
+    "inputs/test_tracking_A_human.csv": "8f7c5b38737214f775164084b291cbf74450940780115d30a8d250b7f03db094",
+    "source_comparison.json": "907534ab33bfacca7917d7de3aff7b04442406480739c4bdb3f10f2315acaf07",
+    "validation.json": "36bc456c7af12ca8ad9e24b396056780b5d12f31428b776ec2282a69150085b6"
+  },
+  "scope": "Single submitted A pass; not adjudicated gold or quality score",
+  "version": "r4-A-intake-package-v1"
+}

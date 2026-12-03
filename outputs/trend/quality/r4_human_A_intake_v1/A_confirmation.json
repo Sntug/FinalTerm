@@ -1,0 +1,17 @@
+{
+  "actor": "A",
+  "completion_claim": "Tôi đã gán xong và để trong thư mục r4_human_A nhé",
+  "declaration_source": "User replies in the current conversation",
+  "followup_answer": "Đây đúng là bản tôi tự gán từ phiếu trắng",
+  "followup_context": "The user was told the 289 labels and note contents match the prior agent draft.",
+  "independence_answer": "Tự gán từ phiếu trắng, chưa xem nhãn AI/B",
+  "independently_verified_by_tool": false,
+  "inputs": {
+    "annotations_A_human.csv": "e5a8e6316eee1b5138989c2fcdc7744699fdd630fcb115d010bd74344023593f",
+    "test_tracking_A_human.csv": "8f7c5b38737214f775164084b291cbf74450940780115d30a8d250b7f03db094"
+  },
+  "manual_independence_self_attested": true,
+  "recorded_at": "2026-12-03T09:27:13+00:00",
+  "signature_fabricated": false,
+  "version": "r4-A-user-declaration-v1"
+}

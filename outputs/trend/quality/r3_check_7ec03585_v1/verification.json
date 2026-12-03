@@ -1,0 +1,115 @@
+{
+  "A_historical_assisted_adoption": {
+    "accepted": true,
+    "path": "outputs/trend/quality/r3_A_adoption_6031268d_v1.json",
+    "sha256": "b992328fcde11811c9b567adba634bfb4589919fcf413aa77e0d77e81b17aa89"
+  },
+  "B_commit": "7ec03585e29626a813b0962434c294191aa63862",
+  "B_edge_statuses": {
+    "correct": 102,
+    "incorrect": 5
+  },
+  "B_handoff_passed": true,
+  "B_node_change": {
+    "fields": {
+      "error_group": {
+        "after": "identity",
+        "before": ""
+      },
+      "review_notes": {
+        "after": "Sửa nhãn correct → unverifiable lúc 2026-12-03T21:29:27+07:00 (nhãn cũ chấm 2026-12-01T23:26:48+07:00), sau khi trao đổi với A. Lý do: chưa xác định được đúng cấp tổ chức. Ba authorship bài Monkey (OpenAlex W4402716330) chỉ ghi 'Kingsoft Office' và được OpenAlex gắn vào I4210108461. ROR 01stnfn33 và OpenAlex I4210108461 không có tên Kingsoft Office và không khai quan hệ mẹ–con. Báo cáo thường niên 2024 của Kingsoft Corporation ghi Kingsoft Office là công ty con, sở hữu gián tiếp 52% (https://www.hkexnews.hk/listedco/listconews/sehk/2025/0416/2025041600794.pdf); điều này chứng minh quan hệ sở hữu, chưa chứng minh cùng một thực thể. Không kết luận Kingsoft không tồn tại hay nút gộp sai. Ghi chú cũ: Node Kingsoft (China); ba authorship có raw affiliation 'Kingsoft Office', là đơn vị thuộc Kingsoft, phù hợp với node, không gộp tổ chức khác.",
+        "before": "Node Kingsoft (China); ba authorship có raw affiliation 'Kingsoft Office', là đơn vị thuộc Kingsoft, phù hợp với node, không gộp tổ chức khác."
+      },
+      "review_status": {
+        "after": "unverifiable",
+        "before": "correct"
+      },
+      "reviewed_at": {
+        "after": "2026-12-03T21:29:27+07:00",
+        "before": "2026-12-01T23:26:48+07:00"
+      }
+    },
+    "sample_id": "trend-audit-node:5bc6ebd47d2e6c666c17a75035aa46334605cde8e7521a69d2dcd908932b6d9e"
+  },
+  "B_node_statuses": {
+    "correct": 14,
+    "unverifiable": 1
+  },
+  "H7_predictions_read": false,
+  "P_NLP_computed": false,
+  "P_graph_computed": false,
+  "R5_run": false,
+  "canonical_forms_unchanged": true,
+  "direct_R5_ready": false,
+  "formal_R3_complete": false,
+  "historical_package_files_verified": {
+    "R3_v2": 18,
+    "R4_v2": 19
+  },
+  "immutable_fingerprints_match": true,
+  "integrity_proof": {
+    "aggregation_policy_sha256": "239a461e7c1ee2ac87fece6ca72f38609a8ea8a83057b56ee01fd5dfa13b00e3",
+    "config_sha256": "061e549daa1ca46965a827977f7d04cde79f977608b4e67b209789745df51f80",
+    "graph_content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+    "integrity_passed": true,
+    "review_input_sha256": {
+      "edge_adjudication.csv": "92f5a7b235ba40d17f72afe0e251865d20fe79ac8c1d53f5338b905ccb6bc442",
+      "edge_sample.csv": "d2d8e9b18da455b09546234035ffd27d40f5f040e36ffbaa716251b171bf287c",
+      "node_sample.csv": "864a6a1a86484ff5f51f6ede5aa1b7b5361c6a8e3577ba201f19a22380ba439b"
+    },
+    "sample_commit": "84e2c50a39b9a16770b8aa5f95c8ac6b0130d840",
+    "sample_commit_time": "2026-12-01T22:49:22+07:00",
+    "sample_manifest_sha256": "d628c7216c37b3e787bce023de07fd3dfd48929093c068caec8979ab4b83e8be",
+    "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f"
+  },
+  "limitation": "This verifies inputs and structural integrity, not independent human annotation or project quality. B proposed edge unverifiable in the user-relayed message; the Git commit changes only the node, not edge adjudication or final audit confirmations.",
+  "merged_edge_statuses": {
+    "correct": 208,
+    "incorrect": 5,
+    "unverifiable": 2
+  },
+  "merged_judgment_inputs_complete": true,
+  "merged_node_statuses": {
+    "correct": 29,
+    "unverifiable": 1
+  },
+  "model_calls": 0,
+  "previous_B_commit": "6031268dd41abbf56c1de7d63eb32ca64c2098b9",
+  "protected_baseline_inventory": ".venv-a4/r5_work/workspace_before.json",
+  "protected_local_hashes": {
+    ".gitignore": "36a566c35547e0bbda4266a1ef1995773e48da8fbd7846ad1304f0d03a9663f4",
+    "docs/RUN_A.md": "afb741cbec3a033aea557b3cc26e4ce51a8a8c19a0657984e4b4da75772035e8"
+  },
+  "readiness_gates": {
+    "aggregate_expected_rejection": "Unresolved cross-review disagreement: edge:bee1e2616410293aad44537442aa82c63d1c72353782d96f7fd38a62322ecaed",
+    "receipt_expected_rejection": "R3/R4 reconciliation is pending; no real scores may be computed"
+  },
+  "recorded_at": "2026-12-03T15:03:03.643379+00:00",
+  "remaining": [
+    "Merge only mutable review fields by sample_id into canonical forms, preserving all original inputs.",
+    "Record the one Kingsoft edge adjudication with real A/B confirmation evidence; keep original primary/cross grades. The other 194 agreement slots may remain pending.",
+    "Seal a new complete audit receipt with hashes, completion time and actual named A/B confirmations, then pass the official R5 gate."
+  ],
+  "row_counts": {
+    "adjudication_slots": 195,
+    "cross": 20,
+    "nodes": 30,
+    "primary": 195
+  },
+  "sample_commit": "84e2c50a39b9a16770b8aa5f95c8ac6b0130d840",
+  "source_B_sha256": {
+    "edge_adjudication.csv": "92f5a7b235ba40d17f72afe0e251865d20fe79ac8c1d53f5338b905ccb6bc442",
+    "edge_sample.csv": "b38b98d1e00720e3cb0bf7c87238d86fe6e5a36fc52a193207926385bedec44a",
+    "node_sample.csv": "b5934eaa10ef8f357fe19683362b7d02b85e6124dfa220a8ea2d293729c81caf"
+  },
+  "unresolved_cross": [
+    {
+      "cross_sample_id": "trend-audit:b5e4c13f32938035ad2a1c33d717d69fbd1566b0d2b15ecc54c9a749bfcf7c38",
+      "cross_status": "correct",
+      "edge_id": "edge:bee1e2616410293aad44537442aa82c63d1c72353782d96f7fd38a62322ecaed",
+      "primary_sample_id": "trend-audit:3bcdd6eca5d64a383cf762504881e5ce7fae41d2a56531aa8f097d1e34ca6eca",
+      "primary_status": "unverifiable"
+    }
+  ],
+  "version": "R3-B-input-verification-7ec03585-v1"
+}

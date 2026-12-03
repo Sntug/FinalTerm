@@ -141,3 +141,14 @@
 /docs/R5_EVALUATION.md text eol=lf
 /outputs/trend/r5_fixture_v1/** -text
 /outputs/trend/r5_tool_release/** -text
+
+# Published R3/R4 sources and scored R5/R7 artifacts preserve sealed bytes.
+# Source excerpts retain boundary spaces; CRLF is part of sealed artifact bytes.
+/outputs/trend/quality/r3_*/** -text whitespace=-blank-at-eol,cr-at-eol
+/outputs/trend/quality/r3_A_adoption_6031268d_v1.json -text whitespace=cr-at-eol
+/outputs/trend/quality/r4_*/** -text whitespace=-blank-at-eol,cr-at-eol
+/outputs/trend/quality/r5_delegated_7ec03585_v1/** -text whitespace=cr-at-eol
+/outputs/trend/quality/r6_rag_h8_check_v1/** -text whitespace=cr-at-eol
+/outputs/trend/quality/r7_a_quality_v1/** -text whitespace=cr-at-eol
+/outputs/trend/r5_results_release_v1/** -text whitespace=cr-at-eol
+/report/trend/sections/a_quality.tex -text whitespace=cr-at-eol

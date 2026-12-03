@@ -1,0 +1,27 @@
+{
+  "B_complete": true,
+  "R3_complete": false,
+  "R5_run": false,
+  "files": {
+    "A_adoption.template.json": "1aa84053ae0b91b52b9f2f15fee0ed6b44c52ce1ce5e004342af71b5abc00bfe",
+    "B_updates.json": "31b71397ccf46139ead251a96120b67171c8da555aca6b2fc0ac9fac77b05396",
+    "README.md": "2a57a45a94182d856947ca41c88796df6b917211b0d34f38eba9f9b83b655b63",
+    "adjudication_needed.json": "1f0de2b2c5ec6c66d4cb2b18226473064d719cc82e442d457b0ed45ccaf6a4d3",
+    "cross_review.json": "dacebd16062e1dec1d642f009a350b1ee972d76b5e9ddc2cde4effc9c589d51f",
+    "edge_adjudication.csv": "92f5a7b235ba40d17f72afe0e251865d20fe79ac8c1d53f5338b905ccb6bc442",
+    "edge_sample.csv": "cf69d4653aa2e7a1f5369088cba481335e0ac02d1aec7f2fc496a2136b25fae5",
+    "inputs/A/edge_sample.csv": "7bd6aa0c5687f1b9d7612176921af0efa7236b7ea7cb037a92d04c02c37c5d84",
+    "inputs/A/node_sample.csv": "795a09abdc0cef9571f9f2545310e27f1aac27d0561f7666fe0a0ac535e94bc6",
+    "inputs/B/edge_sample.csv": "b38b98d1e00720e3cb0bf7c87238d86fe6e5a36fc52a193207926385bedec44a",
+    "inputs/B/node_sample.csv": "520d03d72febed3931df28b5b2f8f353c771e63d3c185dfb56e820c53f1f1178",
+    "integrity_proof.json": "fb5c836bb28673caf10c79a6706feb45ef6a6a0ff35feb9f2e9795fdc431fc60",
+    "latent_access_history.json": "c1d9c856c0aa0562f3738fb5671ca8487d68510d6db1ca86ed9f2e526ad5f122",
+    "node_sample.csv": "3b2994a3262cac4f808049d7a1def3531aaa3b449e3a7e3ab52b0a4c016c075e",
+    "review_remaining.html": "1ac8f023986969ef0304831ec9281e0df8f911d4eefe20193ab939cd2fc95b0b",
+    "source_checks.json": "f95c793b86070b7815cdfd91c6b5de351d53f105cb94a97ee527cc356467382e",
+    "source_manifest.json": "7653e01e786f882b90b1d08da3f821107ae20258cc4774623c9de3ee7cb3684d",
+    "validation.json": "031be69ea1c6437cc8f1d5a3b03fa3bc01d479f52773c4f5dfef4a89dbdf6cd1"
+  },
+  "status": "pending_A_adoption_and_joint_adjudication",
+  "version": "r3-merged-v2"
+}

@@ -4,7 +4,11 @@
 
 Công cụ ở `src/gold/r5.py` tính NER/RE trên đúng 25 abstract test đã khóa, so T1_v3 với H7 đã xuất; tổng hợp audit H8 thành P_graph/P_NLP và chất lượng định danh nút. Chính sách nguồn/thước đo ở `config/a_r5_evaluation_v1.json`.
 
-Bàn giao này **chỉ chạy fixture tổng hợp**. Chưa mở nhãn/dự đoán test thật để chấm, chưa có điểm R5 thật và chưa kết luận đạt yêu cầu chất lượng. Phiếu audit, gold dev, H7/H8, từ điển và cấu hình NLP đã khóa được giữ nguyên. R3/R4 phải hoàn tất và hòa giải trước khi chạy thật. Không dùng điểm test để sửa luật/ngưỡng.
+Ngày 03/12/2026 đã chấm dữ liệu thật theo chỉ đạo mới của người dùng: trợ lý tự rà soát và xác nhận audit cuối, không yêu cầu thêm xác nhận B. Lần chạy có `scope=user_authorized_assisted_audit`, `actual_project_scored=true`, `project_quality_claim=false`, `strict_official_AB_complete=false`; cổng A/B chuẩn và code/config/schema khóa giữ nguyên. Đây là ngoại lệ quy trình được ghi trước đọc dự đoán, không phải chứng từ B xác nhận cuối.
+
+Hồ sơ, receipt, lệnh tái lập và giới hạn tại [R3 delegated review](../outputs/trend/quality/r3_delegated_7ec03585_v1/README.md); số liệu đầy đủ tại [R5 delegated result](../outputs/trend/quality/r5_delegated_7ec03585_v1/result.json). H7 NER F1 61,69%, RE có ID F1 31,58%; coverage gold RE 71/200 mention. Audit 195 primary có P_graph=98,350229% và P_NLP=94,326711% theo N_t; nút 29/30 đúng. Không kết luận toàn dự án đạt >90%. Phiếu chấm gốc, gold dev, H7/H8, từ điển và cấu hình NLP giữ nguyên; không sửa luật/ngưỡng theo test.
+
+Các điều kiện A/B chuẩn bên dưới vẫn áp dụng cho lệnh `src.gold.r5 score`. Lịch sử trước lần chạy này chỉ có fixture tổng hợp, được giữ tại `outputs/trend/r5_fixture_v1/`.
 
 ## Chạy ngay bằng fixture
 
@@ -21,7 +25,7 @@ Fixture chứa 25 bài giả, 5 kỳ × 5 bài, Unicode emoji, bài không có n
 
 Kết quả fixture có `scope=fixture_not_project_quality`, `actual_project_scored=false`, `project_quality_claim=false`. NER giả: TP/FP/FN = 3/2/2; RE giả có ID: 2/1/1; audit giả: 8 cạnh primary + 1 cross, P_graph=0.955 và P_NLP=0.55. **Các số này chỉ là đáp án kiểm công cụ.** Kết quả và hash nằm trong `outputs/trend/r5_fixture_v1/`; bằng chứng kiểm thử ở `outputs/trend/r5_tool_release/`.
 
-## Cổng chạy thật: chuẩn bị trước, chưa thực hiện
+## Cổng chạy chuẩn A/B
 
 1. A/B hoàn tất độc lập đủ 25/25 bài mỗi người, gồm `completed_empty` cho bài đã đọc nhưng không có nhãn. Giữ riêng CSV nhãn và tracking gốc của từng người. `manual_independent` chỉ dùng khi đúng quy trình thực tế; nhãn có hỗ trợ không được đổi tên nguồn để vượt cổng.
 2. Hòa giải thành hai file mới: nhãn 14 cột và tracking 10 cột theo [TEST_ANNOTATION.md](TEST_ANNOTATION.md). Nhãn cuối dùng `annotator=A|B`, `annotation_origin=manual_adjudicated`; tracking dùng `annotator=A|B`. Không ghi vào `data/gold/adjudicated.csv` vì đó là dev. Không tạo ID/alias mới: giữ rỗng `entity_id` cho khái niệm chưa có trong từ điển khóa.

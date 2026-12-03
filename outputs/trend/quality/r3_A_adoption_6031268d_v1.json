@@ -1,0 +1,41 @@
+{
+  "A_unverifiable_cases": [
+    {
+      "dst": "Key Laboratory of Guangdong Province",
+      "reason": "Wayne Zhang có affiliation Guangdong Provincial Key Laboratory of Digital Grid Technology trong raw và trang 1 bài gốc arXiv. Nhưng node đích chỉ là Key Laboratory of Guangdong Province (I4210098034/ROR 00swtqp09), tên tổng quát chưa phân biệt phòng thí nghiệm Digital Grid cụ thể. Chưa đủ bằng chứng chứng minh đây là đúng một thực thể thay vì gộp các phòng thí nghiệm khác nhau. Cần A/B xác minh danh tính tổ chức; không kết luận sai affiliation của tác giả.",
+      "sample_id": "trend-audit:af79ec2581103bf3f5d51aa33d9e97350b81863552c65b0f5f47ed064d137ba4",
+      "src": "Wayne Zhang",
+      "type": "AFFILIATED_WITH"
+    },
+    {
+      "dst": "Huazhong University of Science and Technology",
+      "reason": "Đã xác nhận cùng bài và đúng tác giả Qiang Liu/Jingxu Yang/Yabo Sun với raw affiliation Kingsoft Office; phía HUST cũng có tác giả khớp CVF. Node graph là Kingsoft (China), ROR 01stnfn33, ở cấp công ty tổng quát. Model card tác giả dùng Kingsoft nhưng chưa chứng minh chính sách hợp nhất Kingsoft Office vào node này. Quan hệ hợp tác tồn tại, danh tính/cấp tổ chức đích cần A/B xác nhận trước khi chấm correct.",
+      "sample_id": "trend-audit:3bcdd6eca5d64a383cf762504881e5ce7fae41d2a56531aa8f097d1e34ca6eca",
+      "src": "Kingsoft (China)",
+      "type": "COLLABORATED_WITH"
+    }
+  ],
+  "Kingsoft_joint_adjudication_complete": false,
+  "R3_formal_complete": false,
+  "R5_run": false,
+  "accepted": true,
+  "assistant_origin_preserved": true,
+  "confirmation_source": "User message: Tôi chấp thuận bản audit hỗ trợ của A.",
+  "confirmed_at": "2026-12-03T14:08:23+00:00",
+  "manual_from_scratch_claim": false,
+  "note": "A accepts the historical assisted judgments as A audit input, including the original unverifiable labels. This is not a B confirmation or a joint resolution of the Kingsoft disagreement. Sealed R3 v2 and its template remain unchanged.",
+  "original_assistant_provenance_preserved": true,
+  "reviewer_name": "A (người dùng hiện tại)",
+  "scope": "108 A-assigned edge rows and 15 A-assigned nodes from the historical assisted review",
+  "source_edges_sha256": "7bd6aa0c5687f1b9d7612176921af0efa7236b7ea7cb037a92d04c02c37c5d84",
+  "source_grade_scope": {
+    "edge_rows": 108,
+    "node_rows": 15,
+    "total": 123
+  },
+  "source_nodes_sha256": "795a09abdc0cef9571f9f2545310e27f1aac27d0561f7666fe0a0ac535e94bc6",
+  "source_package": "outputs/trend/quality/r3_merge_6031268d_v2",
+  "source_package_manifest_sha256": "f762aae0aa4429b0bbe37e1b28cdb0128f7c67ec170daca56e8a4119ce9736f1",
+  "time_basis": "Actual recording time of the explicit user confirmation in the current conversation; not an invented historical review time",
+  "version": "R3-A-assisted-adoption-v1"
+}

@@ -1,0 +1,222 @@
+[
+  {
+    "cross_reviewer": "B",
+    "cross_sample_id": "trend-audit:4dd04ad3d289579198b1607b3ba732a0c9bdc7741756dd540778d8e9ac513e88",
+    "cross_status": "correct",
+    "edge_id": "edge:0ecb76752d59dfa4d37d5a1aa12f7ad5e99e7513cb36422e1bb50f26a8a0b273",
+    "pair_status": "agree",
+    "primary_reviewer": "A",
+    "primary_sample_id": "trend-audit:faf03a8fe422053fe5dc72cd498d6c16fa59aa4d4c90d8100276d1f5d46e46ff",
+    "primary_status": "correct",
+    "type": "AFFILIATED_WITH"
+  },
+  {
+    "cross_reviewer": "B",
+    "cross_sample_id": "trend-audit:95d1b969fbbfbd25696f4c36703ce7432c68116470a4ca4da55d9db145ed98d8",
+    "cross_status": "correct",
+    "edge_id": "edge:f9dec223ef4351c8e10fa59fe0990fba30810b3e9ff019e0c47cadd8f89da69b",
+    "pair_status": "agree",
+    "primary_reviewer": "A",
+    "primary_sample_id": "trend-audit:d3a758e6b2c75554554696f5a841be267805128dc684a5e6cd80ee60d7ab867a",
+    "primary_status": "correct",
+    "type": "AUTHORED"
+  },
+  {
+    "cross_reviewer": "B",
+    "cross_sample_id": "trend-audit:27d737b5e750b4a44558841a7054cacda04e19d5fe763074b3874042fd5f4214",
+    "cross_status": "correct",
+    "edge_id": "edge:d723bfb2926812a141a6b607da616403050fa50b8642e7b65d82f02f269a3e47",
+    "pair_status": "agree",
+    "primary_reviewer": "A",
+    "primary_sample_id": "trend-audit:5c83e6ddab44e064e25220c92267559ab84a3a9123f0a8257119c0c92148e4d7",
+    "primary_status": "correct",
+    "type": "BASED_IN"
+  },
+  {
+    "cross_reviewer": "B",
+    "cross_sample_id": "trend-audit:c121c1ec183bc024f6f0be3b02b701c90879de7a79ebdf581dcb4793c85c8444",
+    "cross_status": "correct",
+    "edge_id": "edge:21d2e91b018d094c24923b498591db3049cd56264ace02b1f1931697abf2cdf2",
+    "pair_status": "agree",
+    "primary_reviewer": "A",
+    "primary_sample_id": "trend-audit:6bad82fa432221747e745a0b4a4db4d25bc6a8068450d6c3ee2a1c26b1e7166c",
+    "primary_status": "correct",
+    "type": "CITES"
+  },
+  {
+    "cross_reviewer": "B",
+    "cross_sample_id": "trend-audit:b2cee176cc2402118772cc5f622a3b9897ac23fd095b7a850f8d0cb75cfcf938",
+    "cross_status": "correct",
+    "edge_id": "edge:2b0fc4f78e5c92616c9b5998d937050bea11f29641a5e790ea74219ec5da1b20",
+    "pair_status": "agree",
+    "primary_reviewer": "A",
+    "primary_sample_id": "trend-audit:e0f958242b44ac2a12125eb8bb746190a8a61dbb4ee49ea0fd49379e482e1d9f",
+    "primary_status": "correct",
+    "type": "COAUTHORED_WITH"
+  },
+  {
+    "cross_reviewer": "B",
+    "cross_sample_id": "trend-audit:b5e4c13f32938035ad2a1c33d717d69fbd1566b0d2b15ecc54c9a749bfcf7c38",
+    "cross_status": "correct",
+    "edge_id": "edge:bee1e2616410293aad44537442aa82c63d1c72353782d96f7fd38a62322ecaed",
+    "pair_status": "needs_adjudication",
+    "primary_reviewer": "A",
+    "primary_sample_id": "trend-audit:3bcdd6eca5d64a383cf762504881e5ce7fae41d2a56531aa8f097d1e34ca6eca",
+    "primary_status": "unverifiable",
+    "type": "COLLABORATED_WITH"
+  },
+  {
+    "cross_reviewer": "B",
+    "cross_sample_id": "trend-audit:7f2c5b0d9bf9d8f766be7d00d348595623e499f9d67b78f87edb17d5c1c55784",
+    "cross_status": "correct",
+    "edge_id": "edge:5a0a4dc3c93b39b906dbff8d08d9bc31579eead7bf2c92e8a69cb5640e56d533",
+    "pair_status": "agree",
+    "primary_reviewer": "A",
+    "primary_sample_id": "trend-audit:e9c8f71c501d2756c68f8fd17438653efdbdd516d7194e6466ecc5147dc54ff2",
+    "primary_status": "correct",
+    "type": "EVALUATED_ON"
+  },
+  {
+    "cross_reviewer": "B",
+    "cross_sample_id": "trend-audit:4cbae451a553190f8f10016fd88b98da88c9fb4cffb20688699c82a502033f65",
+    "cross_status": "correct",
+    "edge_id": "edge:8f1fe7dcfe59043246c769d0e9fb7ace2e1734fc829a4836131b452b5076e6f6",
+    "pair_status": "agree",
+    "primary_reviewer": "A",
+    "primary_sample_id": "trend-audit:df17d763a423137d809eaacb88efbf2cc6e745fb6c2feeaebfab8b1dce9ea69d",
+    "primary_status": "correct",
+    "type": "PUBLISHED_IN"
+  },
+  {
+    "cross_reviewer": "B",
+    "cross_sample_id": "trend-audit:ac0fedd0711c1d2b4a96c2377e317b45eb162a730453bcf0bf0000dd7412002b",
+    "cross_status": "correct",
+    "edge_id": "edge:4d9492404c24fdb6edcb5d11caaad05f8e918b0046d42730b5b7b46cebe074ca",
+    "pair_status": "agree",
+    "primary_reviewer": "A",
+    "primary_sample_id": "trend-audit:03e3c66a1f6c0041851968374e9bf9b417090d98ac9673af720aa7dfee4fbd38",
+    "primary_status": "correct",
+    "type": "STUDIES_TASK"
+  },
+  {
+    "cross_reviewer": "B",
+    "cross_sample_id": "trend-audit:d6020252c0f1b3093a7cd06adf23210ba0f9294e0180a0e385cde171d140a548",
+    "cross_status": "correct",
+    "edge_id": "edge:a37091095663e810d2d4272860ab43fc8fdeefdc396329807f1e654cd3820f86",
+    "pair_status": "agree",
+    "primary_reviewer": "A",
+    "primary_sample_id": "trend-audit:f47bf72ddb619c205b20e7c33d58cee9200c931efc697d998ac43ff0962bb696",
+    "primary_status": "correct",
+    "type": "USES_METHOD"
+  },
+  {
+    "cross_reviewer": "A",
+    "cross_sample_id": "trend-audit:60320f43faeb0b09df79c646bda096755e8bb9e770610f8968d1b1a06de1b275",
+    "cross_status": "correct",
+    "edge_id": "edge:73c623486a8fc1343137b264907da896b7cc7ad7b6b250926248c29259bdd877",
+    "pair_status": "agree",
+    "primary_reviewer": "B",
+    "primary_sample_id": "trend-audit:1af4d920b906b9324055d7e37c86b8242e712019cfaf10c0658677fcc8108a84",
+    "primary_status": "correct",
+    "type": "AFFILIATED_WITH"
+  },
+  {
+    "cross_reviewer": "A",
+    "cross_sample_id": "trend-audit:ddac22b7c55fbfa5f129b046ba4b4bcf8cb33e59b4775b2d37783574cba818ca",
+    "cross_status": "correct",
+    "edge_id": "edge:23459bf718827662a963085aeb9f84a2ed2a3c182db1505085cef999793e728e",
+    "pair_status": "agree",
+    "primary_reviewer": "B",
+    "primary_sample_id": "trend-audit:89549843f12620a79580001ca9819bbfe07ca5129a2825670e47062380fb3223",
+    "primary_status": "correct",
+    "type": "AUTHORED"
+  },
+  {
+    "cross_reviewer": "A",
+    "cross_sample_id": "trend-audit:ed3827a2e9d506e3774f5d182d20f4d3d05f54aae3da6cf1c903979039d67b64",
+    "cross_status": "correct",
+    "edge_id": "edge:f37332e3f9aa5db9edc247aebced28a6e826fcea96680b0d265141dc3d3696a3",
+    "pair_status": "agree",
+    "primary_reviewer": "B",
+    "primary_sample_id": "trend-audit:fe44e680f5f4649e6f94b2a48338fc79d7080546172d3005a11331cd113228bb",
+    "primary_status": "correct",
+    "type": "BASED_IN"
+  },
+  {
+    "cross_reviewer": "A",
+    "cross_sample_id": "trend-audit:a5beccd58aafef34b2d5329523cdc9e1826dd361967ba033618312bc0f3534ef",
+    "cross_status": "correct",
+    "edge_id": "edge:1e2d34349887ec26b2ecb7432fa014dd3e3a9a503eac5d97828dbd3182a81e80",
+    "pair_status": "agree",
+    "primary_reviewer": "B",
+    "primary_sample_id": "trend-audit:5639ba76f8cf922e494d6f63a124335b56b94e7a25ecfa84d90519e6f792828f",
+    "primary_status": "correct",
+    "type": "CITES"
+  },
+  {
+    "cross_reviewer": "A",
+    "cross_sample_id": "trend-audit:b98f20ac9332ae3ad1ab17d54d4d199d061d320040e22e8b505176a2bae9c32e",
+    "cross_status": "correct",
+    "edge_id": "edge:68aa57fd5d4ef454031d1bcd96de79ca0223bfa2ad982e1290c872c7b7df42ac",
+    "pair_status": "agree",
+    "primary_reviewer": "B",
+    "primary_sample_id": "trend-audit:84633b12edc0ac02020f196045bb2006abb6975d3b373140bfe82d227948b6a4",
+    "primary_status": "correct",
+    "type": "COAUTHORED_WITH"
+  },
+  {
+    "cross_reviewer": "A",
+    "cross_sample_id": "trend-audit:5d86a96dea827f6d3713b649d22e6ac3aaa84d846e93cc614dcd0b2a6acade74",
+    "cross_status": "correct",
+    "edge_id": "edge:e58c02de840b402b87a960eec1ae1b31a62f173e94bca7416728cf285f979028",
+    "pair_status": "agree",
+    "primary_reviewer": "B",
+    "primary_sample_id": "trend-audit:a63b78cb3abe1553128d8f11e718dfa471f04f960f3a2ba16f19c155e78a62f6",
+    "primary_status": "correct",
+    "type": "COLLABORATED_WITH"
+  },
+  {
+    "cross_reviewer": "A",
+    "cross_sample_id": "trend-audit:101b1d802ad4e9915e9ad396857726ee66404ee3185144c016c62d0dec377af1",
+    "cross_status": "correct",
+    "edge_id": "edge:15adbb54eb3aae852974bffa690fdd4aa76da929ea937127966f7e4a0bc221f8",
+    "pair_status": "agree",
+    "primary_reviewer": "B",
+    "primary_sample_id": "trend-audit:f7137f78a878364f51ae95d5f6d28d739fb423a81102a987cb40cbc54b6bac49",
+    "primary_status": "correct",
+    "type": "EVALUATED_ON"
+  },
+  {
+    "cross_reviewer": "A",
+    "cross_sample_id": "trend-audit:3a53d7c98301618e05c4854d35b5bfc9f96e6d2db953fe71a21573105f589e70",
+    "cross_status": "correct",
+    "edge_id": "edge:c58e91d41352b32d207522cc2c2c15e637ff2d15ac80337eda93e28ff764d370",
+    "pair_status": "agree",
+    "primary_reviewer": "B",
+    "primary_sample_id": "trend-audit:f37d9db8b1d92487e0980d89a994063037798a26a98f0c962ed0e4e1bc7eb751",
+    "primary_status": "correct",
+    "type": "PUBLISHED_IN"
+  },
+  {
+    "cross_reviewer": "A",
+    "cross_sample_id": "trend-audit:af051fdf0e806cd842ac1721ac51e726d46d3567fe1f39b026ed588fbff5e86e",
+    "cross_status": "correct",
+    "edge_id": "edge:35fb32a40432734a79db0b95031cee7736edb058f071998ad4f3e058e9c9e68b",
+    "pair_status": "agree",
+    "primary_reviewer": "B",
+    "primary_sample_id": "trend-audit:e62eed59c9a6df525bd953d8d939bc964b328f330d7f859a5c2486a764f60f6d",
+    "primary_status": "correct",
+    "type": "STUDIES_TASK"
+  },
+  {
+    "cross_reviewer": "A",
+    "cross_sample_id": "trend-audit:01cec99e68149297bc86416d4fa35911ea63171b34a781624e43d6bee0e7411d",
+    "cross_status": "correct",
+    "edge_id": "edge:82df43050b4046287e175c35bf5ef17aa13a4de537fd2d7bde9835d7d81a14f3",
+    "pair_status": "agree",
+    "primary_reviewer": "B",
+    "primary_sample_id": "trend-audit:fa7171b14f23f8e7dc6e077b69a7f80e0af6faf9a19cdef054b178cd7bcae854",
+    "primary_status": "correct",
+    "type": "USES_METHOD"
+  }
+]

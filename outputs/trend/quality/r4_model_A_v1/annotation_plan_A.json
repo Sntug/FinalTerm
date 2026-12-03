@@ -1,0 +1,2013 @@
+[
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Audio-Driven Talking Face Generation",
+    "entity_type": "Task",
+    "index": 0,
+    "phrase": "talking faces generation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 0,
+    "phrase": "Progressive Audio Disentanglement"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Controllable Coherent Frame Generation",
+    "entity_type": "Method",
+    "index": 0,
+    "phrase": "Controllable Coherent Frame generation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:adapter",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 0,
+    "phrase": "adapters"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:latent-diffusion",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 0,
+    "phrase": "Latent Diffusion Models"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:latent-diffusion",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 0,
+    "phrase": "LDMs"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "task:3d-reconstruction",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 1,
+    "phrase": "neural human reconstruction"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Material Recovery",
+    "entity_type": "Task",
+    "index": 1,
+    "phrase": "material recovery"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Relighting",
+    "entity_type": "Task",
+    "index": 1,
+    "phrase": "relighting"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:signed-distance-function",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 1,
+    "phrase": "Signed Distance Fields"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:signed-distance-function",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 1,
+    "phrase": "SDFs"
+  },
+  {
+    "active": true,
+    "active_occurrences": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "entity_id": "method:signed-distance-function",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 1,
+    "phrase": "SDF"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Differentiable Inverse Rendering",
+    "entity_type": "Method",
+    "index": 1,
+    "phrase": "differentiable inverse rendering"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 1,
+    "phrase": "Hierarchical Distance Query"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Hierarchical Distance Query",
+    "entity_type": "Method",
+    "index": 1,
+    "phrase": "HDQ"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Sphere Tracing",
+    "entity_type": "Method",
+    "index": 1,
+    "phrase": "sphere tracing"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "6-DoF Pose Tracking",
+    "entity_type": "Task",
+    "index": 2,
+    "phrase": "6-DoF pose tracking"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Zero-Shot 6-DoF Tracking",
+    "entity_type": "Task",
+    "index": 2,
+    "phrase": "zero-shot 6-DoF \\underline Track ing"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:3d-reconstruction",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 2,
+    "phrase": "3D shape reconstruction"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:3d-reconstruction",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 2,
+    "phrase": "shape reconstruction"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "3D-Language Pre-Training",
+    "entity_type": "Method",
+    "index": 2,
+    "phrase": "3D-language pre-training"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Language-to-4D Modeling",
+    "entity_type": "Method",
+    "index": 2,
+    "phrase": "Language-to-4D modeling"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 2,
+    "phrase": "L4D-Track"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 2,
+    "phrase": "Pairwise Implicit 3D Space Representation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 2,
+    "phrase": "Language-to-4D Association and Contrastive Alignment"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Dataset",
+    "index": 2,
+    "phrase": "NOCS-REAL275"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:vision-language-model",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 3,
+    "phrase": "Large multi-modal models"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:vision-language-model",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 3,
+    "phrase": "LMMs"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:vision-language-model",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 3,
+    "phrase": "LMM"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:clip",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 3,
+    "phrase": "CLIP"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 3,
+    "phrase": "OWL-ViT"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 3,
+    "phrase": "CLIPSeg"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 3,
+    "phrase": "DALL-E2"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Few-Shot Learning",
+    "entity_type": "Method",
+    "index": 3,
+    "phrase": "few-shot learning"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:image-classification",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 3,
+    "phrase": "zero-shot classification"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Dataset",
+    "index": 3,
+    "phrase": "LAION-400M"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Dataset",
+    "index": 3,
+    "phrase": "LAION-2B"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Dataset",
+    "index": 3,
+    "phrase": "DataComp-1B"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Multi-View Clustering",
+    "entity_type": "Task",
+    "index": 4,
+    "phrase": "multi-view clustering"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Anchor Enhancement through View Correlation",
+    "entity_type": "Method",
+    "index": 4,
+    "phrase": "anchor enhancement strategy through view correlation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Anchor Enhancement through View Correlation",
+    "entity_type": "Method",
+    "index": 4,
+    "phrase": "anchor enhancement module"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Deep Neural Network",
+    "entity_type": "Method",
+    "index": 5,
+    "phrase": "deep neural network"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Deep Neural Network",
+    "entity_type": "Method",
+    "index": 5,
+    "phrase": "DNN"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Hard-Label Fingerprinting",
+    "entity_type": "Method",
+    "index": 5,
+    "phrase": "hard-label fingerprinting"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 5,
+    "phrase": "Steep-Decision-Boundary Fingerprinting"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Steep-Decision-Boundary Fingerprinting",
+    "entity_type": "Method",
+    "index": 5,
+    "phrase": "SDBF"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 5,
+    "phrase": "Max Boundary Coverage Strategy"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Max Boundary Coverage Strategy",
+    "entity_type": "Method",
+    "index": 5,
+    "phrase": "MBCS"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Model Tampering Detection",
+    "entity_type": "Task",
+    "index": 5,
+    "phrase": "tampering detection"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Hard-Label Model Tampering Detection",
+    "entity_type": "Task",
+    "index": 5,
+    "phrase": "hard-label tampering detection"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "task:image-generation",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 6,
+    "phrase": "single-view generation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Cross-View Image Synthesis",
+    "entity_type": "Task",
+    "index": 6,
+    "phrase": "cross-view synthesis"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "task:video-generation",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 6,
+    "phrase": "video generation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:latent-diffusion",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 6,
+    "phrase": "latent diffusion model"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Satellite-Guided Denoising",
+    "entity_type": "Method",
+    "index": 6,
+    "phrase": "satellite-guided denoising"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Satellite-Temporal Denoising",
+    "entity_type": "Method",
+    "index": 6,
+    "phrase": "satellite-temporal denoising"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:3d-object-detection",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 7,
+    "phrase": "monocular 3D detectors"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:3d-object-detection",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 7,
+    "phrase": "3D monocular detectors"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Synthetic Data Generation",
+    "entity_type": "Task",
+    "index": 7,
+    "phrase": "synthetic data generation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Data Augmentation",
+    "entity_type": "Method",
+    "index": 7,
+    "phrase": "data augmentation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 7,
+    "phrase": "MonoPlace3D"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "dataset:kitti",
+    "entity_name": "",
+    "entity_type": "Dataset",
+    "index": 7,
+    "phrase": "KITTI"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "dataset:nuscenes",
+    "entity_name": "",
+    "entity_type": "Dataset",
+    "index": 7,
+    "phrase": "NuScenes"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "GUI Navigation",
+    "entity_type": "Task",
+    "index": 8,
+    "phrase": "navigation"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Dataset",
+    "index": 8,
+    "phrase": "GUI-Xplore"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Exploration-and-Reasoning Framework",
+    "entity_type": "Method",
+    "index": 8,
+    "phrase": "exploration-and-reasoning"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 8,
+    "phrase": "Xplore-Agent"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Action-Aware GUI Modeling",
+    "entity_type": "Method",
+    "index": 8,
+    "phrase": "Action-aware GUI Modeling"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 8,
+    "phrase": "Graph-Guided Environment Reasoning"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:latent-diffusion",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 9,
+    "phrase": "Latent diffusion models"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:latent-diffusion",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 9,
+    "phrase": "latent diffusion models"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:transformer",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 9,
+    "phrase": "Transformer"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:diffusion-model",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 9,
+    "phrase": "diffusion models"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Vision Foundation Model",
+    "entity_type": "Method",
+    "index": 9,
+    "phrase": "vision foundation models"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Vision Foundation Model Aligned Variational AutoEncoder",
+    "entity_type": "Method",
+    "index": 9,
+    "phrase": "VA-VAE"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Vision Foundation Model Aligned Variational AutoEncoder",
+    "entity_type": "Method",
+    "index": 9,
+    "phrase": "Vision foundation model Aligned Variational AutoEncoder"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:diffusion-transformer",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 9,
+    "phrase": "Diffusion Transformers"
+  },
+  {
+    "active": true,
+    "active_occurrences": [
+      1,
+      2
+    ],
+    "entity_id": "method:diffusion-transformer",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 9,
+    "phrase": "DiT"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 9,
+    "phrase": "LightningDiT"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "dataset:imagenet",
+    "entity_name": "",
+    "entity_type": "Dataset",
+    "index": 9,
+    "phrase": "ImageNet"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:diffusion-model",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 10,
+    "phrase": "Residual diffusion models"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 10,
+    "phrase": "Low-Rank Residual Diffusion Model"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Low-Rank Residual Diffusion Model",
+    "entity_type": "Method",
+    "index": 10,
+    "phrase": "LRDM"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 10,
+    "phrase": "Asymmetric Residual Diffusion Process"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 10,
+    "phrase": "Adaptive Rank Selection"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:diffusion-model",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 10,
+    "phrase": "full-rank diffusion"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:image-restoration",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 10,
+    "phrase": "image restoration"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:image-restoration",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 10,
+    "phrase": "image deraining"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:image-restoration",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 10,
+    "phrase": "deraining"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:image-restoration",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 10,
+    "phrase": "deblurring"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:image-restoration",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 10,
+    "phrase": "deshading"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:vision-language-model",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 11,
+    "phrase": "multimodal large language models"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:vision-language-model",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 11,
+    "phrase": "MLLMs"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:diffusion-model",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 11,
+    "phrase": "diffusion models"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:image-generation",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 11,
+    "phrase": "image generation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Unsafe Content Generation",
+    "entity_type": "Task",
+    "index": 11,
+    "phrase": "unsafe content generation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:image-generation",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 11,
+    "phrase": "fake image synthesis"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Synthetic Image Detection",
+    "entity_type": "Task",
+    "index": 11,
+    "phrase": "fake image detectors"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:vision-language-model",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 12,
+    "phrase": "vision-language models"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 12,
+    "phrase": "Alert-CLIP"
+  },
+  {
+    "active": true,
+    "active_occurrences": [
+      3
+    ],
+    "entity_id": "method:clip",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 12,
+    "phrase": "CLIP"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Multi-Level Alignment",
+    "entity_type": "Method",
+    "index": 12,
+    "phrase": "multi-level alignment"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Video-Label Alignment",
+    "entity_type": "Method",
+    "index": 12,
+    "phrase": "video-label alignment"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Region-Text Alignment",
+    "entity_type": "Method",
+    "index": 12,
+    "phrase": "region-text alignment"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Region-Semantic Alignment",
+    "entity_type": "Method",
+    "index": 12,
+    "phrase": "region-semantic alignment"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:anomaly-detection",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 12,
+    "phrase": "video anomaly detection"
+  },
+  {
+    "active": true,
+    "active_occurrences": [
+      1,
+      2
+    ],
+    "entity_id": "task:anomaly-detection",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 12,
+    "phrase": "VAD"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:diffusion-model",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 13,
+    "phrase": "multi-view diffusion models"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:diffusion-model",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 13,
+    "phrase": "3D diffusion model"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "2D Prior Distillation",
+    "entity_type": "Method",
+    "index": 13,
+    "phrase": "2D prior distillation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Geometry-Aware Regularization",
+    "entity_type": "Method",
+    "index": 13,
+    "phrase": "geometry-aware regularization"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Spectral Modulation",
+    "entity_type": "Method",
+    "index": 13,
+    "phrase": "spectral modulation"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "task:3d-generation",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 13,
+    "phrase": "3D asset generation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Instruction-Based 3D Editing",
+    "entity_type": "Task",
+    "index": 13,
+    "phrase": "instruction-based editing of 3D assets"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "3D Editing",
+    "entity_type": "Task",
+    "index": 13,
+    "phrase": "3D editing"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:transformer",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 14,
+    "phrase": "Transformers"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Deep Neural Network",
+    "entity_type": "Method",
+    "index": 14,
+    "phrase": "deep neural networks"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 14,
+    "phrase": "RetFormer"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Retrieval Cross-Fusion",
+    "entity_type": "Method",
+    "index": 14,
+    "phrase": "retrieval cross-fusion"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:image-classification",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 14,
+    "phrase": "long-tailed recognition"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:learning-with-noisy-labels",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 14,
+    "phrase": "learning with noisy labels"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:knowledge-distillation",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 15,
+    "phrase": "cross-modal distillation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "TinyCLIP ViT-8M/16",
+    "entity_type": "Method",
+    "index": 15,
+    "phrase": "TinyCLIP ViT-8M/16"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 15,
+    "phrase": "TinyCLIP"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:vision-language-model",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 15,
+    "phrase": "language-image pre-trained models"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Affinity Mimicking",
+    "entity_type": "Method",
+    "index": 15,
+    "phrase": "affinity mimicking"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Affinity Mimicking",
+    "entity_type": "Method",
+    "index": 15,
+    "phrase": "Affinity mimicking"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Weight Inheritance",
+    "entity_type": "Method",
+    "index": 15,
+    "phrase": "weight inheritance"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Weight Inheritance",
+    "entity_type": "Method",
+    "index": 15,
+    "phrase": "Weight inheritance"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:knowledge-distillation",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 15,
+    "phrase": "multi-stage progressive distillation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:knowledge-distillation",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 15,
+    "phrase": "distillation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:clip",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 15,
+    "phrase": "CLIP ViT-B/32"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:clip",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 15,
+    "phrase": "CLIP ViT-B/16"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Dataset",
+    "index": 15,
+    "phrase": "YFCC-15M"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "dataset:imagenet",
+    "entity_name": "",
+    "entity_type": "Dataset",
+    "index": 15,
+    "phrase": "ImageNet"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 16,
+    "phrase": "ER-NeRF"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:neural-radiance-field",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 16,
+    "phrase": "Neural Radiance Fields"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:neural-radiance-field",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 16,
+    "phrase": "NeRF"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 16,
+    "phrase": "Tri-Plane Hash Representation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 16,
+    "phrase": "Region Attention Module"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:attention-mechanism",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 16,
+    "phrase": "attention mechanism"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Multilayer Perceptron",
+    "entity_type": "Method",
+    "index": 16,
+    "phrase": "MLP"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 16,
+    "phrase": "Adaptive Pose Encoding"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Talking Portrait Synthesis",
+    "entity_type": "Task",
+    "index": 16,
+    "phrase": "talking portrait synthesis"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Talking Portrait Synthesis",
+    "entity_type": "Task",
+    "index": 16,
+    "phrase": "talking portrait modeling"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:3d-reconstruction",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 16,
+    "phrase": "dynamic head reconstruction"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Head-Torso Separation",
+    "entity_type": "Task",
+    "index": 16,
+    "phrase": "head-torso separation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Hierarchical Clustering",
+    "entity_type": "Task",
+    "index": 17,
+    "phrase": "Hierarchical clustering"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Hierarchical Clustering",
+    "entity_type": "Task",
+    "index": 17,
+    "phrase": "hierarchical clustering"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 17,
+    "phrase": "Hyperbolic Hierarchical Clustering"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Hyperbolic Hierarchical Clustering",
+    "entity_type": "Method",
+    "index": 17,
+    "phrase": "sHHC"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:self-supervised-learning",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 17,
+    "phrase": "cross-modal self-supervision"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:self-supervised-learning",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 17,
+    "phrase": "self-supervised learning"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:self-supervised-learning",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 17,
+    "phrase": "Self-Supervised Learning"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:action-recognition",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 17,
+    "phrase": "activity recognition"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "task:3d-generation",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 18,
+    "phrase": "unconditional 3D face generation"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "task:3d-generation",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 18,
+    "phrase": "text-to-3D shape generation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:3d-generation",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 18,
+    "phrase": "text-driven 3D face generation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:3d-generation",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 18,
+    "phrase": "text-guided 3D faces generation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:3d-generation",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 18,
+    "phrase": "text-guided 3D face generation"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "task:image-generation",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 18,
+    "phrase": "text-to-2D face/image generation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 18,
+    "phrase": "TG-3DFace"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:contrastive-learning",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 18,
+    "phrase": "global contrastive learning"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Fine-Grained Alignment",
+    "entity_type": "Method",
+    "index": 18,
+    "phrase": "fine-grained alignment"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Directional Classifier Guidance",
+    "entity_type": "Method",
+    "index": 18,
+    "phrase": "directional classifier guidance"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 18,
+    "phrase": "Latent3D"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Spiking Neural Network",
+    "entity_type": "Method",
+    "index": 19,
+    "phrase": "Spiking Neural Networks"
+  },
+  {
+    "active": true,
+    "active_occurrences": [
+      2
+    ],
+    "entity_id": "",
+    "entity_name": "Spiking Neural Network",
+    "entity_type": "Method",
+    "index": 19,
+    "phrase": "SNNs"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Spiking Neural Network",
+    "entity_type": "Method",
+    "index": 19,
+    "phrase": "SNN"
+  },
+  {
+    "active": true,
+    "active_occurrences": [
+      2
+    ],
+    "entity_id": "method:transformer",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 19,
+    "phrase": "Transformers"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "ANN-to-SNN Conversion",
+    "entity_type": "Method",
+    "index": 19,
+    "phrase": "ANN-to-SNN conversion"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 19,
+    "phrase": "Masked Spiking Transformer"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Masked Spiking Transformer",
+    "entity_type": "Method",
+    "index": 19,
+    "phrase": "MST"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 19,
+    "phrase": "Random Spike Masking"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Random Spike Masking",
+    "entity_type": "Method",
+    "index": 19,
+    "phrase": "RSM"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Text-to-Video Model",
+    "entity_type": "Method",
+    "index": 20,
+    "phrase": "Text-to-video models"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:diffusion-model",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 20,
+    "phrase": "text-to-video diffusion models"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:diffusion-model",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 20,
+    "phrase": "video diffusion model"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:large-language-model",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 20,
+    "phrase": "LLM"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 20,
+    "phrase": "Prompt-A-Video"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Reward-Guided Prompt Evolution",
+    "entity_type": "Method",
+    "index": 20,
+    "phrase": "reward-guided prompt evolution"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Supervised Fine-Tuning",
+    "entity_type": "Method",
+    "index": 20,
+    "phrase": "supervised fine-tuning"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Supervised Fine-Tuning",
+    "entity_type": "Method",
+    "index": 20,
+    "phrase": "SFT"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:direct-preference-optimization",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 20,
+    "phrase": "direct preference optimization"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:direct-preference-optimization",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 20,
+    "phrase": "DPO"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Prompt Adaptation",
+    "entity_type": "Task",
+    "index": 20,
+    "phrase": "prompt adaptation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Preference Alignment",
+    "entity_type": "Task",
+    "index": 20,
+    "phrase": "preference alignment"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:video-generation",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 20,
+    "phrase": "video generation"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Conditional Entropy Model",
+    "entity_type": "Method",
+    "index": 21,
+    "phrase": "Conditional entropy models"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Conditional Entropy Model",
+    "entity_type": "Method",
+    "index": 21,
+    "phrase": "conditional entropy model"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 21,
+    "phrase": "Context Guided Transformer"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Context Guided Transformer",
+    "entity_type": "Method",
+    "index": 21,
+    "phrase": "CGT"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Temporal Context Resampler",
+    "entity_type": "Method",
+    "index": 21,
+    "phrase": "temporal context resampler"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:transformer",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 21,
+    "phrase": "transformer"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Teacher-Student Network",
+    "entity_type": "Method",
+    "index": 21,
+    "phrase": "teacher-student network"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Dependency-Weighted Spatial Context Assigner",
+    "entity_type": "Method",
+    "index": 21,
+    "phrase": "dependency-weighted spatial context assigner"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Entropy Modeling",
+    "entity_type": "Task",
+    "index": 21,
+    "phrase": "entropy modeling"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 22,
+    "phrase": "BrickGPT"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:large-language-model",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 22,
+    "phrase": "autoregressive large language model"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Physics-Aware Rollback",
+    "entity_type": "Method",
+    "index": 22,
+    "phrase": "physics-aware rollback"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Next-Token Prediction",
+    "entity_type": "Task",
+    "index": 22,
+    "phrase": "next-token prediction"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Text-Based Brick Texturing",
+    "entity_type": "Task",
+    "index": 22,
+    "phrase": "text-based brick texturing"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Dataset",
+    "index": 22,
+    "phrase": "StableText2Brick"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Zero-Shot Uncertainty Estimation",
+    "entity_type": "Task",
+    "index": 23,
+    "phrase": "zero-shot uncertainty estimation"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:image-classification",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 23,
+    "phrase": "multi-label classification"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Image Segmentation",
+    "entity_type": "Task",
+    "index": 23,
+    "phrase": "segmentation"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Vision Foundation Model",
+    "entity_type": "Method",
+    "index": 24,
+    "phrase": "visual foundation models"
+  },
+  {
+    "active": true,
+    "active_occurrences": [
+      3
+    ],
+    "entity_id": "",
+    "entity_name": "Vision Foundation Model",
+    "entity_type": "Method",
+    "index": 24,
+    "phrase": "VFMs"
+  },
+  {
+    "active": false,
+    "active_occurrences": null,
+    "entity_id": "method:vision-language-model",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 24,
+    "phrase": "vision language models"
+  },
+  {
+    "active": true,
+    "active_occurrences": [
+      3,
+      4
+    ],
+    "entity_id": "method:vision-language-model",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 24,
+    "phrase": "VLMs"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 24,
+    "phrase": "Learning from Interactions"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 24,
+    "phrase": "Interaction Queries"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Interaction-Based Supervision",
+    "entity_type": "Method",
+    "index": 24,
+    "phrase": "interaction-based supervision"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "method:attention-mechanism",
+    "entity_name": "",
+    "entity_type": "Method",
+    "index": 24,
+    "phrase": "cross-modal attention"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "dataset:tiny-imagenet",
+    "entity_name": "",
+    "entity_type": "Dataset",
+    "index": 24,
+    "phrase": "TinyImageNet"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "dataset:coco",
+    "entity_name": "",
+    "entity_type": "Dataset",
+    "index": 24,
+    "phrase": "COCO"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Dataset",
+    "index": 24,
+    "phrase": "PACS"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "",
+    "entity_type": "Dataset",
+    "index": 24,
+    "phrase": "VLCS"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:image-classification",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 24,
+    "phrase": "classification"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "task:object-detection",
+    "entity_name": "",
+    "entity_type": "Task",
+    "index": 24,
+    "phrase": "detection"
+  },
+  {
+    "active": true,
+    "active_occurrences": null,
+    "entity_id": "",
+    "entity_name": "Image Segmentation",
+    "entity_type": "Task",
+    "index": 24,
+    "phrase": "segmentation"
+  }
+]

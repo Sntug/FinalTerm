@@ -1,0 +1,19 @@
+{
+  "B_final_confirmation_received": false,
+  "authority_path": "outputs/trend/quality/r3_delegated_7ec03585_v1/authorization.json",
+  "canonical_AB_slot_modified": false,
+  "decision": {
+    "adjudicator": "Trợ lý rà soát theo ủy quyền của A",
+    "confirmed_by": "assistant_under_A_authorization",
+    "edge_id": "edge:bee1e2616410293aad44537442aa82c63d1c72353782d96f7fd38a62322ecaed",
+    "final_status": "unverifiable",
+    "resolution_notes": "identity: Ba tác giả bài Monkey ghi Kingsoft Office; OpenAlex W4402716330 gắn affiliation vào I4210108461. Bằng chứng đã lưu chưa xác lập Kingsoft Office cùng thực thể với node Kingsoft (China); quan hệ sở hữu công ty con không tự chứng minh đồng nhất. Không có quy tắc khóa gộp công ty con vào mẹ. Chốt unverifiable theo ủy quyền A, không khẳng định nút không tồn tại hoặc đã gộp sai. Giữ nhãn primary A=unverifiable và cross B=correct ban đầu. Nguồn: R3 A adoption; context bàn giao R3 check 7ec03585; ghi chú node B tại commit 7ec03585.",
+    "reviewed_at": "2026-12-03T22:19:38.242781+07:00",
+    "sample_id": "trend-audit:3bcdd6eca5d64a383cf762504881e5ce7fae41d2a56531aa8f097d1e34ca6eca"
+  },
+  "error_group": "identity",
+  "reviewer_kind": "assistant",
+  "scope": "One Kingsoft primary edge only; original primary/cross judgments retained",
+  "status": "final_under_user_delegation",
+  "version": "R3-delegated-decision-v1"
+}

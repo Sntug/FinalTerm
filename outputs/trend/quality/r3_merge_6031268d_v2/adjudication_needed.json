@@ -1,0 +1,28 @@
+{
+  "cases": [
+    {
+      "confirmed_by": "",
+      "cross": {
+        "review_notes": "Bài Monkey (CVPR2024): các tác giả Huazhong University of Science and Technology và Kingsoft Office (Kingsoft China) cùng đứng tên; weight 1 khớp.",
+        "review_status": "correct",
+        "reviewer_name": "B"
+      },
+      "cross_sample_id": "trend-audit:b5e4c13f32938035ad2a1c33d717d69fbd1566b0d2b15ecc54c9a749bfcf7c38",
+      "edge_id": "edge:bee1e2616410293aad44537442aa82c63d1c72353782d96f7fd38a62322ecaed",
+      "final_status": null,
+      "needs": "Evidence or already frozen identity-granularity policy establishing Kingsoft Office vs the Kingsoft (China) node; coauthorship existence and weight 1 alone do not settle endpoint identity.",
+      "primary": {
+        "dst_name": "Huazhong University of Science and Technology",
+        "review_notes": "Đã xác nhận cùng bài và đúng tác giả Qiang Liu/Jingxu Yang/Yabo Sun với raw affiliation Kingsoft Office; phía HUST cũng có tác giả khớp CVF. Node graph là Kingsoft (China), ROR 01stnfn33, ở cấp công ty tổng quát. Model card tác giả dùng Kingsoft nhưng chưa chứng minh chính sách hợp nhất Kingsoft Office vào node này. Quan hệ hợp tác tồn tại, danh tính/cấp tổ chức đích cần A/B xác nhận trước khi chấm correct.",
+        "review_status": "unverifiable",
+        "reviewer_name": "Rà soát tự động (trợ lý)",
+        "src_name": "Kingsoft (China)"
+      },
+      "primary_sample_id": "trend-audit:3bcdd6eca5d64a383cf762504881e5ce7fae41d2a56531aa8f097d1e34ca6eca",
+      "reviewed_at": "",
+      "type": "COLLABORATED_WITH"
+    }
+  ],
+  "source_lookup_note": "No authoritative new organization-level equivalence was established in this check; do not force a correct judgment or invent confirmation.",
+  "status": "pending_joint_confirmation"
+}
