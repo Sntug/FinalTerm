@@ -1,0 +1,75 @@
+[
+  {
+    "kind": "NER_fn",
+    "paper_id": "cvf:CVPR2024:Liu_Learn_from_View_Correlation_An_Anchor_Enhancement_Strategy_for_Multi-view_CVPR_2024",
+    "text_version_id": "text:v2:1be4df789ce9b3f206dbffc7efac35bf2d7a17558e2b44528c6b69a19460517f",
+    "start_char": 73,
+    "end_char": 94,
+    "entity_type": "Task",
+    "surface": "multi-view clustering",
+    "context": "t years anchor-based methods have achieved promising progress in multi-view clustering. The performances of these methods are significantly affected by the quality of the ancho"
+  },
+  {
+    "kind": "NER_fn",
+    "paper_id": "cvf:CVPR2024:Liu_Learn_from_View_Correlation_An_Anchor_Enhancement_Strategy_for_Multi-view_CVPR_2024",
+    "text_version_id": "text:v2:1be4df789ce9b3f206dbffc7efac35bf2d7a17558e2b44528c6b69a19460517f",
+    "start_char": 572,
+    "end_char": 590,
+    "entity_type": "Method",
+    "surface": "anchor enhancement",
+    "context": "ch is also omitted. To this end we propose a novel plug-and-play anchor enhancement strategy through view correlation for multi-view clustering. Specifically we construct a "
+  },
+  {
+    "kind": "NER_fp",
+    "paper_id": "cvf:CVPR2024:Massiceti_Explaining_CLIPs_Performance_Disparities_on_Data_from_BlindLow_Vision_Users_CVPR_2024",
+    "text_version_id": "text:v2:145148ec2b22a996a2bcf4734dc3ac9a225215d4782e265790aa7b47f284cd17",
+    "start_char": 379,
+    "end_char": 408,
+    "entity_type": "Task",
+    "surface": "zero-shot classification task",
+    "context": "erpin many assistive technologies. Testing 25 CLIP variants in a zero-shot classification task we find that their accuracy is 15 percentage points lower on average for images captured "
+  },
+  {
+    "kind": "NER_fp",
+    "paper_id": "cvf:CVPR2024:Sun_L4D-Track_Language-to-4D_Modeling_Towards_6-DoF_Tracking_and_Shape_Reconstruction_in_CVPR_2024",
+    "text_version_id": "text:v2:5936b3eb7c9d6bb607a411b05864d0634f7244b049449382e1b91272ec5e5f70",
+    "start_char": 375,
+    "end_char": 395,
+    "entity_type": "Method",
+    "surface": "3D point cloud video",
+    "context": "ects leveraging 3D-language pre-training scheme from a series of 3D point cloud video streams while simultaneously performing 3D shape reconstruction in current observation. T"
+  },
+  {
+    "kind": "NER_tp",
+    "paper_id": "cvf:CVPR2024:Massiceti_Explaining_CLIPs_Performance_Disparities_on_Data_from_BlindLow_Vision_Users_CVPR_2024",
+    "text_version_id": "text:v2:145148ec2b22a996a2bcf4734dc3ac9a225215d4782e265790aa7b47f284cd17",
+    "start_char": 26,
+    "end_char": 30,
+    "entity_type": "Method",
+    "surface": "LMMs"
+  },
+  {
+    "kind": "RE_fn",
+    "paper_id": "cvf:CVPR2024:Massiceti_Explaining_CLIPs_Performance_Disparities_on_Data_from_BlindLow_Vision_Users_CVPR_2024",
+    "relation_type": "STUDIES_TASK",
+    "entity_id": "task:image-classification"
+  },
+  {
+    "kind": "RE_fn",
+    "paper_id": "cvf:CVPR2024:Sun_L4D-Track_Language-to-4D_Modeling_Towards_6-DoF_Tracking_and_Shape_Reconstruction_in_CVPR_2024",
+    "relation_type": "STUDIES_TASK",
+    "entity_id": "task:3d-reconstruction"
+  },
+  {
+    "kind": "RE_fp",
+    "paper_id": "cvf:CVPR2024:Massiceti_Explaining_CLIPs_Performance_Disparities_on_Data_from_BlindLow_Vision_Users_CVPR_2024",
+    "relation_type": "USES_METHOD",
+    "entity_id": "method:clip"
+  },
+  {
+    "kind": "RE_fp",
+    "paper_id": "cvf:CVPR2025:Xu_Satellite_to_GroundScape_-_Large-scale_Consistent_Ground_View_Generation_from_CVPR_2025",
+    "relation_type": "STUDIES_TASK",
+    "entity_id": "task:novel-view-synthesis"
+  }
+]
