@@ -1,0 +1,26 @@
+{
+  "source": "outputs/trend/embed/topic_umap.csv",
+  "coordinate_sha256": "7dfe9e977d14e85b80e4fe45a1e7a9a2027975a8eafdaca33a5509a1ec832f20",
+  "manifest_sha256": "aa3cbdc0eb955fe001603ec4c3d1ba92aeef83a69675909b199c52a38bb2fd2a",
+  "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+  "content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+  "points": 121,
+  "types": {
+    "Task": 49,
+    "Method": 49,
+    "Dataset": 23
+  },
+  "original_umap_seed": 42,
+  "coordinate_refit": false,
+  "embedding_recomputed": false,
+  "model_calls": 0,
+  "n_papers_verified_against_H8": true,
+  "marker_area_points_squared": "20 + 9*sqrt(n_papers)",
+  "source_script": "report/trend/figures/a_topic_umap.py",
+  "outputs": {
+    "report/trend/figures/a_topic_umap.pdf": "071ae113126726932f7fad291a4fc5c181307b968b23a9f1c9b06fdce369cd26",
+    "report/trend/figures/a_topic_umap.png": "1f367bc9b0b85a5d219aedaf07bc89f1603112502a6d0da26e54594070bd680d",
+    "report/trend/figures/a_topic_umap.py": "e61a144997d115f800da296f88ae386d442a183e97a40a5b707235b55ce30da9"
+  },
+  "limits": "2D visual projection only; cosine neighbors use original embedding, not 2D distances."
+}

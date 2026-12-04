@@ -1,0 +1,22 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=blue,urlcolor=blue}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo của A}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1.2em}
+\emergencystretch=2em
+\begin{document}
+\input{report/trend/sections/a_data}
+\input{report/trend/sections/a_ner}
+\input{report/trend/sections/a_re}
+\input{report/trend/sections/a_quality}
+\input{report/trend/sections/a_trend}
+\bibliographystyle{plain}
+\bibliography{report/trend/a}
+\end{document}

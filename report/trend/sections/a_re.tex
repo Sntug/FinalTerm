@@ -1,0 +1,42 @@
+\section{Trích xuất quan hệ có bằng chứng}
+\label{sec:a-re}
+Ba loại quan hệ NLP nối Paper tới Task, Method hoặc Dataset lần lượt là
+STUDIES\_TASK, USES\_METHOD và EVALUATED\_ON. Chúng diễn đạt việc tác giả
+thực sự nghiên cứu bài toán, sử dụng/đề xuất phương pháp hoặc đánh giá trên
+benchmark; nhắc trong nền tảng, so sánh, phủ định hay tương lai không tự
+tạo quan hệ. Pipeline kết hợp luật ngữ cảnh với quyết định active theo
+câu của cấu hình SLM đã khóa~\cite{aH7}.
+
+\subsection{Biểu diễn và kiểm bằng chứng}
+Cạnh có \texttt{derivation=nlp}, ID hai đầu và bằng chứng gồm nguồn,
+\texttt{text\_version\_id}, offset $[start,end)$ và
+\texttt{evidence\_text}. Điều kiện toàn vẹn là đoạn cắt từ đúng văn bản
+phải bằng bằng chứng. Nhiều mention cùng quan hệ được giữ ở evidence,
+nhưng khóa (paper ID, loại quan hệ, entity ID) chỉ được tính một lần.
+ID không ánh xạ vẫn để rỗng ở đầu ra NER; không tạo cạnh đến node đoán
+theo nghĩa gần nhất. Metadata và cạnh suy diễn đồng tác giả/hợp tác được
+đánh giá tách với tầng NLP~\cite{aH8}.
+
+\subsection{Phạm vi điểm và ví dụ lỗi}
+R5 có 200 mention gold mang quan hệ, chỉ 71/200 ($35{,}50\%$) có ID;
+sau khử lặp còn 46 khóa gold để chấm RE. H7 có TP/FP/FN là 9/2/37,
+precision $9/11=81{,}82\%$, recall $9/46=19{,}57\%$ và F1 $31{,}58\%$.
+Không dùng precision trên 11 dự đoán để tuyên bố bao phủ tốt mọi quan hệ.
+Bảng theo loại, baseline và giới hạn nhãn nằm ở Mục~\ref{sec:a-r7-quality}~\cite{aR5}.
+
+Trong bài Massiceti ở Mục~\ref{sec:a-ner}, ledger ghi FP cho
+USES\_METHOD tới \texttt{method:clip}, đồng thời FN cho STUDIES\_TASK tới
+\texttt{task:image-classification}. Câu ``Testing 25 CLIP variants'' cho thấy
+CLIP là đối tượng được kiểm tra; việc tên có mặt trong abstract không tự
+đồng nghĩa tác giả sử dụng nó như phương pháp giải bài toán.
+Ví dụ này minh họa yêu cầu phân biệt vai trò, không phải một nhãn audit mới.
+Ledger còn ghi FN STUDIES\_TASK tới \texttt{task:3d-reconstruction} trong
+bài \emph{L4D-Track} (Sun và cộng sự, CVPR 2024), và FP STUDIES\_TASK tới
+\texttt{task:novel-view-synthesis} trong bài \emph{Satellite to GroundScape}
+(Xu và cộng sự, CVPR 2025). Các khóa gốc được lưu trong
+\path{outputs/trend/quality/r7_a_sections_v1/examples.json}.
+
+FN làm thiếu đường đi và thiếu bài có chủ đề; FP có thể đưa bài vào sai
+nhóm chủ đề. Vì cùng một bài chỉ đóng góp một lần vào mỗi chủ đề, số lỗi
+mention không chuyển tuyến tính thành sai số tỷ trọng. Wilson và kiểm định
+Fisher ở phần xu hướng không mô hình hóa sai số trích xuất này.

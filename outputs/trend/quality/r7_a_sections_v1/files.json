@@ -1,0 +1,19 @@
+{
+  "report/trend/sections/a_data.tex": "d9edbf7b36d7018240961a5c31c2e32673f317ea8c3d00763af833d5fd4a8f11",
+  "report/trend/sections/a_ner.tex": "8e9c416c51d2f2e8f9f0669a7cda73eade7d0b1c346c33e7681296f65540970e",
+  "report/trend/sections/a_re.tex": "f45c4e5042a45d8950fff3359781c20ba07f041ddc884169564a38a9119ad307",
+  "report/trend/sections/a_quality.tex": "1b89ddc804f36fefe714843bf9260afef5f373a359402640196d86103b19c637",
+  "report/trend/sections/a_trend.tex": "e95b129f03169871395b2768e13838f8b2da7c7bce086be7b16cfd8907115b9a",
+  "report/trend/a.bib": "30053b121cab09e19d5d8357b21f40d7ed56164b39e48aa025adb438fa155c49",
+  "report/trend/figures/a_topic_umap.pdf": "071ae113126726932f7fad291a4fc5c181307b968b23a9f1c9b06fdce369cd26",
+  "report/trend/figures/a_topic_umap.png": "1f367bc9b0b85a5d219aedaf07bc89f1603112502a6d0da26e54594070bd680d",
+  "report/trend/figures/a_topic_umap.py": "e61a144997d115f800da296f88ae386d442a183e97a40a5b707235b55ce30da9",
+  "outputs/trend/quality/r7_a_sections_v1/a_sections_preview.pdf": "4c18d28940e6625074fa9794c338e1fc86771bdb8bc0b4e89e08500566090a46",
+  "outputs/trend/quality/r7_a_sections_v1/a_sections_preview.tex": "f871c5b222f5c354c25389d2c2894e2ee088c6f75821526013676862c239d288",
+  "outputs/trend/quality/r7_a_sections_v1/coverage.csv": "513e026c34c8dcd87e0c306b81c529fb8a4503dd005c3d1dd8c07c2c765e2af3",
+  "outputs/trend/quality/r7_a_sections_v1/examples.json": "ca64ef4db927d0ce0536cc927bb21cb0bccbc14c489150f2c8d82829d6b9fc3b",
+  "outputs/trend/quality/r7_a_sections_v1/provenance_correction.json": "5ae9459866b323e4593a816bb873165d0d5cc6b6e7e4090895961e20d0cb120e",
+  "outputs/trend/quality/r7_a_sections_v1/README.md": "cecf2f13e8c03b28f3fe35f2a75bec83751035c4e04c5136c2cd020a3f166dd2",
+  "outputs/trend/quality/r7_a_sections_v1/umap_figure.json": "575da46371c0a380962bbd9fb47eed4aa80fe5be78d0634619db74b27ab15767",
+  "outputs/trend/quality/r7_a_sections_v1/validation.json": "eea51b9aff0e34714066c08bcb39a651b2e60cb7e1b892738e7bc4801aeb0ce4"
+}

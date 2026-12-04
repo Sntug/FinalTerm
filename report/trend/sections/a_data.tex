@@ -1,0 +1,89 @@
+\section{Dữ liệu, chọn mẫu và độ phủ}
+\label{sec:a-data}
+Phân tích sử dụng 1.750 bài main track của năm kỳ CVPR 2024, 2025, 2026 và
+ICCV 2023, 2025, mỗi kỳ 350 bài. Đây là mẫu cố định, không phải toàn bộ
+công bố của hội nghị hay toàn bộ nghiên cứu thị giác máy tính.
+CVF cung cấp tiêu đề, byline, abstract và URL bài; OpenAlex bổ sung định danh,
+affiliation và tham chiếu. Bản preprint dùng để đối chiếu không được tính
+thành bài core mới. Các nguồn và snapshot được giữ trong hồ sơ dự án~\cite{aH8}.
+
+\subsection{Lựa chọn và chuẩn hóa}
+Danh sách được khóa trước khi tính xu hướng. Quy tắc chọn mẫu dùng seed
+\texttt{20261103}: xếp URL chuẩn theo SHA256 của seed, ký tự xuống dòng và URL,
+hòa thì xét URL; lấy 350 bài đầu của đúng main track. Với CVPR 2024, đối chiếu
+registry lịch sử khớp 350/350 ID và thứ tự của mẫu tái lập. Bài thiếu metadata
+không bị thay bằng bài khác sau khi chọn. Các lock theo kỳ và
+\path{docs/RUN_A.md} lưu đầu vào và lệnh replay~\cite{aSelection}.
+
+ID bài lấy theo registry, tác giả và tổ chức dùng ID có nguồn đối chiếu;
+thiếu hoặc mơ hồ giữ null và đưa vào diện cần duyệt, không suy tên thành ID.
+Affiliation ràng buộc theo bài, không áp tổ chức hiện tại của tác giả cho
+mọi công trình. Văn bản chuẩn hóa có \texttt{text\_version\_id}, hash và
+nguồn; offset là Unicode $[start,end)$ trên đúng phiên bản đó. Alias, quyết
+định hợp nhất và provenance được lưu riêng, không xóa dấu vết nguồn.
+
+\subsection{Độ phủ trên H8 khóa}
+Snapshot H8 có 9.141 nút, 39.359 cạnh duy nhất, 8 nhãn nút và 10 loại quan hệ.
+Snapshot ID là
+\path{snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f};
+content SHA256 là
+\path{95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6}.
+Số liệu trong hai bảng dưới đếm bài riêng biệt, không đếm số lần nhắc hoặc
+tổng trọng số cạnh. Mỗi ô có mẫu số 350 bài được chọn của kỳ tương ứng.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Độ phủ metadata theo kỳ; số bài trên 350 bài được chọn.}
+\label{tab:a-coverage-meta}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Kỳ & Chọn & Accepted & Văn bản & NLP & Khớp OA & Tổ chức \\
+\midrule
+CVPR2024 & 350 & 350 & 350 & 350 & 328 & 322 \\
+CVPR2025 & 350 & 350 & 350 & 350 & 337 & 329 \\
+CVPR2026 & 350 & 350 & 350 & 350 & 195 & 153 \\
+ICCV2023 & 350 & 350 & 350 & 350 & 333 & 327 \\
+ICCV2025 & 350 & 350 & 350 & 350 & 335 & 327 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[!htbp]
+\centering\small
+\caption{Bài có chủ đề và từng loại quan hệ accepted; mẫu số 350 mỗi kỳ.}
+\label{tab:a-coverage-topics}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Kỳ & Có chủ đề & Task & Method & Dataset \\
+\midrule
+CVPR2024 & 138 & 80 & 68 & 16 \\
+CVPR2025 & 143 & 84 & 74 & 14 \\
+CVPR2026 & 116 & 78 & 39 & 13 \\
+ICCV2023 & 153 & 96 & 52 & 26 \\
+ICCV2025 & 131 & 81 & 50 & 20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+``Accepted'' trong bảng là bài core thuộc registry H8 đã nhập snapshot,
+không phải một lần xác minh mới ngoài dữ liệu đã khóa. ``Khớp OA'' yêu cầu
+\texttt{openalex\_status=matched}; ``có tổ chức'' lấy từ coverage H9, không
+đồng nghĩa mọi tác giả của bài đã có affiliation. Các cột nhãn đếm bài có ít
+nhất một cạnh accepted của loại tương ứng, nên không cộng ba cột thành tổng.
+Nguồn đo và CSV tái kiểm nằm tại
+\path{outputs/trend/quality/r7_a_sections_v1/coverage.csv};
+đối chiếu với H10a và H9~\cite{aMetrics,aH9}.
+
+NLP chạy thành công không đồng nghĩa tìm đủ thực thể: vẫn giữ bài không có
+chủ đề trong mẫu số. CVPR 2026 chỉ có tổ chức trên 153/350 bài
+($43{,}71\%$), thấp hơn các kỳ khác; bảng tổ chức và hợp tác vì thế phản ánh
+phần dữ liệu có định danh. Các so sánh chủ đề dùng cổng văn bản/NLP riêng,
+không thể dùng việc qua cổng đó để kết luận affiliation có độ phủ đồng đều.
+
+\subsection{Bàn giao và tái lập}
+Các đầu vào chính là lock chọn mẫu, registry, raw/cache có nguồn và H7 đã
+khóa; đầu ra là 12 bảng Contract v2 cùng manifest H8. Lệnh chạy hiện hành
+được dẫn tại \path{docs/RUN_A.md}; đây không phải yêu cầu chạy lại collector
+hoặc model để đọc báo cáo. Bản A8/700 bài và các gói A1/v2 là lịch sử,
+không thay số H8 trong phần kết quả hiện hành. Toàn vẹn cấu trúc và hash
+không tự chứng minh độ chính xác ngữ nghĩa; đánh giá được tách ở
+Mục~\ref{sec:a-r7-quality}.

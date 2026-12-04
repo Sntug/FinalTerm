@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-04",
+  "scope": "A sections only, not full group report",
+  "model_calls": 0,
+  "scoring_rerun": false,
+  "latex_compile_passed": true,
+  "preview_pages": 8,
+  "visually_inspected_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "layout_defects": 0,
+  "overfull_missing_glyph_undefined_refs": [],
+  "minor_warning": "Underfull hbox in H8 hash paragraph and H12 bibliography entry; visual inspection found no clipping. Preview uses local Times New Roman.",
+  "citations_resolved": 10,
+  "labels_unique": 11,
+  "graph_files_hash_verified": 12,
+  "coverage_editions": 5,
+  "examples": 9,
+  "preexisting_tracked_files_checked": 12142,
+  "preexisting_tracked_changed": [
+    "report/trend/sections/a_quality.tex"
+  ],
+  "non_provenance_quality_bytes_unchanged": true,
+  "workspace_CRLF_preserved": true,
+  "B_historical_R4_R5_and_local_edits_preserved": true,
+  "staged_files": [],
+  "umap_points": 121,
+  "coordinate_refit": false,
+  "embedding_recomputed": false,
+  "preexisting_files_checked_this_update": 21166,
+  "preexisting_files_changed_this_update": [
+    "outputs/trend/quality/r7_a_sections_v1/README.md",
+    "outputs/trend/quality/r7_a_sections_v1/a_sections_preview.pdf",
+    "outputs/trend/quality/r7_a_sections_v1/a_sections_preview.tex",
+    "report/trend/a.bib",
+    "report/trend/sections/a_trend.tex"
+  ],
+  "publication_hashing": {
+    "report/trend/sections/a_quality.tex": "CRLF-to-LF for the published Git blob; original local CRLF bytes preserved",
+    "other_files": "raw bytes"
+  }
+}
