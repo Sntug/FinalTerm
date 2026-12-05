@@ -92,16 +92,17 @@ GraphRAG; Neo4j; computer vision.
 \input{sections/b_intro}
 \input{sections/b_related}
 \input{sections/b_requirements}
-\IfFileExists{sections/a_data.tex}{\input{sections/a_data}}{}
-\IfFileExists{sections/a_ner_re.tex}{\input{sections/a_ner_re}}{}
-\IfFileExists{sections/a_trend.tex}{\input{sections/a_trend}}{}
-\IfFileExists{sections/a_quality.tex}{\input{sections/a_quality}}{}
+\input{sections/a_data}
+\input{sections/a_ner}
+\input{sections/a_re}
+\input{sections/a_quality}
+\input{sections/a_trend}
 \IfFileExists{sections/b_sna.tex}{\input{sections/b_sna}}{}
 \IfFileExists{sections/b_slm_graphrag.tex}{\input{sections/b_slm_graphrag}}{}
 \IfFileExists{sections/b_system.tex}{\input{sections/b_system}}{}
 \input{sections/b_conclusion}
 
 \bibliographystyle{unsrt}
-\IfFileExists{a.bib}{\bibliography{b,a}}{\bibliography{b}}
+\bibliography{b,a}
 
 \end{document}
