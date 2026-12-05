@@ -1,148 +1,255 @@
-# Mạng lưới tác giả và tổ chức nghiên cứu về Computer Vision
+# CV Trend Radar: đồ thị tri thức và phân tích xu hướng nghiên cứu Computer Vision
 
-Dự án xây dựng mạng học thuật chung từ **350 bài CVPR 2024 và 350 bài ICCV 2023**, kết nối công trình, tác giả, tổ chức, quốc gia, bài toán, phương pháp và bộ dữ liệu. Công nghệ sử dụng: **Python, spaCy, Neo4j và NetworkX**.
-- Sinh viên A: Đinh Tiến Hùng
-- Sinh viên B: Nông Sơn Tùng
+Dự án dựng một đồ thị tri thức từ **1.750 bài main track CVPR và ICCV** (5 kỳ: CVPR 2024, 2025, 2026 và ICCV 2023, 2025; mỗi kỳ 350 bài). Đồ thị nối bài báo, tác giả, tổ chức, quốc gia, kỳ hội nghị và ba loại chủ đề (bài toán, phương pháp, bộ dữ liệu); chủ đề được rút ra từ tiêu đề và abstract bằng từ điển, luật và một mô hình ngôn ngữ nhỏ chạy cục bộ (Qwen3, dưới 9 tỷ tham số). Trên đồ thị, nhóm chạy các thuật toán phân tích mạng xã hội (khoảng cách, PageRank, Louvain, k-core) và đo xu hướng chủ đề **trong cùng một hội nghị**. Ứng dụng Streamlit cho phép hỏi theo hai chiều chủ đề và nhóm tác giả, lần theo đường đi trên đồ thị đến bài gốc và câu bằng chứng, và có trang hỏi đáp GraphRAG.
 
-## 1. Giới thiệu
+- Sinh viên A: Đinh Tiến Hùng (TienHung229). Sinh viên B: Nông Sơn Tùng (Sntug).
+- Mọi kết luận chỉ áp dụng cho mẫu 1.750 bài này, không phải toàn bộ CVPR/ICCV.
+- Bản nộp hiện hành là giai đoạn 2 (đồ thị H8). Giai đoạn 1 (700 bài) chỉ còn là lịch sử, xem mục cuối.
 
-Mục tiêu là khảo sát đồng tác giả, hợp tác giữa tổ chức, trích dẫn và chủ đề nghiên cứu trong mẫu 700 bài thuộc **main conference**, không lấy workshop. A phụ trách CVPR, thu thập/làm sạch và NLP Task–Dataset; B phụ trách ICCV, Neo4j, Method và phân tích mạng.
+## 1. Tiêu chí chấm điểm và nơi xem trong repo
 
-CVF Open Access cung cấp bản conference, byline và abstract. OpenAlex bổ sung định danh, affiliation theo bài và danh sách tham khảo. arXiv và Crossref được dùng chọn lọc để đối chiếu metadata; preprint không được tính thêm thành Paper core.
+Thang điểm lấy từ [final_term_requirements.md](final_term_requirements.md).
 
-**Hiện trạng:** main đã có snapshot tích hợp A8, kết quả phân tích B6 và bản nháp báo cáo B7. Dữ liệu đủ phạm vi core; audit và báo cáo nhóm cuối chưa hoàn tất.
+| Tiêu chí (điểm) | Nơi xem |
+| --- | --- |
+| 1. Thu thập, chọn dữ liệu (0,5) | [SPEC §2, §4.1](docs/SPEC_trend_app.md); [RUN_A](docs/RUN_A.md) (CVPR) và [RUN_B](docs/RUN_B.md) (ICCV); khóa mẫu `config/*_selection.json`; độ phủ `outputs/trend/quality/`, `outputs/trend/sna/summary.json` |
+| 1. Nhận dạng thực thể (0,5) | [SPEC §4.2](docs/SPEC_trend_app.md); [H7_SLM_RUN](docs/H7_SLM_RUN.md); kết quả `data/processed/mxh_cv_trend/nlp/`; cấu hình `config/trend_nlp.json`, `config/trend_slm.json` |
+| 1. Nhận dạng quan hệ (0,5) | [SPEC §4.3](docs/SPEC_trend_app.md); cạnh STUDIES_TASK, USES_METHOD, EVALUATED_ON và câu bằng chứng trong `data/processed/mxh_cv_trend/nlp/` |
+| 1. Đánh giá chất lượng đồ thị (0,5) | [R5_EVALUATION](docs/R5_EVALUATION.md); `outputs/trend/quality/r5_delegated_7ec03585_v1/result.json`; [QUALITY_PLAN_A](docs/QUALITY_PLAN_A.md) |
+| 2. Thế giới nhỏ (0,5) | `outputs/trend/sna/summary.json`, mục `small_world` và `distances` |
+| 2. Xếp hạng node (0,5) | `outputs/trend/sna/pagerank_author.csv`, `pagerank_institution.csv`, `group_ranking.csv` |
+| 2. Cộng đồng và hạt nhân (0,5) | `outputs/trend/sna/communities.csv`, `kcore.csv`, `summary.json` (mục `louvain`, `kcore`) |
+| 3.1 Mô hình ngôn ngữ nhỏ (1,0) | [H7_SLM_RUN](docs/H7_SLM_RUN.md); `src/slm/`; pilot `outputs/trend/slm_pilot/` |
+| 3.2 Đồ thị tri thức và RAG (0,5) | Snapshot H8 nạp Neo4j; `src/rag/`, `config/b_rag.json`; `queries/trend_*.cypher`; [RAG_QUESTIONS_A](docs/RAG_QUESTIONS_A.md); `outputs/trend/rag_20_check/` |
+| 3.3 Ứng dụng multi-hop (3,0) | `app/` (5 trang); [SPEC §6.3 đến §7](docs/SPEC_trend_app.md); truy vấn `queries/trend_q1.cypher`, `trend_q1b.cypher`, `trend_q3.cypher`; chỉ số xu hướng `outputs/trend/metrics/`; embedding `outputs/trend/embed/` |
+| 4. Slide, trình bày, báo cáo, trả lời câu hỏi (2,0) | Báo cáo trong `report/trend/` (xem mục 10; phần của A còn thiếu). Slide: chưa có trong repo |
 
-| Chỉ tiêu | Snapshot A8 |
+Yêu cầu chung của đề (từ dòng đầu `final_term_requirements.md`: tối thiểu 2.000 nút, 5.000 cạnh, 10 loại quan hệ, độ chính xác trên 90 %) được đối chiếu ở [SPEC §0.1](docs/SPEC_trend_app.md).
+
+## 2. Số liệu đồ thị H8 (đã khóa)
+
+Nguồn: `outputs/trend/snapshot_check.json` (`locked: true`). Snapshot `snapshot:v2:7a183262…803926f`, content SHA-256 `95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6`. Ba điều kiện khóa đều đạt: kiểm contract (12 bảng, 204.499 bản ghi), nạp Neo4j hai lần cùng mã băm, đếm lại khớp manifest.
+
+| Chỉ tiêu | Giá trị | Ngưỡng của đề |
+| --- | ---: | ---: |
+| Nút | 9.141 | 2.000 |
+| Cạnh | 39.359 | 5.000 |
+| Loại quan hệ | 10 | 10 |
+| Bài báo (5 kỳ x 350) | 1.750 | |
+
+| Nhãn nút | Số nút | Loại cạnh | Nhóm | Số cạnh |
+| --- | ---: | --- | --- | ---: |
+| Author | 6.555 | AUTHORED | Metadata | 7.583 |
+| Paper | 1.750 | AFFILIATED_WITH | Metadata | 6.831 |
+| Institution | 660 | PUBLISHED_IN | Metadata | 1.750 |
+| Country | 50 | CITES | Metadata | 693 |
+| VenueEdition | 5 | BASED_IN | Metadata | 660 |
+| Task | 49 | COAUTHORED_WITH | Suy diễn | 18.798 |
+| Method | 49 | COLLABORATED_WITH | Suy diễn | 2.138 |
+| Dataset | 23 | STUDIES_TASK | NLP | 464 |
+| | | USES_METHOD | NLP | 318 |
+| | | EVALUATED_ON | NLP | 124 |
+
+Cạnh NLP là 906 trên 39.359 cạnh (khoảng 2,3 %). Hai loại suy diễn (COAUTHORED_WITH, COLLABORATED_WITH) tính từ metadata, mỗi cạnh lưu `paper_ids` hỗ trợ.
+
+## 3. Kết quả phân tích mạng xã hội
+
+Nguồn: `outputs/trend/sna/summary.json`, chạy bằng `config/trend_sna.json` (seed 42, NetworkX 3.4.2). Mạng đồng tác giả có 6.555 tác giả và 18.798 cạnh, tách thành 751 thành phần liên thông; thành phần lớn nhất (LCC) có 1.959 tác giả (29,9 %).
+
+| Nội dung | Kết quả |
+| --- | --- |
+| Khoảng cách trung bình ngắn nhất | 8,42 trong LCC; 8,35 trên mọi cặp có đường đi; đường kính LCC là 21 |
+| Cặp tác giả có đường đi | 1.940.829 trên 21.480.735 cặp (9,0 %) |
+| So với mạng ngẫu nhiên cùng bậc (20 mạng) | sigma = 61,02; L/L_rand = 2,21 |
+| Kết luận thế giới nhỏ | **Chưa đủ bằng chứng** (quy tắc: sigma > 1 và L/L_rand <= 1,5; toàn mạng thêm điều kiện 50 % cặp liên thông) |
+| Cộng đồng Louvain (trên LCC) | 37 cộng đồng, modularity 0,9268 |
+| Thành phần nhỏ | 733 nhóm riêng (4.579 tác giả) |
+| Hạt nhân (k-core cao nhất) | k = 20, 21 tác giả |
+| PageRank (alpha 0,85, có trọng số) | Tác giả hạng 1: Dahua Lin; tổ chức hạng 1: Zhejiang University |
+
+Giải thích: trong LCC, khoảng cách trung bình gấp 2,21 lần mạng ngẫu nhiên tham chiếu (vượt ngưỡng 1,5) và chỉ 9,0 % số cặp tác giả có đường đi (ngưỡng 50 % cho toàn mạng); mạng cũng phân mảnh thành 751 thành phần. Nhóm báo cáo đúng kết quả "chưa đủ bằng chứng" thay vì nới ngưỡng. Thời gian chạy từng bước trên H8 (máy Apple M1, 16 GB) ở `outputs/trend/sna/runtime_h8.json`.
+
+## 4. Chất lượng NLP và đồ thị (R5)
+
+Nguồn: `outputs/trend/quality/r5_delegated_7ec03585_v1/result.json`, giải thích ở [R5_EVALUATION](docs/R5_EVALUATION.md).
+
+| Chỉ số | Giá trị | Mục tiêu nội bộ |
+| --- | ---: | ---: |
+| NER F1 (25 abstract test, cấu hình H7 khóa) | 61,69 % (P 78,50 %, R 50,81 %) | 80 %: chưa đạt |
+| RE precision, chỉ tính quan hệ có ID đã biết | 81,82 % (9/11) | 85 %: chưa đạt |
+| RE F1, cùng điều kiện | 31,58 % (recall 19,57 %) | |
+| Mention quan hệ ánh xạ được ID | 71/200 (35,50 %) | |
+| P_graph (195 cạnh audit chính) | 98,35 % | |
+| P_NLP | 94,33 % | |
+| Nút Author/Institution audit | 29/30 đúng | |
+
+Giới hạn cần đọc cùng các số trên:
+
+- Lượt chấm R5 chạy theo phạm vi `user_authorized_assisted_audit`: `strict_official_AB_complete = false`, `project_quality_claim = false`. Đây không phải nghiệm thu A/B chặt, và B chưa gửi xác nhận cuối.
+- P_graph và P_NLP là **ước lượng điểm** từ mẫu audit, có khoảng tin cậy Wilson 95 % riêng từng loại cạnh, không có khoảng gộp. Nhóm **không** khẳng định đã chứng minh độ chính xác toàn dự án trên 90 % ở mức tin cậy 95 %.
+- NER và RE đo trên 25 bài test, một phần nhỏ của corpus. RE chỉ chấm trên phần có ID, nên không phản ánh mọi quan hệ.
+- Audit nút chỉ lấy mẫu Author và Institution.
+- CVPR 2026 chỉ có 153/350 bài xác định được tổ chức (`outputs/trend/sna/summary.json`, mục `coverage`), nên các số về tổ chức của kỳ này thấp hơn thực tế.
+
+## 5. RAG
+
+Nguồn: `outputs/trend/rag_20_check/summary.json`, hướng dẫn bộ câu ở [RAG_QUESTIONS_A](docs/RAG_QUESTIONS_A.md).
+
+| Nhóm câu | Đúng tự động / tổng |
+| --- | ---: |
+| 1-hop | 4/4 |
+| Multi-hop | 9/9 |
+| Tổng hợp | 3/3 |
+| Ca rỗng (hỏi điều không có trong dữ liệu) | 4/4 |
+| Toàn bộ | 20/20 |
+
+Đây là **kiểm tự động** so với đáp án truy vấn Cypher. Chấm tay (phiếu `outputs/trend/rag_manual_B/manual_review.csv`): câu trả lời đúng 20/20; bài nguồn đúng 9/15 câu có bài nguồn (6 câu có một bài chỉ nhắc chủ đề như phần phụ), 5 câu không áp dụng. Lượt này chạy với `fixture=false`, `explain=false`: không gọi mô hình ngôn ngữ. Độ trễ trung bình 0,424 s, tối đa 0,781 s chỉ áp dụng cho luồng không có mô hình, không phải độ trễ của luồng RAG có SLM. Kết quả bộ 10 câu của B nằm ở `outputs/trend/rag/`.
+
+Hai lượt 20 câu chạy riêng trên Apple M1 16 GB (receipt ghi bắt đầu 2026-12-03T18:11Z, tức sáng sớm 04/12/2026 giờ Việt Nam): `outputs/trend/rag_20_B/` (không SLM, 20/20 tự động, trễ trung bình 0,221 s) và `outputs/trend/rag_20_B_slm/` (Qwen3-8B, cache SLM rỗng khi bắt đầu, 20/20 tự động, nguồn nhất quán 19/20, trễ trung bình 4,349 s, trung vị 4,535 s, lớn nhất 8,230 s). Điểm tự động chỉ chấm phần số liệu truy vấn; đoạn diễn giải của SLM chưa chấm và có lỗi lọt hậu kiểm (xem báo cáo, mục lượt có SLM). Phiếu chấm tay `outputs/trend/rag_manual_B/manual_review.csv` đã điền: câu trả lời 20/20, nguồn 9/15; đoạn diễn giải của SLM không nằm trong phiếu.
+
+## 6. Cài đặt môi trường
+
+Cần Git và **Python 3.12**. Lệnh dưới dùng bash trên macOS/Linux; trên Windows đổi đường dẫn interpreter thành `.venv-a4\Scripts\python.exe`.
+
+```bash
+git clone https://github.com/Sntug/FinalTerm.git
+cd FinalTerm
+python3.12 -m venv .venv-a4
+.venv-a4/bin/python -m pip install -r config/requirements_trend_b.txt
+```
+
+`requirements_trend_b.txt` gồm spaCy 3.8.18, NetworkX, SciPy, NumPy, Neo4j driver 5.28.8, Streamlit, Plotly, pandas và UMAP. Mọi lệnh sau chạy từ gốc repo, gọi thẳng `.venv-a4/bin/python`, không cần activate. Neo4j server và Ollama không được cài tự động.
+
+## 7. Khôi phục snapshot H8
+
+Git chứa `snapshot_manifest.json` của H8 và `outputs/trend/snapshot_check.json`. 12 bảng còn lại không lưu rời trong Git mà nằm trong gói [outputs/trend/h8_lock_7a183262.zip](outputs/trend/h8_lock_7a183262.zip) (SHA-256 trong [h8_lock_7a183262.zip.sha256](outputs/trend/h8_lock_7a183262.zip.sha256): `cb516cdfc27866822185ca4d6b14fb4a6be4cc1be18738ce7e4589455ee718f5`). Lệnh sau kiểm mã băm gói, giải nén vào thư mục tạm, chỉ chép file còn thiếu và dừng nếu file đã có khác byte:
+
+```bash
+(cd outputs/trend && shasum -a 256 -c h8_lock_7a183262.zip.sha256)
+tmp=$(mktemp -d)
+unzip -q outputs/trend/h8_lock_7a183262.zip 'data/processed/mxh_cv_trend/graph/*' -d "$tmp"
+for f in "$tmp"/data/processed/mxh_cv_trend/graph/*; do
+  dest="data/processed/mxh_cv_trend/graph/$(basename "$f")"
+  if [ -e "$dest" ]; then cmp -s "$f" "$dest" || { echo "KHAC BYTE: $dest"; exit 1; }; else cp "$f" "$dest"; fi
+done
+ls data/processed/mxh_cv_trend/graph | wc -l
+```
+
+Kết quả đúng: `h8_lock_7a183262.zip: OK` và 13 file (12 bảng và manifest). Trên máy Linux không có `shasum`, thay bằng `sha256sum -c`. Kiểm contract của snapshot đã khôi phục (đọc, không ghi):
+
+```bash
+.venv-a4/bin/python -B -c "import json; from src.graph import snapshot as s; print(s.verify_graph_contract(s.ROOT, json.load(open('data/processed/mxh_cv_trend/graph/snapshot_manifest.json')))['passed'])"
+```
+
+Kết quả đúng là `True`. Cách khôi phục tương tự cho các bảng H10a có ở [H10A_TREND](docs/H10A_TREND.md#chạy).
+
+## 8. Nạp Neo4j và chạy ứng dụng
+
+Neo4j Community (bản đã dùng: Kernel 2026.10.1) nghe ở Bolt `127.0.0.1:17687`, heap tối thiểu 2 GB. Tạo `.env` từ `.env.example` và điền `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD` (không commit `.env`). Nạp snapshot H8 thay toàn bộ phạm vi `project_id = mxh_cv_trend` trong một transaction, nên chỉ chạy trên instance bạn kiểm soát:
+
+```bash
+.venv-a4/bin/python -B -X utf8 -m src.graph.load_neo4j --snapshot data/processed/mxh_cv_trend/graph --project-id mxh_cv_trend
+streamlit run app/Home.py
+```
+
+Lệnh nạp chưa được chạy lại trong lượt viết README này; kết quả nạp hai lần đã lưu ở `outputs/trend/snapshot_check.json`. App đọc bảng trong `outputs/trend/` và truy vấn Neo4j; thiếu Neo4j thì các phần đồ thị bị tắt, bảng vẫn hiện. Chạy lại phân tích, embedding, GraphRAG và đo thời gian: xem [RUN_B](docs/RUN_B.md).
+
+## 9. Chạy test
+
+```bash
+PYTHONPATH=src/graph:. .venv-a4/bin/python -B -X utf8 -m unittest src.collect_b.test_h5_iccv2025 src.collect_b.test_select_iccv2025 src.collect_b.test_select_iccv2023 src.slm.test_slm src.graph.test_snapshot src.graph.test_load_neo4j src.graph.test_export_graph src.graph.test_b_pilot src.analysis.test_sna src.analysis.test_handoff src.analysis.test_q1b src.analysis.test_analysis src.embed.test_embed src.rag.test_rag app.lib.test_lib app.test_pages_b
+```
+
+Lần chạy ngày 04/12/2026 trên bản này: 135 test, kết quả OK. Test phần của A (tập gold, audit, chỉ số xu hướng) xem lệnh trong [RUN_A](docs/RUN_A.md), [H10A_TREND](docs/H10A_TREND.md) và [R5_EVALUATION](docs/R5_EVALUATION.md).
+
+## 10. Báo cáo
+
+Thư mục `report/trend/` chứa báo cáo bản nộp. Thư mục gồm khung `main.tex`, các mục của B (`sections/b_*.tex`), thư viện `b.bib`, hình trong `figures/` và mục chất lượng của A (`sections/a_quality.tex`). Phần A chưa có trong báo cáo: `a_data.tex` (dữ liệu), `a_ner_re.tex` (trích xuất thực thể và quan hệ), `a_trend.tex` (chỉ số xu hướng) và `a.bib`; `main.tex` bỏ qua các tệp này nếu chưa có. File PDF chưa được dựng trong repo: dựng trên Overleaf (tải `report/trend/` lên và biên dịch `main.tex`) hoặc bằng `latexmk -pdf main.tex` trong `report/trend/`. `report/final_report.tex` và `report/a7_*`, `b7_*`, `a8_*` mô tả giai đoạn 1 (700 bài), không dùng cho bản nộp này. Hướng dẫn dựng hình và PDF: [RUN_B](docs/RUN_B.md#báo-cáo-r6-hình-và-pdf).
+
+## 11. Cấu trúc thư mục
+
+```text
+FinalTerm/
+├── app/                # Ứng dụng Streamlit: Home.py, pages/ (5 trang), lib/ (B), a/ (A)
+├── config/             # Cấu hình, từ điển NLP, requirements, Contract v2
+├── data/
+│   ├── raw/            # Phản hồi nguồn và cache theo kỳ
+│   ├── processed/      # Dữ liệu theo kỳ; mxh_cv_trend/{nlp,graph} là snapshot H8
+│   └── gold/           # Danh sách bài gold và nhãn dev
+├── docs/               # SPEC, PLAN, RUN_A, RUN_B, R5, RAG, H7, H10a/b, H11
+├── outputs/trend/      # Kết quả giai đoạn 2: sna, embed, metrics, quality, rag, slm_pilot
+├── queries/            # Cypher: trend_q1, q1b, q3, rag_topic_papers và truy vấn giai đoạn 1
+├── report/trend/       # Báo cáo bản nộp: main.tex, sections/, figures/, b.bib
+├── src/
+│   ├── collect/, collect_b/, clean/, metadata/   # Thu thập, chuẩn hóa, định danh
+│   ├── nlp/, gold/, audit/, trend/                # NLP, gold, audit, chỉ số xu hướng (A)
+│   ├── graph/, analysis/, embed/, slm/, rag/      # Snapshot, SNA, embedding, SLM, GraphRAG (B)
+│   └── integration/, reporting/                   # Điều phối và báo cáo giai đoạn 1
+├── quality/            # Test của A
+└── handoff/            # Contract v2 và gói bàn giao lịch sử
+```
+
+## 12. Phân công
+
+| Phần | Người | Nội dung |
+| --- | --- | --- |
+| A | Đinh Tiến Hùng | Thu CVPR (2024, 2025, 2026), từ điển và NLP, tập gold, audit và R5, chỉ số xu hướng H10a/b, truy vấn Q1/Q3, trang 1 và 2a, bộ câu RAG, mục chất lượng của báo cáo |
+| B | Nông Sơn Tùng | Thu ICCV (2023, 2025), SLM, dựng và khóa snapshot H8, nạp Neo4j, SNA, embedding, GraphRAG, trang 2b, 3, 4, khung báo cáo và README |
+
+Chi tiết quyền sửa file ở [PLAN §2](docs/PLAN_trend_app.md).
+
+## 13. Giới hạn đã biết
+
+- Chất lượng NLP chưa đạt mục tiêu nội bộ (NER F1 61,69 %; RE precision 81,82 %). P_graph 98,35 % và P_NLP 94,33 % là ước lượng điểm, không phải chứng minh trên 90 % ở mức tin cậy 95 %.
+- R5 chấm theo phạm vi ủy quyền; nghiệm thu A/B chặt chưa hoàn tất. Chưa có xác nhận của giảng viên về cách diễn giải "độ chính xác trên 90 %".
+- RAG: 20/20 là kiểm tự động; chấm tay câu trả lời 20/20, bài nguồn 9/15 (6 câu có bài chỉ nhắc chủ đề như phần phụ). Luồng có SLM đã đo một lần trên M1 (trễ trung bình 4,349 s) nhưng đoạn diễn giải chưa chấm.
+- Thế giới nhỏ: "chưa đủ bằng chứng" (L/L_rand = 2,21 > 1,5 trong LCC; 9,0 % cặp có đường đi; mạng phân mảnh).
+- CVPR 2026 chỉ 153/350 bài có tổ chức; ICCV và CVPR các kỳ khác từ 322 đến 329/350.
+- Cạnh NLP chỉ chiếm khoảng 2,3 % số cạnh; chủ đề lấy từ từ điển, nên bài toán, phương pháp, bộ dữ liệu ngoài từ điển không có trong đồ thị.
+- Slide, video dự phòng và file PDF báo cáo chưa có trong repo; báo cáo thiếu các mục dữ liệu, trích xuất và xu hướng của A.
+
+## 14. Tài liệu liên quan
+
+[RUN_A](docs/RUN_A.md) (phần của A), [RUN_B](docs/RUN_B.md) (phần của B), [SPEC](docs/SPEC_trend_app.md), [PLAN](docs/PLAN_trend_app.md), [R5](docs/R5_EVALUATION.md), [RAG_QUESTIONS_A](docs/RAG_QUESTIONS_A.md), [H10A_TREND](docs/H10A_TREND.md), [H7_SLM_RUN](docs/H7_SLM_RUN.md).
+
+---
+
+# Giai đoạn 1 (lịch sử)
+
+Giai đoạn đầu của Đề tài 30 dựng mạng từ **350 bài CVPR 2024 và 350 bài ICCV 2023** (700 bài, snapshot A8). Phần này giữ lại để tra cứu; số liệu ở đây **không** phải số của bản nộp. A phụ trách CVPR, thu thập/làm sạch và NLP Task–Dataset; B phụ trách ICCV, Neo4j, Method và phân tích mạng. Công nghệ: Python, spaCy, Neo4j, NetworkX.
+
+| Chỉ tiêu | Snapshot A8 (700 bài) |
 | --- | ---: |
 | Paper core CVPR 2024 / ICCV 2023 | 350 / 350 |
-| Paper reference đã nhập | 0 |
 | Tổng node / cạnh duy nhất | 4.182 / 16.979 |
 | Author / Institution duy nhất | 2.950 / 432 |
 | Task / Method / Dataset có cạnh accepted | 14 / 28 / 14 |
 | STUDIES_TASK / USES_METHOD / EVALUATED_ON | 97 / 195 / 28 |
 
-Nguồn: [manifest graph A8](data/processed/mxh_cv_700/a8/graph/snapshot_manifest.json), snapshot `ffcb00e17337…`. Tổng nhóm lấy từ ID đã hợp nhất, không cộng trực tiếp số Author/Institution của hai corpus. Số cạnh là số khóa cạnh duy nhất, không phải tổng trọng số.
+Nguồn: [manifest graph A8](data/processed/mxh_cv_700/a8/graph/snapshot_manifest.json). Báo cáo cũ: [A7](report/a7_data_preprocessing_nlp.md), [B7](report/b7_graph_analysis.md), [metrics B6](outputs/b6/metrics.json). Tham khảo [Data Contract v2](handoff/mxh_contract_v2/docs/DATA_CONTRACT.md) và [Field Index](handoff/mxh_contract_v2/docs/FIELD_INDEX.md).
 
-## 2. Tính năng chính
+## Môi trường giai đoạn 1
 
-- **Thu thập và replay từ cache:** lưu raw, hash, thời điểm và trạng thái nguồn; có timeout, retry/backoff và chế độ offline.
-- **Chuẩn hóa, định danh:** giữ thứ tự tác giả conference, đối chiếu DOI/Work ID/arXiv, resolve Author/Institution có chứng cứ; trường hợp mơ hồ giữ null và đưa vào review.
-- **NLP có bằng chứng:** spaCy PhraseMatcher/Matcher trích Task, Dataset và Method từ title/abstract. Cấu hình hiện tại dùng tokenizer tiếng Anh `blank` và sentencizer, không cần tải mô hình hoặc gọi LLM. Evidence giữ câu nguyên văn, phiên bản text, rule và offset Unicode `[start,end)`.
-- **Graph theo Contract v2:** 8 nhãn node gồm Author, Paper, Institution, VenueEdition, Task, Method, Dataset, Country và 10 quan hệ dưới đây.
-- **Phân tích NetworkX:** degree/strength, thành phần liên thông, Louvain, PageRank, hợp tác tổ chức/quốc gia, thống kê NLP và case study; xuất CSV, hình và truy vấn Cypher.
-- **Audit và bàn giao:** validation schema/hash/khóa/evidence, replay xác định, phiếu chấm/đọc chéo và biên nhận theo snapshot.
-
-| Nhóm | Quan hệ |
-| --- | --- |
-| Metadata | AUTHORED, AFFILIATED_WITH, PUBLISHED_IN, CITES, BASED_IN |
-| Dẫn xuất | COAUTHORED_WITH, COLLABORATED_WITH |
-| NLP | STUDIES_TASK, USES_METHOD, EVALUATED_ON |
-
-Cạnh cộng tác vô hướng lưu một lần với `src < dst`; trọng số đếm Paper core khác nhau hỗ trợ cặp đó. Một tác giả có hai affiliation không tự tạo cạnh hợp tác giữa hai tổ chức. CITES hiện chỉ nối các Paper core đã resolve.
-
-## 3. Kiến trúc tổng thể
-
-```mermaid
-flowchart TD
-    S["CVF / OpenAlex / nguồn đối chiếu"] --> R["Raw và cache"]
-    R --> C["Thu thập, chuẩn hóa, đối chiếu metadata"]
-    C --> M["A5 CVPR + A3 ICCV"]
-    M --> N["NLP Task / Dataset / Method"]
-    M --> G["Exporter graph chung"]
-    N --> G
-    G --> V["Snapshot A8 theo Contract v2"]
-    V --> Q["Validation, replay và audit"]
-    V --> D["Neo4j qua bước import riêng"]
-    V --> X["NetworkX từ CSV"]
-    D --> X
-    Q --> P["Báo cáo dữ liệu A7"]
-    X --> B["Bảng, hình và báo cáo graph B7"]
-```
-
-A8 tái sử dụng collector, cleaner, NLP và exporter có sẵn. Lệnh tích hợp mặc định không import/xóa DB. Metadata/NLP trung gian có `graph_ready=false`; snapshot đầy đủ đã qua Contract mới có `graph_ready=true`. Cờ này không chứng nhận độ chính xác ngữ nghĩa hay nghiệm thu đồ án.
-
-Tham khảo [Data Contract v2](handoff/mxh_contract_v2/docs/DATA_CONTRACT.md) và [Field Index](handoff/mxh_contract_v2/docs/FIELD_INDEX.md) để hiểu ID, null, provenance và evidence. Đọc đường dẫn bảng từ manifest; không mặc định mọi bảng nằm cạnh manifest.
-
-## 4. Cài đặt
-
-Cần Git và **Python 3.12**. Các ví dụ dùng PowerShell trên Windows, chạy từ thư mục gốc repository. Raw/cache và snapshot đi kèm phục vụ replay offline; server Neo4j không được cài tự động khi clone.
+Các ví dụ dùng PowerShell trên Windows. A7/A8 dùng môi trường riêng với spaCy 3.8.18 và Matplotlib 3.10.7; B6 dùng NetworkX, SciPy, NumPy, Neo4j driver và Matplotlib 3.9.2. Cài chung hai bộ sẽ xung đột phiên bản Matplotlib.
 
 ```powershell
-git clone https://github.com/Sntug/FinalTerm.git
-Set-Location FinalTerm
-
-# Môi trường tích hợp và báo cáo A7/A8
 py -3.12 -m venv .venv-a4
 $aPython = ".\.venv-a4\Scripts\python.exe"
 & $aPython -m pip install -r config/requirements_a7.txt
 
-# Môi trường phân tích B6 và Neo4j driver
 py -3.12 -m venv .venv
 $bPython = ".\.venv\Scripts\python.exe"
 & $bPython -m pip install -r config/requirements_b6.txt
 ```
 
-**Dùng hai môi trường riêng:** A7/A8 khóa spaCy 3.8.18 và Matplotlib 3.10.7; B6 khóa NetworkX, SciPy, NumPy, Neo4j driver và Matplotlib 3.9.2. Cài chung hai bộ requirements sẽ xung đột phiên bản Matplotlib. Không cần activate venv nếu gọi trực tiếp interpreter; mở terminal mới thì khai báo lại `$aPython` và `$bPython`.
-
-## 5. Chạy dự án
-
-Có thể mở ngay [báo cáo A7](report/a7_data_preprocessing_nlp.md), [báo cáo graph B7](report/b7_graph_analysis.md) và [metrics B6](outputs/b6/metrics.json) mà không cần chạy lại pipeline.
-
-### 5.1. Tích hợp và kiểm tra offline
+## Lệnh giai đoạn 1
 
 ```powershell
-$aPython = ".\.venv-a4\Scripts\python.exe"
 & $aPython -B -X utf8 -m src.integration.a8 run
-```
-
-Lệnh kiểm tra nguồn A/B, replay làm sạch/A5, chạy NLP/export graph, validation, audit, cập nhật A7 và chạy tests offline. Nếu có driver/kết nối, nó còn thử đối chiếu DB bằng truy vấn đọc; các live test tự ghi DB của B bị vô hiệu hóa trong lượt regression này.
-
-| Đầu ra | Nội dung |
-| --- | --- |
-| `data/processed/mxh_cv_700/a8/nlp/` | Node/cạnh NLP, evidence, review và manifest trung gian |
-| `data/processed/mxh_cv_700/a8/graph/` | 12 bảng Contract v2 và manifest graph chung |
-| `outputs/a8/integration_manifest.json` | Snapshot, commit nền lúc chạy, hash code/config và trạng thái bàn giao |
-| `outputs/a8/validation_summary.json` | Kết quả từng check, lệnh và minh chứng |
-| `outputs/a8/audit/` | Phiếu cạnh/node và tổng hợp audit đúng snapshot A8 |
-| `outputs/a7/` và `report/a7_data_preprocessing_nlp.md` | Số liệu, hình và báo cáo dữ liệu cập nhật |
-
-Snapshot là bất biến: chạy lại cùng input phải giữ nguyên bytes; đổi input/rule cần output mới và config đồng bộ. Runner giữ phiếu đã điền, chỉ tổng hợp lại phần dẫn xuất. Đọc từng trạng thái PASS/FAIL/PENDING_B/BLOCKED_ENV/NOT_RUN; hoàn thành lượt kiểm tra offline không đồng nghĩa đồ án đã final.
-
-**Sau khi đồng bộ B6/B7:** biên nhận A8 và bảng A7 lưu lần chạy trước có thể chưa phản ánh phiếu mới/phần B vừa bổ sung. Config kiểm kê A8 còn mô tả dependency cũ; file B xuất hiện chưa tự được công nhận PASS. Đối chiếu báo cáo B7, metrics B6 và phiếu hiện tại rồi cập nhật/tái kiểm chứng khi chốt bàn giao.
-
-### 5.2. Phân tích NetworkX
-
-Từ CSV, không cần Neo4j:
-
-```powershell
-$bPython = ".\.venv\Scripts\python.exe"
 & $bPython -B -X utf8 -m src.analysis --source csv --out outputs/b6_local
-```
-
-Đầu vào được khóa tại `src/analysis/load.py` tới graph A8. Output gồm `metrics.json`, `tables/`, `figures/`, `case_study/`; thêm `--no-figures` nếu chỉ cần số liệu/bảng. Dùng output riêng như ví dụ để giữ kết quả đã bàn giao trong `outputs/b6/`.
-
-Khi DB chứa đúng snapshot và đã cấu hình `.env`:
-
-```powershell
 & $bPython -B -X utf8 -m src.analysis --source neo4j --out outputs/b6_neo4j_local
-```
-
-Nhánh Neo4j đối chiếu snapshot tag, content hash và counts với CSV trước khi phân tích, đồng thời chạy demo B6 trong `queries/`. Các file `.cypher` cũng có thể mở bằng Neo4j Browser.
-
-### 5.3. Audit và báo cáo
-
-Điền phiếu cạnh/node tại `outputs/a8/audit/` theo [hướng dẫn audit](outputs/a8/audit/a6_review_summary.md). Chỉ sửa các cột review được phép; giữ ID, assignment, membership và evidence.
-
-```powershell
 & $aPython -B -X utf8 -m src.audit summarize --config config/a8_audit.json
 & $aPython -B -X utf8 -m src.reporting.a7 --config config/a7_report.json
-```
-
-A7 tạo lại bảng có marker, metrics và hai hình PNG/SVG, giữ văn bản ngoài marker. `pending_review` không nằm trong mẫu số đã chấm; `unverifiable` được tính là chưa đúng. Không suy độ chính xác toàn graph từ một phần mẫu hoặc từ checks kỹ thuật.
-
-### 5.4. Validation và tests riêng
-
-```powershell
 & $aPython -B -X utf8 -m src.clean.verify --config config/a_cvpr2024_a3.json
 & $aPython -B -X utf8 -m src.clean.verify --config config/b_iccv2023_a3.json
 & $aPython -B -X utf8 -m src.metadata.verify --config config/a_cvpr2024_a5.json
@@ -151,13 +258,11 @@ A7 tạo lại bảng có marker, metrics và hai hình PNG/SVG, giữ văn bả
 & $bPython -B -X utf8 -m unittest src.analysis.test_analysis -v
 ```
 
-Biên nhận A8 trước đợt B6/B7 ghi 170 test quality và 10 test B qua, 3 test Neo4j live skip; đó là kết quả lần chạy được lưu, không phải tuyên bố đã chạy lại toàn bộ trên main hiện tại. Tests analysis kiểm tra counts, tính xác định và tổng phân bổ trích dẫn giữa nhóm.
+Lệnh `src.integration.a8 run` mặc định không import hay xóa DB. Đầu ra A8 nằm ở `data/processed/mxh_cv_700/a8/` và `outputs/a8/`; hướng dẫn điền phiếu audit ở [outputs/a8/audit/a6_review_summary.md](outputs/a8/audit/a6_review_summary.md). Biên nhận A8 trước đợt B6/B7 ghi 170 test quality và 10 test B qua, 3 test Neo4j live bị bỏ qua. Bàn giao từng giai đoạn: [A2](handoff/a/A2_HANDOFF.md), [A3](handoff/a/A3_HANDOFF.md), [A8](report/a8_handoff.md). Các gói A1 và Contract v2 trong `handoff/` là tài liệu lịch sử.
 
-Thu thập mới hoặc chạy riêng từng giai đoạn: xem [bàn giao A2](handoff/a/A2_HANDOFF.md), [bàn giao A3](handoff/a/A3_HANDOFF.md) và [bàn giao A8](report/a8_handoff.md). Các gói A1/v2 trong `handoff/` là tài liệu/fixture lịch sử, không thay hướng dẫn CLI hiện hành.
+## Neo4j pilot cục bộ
 
-## 6. Cấu hình môi trường và Neo4j
-
-Tạo `.env` cục bộ nếu chưa có, không ghi đè cấu hình đang sử dụng:
+Tạo `.env` cục bộ nếu chưa có, không ghi đè cấu hình đang dùng:
 
 ```powershell
 if (!(Test-Path -LiteralPath .env)) {
@@ -168,51 +273,20 @@ if (!(Test-Path -LiteralPath .env)) {
 | Biến | Vai trò |
 | --- | --- |
 | `OPENALEX_API_KEY` | Xác thực khi gọi OpenAlex; replay từ cache không cần gọi API |
-| `NEO4J_URI` | URI Bolt cần đọc/import; mẫu `.env.example` là `bolt://localhost:7687` |
+| `NEO4J_URI` | URI Bolt; mẫu `.env.example` là `bolt://localhost:7687` |
 | `NEO4J_USER` | Tài khoản Neo4j, mẫu là `neo4j` |
 | `NEO4J_PASSWORD` | Mật khẩu cục bộ do người vận hành cấu hình |
 
-URI phải khớp server thực tế. Môi trường B từng dùng Bolt port `17687`, khác port trong `.env.example`; server và thư mục `.neo4j-pilot/` không được cung cấp qua Git. Không commit `.env`, token hay mật khẩu. Các biến môi trường Neo4j trong terminal được ưu tiên so với `.env`.
-
-Kiểm tra DB **chỉ đọc**, dùng môi trường có driver:
+URI phải khớp server thực tế. Môi trường B dùng Bolt port `17687`, khác port trong `.env.example`; server và thư mục `.neo4j-pilot/` không được cung cấp qua Git. Biến môi trường Neo4j trong terminal được ưu tiên so với `.env`. Kiểm DB chỉ đọc:
 
 ```powershell
 & $bPython -B -X utf8 -m src.integration.a8 neo4j-check
 ```
 
-Repo có [biên nhận import của B](outputs/b_iccv2023/graph/last_import.json) và metrics B6 ghi `neo4j_vs_csv=identical` cho snapshot A8. Đây là kết quả đã lưu từ môi trường B, không chứng minh server hiện đang chạy hoặc máy mới clone đã có DB.
-
-Importer B thay toàn bộ phạm vi `project_id` trong một transaction. Chỉ thử import trên **instance test riêng và rỗng**: cấu hình `A8_NEO4J_TEST_URI`, `A8_NEO4J_TEST_USER`, `A8_NEO4J_TEST_PASSWORD` trong môi trường cục bộ, rồi chạy:
+Importer B thay toàn bộ phạm vi `project_id` trong một transaction. Chỉ thử import trên **instance test riêng và rỗng**: đặt `A8_NEO4J_TEST_URI`, `A8_NEO4J_TEST_USER`, `A8_NEO4J_TEST_PASSWORD` trong môi trường cục bộ rồi chạy:
 
 ```powershell
 & $bPython -B -X utf8 -m src.integration.a8 test-import
 ```
 
-Helper không dùng `.env` cho credential test, từ chối DB có dữ liệu, URI chứa credential và port `7687`/`17687`; nó gọi loader B để thử nhập lặp/rollback và giữ dữ liệu test sau khi chạy. Thiếu driver/kết nối/cấu hình ghi BLOCKED_ENV, không tính là import thành công. Chi tiết: [exporter/loader B3](src/graph/B3_README.md); [pilot B](src/graph/B_PILOT.md) mô tả môi trường lịch sử.
-
-## 7. Cấu trúc thư mục
-
-```text
-FinalTerm/
-├── config/             # Cấu hình, từ điển NLP, requirements, Contract v2
-├── data/
-│   ├── raw/            # Phản hồi nguồn và cache theo corpus
-│   └── processed/      # Snapshot collector, clean, metadata, NLP và graph
-├── src/
-│   ├── collect/        # Collector chung CVF/OpenAlex và cache
-│   ├── collect_b/      # Chọn dữ liệu ICCV của B
-│   ├── clean/          # Chuẩn hóa, authorships và định danh
-│   ├── metadata/       # Đối chiếu metadata/nguồn A5
-│   ├── nlp/            # Luật Task, Dataset, Method và adapter exporter
-│   ├── graph/          # Export graph và loader Neo4j
-│   ├── analysis/       # NetworkX, bảng, hình và case study B6
-│   ├── audit/          # Kiểm tra chất lượng, lấy mẫu và tổng hợp phiếu
-│   ├── reporting/      # Số liệu và báo cáo A7
-│   └── integration/    # Điều phối kiểm chứng/bàn giao A8
-├── quality/            # Tests và fixtures
-├── queries/            # Truy vấn Cypher đếm/thống kê/demo
-├── outputs/            # Metrics, bảng, hình, audit và biên nhận thực thi
-├── report/             # Nội dung A7, B7 và bàn giao A8
-└── handoff/            # Kế hoạch nhóm, tài liệu bàn giao và gói lịch sử
-```
-
+Helper từ chối DB có dữ liệu, URI chứa credential và port `7687`/`17687`. Thiếu driver, kết nối hoặc cấu hình ghi BLOCKED_ENV, không tính là import thành công. Chi tiết: [exporter/loader B3](src/graph/B3_README.md); [pilot B](src/graph/B_PILOT.md). Biên nhận import giai đoạn 1: [last_import.json](outputs/b_iccv2023/graph/last_import.json).

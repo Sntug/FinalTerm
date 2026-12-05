@@ -1,0 +1,95 @@
+{
+  "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+  "content_sha256_expected": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+  "content_sha256_before": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+  "content_sha256_after": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+  "content_unchanged": true,
+  "verify_function": "src.trend.rag_acceptance.verify + binding (read-only session)",
+  "questions_sha256": {
+    "quality/rag/questions_A.jsonl": "e00566af32e49f4bf4328611797a2311d8fc0995838cf8cec151de7b2e70eed0",
+    "src/rag/questions_B.jsonl": "dc302d07ceffa57bd0ba7db820b8db769ae666a1623a0ce9fa5c91f23d276546",
+    "quality/rag/questions_A_manifest.json": "3de8246cc454eb9d4907da37fc474b438eeb0b5152fcec550a1efd120834fd46"
+  },
+  "questions_total": 20,
+  "code_config_sha256": {
+    "app/lib/data.py": "77a764b56a8a740506b49042137becaf8934912df0c2a1576457c1054f08b425",
+    "config/b_rag.json": "da8d6bb1e55e60fd51c54cb6cfcc83660e425c5208ce918f608fa86c730df79b",
+    "config/trend_slm.json": "de0a592b10bdf92f44ca32ff042343c0cd5fcb74f333007ffce3b7c4bfa10296",
+    "src/rag/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/rag/data.py": "58f76dad2e1300efc3c65b9ab1737ab2172af0d7153e006769e6cdde7f04eed7",
+    "src/rag/engine.py": "ead26c7e6db0910e679baa8376ffe0a41378e9658cc0e456cfbcf5e7f656de0e",
+    "src/rag/eval.py": "6e4c5d6878432e884f85360a1345428dce38af9b5861e1e2dcd05743c4a539da",
+    "src/rag/router.py": "775332184f86080b99e03be5091b3aefb1d125d3ddb6924cf4ebfb7cad4fc80e",
+    "src/rag/test_rag.py": "8f7bbcff58027ca476405ca7f6ef4db2ac87896fdcded9e111766ccb0fee6138",
+    "src/slm/__init__.py": "d0a6dd93523ffd91029ba4789423f141277764d182e02d2841c49778ffbf9a50",
+    "src/slm/client.py": "7229bb5355fcf92b5c0ecbde590f94fa2558d529c96fd1a19f163a292842cfe9",
+    "src/slm/pilot.py": "13f17d356fd5a116f5d45986e879fc9241de6d50ff721d3ee113d126c2c310a1",
+    "src/slm/test_slm.py": "27cf7ce642cdf858b995166826f34a40dd184822632b2e416515623b36a15cf8",
+    "src/trend/rag_acceptance.py": "394ff184946e2898a33a0fc9103b04e66d8fb77ee81647a6d0c6652752039b39"
+  },
+  "code_config_combined_sha256": "0c526e8cad5f99902c4b44de05781fdc527b066dde8177ddc543e00c70717f30",
+  "code_hashing": "raw bytes (no newline normalisation)",
+  "hardware": {
+    "chip": "Apple M1",
+    "ram_gb": 16,
+    "macos": "27.0.1",
+    "python": "3.12.7",
+    "ollama": [
+      "ollama version is 0.40.17"
+    ]
+  },
+  "runner": "scratchpad run_pass.py wrapper (copy saved as run_pass.py in this folder) calling src.rag.eval.run; no repo code changed",
+  "human_review_complete": false,
+  "latency_policy": "latency_s per case is the LAST turn only of each case (not the whole conversation)",
+  "limitations": [
+    "Functional acceptance on a known frozen sample, not a blind benchmark.",
+    "correct_auto/sources_ok_auto are automatic consistency checks; manual columns are blank."
+  ],
+  "mode": "no_slm",
+  "run_started_utc": "2026-12-03T18:11:19Z",
+  "run_ended_utc": "2026-12-03T18:11:24Z",
+  "run_wall_s": 4.95,
+  "automatic_summary": {
+    "n": 20,
+    "auto_correct": 20,
+    "sources_ok": 20,
+    "not_scored": 0,
+    "by_group": {
+      "multi-hop": {
+        "n": 9,
+        "auto_correct": 9
+      },
+      "1-hop": {
+        "n": 4,
+        "auto_correct": 4
+      },
+      "aggregate": {
+        "n": 3,
+        "auto_correct": 3
+      },
+      "empty": {
+        "n": 4,
+        "auto_correct": 4
+      }
+    },
+    "latency_mean_s": 0.221,
+    "latency_max_s": 0.392,
+    "any_fixture": false,
+    "explain": false
+  },
+  "latency_last_turn_s": {
+    "mean": 0.221,
+    "median": 0.203,
+    "max": 0.392,
+    "min": 0.192
+  },
+  "slm_enabled": false,
+  "model": null,
+  "model_calls": 0,
+  "cold_warm": "không dùng mô hình; đọc bảng và Neo4j cục bộ",
+  "slm_explanations": {
+    "kept": 0,
+    "rejected_by_postcheck": 0,
+    "not_called": 20
+  }
+}

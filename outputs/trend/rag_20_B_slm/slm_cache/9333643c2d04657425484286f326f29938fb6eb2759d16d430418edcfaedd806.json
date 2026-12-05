@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-12-03T18:12:20+00:00",
+  "done_reason": "stop",
+  "key": "9333643c2d04657425484286f326f29938fb6eb2759d16d430418edcfaedd806",
+  "metrics": {
+    "eval_count": 51,
+    "eval_duration": 4859361000,
+    "load_duration": 507375,
+    "prompt_eval_count": 123,
+    "total_duration": 5481216708
+  },
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "params": {
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 1024,
+      "seed": 20261103,
+      "temperature": 0
+    },
+    "schema": null,
+    "system": null,
+    "think": false
+  },
+  "response": "Nhóm C065 (hạt nhân: Rita Cucchiara) ở CVPR2026 có 1 bài về Task 3D Reconstruction. Bài này được công bố trong hội nghị CVPR2026."
+}

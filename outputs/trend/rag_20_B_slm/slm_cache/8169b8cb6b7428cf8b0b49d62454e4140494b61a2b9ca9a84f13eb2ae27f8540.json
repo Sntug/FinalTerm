@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-12-03T18:12:53+00:00",
+  "done_reason": "stop",
+  "key": "8169b8cb6b7428cf8b0b49d62454e4140494b61a2b9ca9a84f13eb2ae27f8540",
+  "metrics": {
+    "eval_count": 44,
+    "eval_duration": 4405761000,
+    "load_duration": 788250,
+    "prompt_eval_count": 127,
+    "total_duration": 5038574792
+  },
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "params": {
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 1024,
+      "seed": 20261103,
+      "temperature": 0
+    },
+    "schema": null,
+    "system": null,
+    "think": false
+  },
+  "response": "Nhóm C065 (hạt nhân: Rita Cucchiara) đang làm 3D Reconstruction ở CVPR2026 với 1/1 bài của nhóm có chủ đề này."
+}

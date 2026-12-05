@@ -9,7 +9,7 @@ python -B -X utf8 -m src.collect_b.select_iccv2025
 python -B -X utf8 -m src.collect_b.select_iccv2023
 ```
 
-Hai lệnh kiểm hash thứ hạng ứng viên và không ghi đè lock trong `config/b_iccv2025_350_selection.json`, `config/b_iccv2023_trend_350_selection.json`.
+Hai lệnh kiểm mã băm thứ hạng ứng viên và không ghi đè lock trong `config/b_iccv2025_350_selection.json`, `config/b_iccv2023_trend_350_selection.json`.
 
 ## Metadata ICCV 2023 và 2025 (H5)
 
@@ -39,7 +39,7 @@ Khi gọi `generate_json` hoặc `generate_text` từ module khác, truyền `co
 
 ## Snapshot `mxh_cv_trend` (H8)
 
-Neo4j 5.28 nghe ở bolt `127.0.0.1:17687`, heap tối thiểu 2g (`server.memory.heap.max_size=2g` trong `conf/neo4j.conf`). Cấu hình ở `config/trend_graph.json`.
+Neo4j Community (Neo4j Kernel 2026.10.1, đo trong `outputs/trend/sna/runtime_h8.json`) nghe ở bolt `127.0.0.1:17687`, heap tối thiểu 2g (`server.memory.heap.max_size=2g` trong `conf/neo4j.conf`). Driver Python là `neo4j` 5.28.8 (`config/requirements_b6.txt`). Cấu hình ở `config/trend_graph.json`.
 
 ```bash
 python -B -X utf8 -m src.graph.snapshot dryrun
@@ -48,7 +48,7 @@ python -B -X utf8 -m src.graph.snapshot lock
 
 `dryrun` chạy được với H7 giả trong `outputs/trend/h7_fixture/`. `lock` chỉ chạy khi đủ H5 của các kỳ giữ lại và H7 thật: nó dựng và kiểm trong `graph_dryrun/`, đạt cả ba điều kiện mới ghi `data/processed/mxh_cv_trend/graph/`. Sau khi khóa, `dryrun` bị từ chối để không nạp đè Neo4j. Cả hai ghi `outputs/trend/snapshot_check.json` với ba điều kiện khóa của PLAN §3.
 
-Kiểm contract cho snapshot đã khóa:
+H8 đã khóa (`outputs/trend/snapshot_check.json` có `locked: true`). Git chỉ chứa manifest; 12 bảng còn lại khôi phục từ `outputs/trend/h8_lock_7a183262.zip` theo README mục 7. Kiểm contract cho snapshot đã khóa:
 
 ```bash
 python -B -c "import json; from src.graph import snapshot as s; print(s.verify_graph_contract(s.ROOT, json.load(open('data/processed/mxh_cv_trend/graph/snapshot_manifest.json'))))"
@@ -60,7 +60,7 @@ python -B -c "import json; from src.graph import snapshot as s; print(s.verify_g
 python -B -X utf8 -m src.analysis.sna --snapshot data/processed/mxh_cv_trend/graph
 ```
 
-Cấu hình ở `config/trend_sna.json`, đầu ra ở `outputs/trend/sna/`. Sau khi khóa H8, đổi `snapshot` trong config sang `data/processed/mxh_cv_trend/graph` để lệnh không tham số cũng chạy trên snapshot chính thức. Louvain chạy trên LCC; mỗi thành phần nhỏ từ 2 người là một nhóm riêng (mã C), mỗi tác giả không có đồng tác giả là một nhóm riêng (mã S, theo thứ tự id). Mỗi tác giả của H8 có đúng một dòng trong `communities.csv`. `summary.json` ghi phạm vi tính (bài thiếu tác giả hoặc tổ chức). `queries/trend_q1b.cypher` nhận `$author_ids` là thành viên một cộng đồng trong `communities.csv`; `src.analysis.test_q1b` cần Neo4j đang bật, nếu không hai test bị bỏ qua.
+Cấu hình ở `config/trend_sna.json`, đầu ra ở `outputs/trend/sna/`. Trường `snapshot` của config đã trỏ tới `data/processed/mxh_cv_trend/graph` (H8 khóa), nên tham số `--snapshot` chỉ cần khi muốn chạy trên snapshot khác. Louvain chạy trên LCC; mỗi thành phần nhỏ từ 2 người là một nhóm riêng (mã C), mỗi tác giả không có đồng tác giả là một nhóm riêng (mã S, theo thứ tự id). Mỗi tác giả của H8 có đúng một dòng trong `communities.csv`. `summary.json` ghi phạm vi tính (bài thiếu tác giả hoặc tổ chức). `queries/trend_q1b.cypher` nhận `$author_ids` là thành viên một cộng đồng trong `communities.csv`; `src.analysis.test_q1b` cần Neo4j đang bật, nếu không hai test bị bỏ qua.
 
 Thời gian chạy (R6), sau khi đã chạy H9 và H12:
 
@@ -68,7 +68,7 @@ Thời gian chạy (R6), sau khi đã chạy H9 và H12:
 python -B -X utf8 -m src.analysis.runtime
 ```
 
-Lệnh chạy lại SNA và embedding vào thư mục tạm, đo từng bước, kiểm đầu ra giống từng byte với `outputs/trend/sna/` và `outputs/trend/embed/`, đo `queries/trend_q1b.cypher` trên nhóm hạng 1 của mỗi kỳ (cần Neo4j), đo Q1 và Q3 trên 10 ví dụ trong `outputs/trend/h11_a/examples.jsonl` (mỗi ví dụ phải ra đúng đáp án mẫu), rồi ghi `outputs/trend/sna/runtime_h8.json` kèm hash của kết quả, code và cấu hình.
+Lệnh chạy lại SNA và embedding vào thư mục tạm, đo từng bước, kiểm đầu ra giống từng byte với `outputs/trend/sna/` và `outputs/trend/embed/`, đo `queries/trend_q1b.cypher` trên nhóm hạng 1 của mỗi kỳ (cần Neo4j), đo Q1 và Q3 trên 10 ví dụ trong `outputs/trend/h11_a/examples.jsonl` (mỗi ví dụ phải ra đúng đáp án mẫu), rồi ghi `outputs/trend/sna/runtime_h8.json` kèm mã băm của kết quả, code và cấu hình.
 
 ## Embedding (H12)
 
@@ -76,7 +76,7 @@ Lệnh chạy lại SNA và embedding vào thư mục tạm, đo từng bước,
 python -B -X utf8 -m src.embed.embed --input data/processed/mxh_cv_trend/graph
 ```
 
-Cấu hình ở `config/b_embed.json`, đầu ra `outputs/trend/embed/similar_topics.csv` và `topic_umap.csv`. FastRP được cài bằng numpy (Neo4j local không có GDS), lấy trung bình 8 seed cố định và bỏ cặp có cosine dưới 0,02, nên mỗi chủ đề có tối đa 5 hàng, có chủ đề không có hàng nào. `topic_umap.csv` có cột `n_papers` để app cảnh báo chủ đề ít bài. Cần khoảng 4 GB RAM trống. Sau khi khóa H8, đổi `input_dir` trong config sang snapshot chính thức rồi chạy lại.
+Cấu hình ở `config/b_embed.json`, đầu ra `outputs/trend/embed/similar_topics.csv` và `topic_umap.csv`. FastRP được cài bằng numpy (Neo4j local không có GDS), lấy trung bình 8 seed cố định và bỏ cặp có cosine dưới 0,02, nên mỗi chủ đề có tối đa 5 hàng, có chủ đề không có hàng nào. `topic_umap.csv` có cột `n_papers` để app cảnh báo chủ đề ít bài. Cần khoảng 4 GB RAM trống. `input_dir` trong config đã trỏ tới snapshot H8 khóa.
 
 ## Bàn giao H9 và H12
 
@@ -86,7 +86,7 @@ Chạy sau khi đã chạy H9, H12, `src.analysis.runtime` và đã commit code 
 python -B -X utf8 -m src.analysis.handoff
 ```
 
-Lệnh dừng với "LỖI: …" và không ghi gì nếu code hoặc cấu hình chưa commit, snapshot không khớp `outputs/trend/snapshot_check.json`, hoặc hash kết quả không khớp `runtime_h8.json`. Đạt hết thì ghi `outputs/trend/sna/manifest.json` và `outputs/trend/embed/manifest.json`. `code_commit` là commit gần nhất có sửa code hoặc cấu hình liên quan, nên chạy lại sau commit kết quả vẫn ra đúng file cũ. Sửa code hoặc cấu hình thì phải chạy lại `src.analysis.runtime`, commit rồi chạy lại lệnh này.
+Lệnh dừng với "LỖI: …" và không ghi gì nếu code hoặc cấu hình chưa commit, snapshot không khớp `outputs/trend/snapshot_check.json`, hoặc mã băm kết quả không khớp `runtime_h8.json`. Đạt hết thì ghi `outputs/trend/sna/manifest.json` và `outputs/trend/embed/manifest.json`. `code_commit` là commit gần nhất có sửa code hoặc cấu hình liên quan, nên chạy lại sau commit kết quả vẫn ra đúng file cũ. Sửa code hoặc cấu hình thì phải chạy lại `src.analysis.runtime`, commit rồi chạy lại lệnh này.
 
 ## App
 
@@ -94,7 +94,7 @@ Lệnh dừng với "LỖI: …" và không ghi gì nếu code hoặc cấu hìn
 streamlit run app/Home.py
 ```
 
-Trang 2b (Nhóm) và 3 (Mạng lưới) đọc bảng H9 trong `outputs/trend/sna/` và truy vấn Neo4j theo `snapshot.project_id` của `summary.json`. Neo4j phải đang giữ đúng snapshot đó, nếu không các phần đồ thị bị tắt và trang vẫn hiện bảng. Sau khi khóa H8 chỉ cần chạy lại H9 trên snapshot chính thức.
+Trang 2b (Nhóm) và 3 (Mạng lưới) đọc bảng H9 trong `outputs/trend/sna/` và truy vấn Neo4j theo `snapshot.project_id` của `summary.json`. Neo4j phải đang giữ đúng snapshot đó (nạp bằng `python -B -X utf8 -m src.graph.load_neo4j --snapshot data/processed/mxh_cv_trend/graph --project-id mxh_cv_trend`), nếu không các phần đồ thị bị tắt và trang vẫn hiện bảng.
 
 Trang 2b nhận `?edition=&community=` hoặc `?edition=&topic=`. Câu hỏi "nhóm nào làm chủ đề" cần `outputs/trend/metrics/topic_leaders.csv` (H10b) có các cột `topic_id`, `venue_edition`, `community_id`; hàng thiếu `community_id` bị bỏ qua.
 
@@ -133,6 +133,45 @@ python -B -X utf8 -m src.rag.eval --explain
 Lệnh ghi `outputs/trend/rag/` (định dạng ở `outputs/trend/rag/README.md`); `--explain` gọi thêm SLM và cần Ollama.
 
 Lệnh mặc định chỉ chạy 10 câu B. Bộ 20 câu A+B, oracle Cypher, input đã khóa và cách chấm tay ở [RAG_QUESTIONS_A.md](RAG_QUESTIONS_A.md); ghi lượt kiểm chung vào thư mục riêng để giữ nguyên kết quả B.
+
+## Lượt RAG 20 câu của B
+
+Chạy sau khi Neo4j đang giữ đúng H8 (xem README mục 8). Mỗi lượt ghi vào thư mục mới, không ghi đè `outputs/trend/rag/` hay `outputs/trend/rag_20_check/` của A:
+
+```bash
+python -B -X utf8 -m src.rag.eval quality/rag/questions_A.jsonl src/rag/questions_B.jsonl --out outputs/trend/rag_20_B
+python -B -X utf8 -m src.rag.eval quality/rag/questions_A.jsonl src/rag/questions_B.jsonl --out outputs/trend/rag_20_B_slm --explain
+```
+
+Lệnh đầu không dùng SLM. Lệnh sau cần Ollama và là lượt đo riêng; không gộp thời gian hai lượt. Chấm tay: sao chép `scores.csv` của lượt kiểm vào `outputs/trend/rag_manual_B/` và chỉ điền `correct_manual`, `sources_manual` sau khi đọc câu trả lời và bài nguồn thật; giữ nguyên bản tự động gốc. Ba thư mục `rag_20_B`, `rag_20_B_slm`, `rag_manual_B` đã có trong repo. Kết quả: lượt không SLM 20/20 tự động (trễ trung bình 0,221 s); lượt có SLM (Qwen3-8B) 20/20 tự động, nguồn nhất quán 19/20, trễ trung bình 4,349 s, trung vị 4,535 s, lớn nhất 8,230 s, chạy một lần trên Apple M1 16 GB. Receipt ghi bắt đầu 2026-12-03T18:11:19Z (không SLM) và 18:11:57Z (có SLM), tức sáng sớm 04/12/2026 giờ Việt Nam. Đoạn diễn giải của SLM chưa chấm. Chấm tay vẫn 0/20: `manual_review.csv` còn trống hai cột chấm tay. Kết quả kiểm của A (20/20 tự động, chấm tay 0/20) ở `outputs/trend/rag_20_check/`.
+
+Để đo lại độ trễ SLM với cache trống, dùng `run_pass.py` (bản sao nằm trong `outputs/trend/rag_20_B/` và `outputs/trend/rag_20_B_slm/`; nó gọi `src.rag.eval.run` và không sửa mã trong repo). Chạy từ gốc repo, Neo4j đang giữ đúng H8, Ollama đã chạy và đã nạp `qwen3:8b` (nạp mô hình trước bằng một lần gọi riêng để thời gian nạp không lẫn vào 20 ca). Thư mục đầu ra phải chưa có hoặc rỗng, nếu không script dừng:
+
+```bash
+PYTHONPATH=. python -B -X utf8 outputs/trend/rag_20_B/run_pass.py no_slm outputs/trend/rag_20_B_lai
+PYTHONPATH=. python -B -X utf8 outputs/trend/rag_20_B/run_pass.py slm outputs/trend/rag_20_B_slm_lai
+```
+
+Tham số thứ nhất là `no_slm` hoặc `slm`; tham số thứ hai là thư mục đầu ra mới. Ở chế độ `slm`, cache SLM đặt trong `<thư mục đầu ra>/slm_cache` (rỗng lúc bắt đầu) nên không ghi vào `outputs/trend/rag/slm_cache` và không đụng `config/b_rag.json`; script ghi thêm `_calls.json` (thời gian từng lần gọi SLM). Script không tự kiểm snapshot trước và sau: kiểm mã băm nội dung thủ công (README mục 8) như receipt đã làm. Cùng thư mục đầu ra không được dùng lại; giữ nguyên hai thư mục kết quả hiện có.
+
+## Báo cáo R6: hình và PDF
+
+Hình cho báo cáo (cần `outputs/trend/sna/`, `outputs/trend/embed/` và `outputs/trend/metrics/` đã có):
+
+```bash
+python -B -X utf8 -m src.analysis.report_figures
+```
+
+Lệnh ghi hình vào `report/trend/figures/`. Số thời gian chạy (R6) lấy từ `outputs/trend/sna/runtime_h8.json`, tạo bằng `python -B -X utf8 -m src.analysis.runtime` ở trên.
+
+Build PDF từ `report/trend/main.tex` bằng một trong hai cách: tải thư mục `report/trend/` lên Overleaf và biên dịch `main.tex`, hoặc chạy cục bộ:
+
+```bash
+cd report/trend
+latexmk -pdf main.tex
+```
+
+File PDF chưa được dựng trong repo. Báo cáo chưa có các mục của A (`sections/a_data.tex`, `a_ner_re.tex`, `a_trend.tex`) và `a.bib`; `main.tex` bỏ qua các tệp đó nếu chưa có nên vẫn biên dịch được. Không tạo lại các tệp này ở phía B.
 
 ## Kiểm thử
 

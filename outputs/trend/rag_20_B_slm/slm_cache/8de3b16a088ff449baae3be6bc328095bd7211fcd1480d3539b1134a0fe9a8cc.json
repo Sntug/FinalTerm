@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-12-03T18:13:22+00:00",
+  "done_reason": "stop",
+  "key": "8de3b16a088ff449baae3be6bc328095bd7211fcd1480d3539b1134a0fe9a8cc",
+  "metrics": {
+    "eval_count": 33,
+    "eval_duration": 3310577000,
+    "load_duration": 1009625,
+    "prompt_eval_count": 107,
+    "total_duration": 3937698625
+  },
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "params": {
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 1024,
+      "seed": 20261103,
+      "temperature": 0
+    },
+    "schema": null,
+    "system": null,
+    "think": false
+  },
+  "response": "Cặp quốc gia hợp tác về Neural Radiance Field là AE – CN với 1/9 bài. Không có nhãn chứng cứ được cung cấp."
+}

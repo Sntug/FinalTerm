@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-12-03T18:13:13+00:00",
+  "done_reason": "stop",
+  "key": "ad559578bb437037cc19d7ab90b2c0d1f5d57abb0109abcf11a020f647cc3200",
+  "metrics": {
+    "eval_count": 64,
+    "eval_duration": 5938721000,
+    "load_duration": 751042,
+    "prompt_eval_count": 160,
+    "total_duration": 6845946917
+  },
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "params": {
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 1024,
+      "seed": 20261103,
+      "temperature": 0
+    },
+    "schema": null,
+    "system": null,
+    "think": false
+  },
+  "response": "CVPR2025 có 21 bài đăng về Diffusion Model trong tổng số 350 bài, cao hơn ICCV2025 với 7 bài, chênh lệch +4.00 điểm phần trăm, nhãn: khác biệt mô tả giữa hội nghị."
+}

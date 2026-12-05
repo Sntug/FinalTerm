@@ -1,0 +1,34 @@
+key,file,khang_dinh,url,ket_luan
+watts1998collective,"b_related,b_sna","mạng thực có gom cụm cao và đường đi ngắn, gọi là thế giới nhỏ; so với mạng ngẫu nhiên",https://api.crossref.org/works/10.1038/30918,"ok (thư mục khớp Crossref; nội dung theo kiến thức chuẩn, chưa đọc abstract)"
+newman2001structure,"b_related,b_sna","khảo sát mạng đồng tác giả, đo thế giới nhỏ, gom cụm, số cộng tác; cách dựng mạng giống nhau",https://api.semanticscholar.org/graph/v1/paper/DOI:10.1073/pnas.98.2.404,ok
+humphries2008network,"b_related,b_sna",hệ số định lượng so gom cụm và độ dài đường đi với mạng ngẫu nhiên,https://api.semanticscholar.org/graph/v1/paper/DOI:10.1371/journal.pone.0002051,ok
+maslov2002specificity,"b_related,b_sna",dùng mạng đổi cạnh ngẫu nhiên giữ bậc làm mô hình đối chứng,https://api.semanticscholar.org/graph/v1/paper/DOI:10.1126/science.1065103,"sửa (thêm ""trên mạng protein""; bài không nêu giữ liên thông, phần này là của nhóm)"
+brin1998anatomy,"b_related,b_sna",PageRank xếp hạng nút theo cấu trúc liên kết,https://api.crossref.org/works/10.1016/s0169-7552(98)00110-x,ok (thư mục khớp; nội dung theo kiến thức chuẩn)
+blondel2008fast,"b_related,b_sna",Louvain tìm cộng đồng bằng tối ưu modularity,https://api.semanticscholar.org/graph/v1/paper/DOI:10.1088/1742-5468/2008/10/p10008,ok
+newman2004finding,"b_related,b_sna",đề xuất modularity để đánh giá độ mạnh cấu trúc cộng đồng,https://api.semanticscholar.org/graph/v1/paper/DOI:10.1103/physreve.69.026113,ok
+seidman1983network,"b_related,b_sna","k-core, phần lõi theo bậc tối thiểu",https://api.crossref.org/works/10.1016/0378-8733(83)90028-x,"ok (thư mục khớp; nội dung theo kiến thức chuẩn, không có abstract)"
+hagberg2008networkx,"b_related,b_sna,b_system",NetworkX là thư viện phân tích mạng Python,https://www.osti.gov/biblio/960616,không kiểm được abstract tự động; thư mục (SciPy 2008) khớp OSTI
+virtanen2020scipy,"b_related,b_slm_graphrag,b_sna,b_system",SciPy là thư viện thuật toán khoa học,https://api.crossref.org/works/10.1038/s41592-019-0686-2,ok
+traag2019leiden,"b_conclusion,b_related,b_sna","Leiden cải tiến Louvain, bảo đảm cộng đồng liên thông; chưa dùng",https://api.semanticscholar.org/graph/v1/paper/DOI:10.1038/s41598-019-41695-z,ok
+luan2018sciie,b_related,"SciIE học chung thực thể, quan hệ, đồng tham chiếu trong văn bản khoa học",https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/d18-1360,ok
+salatino2018cso,b_related,"CSO là ontology chủ đề nghiên cứu khoa học máy tính, phạm vi rộng (26K chủ đề)",https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/978-3-030-00668-6_12,ok
+dessi2022cskg,b_related,"CS-KG là đồ thị tri thức khoa học xây từ văn bản, phạm vi rộng (41M phát biểu, 6,7M bài)",https://dl.acm.org/doi/10.1007/978-3-031-19433-7_39,ok
+priem2022openalex,"b_intro,b_related,b_sna,b_system",OpenAlex là nguồn siêu dữ liệu học thuật mở,https://arxiv.org/abs/2205.01833,ok
+grover2016node2vec,"b_related,b_slm_graphrag",node2vec học vector nút từ bước đi ngẫu nhiên thiên lệch,https://api.semanticscholar.org/graph/v1/paper/DOI:10.1145/2939672.2939754,ok
+chen2019fastrp,"b_related,b_slm_graphrag","FastRP dùng chiếu ngẫu nhiên thưa, nhanh hơn node2vec/DeepWalk",https://api.semanticscholar.org/graph/v1/paper/DOI:10.1145/3357384.3357879,ok
+mcinnes2018umap,"b_related,b_slm_graphrag,b_system",UMAP giảm chiều để trực quan hóa,https://arxiv.org/abs/1802.03426,ok
+lewis2020retrieval,"b_related,b_slm_graphrag",RAG đưa tài liệu truy xuất vào mô hình sinh,https://arxiv.org/abs/2005.11401,ok
+edge2024graphrag,"b_related,b_slm_graphrag","GraphRAG dựng đồ thị thực thể từ văn bản, tóm tắt theo cộng đồng cho câu hỏi toàn cục",https://arxiv.org/abs/2404.16130,ok
+peng2024graphrag,"b_related,b_slm_graphrag",tổng quan GraphRAG: dùng cấu trúc quan hệ giữa thực thể để truy xuất,https://arxiv.org/abs/2408.08921,ok (thêm vào b_related)
+han2025graphrag,"b_related,b_slm_graphrag",tổng quan GraphRAG: đồ thị mã hóa quan hệ cho RAG,https://arxiv.org/abs/2501.00309,"ok (thêm vào b_related; năm bib 2024 theo arXiv v1, khóa ghi 2025)"
+yang2018hotpotqa,"b_related,b_slm_graphrag",bộ câu hỏi đa bước trên Wikipedia,https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/d18-1259,ok
+yang2025qwen3,"b_related,b_slm_graphrag,b_system","Qwen3 là họ LLM nhiều cỡ (0,6B-235B), có chế độ nghĩ/không nghĩ",https://arxiv.org/abs/2505.09388,ok
+francis2018cypher,"b_related,b_requirements,b_slm_graphrag",Cypher là ngôn ngữ truy vấn đồ thị thuộc tính,https://api.crossref.org/works/10.1145/3183713.3190657,ok (thư mục khớp; không có abstract tự động)
+angles2017foundations,"b_related,b_requirements","khảo sát nền tảng ngôn ngữ truy vấn đồ thị, gồm property graph",https://api.semanticscholar.org/graph/v1/paper/DOI:10.1145/3104031,ok
+hogan2021knowledge,b_intro,"tổng quan đồ thị tri thức (nút, cạnh có kiểu)",https://api.crossref.org/works/10.1145/3447772,"ok cho b_intro; trích dẫn ở b_slm_graphrag đã đổi sang edge2024graphrag,peng2024graphrag,han2025graphrag"
+wilson1927probable,b_related,khoảng tin cậy Wilson cho tỷ lệ,https://api.crossref.org/works/10.1080/01621459.1927.10502953,ok (thư mục khớp)
+cohen1960coefficient,b_related,hệ số kappa đo đồng thuận,https://api.crossref.org/works/10.1177/001316446002000104,ok (thư mục khớp)
+benjamini1995controlling,b_slm_graphrag,hiệu chỉnh nhiều phép thử Benjamini-Hochberg,https://api.crossref.org/works/10.1111/j.2517-6161.1995.tb02031.x,ok (thư mục khớp)
+cvf_openaccess,"b_intro,b_system",siêu dữ liệu và nguồn bài báo lấy từ trang CVF Open Access,https://openaccess.thecvf.com/,"ok (trang web truy cập 2026-12-04; chỉ dùng để chỉ nguồn, không có khẳng định nội dung riêng)"
+neo4j_cypher_manual,b_requirements,tài liệu chính thức của ngôn ngữ Cypher cho truy vấn nhiều bước,https://neo4j.com/docs/cypher-manual/current/,"ok (trang web truy cập 2026-12-04; chỉ dùng để chỉ nguồn, không có khẳng định nội dung riêng)"
+ollama,b_slm_graphrag,Ollama là công cụ chạy mô hình ngôn ngữ cục bộ,https://ollama.com/,"ok (trang web truy cập 2026-12-04; chỉ dùng để chỉ nguồn, không có khẳng định nội dung riêng)"

@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-12-03T18:13:28+00:00",
+  "done_reason": "stop",
+  "key": "ac0be1e7cfb2c0967a44ea963ee1cd4781e4fa9ac5be3df6292634183efc6dc0",
+  "metrics": {
+    "eval_count": 52,
+    "eval_duration": 5280585000,
+    "load_duration": 1604125,
+    "prompt_eval_count": 123,
+    "total_duration": 5923531875
+  },
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "params": {
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 1024,
+      "seed": 20261103,
+      "temperature": 0
+    },
+    "schema": null,
+    "system": null,
+    "think": false
+  },
+  "response": "Nhóm L003 (hạt nhân: Luc Van Gool) có tổng cộng 30 bài trong mọi kỳ. Trong đó, phương pháp 3D Gaussian Splatting được đề cập trong 1/30 bài."
+}

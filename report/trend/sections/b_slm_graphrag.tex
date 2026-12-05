@@ -1,0 +1,430 @@
+\section{Mô hình ngôn ngữ nhỏ, GraphRAG và embedding đồ thị}
+\label{sec:b-slm}
+
+\subsection{Mô hình ngôn ngữ nhỏ (SLM)}
+Hệ thống dùng họ mô hình Qwen3~\cite{yang2025qwen3} chạy cục bộ qua Ollama~\cite{ollama}, tắt chế độ suy luận
+(\texttt{think=false}), \texttt{temperature=0}. Hai cỡ được dùng đều có không quá 9 tỷ tham số:
+Qwen3-8B (8,2 tỷ) và Qwen3-4B (4,0 tỷ); số tham số theo báo cáo kỹ thuật~\cite{yang2025qwen3}
+và model card của hai mô hình (ghi trong \path{docs/SPEC_trend_app.md}, quyết định D9). Mô hình chỉ làm việc ngôn ngữ; số liệu trong câu trả lời
+không do mô hình sinh ra (Mục~\ref{sec:b-graphrag}).
+
+Cần nói rõ mô hình nào làm việc gì, vì hai cỡ không dùng cho cùng một việc:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Trích thực thể trên 1.750 abstract (H7):} chạy bản \textbf{Qwen3-4B}
+(\texttt{qwen3:4b}, digest \texttt{359d7dd4}\ldots), cấu hình khóa trong
+\path{config/a_slm_inference_v1.json}: \texttt{seed=20261103}, \texttt{num\_ctx=4096},
+\texttt{num\_predict=1536}; chỉ thử lại một lần với 8192/3072 nếu đầu ra bị cắt.
+Đây là bản dự phòng đã nêu trong thiết kế (Qwen3-8B là bản chính).
+\item \textbf{Hỏi đáp (trang 4):} cấu hình \path{config/trend_slm.json} trỏ tới \textbf{Qwen3-8B}
+(\texttt{qwen3:8b}, digest \texttt{500a1f06}\ldots), dùng ở hai chỗ: phân loại ý định khi luật không khớp
+và viết đoạn diễn giải ngắn.
+\end{itemize}
+
+\subsubsection{Pilot đo tốc độ và bộ nhớ}
+Pilot chạy trên Apple M1 16~GB với 20 abstract (7 bài CVPR 2025, 7 bài CVPR 2026, 6 bài ICCV 2023),
+không bài nào thuộc tập gold (\texttt{gold\_set\_overlap=0}). Mỗi bài, mô hình trả JSON gồm danh sách
+bài toán, phương pháp, bộ dữ liệu theo một schema cố định. Tiêu chí đã đặt trước: tỷ lệ JSON hợp lệ
+từ 95\,\% và thời gian ngoại suy cho 1.750 bài không quá 8 giờ.
+Cả hai mô hình đạt hai tiêu chí này.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Kết quả pilot 20 abstract trên Apple M1 16~GB (\texttt{outputs/trend/slm\_pilot/summary.json}).
+Thời gian cho 1.750 bài là ngoại suy từ 20 bài, không phải đo thực.}
+\label{tab:b-slm-pilot}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Đại lượng & Qwen3-4B & Qwen3-8B \\
+\midrule
+Số tham số (tỷ), theo \cite{yang2025qwen3} & 4,0 & 8,2 \\
+JSON hợp lệ & 20/20 & 20/20 \\
+Token mỗi giây & 16,3 & 10,37 \\
+Giây mỗi bài (trung bình) & 6,45 & 9,29 \\
+RAM đỉnh của tiến trình (GB) & 4,35 & 5,88 \\
+Bộ nhớ Ollama nạp mô hình (GB) & 2,96 & 4,73 \\
+Ngoại suy cho 1.750 bài (giờ) & 3,14 & 4,52 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pilot chỉ chứng minh mô hình chạy được trên máy demo và trả đúng cấu trúc JSON. JSON hợp lệ không có
+nghĩa nội dung đúng, và pilot không phải nghiệm thu hỏi đáp. Chất lượng trích xuất của H7
+được đo riêng ở Mục~\ref{sec:a-r7-quality}.
+
+\subsubsection{Tái lập: digest, cache và máy chạy}
+Trước khi gọi mô hình, chương trình so digest cài đặt của Ollama với digest ghi trong cấu hình và dừng nếu khác.
+Mỗi phản hồi được lưu theo khóa $\mathrm{sha256}(\text{khóa gọi},\text{prompt},\text{digest})$ cùng tham số
+(schema, system, \texttt{temperature}, \texttt{seed}, \texttt{num\_ctx}, \texttt{num\_predict}); chạy lại cùng đầu vào
+thì đọc từ cache, không gọi lại mô hình. Đầu ra bị cắt hoặc sai schema bị từ chối thay vì sửa tay.
+
+H7 chạy 1.750/1.750 bài hợp lệ trên hai máy, mỗi máy 875 bài: máy A (CUDA) và máy B (Apple M1, Metal),
+trong đó 35 bài phải thử lại một lần. Hai máy cùng digest nhưng không cho phản hồi giống từng byte
+(trên 25 bài dev chỉ 6/25 phản hồi giống nhau; bản Ollama và Python cũng khác nhau),
+nên cache giữ nguyên máy nguồn của từng bài thay vì ép chúng trùng.
+Nguồn: \path{docs/H7_SLM_RUN.md}.
+
+\subsection{GraphRAG cục bộ}
+\label{sec:b-graphrag}
+RAG (retrieval-augmented generation) là cách cho mô hình ngôn ngữ trả lời dựa trên tài liệu
+tìm được thay vì chỉ dựa vào trí nhớ~\cite{lewis2020retrieval}. GraphRAG đưa đồ thị tri thức vào
+bước tìm kiếm~\cite{edge2024graphrag,peng2024graphrag,han2025graphrag}. Hệ thống của dự án làm phần \emph{cục bộ}
+(trả lời câu hỏi về thực thể cụ thể); phần \emph{toàn cục} (tóm tắt cộng đồng cho câu hỏi tổng quát)
+là phần mở rộng, chưa làm.
+
+\subsubsection{Các bước xử lý một câu hỏi}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \textbf{Định tuyến ý định.} Bộ luật (biểu thức chính quy) phân câu hỏi thành năm ý định:
+xu hướng, nhóm làm chủ đề, nhóm làm gì, tổ chức hoặc quốc gia, ngoài phạm vi. SLM chỉ được gọi khi
+luật không khớp; nếu SLM lỗi, câu hỏi bị coi là ngoài phạm vi. Cả 20 câu nghiệm thu đều được định tuyến bằng luật.
+\item \textbf{Liên kết thực thể.} Bảng tên và bí danh chủ đề lấy từ các nút Task, Method, Dataset của đồ thị.
+Chữ được chuẩn hóa Unicode NFC, bỏ hoa thường, khớp theo từ nguyên và ưu tiên tên dài nhất.
+Mã nhóm (L, C, S kèm ba chữ số), tên tác giả từ hai từ trở lên, hội nghị, năm và loại chủ đề cũng được nhận ra.
+Nhắc nhiều chủ đề hoặc tên tác giả thuộc nhiều nhóm thì hệ thống yêu cầu chọn một.
+\item \textbf{Chạy mẫu truy vấn có tham số.} Ý định xu hướng đọc các bảng chỉ số đã khóa
+(phổ biến, tăng giảm, mới nổi, khác biệt hội nghị 2025). Các ý định còn lại chạy
+mẫu Cypher~\cite{francis2018cypher} chỉ đọc trên Neo4j: Q1 (tổ chức làm chủ đề), Q1b (nhóm làm gì),
+Q3 (cặp quốc gia hợp tác), cùng truy vấn lấy bài nguồn. Tham số gồm \texttt{project\_id},
+\texttt{snapshot\_id}, mã chủ đề, kỳ và giới hạn; truy vấn bị từ chối nếu \texttt{project\_id}
+không khớp với bảng SNA.
+\item \textbf{Giữ ngữ cảnh hội thoại.} Sau mỗi câu trả lời hệ thống lưu hội nghị, cặp kỳ, kỳ,
+mã chủ đề và mã nhóm. Câu sau chứa ``đó'', ``này'' hay ``that'' dùng lại chủ đề đã lưu.
+\item \textbf{Hậu kiểm.} Mọi ID trong câu trả lời phải có trong dữ liệu vừa truy xuất; mọi tỷ số $a/b$ và
+con số phải khớp kết quả truy vấn. Dòng nào vi phạm bị bỏ. Đoạn diễn giải của SLM bị bỏ nếu chứa ID hoặc
+số không có trong dữ liệu, hoặc thiếu nhãn bằng chứng (ví dụ ``chưa đủ bằng chứng'').
+\item \textbf{Từ chối.} Dự báo tương lai, xếp hạng theo trích dẫn hoặc giải thưởng, hội nghị ngoài
+CVPR và ICCV, năm ngoài mẫu, nhóm không có trong bảng, hoặc dữ liệu thiếu đều nhận câu trả lời
+``chưa xác định được'' kèm lý do, không sinh đáp án thay thế.
+\end{enumerate}
+
+Dưới đây là truy vấn đối chiếu của câu A01 (``Tổ chức nào làm Diffusion Model ở CVPR 2025?''), giữ
+nguyên chữ của truy vấn trong \path{quality/rag/questions_A.jsonl} và chỉ ngắt dòng cho vừa trang:
+\begin{small}
+\begin{verbatim}
+MATCH (p:Paper {project_id:$project_id, conference:'CVPR',
+                conference_year:2025})
+      -[:USES_METHOD]->(:Method {id:'method:diffusion-model'})
+MATCH (a:Author {project_id:$project_id})-[au:AUTHORED]->(p)
+MATCH (a)-[af:AFFILIATED_WITH]->
+      (i:Institution {project_id:$project_id})
+WHERE p.id IN au.paper_ids AND p.id IN af.paper_ids
+RETURN i.id AS id, i.name AS name, count(DISTINCT p) AS n,
+       collect(DISTINCT p.id) AS paper_ids
+ORDER BY n DESC, id LIMIT 3
+\end{verbatim}
+\end{small}
+Dòng \texttt{WHERE} là điểm quan trọng: tổ chức của tác giả chỉ được tính cho đúng bài đang xét
+(\texttt{p.id} nằm trong danh sách bài của cả cạnh \texttt{AUTHORED} lẫn \texttt{AFFILIATED\_WITH}).
+Tác giả đổi nơi công tác giữa các bài vì vậy không bị gán nhầm tổ chức. Mẫu Q1 trong
+\path{queries/trend_q1.cypher} dùng cùng điều kiện này.
+
+\subsubsection{Khác với vector RAG ở đâu}
+\begin{table}[!htbp]
+\centering\small
+\caption{So sánh về thiết kế (chưa có thí nghiệm đối chứng; so sánh thực nghiệm là phần mở rộng).}
+\label{tab:b-slm-vs-vector}
+\begin{tabularx}{\linewidth}{@{}p{2.6cm}XX@{}}
+\toprule
+Tiêu chí & Vector RAG~\cite{lewis2020retrieval} & GraphRAG của dự án \\
+\midrule
+Đơn vị tìm & Đoạn văn có vector gần câu hỏi & Nút và cạnh có kiểu trong đồ thị \\
+Con số & Mô hình đọc và tự nêu số trong đoạn & Truy vấn đếm paper ID riêng biệt; mô hình không sinh số \\
+Nhiều bước & Cần một đoạn văn chứa đủ các mắt xích & Duyệt đường đi chủ đề, bài, tác giả, tổ chức \\
+Nguồn & Đoạn văn được lấy & Paper ID, edge ID và evidence ID kèm câu bằng chứng \\
+Kiểm tra & Khó đối chiếu số với nguồn & Hậu kiểm ID, tỷ số và số với kết quả truy vấn \\
+Ca rỗng & Dễ trả lời theo đoạn gần nhất & Nêu rõ thiếu dữ liệu hoặc ngoài phạm vi \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Ví dụ hai lượt trên dữ liệu thật}
+Hai câu dưới là cặp câu hỏi nghiệm thu B01 và B02, lấy từ
+\path{outputs/trend/rag_20_check/answers.jsonl} (SLM tắt, không dữ liệu mẫu).
+
+\textbf{Lượt 1:} ``Chủ đề nào tăng mạnh nhất ở CVPR?'' Hệ thống chọn cặp CVPR 2025 $\to$ CVPR 2026
+(qua cổng so sánh) và trả ba chủ đề có mức tăng tỷ trọng lớn nhất:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item 3D Reconstruction: 4/350 $\to$ 7/350 bài, $\Delta=+0{,}86$ điểm phần trăm;
+\item Image Generation: 9/350 $\to$ 11/350 bài, $+0{,}57$;
+\item Vision-Language Model: 5/350 $\to$ 7/350 bài, $+0{,}57$.
+\end{itemize}
+Hạng 2 và 3 nằm trong một nhóm hòa: có 7 chủ đề cùng mức $+0{,}57$ (\path{outputs/trend/metrics/topic_change.csv},
+cặp CVPR 2025 $\to$ CVPR 2026), nên hai dòng này chỉ là hai trong bảy chủ đề hòa hạng; câu trả lời không báo hòa hạng.
+Cả ba đều mang nhãn \emph{chưa đủ bằng chứng}: sau hiệu chỉnh nhiều phép thử theo
+Benjamini--Hochberg~\cite{benjamini1995controlling}, chưa chủ đề nào tăng có ý nghĩa thống kê.
+Câu trả lời đi kèm 7 bài nguồn của 3D Reconstruction ở CVPR 2026 (hiển thị 5, ghi ``+2'').
+Đây là xếp hạng mô tả, không phải phát hiện về xu hướng.
+
+\textbf{Lượt 2:} ``Nhóm nào đang làm chủ đề đó?'' Hệ thống dùng lại ngữ cảnh (CVPR 2026, chủ đề
+\path{task:3d-reconstruction}) và trả ba nhóm đồng tác giả, mỗi nhóm 1/1 bài:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item C065, hạt nhân Rita Cucchiara, bài
+\path{cvf:CVPR2026:Wang_PoInit-of-View_Poisoning_Initialization_of_Views_Transfers_Across_Multiple_3D_Reconstruction_CVPR_2026};
+\item C213, hạt nhân Ramana Rao Kompella, bài
+\path{cvf:CVPR2026:Chen_GIFSplat_Generative_Prior-Guided_Iterative_Feed-Forward_3D_Gaussian_Splatting_from_Sparse_CVPR_2026};
+\item C516, hạt nhân Zhu Li, bài
+\path{cvf:CVPR2026:Yang_RAP_Fast_Feedforward_Rendering-Free_Attribute-Guided_Primitive_Importance_Score_Prediction_for_CVPR_2026}.
+\end{itemize}
+Câu trả lời ghi thêm rằng nhóm là cộng đồng đồng tác giả, có thể khác lab chính thức.
+Thời gian trả lời của hai lượt lần lượt là 0,322 giây và 0,583 giây. Trang Nhóm của app cho cùng ba nhóm
+(Hình~\ref{fig:b-app-rag-group} trong Mục~\ref{sec:b-system}), khớp cùng kỳ, chủ đề và số bài.
+
+\subsubsection{Một đường đi nhiều bước với bằng chứng}
+Câu hỏi mẫu của H11: ``Tổ chức nào có bài được đánh giá trên bộ dữ liệu này ở ICCV 2025?'' với chủ đề là nuScenes
+(trường hợp \texttt{q1\_dataset} trong \path{outputs/trend/h11_a/examples.jsonl}, chạy mẫu Q1). Có 2 bài ICCV 2025
+thuộc chủ đề này và cả hai có thông tin tổ chức. Dòng đầu của kết quả là Seoul National University
+(1 bài), tiếp theo là Hanyang University và Tsinghua University, mỗi nơi 1 bài. Đường đi cho dòng đầu:
+\begin{center}\small
+nuScenes $\xleftarrow{\texttt{EVALUATED\_ON}}$ bài RCTDistill $\xleftarrow{\texttt{AUTHORED}}$ Jun Won Choi $\xrightarrow{\texttt{AFFILIATED\_WITH}}$ Seoul National University
+\end{center}
+Các ID dùng để truy vết:
+\begin{itemize}[leftmargin=*,itemsep=1pt]\footnotesize
+\item Bài: \path{cvf:ICCV2025:Bang_RCTDistill_Cross-Modal_Knowledge_Distillation_Framework_for_Radar-Camera_3D_Object_Detection_ICCV_2025}
+\item Tác giả: \path{author:openalex:A5102839991}; tổ chức: \path{institution:openalex:I139264467}
+\item Cạnh chủ đề: \path{edge:377e87b71a7c79d01326561f675bcbf2b8b2c7f8f9c1334511720f088eac19be}
+\item Cạnh \texttt{AUTHORED}: \path{edge:a5f0c394d14136f9b2897d353f6a519d1a45da65c52895cf5fa468c13b86d82c}
+\item Cạnh \texttt{AFFILIATED\_WITH}: \path{edge:b3b483f7a2c8ab6cc0420aa787efc47f4bd4de1bcd86726c85231b57a9862d50}
+\item Bằng chứng: \path{evidence:c32b7980fd6c156784d8e028d1c091fb27823d43eec379338a40fb30a09c5bad},
+câu chữ ``nuScenes'', vị trí ký tự $[1310,1318)$ trong abstract.
+\end{itemize}
+Nguồn của tổ chức là OpenAlex. Một tác giả có thể thuộc nhiều tổ chức nên cùng bài này
+xuất hiện ở nhiều dòng; mỗi dòng đếm bài một lần.
+
+\subsection{Nghiệm thu bộ 20 câu}
+Bộ 20 câu gồm 10 câu của B (\path{src/rag/questions_B.jsonl}) và 10 câu của A
+(\path{quality/rag/questions_A.jsonl}), có hai cặp câu Việt/Anh cho cùng đáp án (A01--A02, A03--A04)
+và một cặp B01--B03. Đáp án đối chiếu bằng Cypher chỉ đọc hoặc bằng bảng chỉ số đã khóa,
+và chấm tự động so ID, số đếm và paper ID.
+Bộ câu hỏi nhiều bước kiểu HotpotQA~\cite{yang2018hotpotqa} là điểm tham khảo về loại câu hỏi,
+nhưng bộ này nhỏ và đo chức năng, không so được với điểm của HotpotQA.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Kết quả tự động 20/20 theo nhóm câu (SLM tắt, không dữ liệu mẫu,
+\texttt{outputs/trend/rag\_20\_check/summary.json}). Chấm tay: câu trả lời 20/20, nguồn 9/15 (Mục~\ref{sec:b-slm-run}).}
+\label{tab:b-slm-rag20}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Nhóm & Số câu & Đúng (tự động) & Nguồn nhất quán (tự động) \\
+\midrule
+Trực tiếp (1-hop) & 4 & 4 & 4 \\
+Nhiều bước (multi-hop) & 9 & 9 & 9 \\
+Tổng hợp & 3 & 3 & 3 \\
+Ca rỗng hoặc ngoài phạm vi & 4 & 4 & 4 \\
+\midrule
+Cộng & 20 & 20 & 20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Hai mươi câu nghiệm thu. Câu A08 và B02 là lượt hai của hội thoại hai lượt.}
+\label{tab:b-slm-questions}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+ID & Nhóm & Câu hỏi \\
+\midrule
+A01 & nhiều bước & Tổ chức nào làm Diffusion Model ở CVPR 2025? \\
+A02 & nhiều bước & Which institutions work on Diffusion Model at CVPR 2025? \\
+A03 & trực tiếp & Bài toán nào phổ biến nhất ở ICCV 2025? \\
+A04 & trực tiếp & Which task is most common at ICCV 2025? \\
+A05 & nhiều bước & Nhóm C065 đang nghiên cứu gì ở CVPR 2026? \\
+A06 & nhiều bước & Quốc gia nào hợp tác về Diffusion Model ở CVPR 2025? \\
+A07 & tổng hợp & Chủ đề nào giảm mạnh nhất ở CVPR? \\
+A08 & nhiều bước & Chủ đề nào phổ biến nhất ở CVPR 2025? $\to$ Nhóm nào đang làm chủ đề đó? \\
+A09 & rỗng & Nhóm L999 đang nghiên cứu gì? \\
+A10 & rỗng & Which research topic has the most citations at CVPR 2025? \\
+B01 & trực tiếp & Chủ đề nào tăng mạnh nhất ở CVPR? \\
+B02 & nhiều bước & Chủ đề nào tăng mạnh nhất ở CVPR? $\to$ Nhóm nào đang làm chủ đề đó? \\
+B03 & trực tiếp & Which topic is rising fastest at CVPR? \\
+B04 & tổng hợp & Chủ đề nào phổ biến nhất ở CVPR 2026? \\
+B05 & tổng hợp & CVPR và ICCV 2025 khác nhau ở chủ đề nào? \\
+B06 & nhiều bước & Tổ chức nào làm NeRF? \\
+B07 & nhiều bước & Quốc gia nào hợp tác về NeRF? \\
+B08 & nhiều bước & Nhóm L003 đang nghiên cứu gì? \\
+B09 & rỗng & Chủ đề nào tăng mạnh nhất ở CVPR 2022? \\
+B10 & rỗng & Dự đoán chủ đề nào sẽ tăng ở CVPR 2027? \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Độ trễ được đo ở lượt hỏi cuối của mỗi ca. Lượt kiểm A trên Windows (không SLM) có độ trễ trung bình
+0,424 giây và lớn nhất 0,781 giây. Lượt 10 câu của B trên máy M1, cũng không SLM, có trung bình 0,248 giây
+và lớn nhất 0,532 giây (\path{outputs/trend/rag/summary.json}; receipt B nêu trong \path{docs/RAG_QUESTIONS_A.md}).
+Hai máy khác nhau nên không so trực tiếp.
+Các câu ngoài phạm vi (A10, B10) và kỳ không có trong mẫu (B09) đều bị từ chối đúng, không có đáp án bịa.
+
+Giới hạn cần nhớ:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item 20/20 là kiểm chức năng tự động trên mẫu đã khóa, không phải bộ kiểm giữ kín hay ngẫu nhiên.
+Câu hỏi và đáp án do nhóm tự viết khi đã biết dữ liệu.
+\item Chấm tay theo phiếu: câu trả lời đúng 20/20, bài nguồn đúng chủ đề ở 9/15 câu có bài nguồn. Chỉ số ``nguồn nhất quán''
+chỉ kiểm dữ liệu khớp nhau, không chứng minh nguồn đúng ý.
+\item Bảng~\ref{tab:b-slm-rag20} và độ trễ 0,424 giây là lượt kiểm A với SLM tắt. Lượt có SLM trên M1 được trình bày riêng ở Mục~\ref{sec:b-slm-run}:
+phần số liệu vẫn đúng 20/20 nhưng đoạn diễn giải của SLM không được chấm và có lỗi lọt hậu kiểm.
+\item Bộ luật định tuyến chưa được thử trên các cách diễn đạt khác ngoài 20 câu này.
+\item So sánh với SLM đơn và vector RAG (phần mở rộng) chưa thực hiện.
+\end{itemize}
+
+\subsection{Lượt có SLM}
+\label{sec:b-slm-run}
+Hai lượt chạy lại đúng 20 câu trên Apple M1 16~GB (macOS 27.0.1, Python 3.12.7), mỗi lượt đúng một lần.
+Theo receipt, lượt không SLM bắt đầu lúc 2026-12-03T18:11:19Z và lượt có SLM lúc 2026-12-03T18:11:57Z (giờ UTC),
+tức khoảng 01:11 sáng ngày 04/12/2026 theo giờ Việt Nam. Cả hai dùng cùng snapshot (mã băm nội dung không đổi trước sau). Lượt thứ nhất tắt SLM; lượt thứ hai bật SLM Qwen3-8B
+(\texttt{qwen3:8b}, digest khớp cấu hình, \texttt{temperature=0}, \texttt{seed=20261103}), cache SLM rỗng khi bắt đầu,
+mô hình đã nạp vào RAM. Nguồn: \path{outputs/trend/rag_20_B/} và \path{outputs/trend/rag_20_B_slm/}
+(\path{summary.json}, \path{receipt.json}, \path{scores.csv}, \path{answers.jsonl}).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Hai lượt 20 câu trên Apple M1: không SLM và có SLM. Độ trễ là của lượt hỏi cuối mỗi ca.}
+\label{tab:b-slm-two-runs}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Đại lượng & Không SLM & Có SLM \\
+\midrule
+Đúng tự động: trực tiếp (1-hop) & 4/4 & 4/4 \\
+Đúng tự động: nhiều bước & 9/9 & 9/9 \\
+Đúng tự động: tổng hợp & 3/3 & 3/3 \\
+Đúng tự động: ca rỗng & 4/4 & 4/4 \\
+Đúng tự động: cộng & 20/20 & 20/20 \\
+Nguồn nhất quán (tự động) & 20/20 & 19/20 \\
+Độ trễ trung bình (giây) & 0,221 & 4,349 \\
+Độ trễ trung vị (giây) & 0,2025 & 4,535 \\
+Độ trễ lớn nhất (giây) & 0,392 & 8,230 \\
+Thời gian chạy cả 20 ca (giây) & --- & 92,64 \\
+Lần gọi SLM & 0 & 18 (17 gọi thật, 1 trúng cache) \\
+Gọi SLM để định tuyến ý định & 0 & 0 \\
+Diễn giải được giữ & --- & 15 \\
+Diễn giải bị hậu kiểm loại & --- & 1 (câu A07) \\
+Không gọi diễn giải (ca từ chối) & --- & 4 \\
+Nạp mô hình lần đầu & --- & 5,63 giây (đo riêng) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Cần đọc bảng đúng cách. Điểm ``đúng'' chỉ chấm \emph{phần số liệu do truy vấn trả về} (ID, số đếm, paper ID);
+đoạn diễn giải của SLM không được chấm. Vì vậy cột ``có SLM'' vẫn 20/20: phần truy vấn không đổi giữa hai lượt.
+``Nguồn nhất quán'' giảm từ 20 xuống 19 chỉ vì ở câu A07 đoạn diễn giải bị hậu kiểm loại (thiếu nhãn ``giảm có bằng chứng'');
+đó không phải lỗi dữ liệu nguồn. Độ trễ có SLM gấp khoảng 20 lần vì mỗi ca trả lời được phải chờ mô hình sinh văn bản;
+bốn ca từ chối ngay (A09, A10, B09, B10) chỉ mất khoảng 0,24 đến 0,42 giây. Việc nạp mô hình lần đầu mất thêm
+5,63 giây và không nằm trong 20 ca vì mô hình đã nạp sẵn; lần gọi đầu đo riêng mất 7,365 giây và lần thứ hai 1,128 giây.
+Độ trễ không SLM trên M1 (0,221 giây) thấp hơn lượt kiểm A trên Windows (0,424 giây); hai máy khác nhau nên không so trực tiếp.
+
+\paragraph{Lỗi của diễn giải SLM lọt hậu kiểm.} Hậu kiểm chỉ kiểm ID, tỷ số $a/b$ và các con số có nằm trong dữ liệu
+truy xuất hay không, và kiểm nhãn bằng chứng khi có. Nó không kiểm nghĩa của câu. Các ví dụ thật:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item A02: ``Yonsei University submitted 2 papers to CVPR2025, as indicated by the evidence label "2/21 papers".''
+Tỷ số 2/21 là số bài, không phải nhãn bằng chứng, và dữ liệu nói bài có tác giả thuộc Yonsei chứ không nói ``nộp''.
+Các số 2, 21 và CVPR2025 đều có trong dữ liệu nên câu qua hậu kiểm.
+\item A04: ``The evidence label for this item is "Most common topics".'' Đó là tiêu đề dòng kết quả, không phải nhãn bằng chứng.
+\item Nhiều câu chỉ nhắc mục đầu theo đúng prompt: A01 chỉ nêu Yonsei trong ba tổ chức; B02 chỉ nêu nhóm C065 trong ba nhóm;
+A08 chỉ nêu nhóm C002 trong ba nhóm; B01 chỉ nêu 3D Reconstruction trong ba chủ đề; B08 chỉ nêu 3D Gaussian Splatting trong sáu chủ đề.
+Danh sách đầy đủ vẫn nằm trong phần trả lời có cấu trúc, nhưng người chỉ đọc đoạn diễn giải sẽ thiếu thông tin.
+\item Số thập phân trong câu trả lời và diễn giải dùng dấu chấm (``0.86'', ``3.14\%'') chứ không dùng dấu phẩy kiểu Việt.
+\end{itemize}
+
+\paragraph{Điểm hạn chế của phần truy vấn.} Các điểm sau có trong cả hai lượt (ở dữ liệu truy vấn, không do SLM) và không được câu trả lời báo:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \emph{Hòa hạng bị cắt.} A01 và A02: Yonsei 2 bài đứng đầu, hai hàng sau (University of Science and Technology of China, Deakin University)
+mỗi nơi 1 bài và được chọn theo thứ tự ID; theo phiếu đối chiếu còn 33 tổ chức cùng 1 bài. A06 và B07: ba cặp quốc gia đầu đều 1/21 và 1/9 bài;
+trong A06, AE--CZ và AE--GB đến từ cùng một bài (ShowHowTo), trong B07, AE--CN và AE--SG cùng từ bài GP-NeRF, nên không phải ba hợp tác riêng.
+B05: hạng 3 là Semantic Segmentation (+1,14 điểm) nhưng Video Generation và Vision-Language Model cùng +1,14 (tra \path{venue_gap_2025.csv}).
+B01: hạng 2 và 3 hòa $+0{,}57$ với tổng cộng 7 chủ đề (xem ví dụ ở trên). A07: sau Diffusion Model ($-5{,}43$), hạng 2 và 3 là
+Video Generation và Continual Learning cùng $-0{,}86$, hòa với tổng cộng 7 chủ đề ở mức này (cùng tệp \path{topic_change.csv}), và cũng không được báo hòa.
+B08: câu trả lời liệt kê sáu chủ đề của nhóm L003 và không nói còn các chủ đề khác (phiếu đối chiếu đếm 14 chủ đề).
+\item \emph{Bài nguồn gắn chủ đề phụ.} A03 và A04: bài ``Disrupting Model Merging'' chỉ nhắc ``image generation'' như một trong ba thí nghiệm
+(image classification, image generation, text classification); theo phiếu đối chiếu, bài DMQ và bài Anchor Token Matching cũng chỉ nhắc ở câu nền hoặc mở đầu.
+B06 và B07: bài ``Contrastive Denoising Score'' chủ yếu là chỉnh sửa ảnh bằng mô hình khuếch tán, NeRF chỉ là một ứng dụng
+(``NeRF editing'' trong abstract); bài ``Continuous Pose'' dùng NeRF trong thí nghiệm. Chủ đề được gắn đúng theo luật nhưng không phải chủ đề chính của bài.
+\end{itemize}
+Phiếu \path{outputs/trend/rag_manual_B/manual_review.csv} ghi kết quả chấm tay. Câu trả lời được chấm đúng nếu số liệu khớp dữ liệu: 20/20,
+kể cả các câu cắt hòa hạng hoặc liệt kê thiếu nêu trên (ghi ở cột \texttt{ghi\_chu}). Bài nguồn được chấm 0 nếu có một bài chỉ nhắc chủ đề như phần phụ:
+6 câu (A03, A04, B01, B03, B06, B07); 9 câu đạt; 5 câu không áp dụng (4 ca từ chối và B05, câu so sánh bảng không có bài nguồn).
+Đoạn diễn giải của SLM không nằm trong phiếu này.
+
+\paragraph{Giới hạn của kết quả ``Diffusion Model giảm''.} Bảng M2 cho Diffusion Model 21/350 $\to$ 2/350 giữa CVPR 2025 và CVPR 2026
+($\Delta=-5{,}43$ điểm phần trăm, $q\approx 0{,}0062$) với nhãn ``giảm có bằng chứng'', và câu A07 trả lại nhãn này.
+Phép thử Fisher chỉ nói rằng hai tỷ lệ 21/350 và 2/350 khác nhau nếu hai con số là đúng; nó không tính sai số của khâu NLP.
+Một quan sát bổ sung của phần B cho thấy mức sụt có thể do độ phủ gắn nhãn thay đổi giữa hai kỳ. Mỗi kỳ có 350 bài; trừ 15 bài thuộc tập test giữ riêng của A còn 335 bài ngoài tập test.
+Chúng tôi đếm trên abstract của 335 bài này (mỗi bài có đúng một phiên bản abstract), tìm chuỗi ``diffusion'' không phân biệt hoa thường:
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Abstract nhắc ``diffusion'' và bài được gắn chủ đề Diffusion Model (335 bài ngoài tập test mỗi kỳ).}
+\label{tab:b-slm-diffusion}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Kỳ & Bài ngoài test & Abstract có ``diffusion'' & Có ``diffusion model'' & Được gắn nhãn \\
+\midrule
+CVPR 2024 & 335 & 72 & 60 & 21 \\
+CVPR 2025 & 335 & 88 & 64 & 20 \\
+CVPR 2026 & 335 & 68 & 38 & 2 \\
+ICCV 2023 & 335 & 30 & 24 & 5 \\
+ICCV 2025 & 335 & 60 & 42 & 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Số bài nhắc từ này ở CVPR 2026 (68) chỉ thấp hơn CVPR 2025 (88) khoảng một phần năm, trong khi số bài được gắn nhãn
+giảm từ 20 xuống 2. Chuỗi ký tự không phải chủ đề, nên bảng không chứng minh nhãn sai; nó chỉ cho thấy mức sụt trên bảng lớn hơn nhiều
+so với mức sụt của việc nhắc từ khóa. Vì vậy báo cáo không dùng nó làm kết luận ``Diffusion Model giảm''. Đây là quan sát bổ sung, không sửa chỉ số của A.
+
+\subsection{Embedding đồ thị}
+Để gợi ý chủ đề tương tự, dự án dùng FastRP~\cite{chen2019fastrp}, tự cài bằng numpy và
+SciPy~\cite{virtanen2020scipy} vì Neo4j Community cục bộ không có plugin GDS.
+Đồ thị đầu vào có 8.426 nút (Paper, Author, Task, Method, Dataset) và 8.489 cạnh
+(\texttt{AUTHORED}, \texttt{STUDIES\_TASK}, \texttt{USES\_METHOD}, \texttt{EVALUATED\_ON}), coi là vô hướng.
+Với $A$ là ma trận kề, $D$ là ma trận bậc, $M=D^{-1}A$, FastRP bắt đầu từ một phép chiếu ngẫu nhiên rất thưa $R$
+và lặp
+\begin{equation}
+N_0=LR,\qquad N_i=M\,N_{i-1},\qquad \mathbf{e}=\sum_{i}\alpha_i N_i,
+\end{equation}
+trong đó $L$ là ma trận đường chéo với $L_{jj}=(d_j/\sum_k d_k)^{\beta}$. Tham số dùng:
+chiều 8.192, $\beta=-0{,}5$, $\alpha=(0,0,1,1)$ cho bốn bước lặp.
+Các giá trị $\alpha$ và $\beta$ chưa được tinh chỉnh; chúng nằm trong khoảng tìm kiếm của bài gốc.
+
+Độ tương tự giữa hai chủ đề là cosine của hai vector. Để giảm nhiễu, chương trình chạy 8 hạt giống
+(42 đến 49), chuẩn hóa từng vector rồi nối lại, nên cosine cuối là trung bình cosine của 8 lần chạy.
+Mỗi chủ đề giữ tối đa 5 chủ đề tương tự và bỏ cặp có cosine dưới 0,02, vì vậy có chủ đề ít hơn 5 hàng
+hoặc không có hàng nào.
+
+Kết quả (\path{outputs/trend/embed/similar_topics.csv}, 458 hàng): trong 121 chủ đề, 113 chủ đề có ít nhất
+một chủ đề tương tự, 69 chủ đề có đủ 5, và 8 chủ đề không có hàng nào. Cosine của hạng 5 có trung vị 0,082,
+nghĩa là độ tương tự nhìn chung yếu. Có 62/121 chủ đề chỉ xuất hiện trong dưới 5 bài, nên vector của chúng
+ít đáng tin; trang app cảnh báo chủ đề ít bài.
+Độ ổn định của top-5 giữa các hạt giống chưa được đo trên đồ thị hiện tại; trung bình 8 hạt giống và ngưỡng 0,02 là lựa chọn thiết kế để giảm nhiễu.
+Thời gian chạy FastRP cho 8 hạt giống là 7,87 giây và UMAP là 7,27 giây trên Apple M1.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Chủ đề tương tự thật (cosine trong ngoặc). Gợi ý phản ánh việc cùng xuất hiện trong bài và cùng
+tác giả, không phải độ gần nghĩa.}
+\label{tab:b-slm-similar}
+\begin{tabularx}{\linewidth}{@{}p{3.2cm}X@{}}
+\toprule
+Chủ đề & Năm chủ đề gần nhất \\
+\midrule
+Diffusion Model & Classifier-Free Guidance (0,201); Virtual Try-On (0,167); Human Pose Estimation (0,133);
+Image Restoration (0,109); Score Distillation Sampling (0,106) \\
+Neural Radiance Field & Attention Mechanism (0,329); Optical Flow Estimation (0,271);
+Implicit Neural Representation (0,221); 3D Generation (0,161); Latent Diffusion (0,141) \\
+3D Reconstruction & ScanNet v2 (0,246); ScanNet (0,160); Convolutional Neural Network (0,158);
+Panoptic Segmentation (0,152); Depth Estimation (0,150) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Một số gợi ý hợp lý (Classifier-Free Guidance cho Diffusion Model, ScanNet v2 và ScanNet cho
+3D Reconstruction, Implicit Neural Representation cho Neural Radiance Field), nhưng có gợi ý khó giải thích
+(ví dụ Virtual Try-On cho Diffusion Model). Vì vậy bảng này chỉ là công cụ gợi ý để xem tiếp, không phải kết luận
+về quan hệ giữa các chủ đề. Mặt phẳng UMAP~\cite{mcinnes2018umap} (Hình~\ref{fig:b-slm-umap}) chỉ để quan sát:
+trục không có đơn vị, khoảng cách trên hình không đọc được như độ tương tự, và vị trí có thể đổi theo hạt giống.
+Node2Vec~\cite{grover2016node2vec} là phương án thay thế được nêu trong thiết kế nhưng không dùng.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_umap}
+\caption{121 chủ đề trên mặt phẳng UMAP của vector FastRP, kích thước theo số bài. Chỉ dùng để quan sát.}
+\label{fig:b-slm-umap}
+\end{figure}

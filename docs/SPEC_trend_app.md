@@ -2,8 +2,8 @@
 
 | Mục | Giá trị |
 |---|---|
-| Phiên bản | 0.4.2 (chờ A duyệt) |
-| Ngày | 02/12/2026 (v0.3: 20/11, v0.3.2: 23/11, v0.4: 30/11, v0.4.1: 30/11) |
+| Phiên bản | 0.4.3 (chờ A duyệt) |
+| Ngày | 04/12/2026 (v0.3: 20/11, v0.3.2: 23/11, v0.4: 30/11, v0.4.1: 30/11, v0.4.2: 02/12) |
 | Tác giả | B (Sntug), có tiếp nhận các đề xuất góp ý cho v0.2 |
 | Người duyệt | A (TienHung229), giảng viên |
 | Mô hình | Agile/Scrum rút gọn cho nhóm 2 người; kế hoạch triển khai ở `docs/PLAN_trend_app.md` |
@@ -35,7 +35,7 @@
 
 Đề yêu cầu: (1) mạng xã hội xây bằng kỹ thuật xử lý ngôn ngữ tự nhiên trên bài báo khoa học; (2) tối thiểu 2.000 nút, 5.000 cạnh, 10 loại quan hệ chi tiết; (3) độ chính xác > 90%; (4) ưu tiên mạng chất lượng, nút và cạnh có nghĩa rõ; (5) lưu trong Neo4j, ElasticSearch, OpenSearch, ArangoDB, Dgraph hoặc hệ tương đương, và đánh giá được khả năng chạy các thuật toán của bài cuối kỳ. Mục này chỉ bổ sung: không đổi quyết định, đầu ra hay mốc của các mục H đã xong hoặc đang chạy, không đổi cấu hình NLP đã khóa.
 
-**Nguồn ngưỡng.** Các ngưỡng 2.000 nút, 5.000 cạnh, 10 loại quan hệ và > 90%: yêu cầu của môn học do người dùng cung cấp ngày 30/11; chờ đính kèm tài liệu gốc. `final_term_requirements.md` không chứa các ngưỡng này.
+**Nguồn ngưỡng.** Các ngưỡng 2.000 nút, 5.000 cạnh, 10 loại quan hệ và > 90%: yêu cầu của môn học do người dùng cung cấp ngày 30/11. Dòng đầu của `final_term_requirements.md` hiện có các ngưỡng này ("mạng tối thiểu 2000 nghìn nút, 5000 cạnh và 10 loại quan hệ chi tiết giữa các cạnh, độ chính xác trên 90%"). Theo `git log`, dòng đó do A (Tiến Hùng) thêm trong commit `3768d33c` ngày 30/11/2026 21:42 (+07); bản của 20/11 chưa có. Nguồn gốc ngoài repo (tài liệu của giảng viên) vẫn chưa được đính kèm; ngưỡng "nghìn nút" trong câu gốc đọc theo nghĩa 2.000 nút.
 
 **Bảng đối chiếu (cập nhật 02/12).** Các hàng 1b, 2a, 2b, 2c, 5a trước đây ghi "Bản thử đạt" theo bản thử H8; nay là số đếm lại trên H8 khóa (R1): `outputs/trend/snapshot_check.json` có `locked: true`, snapshot `7a183262…03926f`, content_sha256 `95073a7c…761af6`, phần NLP là H7 thật (1.750 bài, 906 cạnh NLP); ba điều kiện contract, nạp hai lần và đếm lại đều đạt (`checked_at` 2026-12-01T11:11:01Z).
 
@@ -46,11 +46,11 @@
 | 2a | ≥ 2.000 nút | 9.141 nút trên H8 khóa (8 nhãn) | Đạt | Neo4j, `snapshot_check.json` mục `recount` | Không cần |
 | 2b | ≥ 5.000 cạnh | 39.359 cạnh trên H8 khóa; bỏ hai loại suy diễn vẫn còn 18.423 | Đạt | Như trên | Không cần |
 | 2c | ≥ 10 loại quan hệ chi tiết | Đúng 10 loại trên H8 khóa, mỗi loại có định nghĩa và hướng trong contract v2; loại ít cạnh nhất là EVALUATED_ON (124) | Đạt (sát ngưỡng) | §4.3; Neo4j `db.relationshipTypes()`; `snapshot_check.json` mục `recount` | Không cần: cả ba loại NLP đều có cạnh sau H7 thật. Bảng dự phòng dưới chỉ để tham khảo |
-| 3 | Độ chính xác > 90% | Trước v0.4 chỉ có mục tiêu nội bộ NER F1 ≥ 0,80 và RE precision ≥ 0,85, chưa có định nghĩa độ chính xác của mạng. Gold test 75 bài chưa gán nhãn | Chưa rõ | §4.4; `data/gold/adjudicated.csv` chỉ có 249 dòng dev | Định nghĩa P_graph ở §4.4; audit phân tầng lớn hơn; gán nhãn tập con 25/75 bài gold test (R0–R5). P_graph > 0,90 chỉ là ước lượng điểm theo cách nhóm diễn giải yêu cầu đề bài, chưa có xác nhận của giảng viên; không có nghĩa đã chứng minh độ chính xác thật > 90% với độ tin cậy 95%. Báo riêng P_graph, P_NLP, NER/RE test và chất lượng nút |
-| 4a | Nút có nghĩa cụ thể | Topic lấy từ từ điển v3 đã duyệt; Author/Institution theo OpenAlex ID. Audit nút A8 chọn theo rủi ro trùng tên: 20/50 đúng, lỗi đều là tách hoặc gộp danh tính | Đạt một phần | D3, D4; `outputs/a8/audit/a6_human_summary.json` | Audit 30 nút ngẫu nhiên (R2–R3); báo rủi ro danh tính trong giới hạn |
+| 3 | Độ chính xác > 90% | Đã định nghĩa P_graph, P_NLP (§4.4) và chấm R5 trên 25/75 bài gold test, theo phạm vi ủy quyền (`user_authorized_assisted_audit`). NER micro F1 = 61,69%, RE precision (ID đã biết) = 81,82%, chưa đạt mục tiêu nội bộ 0,80 và 0,85. Audit 195 cạnh chính: P_graph = 98,35%, P_NLP = 94,33%. RE chỉ ánh xạ được 71/200 lượt nhắc (35,50%) | Ước lượng điểm đạt (P_graph, P_NLP > 90%); NER/RE chưa đạt mục tiêu nội bộ; nghiệm thu A/B chặt chưa hoàn tất | `outputs/trend/quality/r5_delegated_7ec03585_v1/result.json`; `docs/R5_EVALUATION.md` | Giữ nguyên số đã đo, không chỉnh luật hay ngưỡng theo test. `strict_official_AB_complete = false`, `project_quality_claim = false`. P_graph, P_NLP là ước lượng điểm, có Wilson 95% riêng từng loại cạnh, không có khoảng gộp; không có nghĩa đã chứng minh độ chính xác thật > 90% với độ tin cậy 95%, và chưa có xác nhận của giảng viên về cách diễn giải. Hoàn tất nghiệm thu A/B chặt là việc còn lại |
+| 4a | Nút có nghĩa cụ thể | Topic lấy từ từ điển v3 đã duyệt; Author/Institution theo OpenAlex ID. Audit nút H8 (R5, phạm vi ủy quyền): 29/30 đúng, gồm Author 20/20 và Institution 9/10, 1 nút không kiểm chứng được (tính là chưa đúng). Audit nút A8 cũ (700 bài, mẫu chọn theo rủi ro trùng tên): 20/50 đúng | Đạt một phần (mẫu 30 nút, chỉ Author và Institution) | `outputs/trend/quality/r5_delegated_7ec03585_v1/result.json` mục `graph_audit.node_identity_audit`; `outputs/a8/audit/a6_human_summary.json` | Báo rủi ro danh tính (tách hoặc gộp tên) trong giới hạn; audit chỉ phủ hai nhãn nút |
 | 4b | Cạnh có nghĩa rõ | Cạnh NLP có `evidence_text` và offset; cạnh suy diễn truy được `paper_ids` | Đạt | §4.3 | Không cần |
 | 5a | Lưu trong CSDL đồ thị | Neo4j Community 2026.10.1; H8 khóa nạp hai lần cùng content hash `95073a7c…761af6`; đếm lại khớp manifest | Đạt | `snapshot_check.json` mục `conditions` | Không cần |
-| 5b | Đánh giá khả năng chạy thuật toán | Trước v0.4 chưa có đoạn nào nói vì sao chọn Neo4j và thuật toán chạy ở đâu | Chưa đạt | — | §4.5 (mới); B đo thời gian chạy trên H8 (R6) |
+| 5b | Đánh giá khả năng chạy thuật toán | Đã có §4.5 và số đo thời gian trên H8 (máy Apple M1, 16 GB, Neo4j Kernel 2026.10.1, 02/12/2026): SNA 28,494 s, embedding 15,74 s, Q1, Q1b, Q3 mỗi lần tối đa 0,022 s trên 15 ca đo; đầu ra chạy lại giống từng byte với kết quả chính thức | Đạt (phần Lõi, đã đo) | `outputs/trend/sna/runtime_h8.json`; §4.5 | Phần [Mở rộng] (GDS Community) chưa làm |
 
 **Nguồn số.** Số đồ thị là **số đo** trên Neo4j `bolt://127.0.0.1:17687` (truy vấn chỉ đọc ngày 02/12, lọc `project_id = 'mxh_cv_trend'` vì cùng CSDL còn project `mxh_cv_700` của giai đoạn 1), khớp `recount.neo4j` trong `outputs/trend/snapshot_check.json` của H8 khóa (`locked: true`), đủ 5 kỳ; phần NLP là H7 thật (commit `aab001dd`, 906 cạnh, cấu hình đã khóa `h7-nlp-v1`). Số khái niệm v3 đo trên `outputs/trend/pre_h7_review/v3/a_trend_dictionary_v3.draft.json`.
 
@@ -260,7 +260,7 @@ Nếu không đạt mục tiêu nội bộ: công bố kết quả, ví dụ l�
 | Khoảng cách, mạng tham chiếu đổi cạnh | SciPy (`csgraph.dijkstra`), NetworkX | `src/analysis/sna.py` |
 | FastRP | numpy/scipy, theo Chen và cộng sự (CIKM 2019) | `src/embed` |
 
-**Đánh giá khả năng chạy [Lõi].** Trên H8, ghi thời gian chạy từng truy vấn Q1/Q1b/Q3 và từng bước SNA/embedding, cùng số nút/cạnh đầu vào. Kết quả lưu ở `outputs/trend/sna/runtime_h8.json` và đưa vào báo cáo. **[Mở rộng]:** cài GDS Community (kiểm tương thích phiên bản trước) để chạy PageRank/Louvain trong Neo4j và đối chiếu với NetworkX.
+**Đánh giá khả năng chạy [Lõi].** Trên H8, ghi thời gian chạy từng truy vấn Q1/Q1b/Q3 và từng bước SNA/embedding, cùng số nút/cạnh đầu vào. Kết quả đã đo trên H8 (02/12/2026) và lưu ở `outputs/trend/sna/runtime_h8.json`; số liệu này đưa vào báo cáo. **[Mở rộng]:** cài GDS Community (kiểm tương thích phiên bản trước) để chạy PageRank/Louvain trong Neo4j và đối chiếu với NetworkX.
 
 ---
 
@@ -455,3 +455,4 @@ Các mốc dưới đây lấy theo đề bài đầy đủ do nhóm cung cấp 
 | 0.4 (30/11) | Chỉ bổ sung. Thêm §0.1: bảng đối chiếu yêu cầu bắt buộc của đề bài, bảng kiểm số nút/cạnh/loại quan hệ (đo trên bản thử H8), loại quan hệ dự phòng. §4.4: định nghĩa độ chính xác đồ thị P_graph, mẫu audit bổ sung và audit nút ngẫu nhiên, số dev và A8, đề xuất điều chỉnh NLP (không áp). Thêm §4.5 lưu trữ và khả năng chạy thuật toán. Ghi chú thực tế vào D6, D7–D8, §6.5 (FastRP tự cài, Neo4j Community không có GDS). Không đổi NLP đã khóa hay mục H nào |
 | 0.4.1 (30/11) | Sửa câu chữ sau review của A. §0.1: thêm nguồn các ngưỡng (chờ tài liệu gốc); ô dựa trên bản thử đổi thành "Bản thử đạt; chờ xác nhận trên H8 thật" (`snapshot_check.json` có `locked: false`, H7 là fixture); hàng 3 ghi rõ P_graph > 0,90 chỉ là ước lượng điểm theo cách nhóm diễn giải, chưa có xác nhận của giảng viên. §4.4: bỏ cận dưới bảo thủ chung, Wilson 95% chỉ báo theo từng loại cạnh; chốt tập con gold test 25/75 bài và cách chọn; ghi việc A viết thêm code `src/audit` cho mẫu phân tầng và luật chấm (không tính chấm chéo hai lần, không giảm mẫu sau khi thấy lỗi); nút chọn ngẫu nhiên phân tầng, không đại diện mọi loại nút. Không đổi NLP đã khóa hay mục H nào |
 | 0.4.2 (02/12) | §0.1: thay các ô dựa trên bản thử H8 (hàng 1b, 2a, 2b, 2c, 5a) bằng kết quả trên H8 khóa: 9.141 nút, 39.359 cạnh, 10 loại cạnh, `snapshot_check.json` có `locked: true` (snapshot `7a183262…03926f`, content_sha256 `95073a7c…761af6`); điền cột "H8 khóa" của bảng kiểm; cập nhật câu mở đầu bảng đối chiếu. Không đổi NLP đã khóa hay mục H nào |
+| 0.4.3 (04/12) | Cập nhật §0.1 theo nguồn hiện hành: sửa câu "Nguồn ngưỡng" (`final_term_requirements.md` có các ngưỡng từ commit `3768d33c` của A); hàng 3 (R5 chấm 25/75 bài theo phạm vi ủy quyền, NER/RE/P_graph/P_NLP, giới hạn); hàng 4a (audit nút H8 29/30); hàng 5b (đã đo thời gian, `runtime_h8.json`); §4.5 thêm đường dẫn kết quả R6. Không đổi số H8 đã khóa, không đổi NLP đã khóa, không sửa §4.4. Chờ A duyệt |

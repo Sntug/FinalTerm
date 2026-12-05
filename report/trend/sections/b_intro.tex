@@ -1,0 +1,67 @@
+\section{Giới thiệu}
+\label{sec:b-intro}
+
+\subsection{Bài toán}
+Mỗi năm có hàng nghìn bài báo mới về Thị giác máy tính (computer vision). Người đọc
+muốn biết ba điều: chủ đề nào đang được làm nhiều hơn, nhóm nghiên cứu nào đang nổi bật,
+và các nhóm đó đang quan tâm đến vấn đề gì. Đọc từng bài không trả lời được các câu này.
+Chúng tôi coi mỗi bài báo là một điểm dữ liệu, rồi nối nó với tác giả, tổ chức, hội nghị
+và chủ đề để đếm và so sánh.
+
+\subsection{Vì sao dùng đồ thị}
+Câu hỏi ``nhóm nào đang làm chủ đề k'' cần đi qua nhiều bước:
+chủ đề $\rightarrow$ bài báo $\rightarrow$ tác giả $\rightarrow$ cộng đồng đồng tác giả.
+Với bảng quan hệ, mỗi bước là một phép nối riêng. Với đồ thị, các bước này là một
+đường đi, và đường đi đó cũng là bằng chứng: người xem có thể lần ngược về bài gốc.
+Đồ thị còn cho phép dùng các thuật toán mạng xã hội (xếp hạng, phát hiện cộng đồng,
+lõi, khoảng cách) mà bảng phẳng không có sẵn. Khái niệm \emph{đồ thị tri thức}
+được hiểu theo nghĩa trong tổng quan của Hogan và cộng sự~\cite{hogan2021knowledge}:
+dữ liệu được tổ chức thành nút và cạnh có kiểu.
+
+\subsection{Ba câu hỏi sản phẩm}
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item Chủ đề nào phổ biến, tăng, giảm hoặc mới nổi? Kết quả là tỷ trọng bài thuộc chủ đề
+        trong từng kỳ và chênh lệch giữa các kỳ \emph{của cùng một hội nghị}.
+  \item Nhóm nổi bật đang làm gì? Kết quả là nhóm, cách xếp hạng, chủ đề chính của nhóm
+        trong kỳ và bài minh họa.
+  \item Ai đang nghiên cứu chủ đề k? Kết quả là nhóm và tổ chức, số bài riêng biệt,
+        đường đi trên đồ thị và câu bằng chứng.
+\end{enumerate}
+``Nổi bật'' ở đây chỉ là một chỉ số tính trên mạng mẫu; không phải danh tiếng ngoài đời.
+
+\subsection{Phạm vi dữ liệu}
+Dữ liệu gồm 1.750 bài thuộc 5 kỳ của 2 hội nghị: CVPR 2024, CVPR 2025, CVPR 2026,
+ICCV 2023 và ICCV 2025, mỗi kỳ 350 bài. Bài được chọn từ danh sách main track của
+từng kỳ (không lấy workshop), theo mã băm SHA-256 của hạt giống cố định và địa chỉ
+chuẩn của bài. Siêu dữ liệu lấy từ CVF Open Access~\cite{cvf_openaccess} và OpenAlex~\cite{priem2022openalex}.
+Mọi kết luận chỉ áp dụng cho mẫu này, không áp dụng cho toàn bộ hai hội nghị.
+Chúng tôi so sánh các kỳ trong cùng một hội nghị, vì một chủ đề vốn phổ biến ở CVPR
+sẽ trông như đang tăng nếu ta trộn CVPR và ICCV.
+
+\subsection{Đóng góp}
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+  \item Một đồ thị đã khóa: 9.141 nút, 39.359 cạnh, 10 loại quan hệ, có mã băm nội dung
+        và được đếm lại trên Neo4j (Mục~\ref{sec:b-req}).
+  \item Tách bạch hai tầng: tầng xã hội từ siêu dữ liệu (38.453 cạnh) và tầng ngôn ngữ
+        từ trích xuất thực thể, quan hệ (906 cạnh, 2,3\pct) để không nhầm vai trò của từng tầng.
+  \item Các thuật toán mạng xã hội chạy trên cùng snapshot, kèm thời gian chạy đo thật.
+  \item Một ứng dụng truy vấn nhiều bước và GraphRAG cục bộ, trả lời có nguồn.
+  \item Bảng đối chiếu từng yêu cầu của đề với kết quả đo được, gồm cả phần chưa đạt.
+\end{itemize}
+
+\subsection{Phân công}
+Hai thành viên chia việc theo thư mục sở hữu trong kế hoạch dự án.
+Thành viên A (Đinh Tiến Hùng) phụ trách hai kỳ CVPR mới, trích xuất thực thể và quan hệ
+(từ điển, luật, mô hình ngôn ngữ nhỏ), tập gold và đánh giá, audit cạnh, các chỉ số xu hướng,
+hai truy vấn Q1 và Q3, hai trang ứng dụng đầu, và các mục báo cáo về dữ liệu, trích xuất,
+xu hướng, chất lượng. Thành viên B (Nông Sơn Tùng) phụ trách kỳ ICCV, snapshot đồ thị và
+nạp Neo4j, phân tích mạng xã hội, embedding đồ thị, truy vấn Q1b, GraphRAG, khung ứng dụng và
+các trang còn lại, khung báo cáo cùng các mục giới thiệu, đáp ứng đề bài, mạng xã hội,
+mô hình ngôn ngữ nhỏ và hệ thống, và kết luận.
+
+\subsection{Bố cục}
+Phần~\ref{sec:b-related} điểm lại công trình liên quan. Phần~\ref{sec:b-req} đối chiếu
+yêu cầu của đề với kết quả và mô tả cơ sở dữ liệu đồ thị cùng thời gian chạy.
+Các phần tiếp theo trình bày nguồn dữ liệu, trích xuất thực thể và quan hệ, chỉ số xu hướng,
+chất lượng dữ liệu, phân tích mạng xã hội, mô hình ngôn ngữ nhỏ cùng GraphRAG, và hệ thống
+ứng dụng. Phần kết luận (Mục~\ref{sec:b-concl}) nêu giới hạn và hướng tiếp theo.

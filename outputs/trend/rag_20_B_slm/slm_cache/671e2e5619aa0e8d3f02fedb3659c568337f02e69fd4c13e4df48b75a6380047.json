@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-12-03T18:13:02+00:00",
+  "done_reason": "stop",
+  "key": "671e2e5619aa0e8d3f02fedb3659c568337f02e69fd4c13e4df48b75a6380047",
+  "metrics": {
+    "eval_count": 77,
+    "eval_duration": 7004638000,
+    "load_duration": 747292,
+    "prompt_eval_count": 136,
+    "total_duration": 7899411125
+  },
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "params": {
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 1024,
+      "seed": 20261103,
+      "temperature": 0
+    },
+    "schema": null,
+    "system": null,
+    "think": false
+  },
+  "response": "The pair CVPR2025 → CVPR2026 passes the comparability gate. In 3D Reconstruction, there are 4/350 papers in CVPR2025 and 7/350 in CVPR2026, showing an increase of 0.86 percentage points, with label: insufficient evidence."
+}
