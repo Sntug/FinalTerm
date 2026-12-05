@@ -1,0 +1,307 @@
+\section{Phân tích mạng xã hội}
+\label{sec:b-sna}
+
+Mục này phân tích mạng đồng tác giả và mạng tổ chức dựng từ đồ thị đã khóa (snapshot
+\texttt{snapshot:v2:7a183262} và mã băm nội dung \texttt{95073a7c}, ghi đầy đủ trong \path{outputs/trend/snapshot_check.json}).
+Mọi số liệu lấy từ \path{outputs/trend/sna/summary.json} và các bảng CSV cùng thư mục,
+do \path{src/analysis/sna.py} tính bằng NetworkX 3.4.2~\cite{hagberg2008networkx} và
+SciPy~\cite{virtanen2020scipy}. Tất cả kết luận chỉ nói về mẫu 1.750 bài của năm kỳ
+(CVPR 2024, 2025, 2026; ICCV 2023, 2025), không nói về toàn bộ hai hội nghị.
+
+\subsection{Mạng đồng tác giả}
+Mỗi nút là một tác giả đã nhận diện được ID OpenAlex~\cite{priem2022openalex}. Hai tác giả
+được nối bằng một cạnh nếu có ít nhất một bài chung trong mẫu; trọng số cạnh là số bài chung.
+Cách dựng này giống các nghiên cứu mạng cộng tác khoa học~\cite{newman2001structure}.
+Khoảng cách giữa hai tác giả là số cạnh ít nhất trên đường nối họ, bỏ qua trọng số.
+
+Mạng có 6.555 nút và 18.798 cạnh, tách thành 751 thành phần liên thông
+(mỗi thành phần là một cụm tác giả nối được với nhau, không nối được với cụm khác).
+Thành phần lớn nhất (LCC) có 1.959 tác giả (29,9\,\%) và 7.392 cạnh. Có 733 cụm nhỏ từ hai
+tác giả trở lên với tổng 4.579 tác giả, và 17 tác giả không có đồng tác giả nào trong mẫu.
+Ba nhóm này cộng lại đúng 6.555 nút.
+
+\subsubsection{Ba số về khoảng cách và hệ số gom cụm}
+Đề bài hỏi khoảng cách trung bình của toàn mạng. Khi mạng rời rạc, khoảng cách giữa hai
+thành phần khác nhau là vô hạn, nên báo cáo ba số thay cho một số:
+\begin{align}
+L_{\mathrm{LCC}} &= \frac{1}{|P_{\mathrm{LCC}}|}\sum_{\{u,v\}\in P_{\mathrm{LCC}}} d(u,v),\\
+L_{\mathrm{reach}} &= \frac{\sum_{i} n_i(n_i-1)/2\; L_i}{\sum_{i} n_i(n_i-1)/2},\qquad
+R = \frac{\sum_{i} n_i(n_i-1)/2}{N(N-1)/2}.
+\end{align}
+Ở đây $P_{\mathrm{LCC}}$ là tập mọi cặp tác giả trong LCC, $n_i$ và $L_i$ là số nút và
+khoảng cách trung bình của thành phần $i$, $N=6.555$. Nói bằng lời: $L_{\mathrm{LCC}}$ là khoảng
+cách trung bình trong cụm lớn nhất; $L_{\mathrm{reach}}$ là khoảng cách trung bình trên mọi cặp
+có đường đi; $R$ là tỷ lệ cặp tác giả có đường đi. Tác giả đứng riêng đóng góp 0 cặp.
+
+Hệ số gom cụm $C$ là trung bình hệ số gom cụm cục bộ của các nút: với một tác giả, đó là
+tỷ lệ các cặp đồng tác giả của người ấy cũng là đồng tác giả của nhau. Để biết $L$ và $C$
+lớn hay nhỏ, chương trình tạo 20 mạng ngẫu nhiên có cùng dãy bậc với LCC bằng cách đổi
+cạnh chéo (hai cạnh $a$--$b$, $c$--$d$ thành $a$--$d$, $c$--$b$), vẫn giữ mạng liên thông~\cite{maslov2002specificity}.
+Mỗi mạng thử $10\times 7.392=73.920$ lần đổi và thành công từ 72.793 đến 72.907 lần.
+Đây là cách so với mạng ngẫu nhiên để xét mạng thế giới nhỏ~\cite{watts1998collective}.
+Chỉ số tổng hợp theo Humphries và Gurney~\cite{humphries2008network} là
+\begin{equation}
+\sigma=\frac{C/C_{\mathrm{rand}}}{L/L_{\mathrm{rand}}},
+\end{equation}
+với $C_{\mathrm{rand}}$, $L_{\mathrm{rand}}$ là trung bình trên 20 mạng ngẫu nhiên.
+Quy tắc kết luận được ghi cố định trong \path{config/trend_sna.json}
+(chúng tôi không có bằng chứng rằng ngưỡng được commit trước mọi lần xem kết quả; bản thử trên đồ thị H8 ngày 27/11/2026 đã chạy SNA):
+trong LCC chỉ gọi là \emph{có dấu hiệu thế giới nhỏ} khi $\sigma>1$ và $L/L_{\mathrm{rand}}\le 1{,}5$;
+với toàn mạng còn cần $R\ge 0{,}5$. Không đạt thì kết luận là \emph{chưa đủ bằng chứng}.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Kết quả khoảng cách và so với 20 mạng ngẫu nhiên cùng dãy bậc (trên LCC).}
+\label{tab:b-sna-sw}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Đại lượng & Giá trị \\
+\midrule
+Số nút / số cạnh & 6.555 / 18.798 \\
+Số thành phần liên thông & 751 \\
+LCC: nút / cạnh / tỷ lệ nút & 1.959 / 7.392 / 29,9\,\% \\
+Đường kính LCC (số bước) & 21 \\
+$L_{\mathrm{LCC}}$ & 8,42 \\
+$L_{\mathrm{reach}}$ & 8,35 \\
+$R$ (1.940.829 trên 21.480.735 cặp) & 9,04\,\% \\
+$C$ trong LCC & 0,899 \\
+$C$ trên mọi nút & 0,913 \\
+$L_{\mathrm{rand}}$ (trung bình; nhỏ nhất--lớn nhất) & 3,815 (3,807--3,823) \\
+$C_{\mathrm{rand}}$ (trung bình; nhỏ nhất--lớn nhất) & 0,0067 (0,0051--0,0081) \\
+$L/L_{\mathrm{rand}}$ & 2,21 \\
+$\sigma$ & 61,02 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_distance}
+\caption{Phân bố khoảng cách ngắn nhất giữa mọi cặp tác giả trong LCC (đường kính 21).}
+\label{fig:b-sna-distance}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_small_world}
+\caption{$L$ và $C$ của LCC thật so với 20 mạng ngẫu nhiên giữ nguyên bậc.
+Mạng thật dài hơn nhiều và gom cụm mạnh hơn nhiều.}
+\label{fig:b-sna-small-world}
+\end{figure}
+
+\subsubsection{Kết luận về thế giới nhỏ và phạm vi}
+Kết luận do chương trình ghi trong \path{summary.json}: trong LCC (29,9\,\% số tác giả)
+\emph{chưa đủ bằng chứng về thế giới nhỏ} ($\sigma=61{,}02$ nhưng $L/L_{\mathrm{rand}}=2{,}21>1{,}5$);
+với toàn mạng cũng \emph{chưa đủ bằng chứng}, vì chỉ 9,0\,\% số cặp tác giả có đường đi.
+
+Hiểu đơn giản: hai tác giả bất kỳ trong LCC cách nhau trung bình 8,4 bước, trong khi một mạng
+ngẫu nhiên có cùng số đồng tác giả cho mỗi người chỉ cần 3,8 bước. Mạng thật không ``nhỏ''
+theo nghĩa đó. Trong toàn mạng, chín phần mười số cặp không có đường nối nào, vì
+mẫu chỉ có 350 bài mỗi kỳ nên phần lớn các nhóm tác giả không chạm nhau.
+
+Hệ số $\sigma$ lớn không nên đọc là bằng chứng. $C$ bị đẩy cao vì mỗi bài báo tạo ra một
+\emph{clique}: một bài có $n$ tác giả nối đủ $n(n-1)/2$ cặp, và mọi cặp đó đều có chung đồng tác giả,
+nên $C$ lớn chủ yếu do clique của mỗi bài; phần đóng góp riêng của hiệu ứng này chưa đo tách riêng. Mạng ngẫu nhiên đổi cạnh phá các clique này
+nên $C_{\mathrm{rand}}$ rất nhỏ (0,0067). Cách tách riêng hiệu ứng clique
+(đổi cạnh trên mạng hai phía tác giả--bài rồi chiếu lại) là phần mở rộng, chưa thực hiện.
+Thời gian chạy toàn bộ bước SNA trên Apple M1 16~GB là 28,5 giây, trong đó phần mạng tham chiếu
+chiếm 25,0 giây (\path{outputs/trend/sna/runtime_h8.json}).
+
+\subsection{Xếp hạng bằng PageRank}
+PageRank~\cite{brin1998anatomy} cho điểm cao với nút nối nhiều với các nút khác cũng có điểm cao.
+Trên mạng có trọng số $w_{uv}$ (số bài chung), điểm của nút $v$ là
+\begin{equation}
+\mathrm{PR}(v)=\frac{1-\alpha}{N}+\alpha\sum_{u\in\mathcal{N}(v)}\frac{w_{uv}}{s_u}\,\mathrm{PR}(u),\qquad s_u=\sum_{x}w_{ux},
+\end{equation}
+với $\alpha=0{,}85$, dung sai $10^{-12}$. Điểm được tính trên toàn bộ tác giả (kể cả tác giả
+đứng riêng) và toàn bộ 660 tổ chức (kể cả 48 tổ chức đứng riêng) của mọi kỳ.
+Mạng tổ chức có 2.138 cạnh hợp tác. Bộ lọc theo kỳ trên trang app chỉ chọn nút hiển thị,
+không đổi thứ hạng.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{10 tác giả có PageRank cao nhất (toàn mẫu năm kỳ). Bậc là số đồng tác giả khác nhau; bậc có trọng số là tổng số bài chung.}
+\label{tab:b-sna-pr-author}
+\begin{tabular}{@{}rlrrrr@{}}
+\toprule
+Hạng & Tác giả & PageRank ($\times 10^{-4}$) & Bậc & Bậc có trọng số & Số bài \\
+\midrule
+1 & Dahua Lin & 9,77 & 56 & 60 & 10 \\
+2 & Luc Van Gool & 9,47 & 43 & 56 & 12 \\
+3 & Chen Change Loy & 8,21 & 54 & 61 & 9 \\
+4 & Jiangning Zhang & 7,79 & 50 & 54 & 7 \\
+5 & Hengshuang Zhao & 7,34 & 37 & 38 & 7 \\
+6 & Zheng-Jun Zha & 6,97 & 32 & 34 & 7 \\
+7 & Ziwei Liu & 6,46 & 46 & 50 & 6 \\
+8 & Ying Shan & 6,29 & 31 & 34 & 7 \\
+9 & Heng Tao Shen & 6,15 & 31 & 32 & 6 \\
+10 & Marc Pollefeys & 6,09 & 26 & 28 & 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{10 tổ chức có PageRank cao nhất. Số bài là số bài có tác giả thuộc tổ chức đó theo đúng bài.}
+\label{tab:b-sna-pr-inst}
+\begin{tabularx}{\linewidth}{@{}rXcrrr@{}}
+\toprule
+Hạng & Tổ chức & Nước & PageRank ($\times 10^{-3}$) & Bậc & Số bài \\
+\midrule
+1 & Zhejiang University & CN & 20,16 & 93 & 75 \\
+2 & Tsinghua University & CN & 17,43 & 73 & 78 \\
+3 & Shanghai Jiao Tong University & CN & 14,15 & 64 & 57 \\
+4 & Nanyang Technological University & SG & 11,74 & 54 & 44 \\
+5 & Peking University & CN & 11,70 & 53 & 56 \\
+6 & Shanghai Artificial Intelligence Laboratory & CN & 10,89 & 45 & 42 \\
+7 & Hong Kong University of Science and Technology & HK & 10,19 & 51 & 42 \\
+8 & University of Science and Technology of China & CN & 9,99 & 50 & 46 \\
+9 & Chinese University of Hong Kong & HK & 9,79 & 41 & 42 \\
+10 & Sun Yat-sen University & CN & 9,78 & 54 & 40 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_pagerank}
+\caption{PageRank của 10 tác giả và 10 tổ chức đứng đầu.}
+\label{fig:b-sna-pagerank}
+\end{figure}
+
+Cách đọc: điểm cao nghĩa là nút có nhiều đồng tác giả mạnh trong mẫu. Ví dụ Dahua Lin có 56 đồng tác giả qua 10 bài. Đối chiếu với \path{authorships.csv}
+(chỉ đếm tác giả có ID), các bài của 10 tác giả đầu có trung vị từ 6 đến 9 tác giả mỗi bài, so với 5 của mọi bài trong mẫu:
+cao hơn một chút nhưng không cực đoan, nên điểm cao đến từ cả số bài lẫn số đồng tác giả khác nhau, không chỉ từ vài bài rất đông người.
+Điểm không đo ảnh hưởng khoa học của người đó. Với tổ chức, bảy trong mười đơn vị đầu ở Trung Quốc đại lục,
+hai ở Hồng Kông và một ở Singapore. Bảng đầy đủ nằm trong \path{pagerank_author.csv} và
+\path{pagerank_institution.csv}.
+
+\subsection{Cộng đồng, thành phần nhỏ và hạt nhân}
+\subsubsection{Cộng đồng Louvain}
+Thuật toán Louvain~\cite{blondel2008fast} gom tác giả thành các cộng đồng sao cho
+modularity~\cite{newman2004finding} lớn nhất:
+\begin{equation}
+Q=\frac{1}{2m}\sum_{i,j}\Bigl(w_{ij}-\frac{s_i s_j}{2m}\Bigr)\,\delta(c_i,c_j),
+\end{equation}
+với $m$ là tổng trọng số cạnh, $s_i$ là bậc có trọng số của nút $i$, $c_i$ là cộng đồng của $i$.
+$Q$ là phần tỷ lệ cạnh nằm trong cộng đồng vượt kỳ vọng ngẫu nhiên (mạng ngẫu nhiên cùng bậc).
+$Q$ gần 1 nghĩa là gần như mọi cạnh nằm trong cộng đồng, nhiều hơn xa so với ngẫu nhiên.
+Louvain chạy trên LCC với độ phân giải 1,0 và hạt giống 42, cho 37 cộng đồng (mã L001--L037) có từ 22 đến 97 tác giả
+và $Q=0{,}927$. Con số $Q$ này chỉ tính trong LCC, không tính 4.596 tác giả ngoài LCC.
+Leiden~\cite{traag2019leiden}, bản bảo đảm cộng đồng luôn liên thông, thuộc phần mở rộng và chưa chạy.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_communities}
+\caption{Kích thước 37 cộng đồng Louvain trong LCC.}
+\label{fig:b-sna-communities}
+\end{figure}
+
+$Q$ cao ở đây phản ánh việc mạng gồm những nhóm gắn chặt (mỗi bài là một clique) và rất ít cầu nối,
+không phải bằng chứng đó là các phòng thí nghiệm chính thức. Cộng đồng suy từ đồng tác giả có thể khác lab thật.
+
+\subsubsection{Thành phần nhỏ}
+Phần ngoài LCC có 4.579 tác giả (69,9\,\% số tác giả) trong 733 cụm nhỏ, cụm lớn nhất có 60 người.
+Mỗi cụm là một nhóm riêng (mã C), mỗi tác giả không có đồng tác giả là một nhóm riêng (mã S, 17 nhóm).
+Mỗi tác giả có đúng một dòng trong \path{communities.csv}, nên các nhóm C và S vẫn có thể
+được xếp hạng theo kỳ. Điều này cho thấy phần lớn mạng là những cụm rời rạc, không phải một cộng đồng khoa học liền khối.
+
+\subsubsection{k-core và hạt nhân}
+Một $k$-core~\cite{seidman1983network} là phần lớn nhất của mạng mà mỗi nút còn ít nhất $k$ hàng xóm
+trong phần đó. Trên mạng đơn (bỏ trọng số), $k_{\max}=20$ và \emph{main core} có 21 tác giả,
+tất cả thuộc cộng đồng L002.
+
+Đã kiểm xem main core có do một bài nhiều tác giả sinh ra hay không. Đối chiếu bảng
+\path{kcore.csv} với \path{data/processed/mxh_cv_trend/graph/authorships.csv}: cả 21 tác giả
+cùng là tác giả của bài
+\path{cvf:CVPR2024:Cai_Digital_Life_Project_Autonomous_3D_Characters_with_Social_Intelligence_CVPR_2024},
+bài này có 23 dòng tác giả, trong đó 21 dòng có ID nên vào mạng. Một bài có $n$ tác giả trong mạng tự nó tạo một clique cho $(n-1)$-core,
+nên $k_{\max}=20$ đúng bằng số tác giả có ID của bài đông nhất (21) trừ một. Bỏ riêng bài này và
+tính lại bằng NetworkX 3.4.2 trên cùng bảng tác giả (kiểm bổ sung, không phải đầu ra có sẵn của H9),
+$k_{\max}$ giảm còn 15 với 16 tác giả. Vậy main core ở đây là dấu vết của một bài rất đông tác giả,
+không phải một nhóm nghiên cứu hạt nhân bền vững. Báo cáo không dùng nó để kết luận về hạt nhân của mạng.
+
+Hạt nhân của mỗi cộng đồng được chọn khác: đó là tác giả có PageRank nội bộ cao nhất trong cộng đồng
+(hòa thì xét ID). Ví dụ cộng đồng L002 (95 tác giả) có hạt nhân là Chen Change Loy.
+Cột \texttt{is\_community\_core} trong \path{kcore.csv} đánh dấu các hạt nhân này.
+
+\subsubsection{Nhóm nổi bật theo kỳ}
+Trong một kỳ, nhóm được xếp theo số bài riêng biệt có ít nhất một tác giả thuộc nhóm;
+hòa thì xét số tác giả hoạt động, rồi mã nhóm. Mọi kỳ dùng chung một bảng cộng đồng.
+Bảng~\ref{tab:b-sna-groups} lấy ba nhóm đầu mỗi kỳ từ \path{group_ranking.csv}.
+Mỗi kỳ có 350 bài, nhưng số nhóm có bài khác nhau: 237, 250, 145, 218 và 262
+theo thứ tự CVPR 2024, CVPR 2025, CVPR 2026, ICCV 2023, ICCV 2025.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Ba nhóm nổi bật nhất mỗi kỳ (số bài riêng biệt có tác giả thuộc nhóm).}
+\label{tab:b-sna-groups}
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Kỳ & Nhóm & Số bài & Tác giả hoạt động & Hạt nhân \\
+\midrule
+CVPR 2024 & L003 & 12 & 48 & Luc Van Gool \\
+CVPR 2024 & L002 & 10 & 46 & Chen Change Loy \\
+CVPR 2024 & L007 & 9 & 26 & Sergey Tulyakov \\
+CVPR 2025 & L007 & 8 & 38 & Sergey Tulyakov \\
+CVPR 2025 & L002 & 7 & 26 & Chen Change Loy \\
+CVPR 2025 & L001 & 6 & 39 & Xiaoliang Dai \\
+CVPR 2026 & L005 & 4 & 30 & Jiangning Zhang \\
+CVPR 2026 & L011 & 4 & 23 & Daniel Cremers \\
+CVPR 2026 & L012 & 4 & 15 & He Zhang \\
+ICCV 2023 & L009 & 11 & 35 & Ying Shan \\
+ICCV 2023 & L013 & 8 & 34 & Yi Yang \\
+ICCV 2023 & L011 & 8 & 31 & Daniel Cremers \\
+ICCV 2025 & L003 & 7 & 25 & Luc Van Gool \\
+ICCV 2025 & L004 & 5 & 25 & Juncheng Li \\
+ICCV 2025 & L013 & 5 & 20 & Yi Yang \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nhóm L003 đứng đầu ở CVPR 2024 và ICCV 2025, nhóm L007 đứng đầu ở CVPR 2025.
+Ba nhóm đầu CVPR 2026 chỉ có 4 bài mỗi nhóm, thấp hơn rõ so với 5 đến 12 bài của ba nhóm đầu ở các kỳ khác.
+Phần sau giải thích vì sao không nên đọc đó là CVPR 2026 ``kém sôi động''.
+
+\subsection{Mạng trích dẫn thưa}
+Mạng CITES chỉ có 693 cạnh giữa 1.750 bài. Chỉ 25,5\,\% số bài trích dẫn ít nhất một bài khác trong mẫu
+và 19,5\,\% số bài được một bài trong mẫu trích dẫn. Mẫu chỉ có bài của năm kỳ nên phần lớn tài liệu được trích
+nằm ngoài mẫu. Vì quá thưa, báo cáo không xếp hạng hay kết luận gì từ mạng trích dẫn.
+
+\subsection{Độ phủ từng kỳ và tác động}
+Bài thiếu tác giả có ID không vào mạng tác giả, bài thiếu tổ chức không vào mạng tổ chức.
+Bảng~\ref{tab:b-sna-coverage} cho thấy bốn kỳ có độ phủ từ 92\,\% trở lên (thấp nhất là 92,0\,\% bài có tổ chức ở CVPR 2024), còn CVPR 2026 chỉ có 178/350 bài
+có tác giả định danh và 153/350 bài (43,7\,\%) có tổ chức.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Độ phủ tác giả định danh và tổ chức theo kỳ (trên 350 bài mỗi kỳ).}
+\label{tab:b-sna-coverage}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Kỳ & Số bài & Có tác giả định danh & Có tổ chức \\
+\midrule
+CVPR 2024 & 350 & 327 (93,4\,\%) & 322 (92,0\,\%) \\
+CVPR 2025 & 350 & 335 (95,7\,\%) & 329 (94,0\,\%) \\
+CVPR 2026 & 350 & 178 (50,9\,\%) & 153 (43,7\,\%) \\
+ICCV 2023 & 350 & 332 (94,9\,\%) & 327 (93,4\,\%) \\
+ICCV 2025 & 350 & 331 (94,6\,\%) & 327 (93,4\,\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_coverage}
+\caption{Số bài có tác giả định danh và có tổ chức theo kỳ.}
+\label{fig:b-sna-coverage}
+\end{figure}
+
+Tác động có bốn mặt. Một, phần mạng tác giả của CVPR 2026 mỏng hơn các kỳ khác,
+nên khoảng cách, cộng đồng và PageRank ít phản ánh kỳ này. Hai, nhóm và tổ chức của
+CVPR 2026 có ít bài hơn trong bảng xếp hạng (145 nhóm có bài, so với 218 đến 262 ở bốn kỳ còn lại),
+nên không so số bài của nhóm giữa CVPR 2026 và kỳ khác một cách công bằng.
+Ba, các câu hỏi dạng ``tổ chức nào làm chủ đề này'' hay ``cặp quốc gia nào hợp tác''
+(Mục~\ref{sec:b-slm}) có thể bỏ sót phần lớn bài CVPR 2026. Bốn, các chỉ số xu hướng theo chủ đề
+dùng văn bản của cả 350 bài mỗi kỳ nên không bị ảnh hưởng trực tiếp bởi độ phủ tác giả,
+nhưng bất kỳ diễn giải nào theo nhóm hay tổ chức đều phải kèm độ phủ này.

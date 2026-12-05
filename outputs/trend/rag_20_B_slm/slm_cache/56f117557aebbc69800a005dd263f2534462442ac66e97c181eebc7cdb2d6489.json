@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-12-03T18:12:14+00:00",
+  "done_reason": "stop",
+  "key": "56f117557aebbc69800a005dd263f2534462442ac66e97c181eebc7cdb2d6489",
+  "metrics": {
+    "eval_count": 40,
+    "eval_duration": 3862355000,
+    "load_duration": 533584,
+    "prompt_eval_count": 110,
+    "total_duration": 4477367709
+  },
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "params": {
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 1024,
+      "seed": 20261103,
+      "temperature": 0
+    },
+    "schema": null,
+    "system": null,
+    "think": false
+  },
+  "response": "The most common topic at ICCV2025 is Image Generation, with 10 papers out of 350. The evidence label for this item is \"Most common topics\"."
+}

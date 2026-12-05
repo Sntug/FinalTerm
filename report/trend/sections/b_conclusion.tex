@@ -1,0 +1,62 @@
+\section{Kết luận}
+\label{sec:b-concl}
+
+\subsection{Đã làm được}
+Chúng tôi dựng và khóa một đồ thị tri thức từ 1.750 bài CVPR và ICCV (5 kỳ, 2 hội nghị):
+9.141 nút, 39.359 cạnh, 10 loại quan hệ, lưu trong Neo4j. Contract đạt, nạp hai lần
+cho cùng mã băm \path{95073a7c...761af6} và số đếm lại khớp bản kê. Đồ thị vượt các
+ngưỡng số lượng của đề (2.000 nút, 5.000 cạnh, 10 loại quan hệ), nhưng 97,7\pct{} số cạnh đến từ
+siêu dữ liệu hoặc suy diễn; tầng ngôn ngữ chỉ có 906 cạnh (2,3\pct). Trên mạng đồng tác giả
+(6.555 tác giả, 18.798 cạnh) chúng tôi chạy PageRank, Louvain (37 cộng đồng trong thành phần lớn nhất,
+modularity 0,9268), k-core (lõi lớn nhất $k=20$) và đo khoảng cách ngắn nhất (8,42 trong thành phần lớn nhất).
+Thời gian chạy đã đo: toàn bộ bước SNA 28,494 giây và embedding 15,740 giây trên một máy Apple M1.
+Ứng dụng chạy các truy vấn nhiều bước và GraphRAG cục bộ; 20 câu hỏi đạt 20/20 theo kiểm tự động, cả khi tắt và khi bật SLM (hai lượt trên Apple M1; điểm chỉ chấm phần số liệu truy vấn).
+Ước lượng điểm độ chính xác cạnh là $P_{\mathrm{graph}}=98{,}35\pct$ và $P_{\mathrm{NLP}}=94{,}33\pct$.
+
+\subsection{Chưa đạt}
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+  \item Trích xuất thực thể đạt F1 61,69\pct{} và trích xuất quan hệ (chỉ phần có ID) đạt precision 81,82\pct{},
+        đều dưới mục tiêu nội bộ 80\pct{} và 85\pct.
+  \item Độ chính xác trên 90\pct{} mới là ước lượng điểm. Chúng tôi chưa chứng minh được ở mức tin cậy
+        95\pct, và chưa có xác nhận của giảng viên về cách diễn giải. Receipt R5 giữ
+        \texttt{strict\_official\_AB\_complete=false} và \texttt{project\_quality\_claim=false}.
+  \item Về thế giới nhỏ, kết luận là \emph{chưa đủ bằng chứng}: trong thành phần lớn nhất,
+        khoảng cách trung bình gấp 2,21 lần mạng ngẫu nhiên tham chiếu ($L/L_{\mathrm{rand}}=2{,}21>1{,}5$); thành phần này chỉ chứa
+        29,9\pct{} số tác giả và chỉ 9,0\pct{} số cặp tác giả có đường đi.
+  \item Kiểm GraphRAG 20/20 là kiểm tự động; chấm tay cho câu trả lời đúng 20/20, nhưng bài nguồn chỉ đúng chủ đề ở 9/15 câu có bài nguồn.
+        Lượt có SLM (Qwen3-8B) trên M1 đã chạy một lần: độ trễ trung bình 4,349 giây, trung vị 4,535 giây, lớn nhất 8,230 giây;
+        15 đoạn diễn giải được giữ, 1 bị hậu kiểm loại (A07), 4 ca từ chối không gọi diễn giải. Đoạn diễn giải không được chấm
+        và có lỗi lọt hậu kiểm, ví dụ gọi tỷ số 2/21 là ``nhãn bằng chứng'' (câu A02); hậu kiểm chỉ kiểm ID và số.
+  \item Chưa có minh chứng nộp arXiv, slide và video trong kho mã.
+\end{itemize}
+
+\subsection{Giới hạn}
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+  \item Mẫu là 350 bài mỗi kỳ chọn từ main track; kết luận không áp dụng cho toàn bộ hội nghị.
+        ``Nhóm nổi bật'' là chỉ số trên mạng mẫu, và cộng đồng suy từ đồng tác giả có thể khác phòng thí nghiệm thật.
+  \item Mạng đồng tác giả bị phân mảnh (751 thành phần, 17 tác giả đứng riêng); hệ số gom cụm cao
+        một phần do mỗi bài tạo một nhóm đầy đủ.
+  \item Kỳ CVPR 2026 chỉ có 153/350 bài có thông tin tổ chức;
+        trích dẫn trong mẫu thưa (693 cạnh; 19,5\pct{} bài được trích bởi bài khác trong mẫu), nên
+        không dùng trích dẫn để xếp hạng bài.
+  \item Recall của trích xuất thấp: các chủ đề và quan hệ có thể bị thiếu, nên tỷ trọng chủ đề là
+        tỷ trọng trong phần đã trích được.
+  \item Thời gian chạy đo một lần trên một máy; chưa so sánh với GDS hay CSDL khác.
+  \item Kết quả Diffusion Model 21/350 $\to$ 2/350 (nhãn ``giảm có bằng chứng'') không được dùng như kết luận ``Diffusion giảm'':
+        phép thử Fisher không tính sai số NLP, và số bài nhắc ``diffusion'' trong abstract chỉ giảm từ 88 xuống 68 trên 335 bài ngoài tập test
+        mỗi kỳ (350 bài mỗi kỳ trừ 15 bài test giữ riêng) trong khi số bài được gắn nhãn giảm từ 20 xuống 2 (Mục~\ref{sec:b-slm-run}).
+  \item Câu trả lời không báo hòa hạng bị cắt (ví dụ A01, A06, A07, B01, B05, B08) và một số bài nguồn chỉ gắn chủ đề phụ (ví dụ A03, B06).
+\end{itemize}
+
+\subsection{Hướng tiếp theo}
+Theo kế hoạch mở rộng của dự án, các việc làm tiếp (chỉ sau khi lõi đạt) gồm: GraphRAG toàn cục
+(tóm tắt cộng đồng); truy vấn lan truyền qua đồng tác giả và đường nối ngắn nhất; so sánh mô hình
+đơn, RAG vector và GraphRAG trên 30 câu; mạng tham chiếu hai phía tác giả--bài, Leiden~\cite{traag2019leiden}
+và độ tương đồng giữa các lần chạy; thêm chỉ số xu hướng mới nổi; gợi ý nhóm tương tự bằng vector nhóm;
+và cài GDS để đối chiếu với NetworkX. Trước đó cần đánh giá riêng chất lượng đoạn diễn giải của SLM.
+
+\subsection{Tái lập}
+Mã nguồn và dữ liệu nằm tại \url{https://github.com/Sntug/FinalTerm}. Đồ thị được xác định bởi mã snapshot và mã băm nội dung
+ở Mục~\ref{sec:b-req}; mọi số trong báo cáo truy được về tệp ghi ở các bảng. Hạt giống của
+Louvain và mạng tham chiếu là 42, hạt giống chọn mẫu bài là 20261103, và mô hình ngôn ngữ chạy với
+nhiệt độ 0 (\path{config/trend_slm.json}). Lệnh chạy chi tiết nằm trong tài liệu hướng dẫn của kho mã.

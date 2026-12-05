@@ -1,0 +1,28 @@
+{
+  "n": 20,
+  "auto_correct": 20,
+  "sources_ok": 20,
+  "not_scored": 0,
+  "by_group": {
+    "multi-hop": {
+      "n": 9,
+      "auto_correct": 9
+    },
+    "1-hop": {
+      "n": 4,
+      "auto_correct": 4
+    },
+    "aggregate": {
+      "n": 3,
+      "auto_correct": 3
+    },
+    "empty": {
+      "n": 4,
+      "auto_correct": 4
+    }
+  },
+  "latency_mean_s": 0.221,
+  "latency_max_s": 0.392,
+  "any_fixture": false,
+  "explain": false
+}

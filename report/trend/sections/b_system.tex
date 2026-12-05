@@ -1,0 +1,182 @@
+\section{Hệ thống và ứng dụng}
+\label{sec:b-system}
+
+\subsection{Kiến trúc}
+Hệ thống đi từ dữ liệu thô đến ứng dụng qua các bước độc lập, mỗi bước đọc đầu ra khóa của bước trước
+(Hình~\ref{fig:b-architecture}). Nguồn dữ liệu là CVF Open Access~\cite{cvf_openaccess}, OpenAlex~\cite{priem2022openalex}
+và arXiv. Văn bản được làm sạch, rồi trích thực thể và quan hệ bằng từ điển, luật và mô hình Qwen3-4B~\cite{yang2025qwen3}.
+Kết quả ghép thành đồ thị theo contract v2 và nạp vào Neo4j. Đồ thị đã khóa có 9.141 nút
+(1.750 Paper, 6.555 Author, 660 Institution, 50 Country, 49 Task, 49 Method, 23 Dataset, 5 VenueEdition)
+và 39.359 cạnh (\path{outputs/trend/sna/runtime_h8.json}). Bốn khối phân tích đọc hai nguồn khác nhau. SNA (\texttt{src.analysis.sna}), FastRP và UMAP (\texttt{src.embed.embed}) đọc
+thẳng tệp snapshot, không truy vấn Neo4j. Chỉ số xu hướng (\texttt{src.trend}) cũng đọc tệp snapshot cùng các bảng đã khóa, và kiểm mã băm nội dung
+trước khi tính. GraphRAG đọc Neo4j qua các mẫu Cypher (Q1, Q1b, Q3, truy vấn bài nguồn) và đọc các bảng chỉ số, SNA trong \path{outputs/trend/}.
+Cả bốn phục vụ ứng dụng Streamlit năm trang.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_architecture}
+\caption{Kiến trúc hệ thống. Snapshot H8 (tệp CSV khóa bằng mã băm) là đầu vào của SNA, FastRP với UMAP và chỉ số xu hướng; các khối này không đọc Neo4j và ghi bảng kết quả CSV. Neo4j được nạp từ snapshot. GraphRAG đọc Neo4j bằng truy vấn Cypher và đọc các bảng CSV; ứng dụng Streamlit nhận bảng CSV, GraphRAG và truy vấn Neo4j.}
+\label{fig:b-architecture}
+\end{figure}
+
+Lý do chọn Neo4j và các hệ cơ sở dữ liệu đã không thử nằm ở Mục~\ref{sec:b-req}.
+
+\subsubsection{Công nghệ}
+\begin{table}[!htbp]
+\centering\small
+\caption{Công nghệ và phiên bản (đo trên Apple M1 16~GB cho SNA và embedding; giao diện kiểm trên Windows).}
+\label{tab:b-system-tech}
+\begin{tabularx}{\linewidth}{@{}p{3.1cm}Xl@{}}
+\toprule
+Thành phần & Công cụ & Phiên bản \\
+\midrule
+Cơ sở dữ liệu đồ thị & Neo4j, ngôn ngữ Cypher, trình điều khiển Python & Kernel 2026.10.1; driver 5.28.8 (máy M1; 5.28.1 trên máy Windows kiểm giao diện) \\
+Mạng xã hội & NetworkX~\cite{hagberg2008networkx}, SciPy~\cite{virtanen2020scipy} & 3.4.2; 1.14.1 \\
+Embedding & FastRP tự cài bằng numpy, UMAP~\cite{mcinnes2018umap} & numpy 2.2.6; umap-learn 0.6.0 \\
+SLM & Ollama, Qwen3-4B (trích thực thể), Qwen3-8B (hỏi đáp) & Ollama 0.40.x \\
+Xử lý văn bản & spaCy (pipeline \texttt{blank} với tách câu) & 3.8.18 \\
+Giao diện & Streamlit, pandas, pyvis (đồ thị con) & Streamlit 1.67.0; pandas 3.1.1; pyvis 0.3.2 \\
+Ngôn ngữ & Python & 3.12 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Năm trang của ứng dụng}
+Ứng dụng chạy bằng lệnh \texttt{streamlit run app/Home.py}. Trang chủ hiển thị mã snapshot, trạng thái Neo4j
+và liên kết tới năm trang dưới đây. Các bảng đọc từ thư mục \path{outputs/trend/}; các phần dùng đồ thị
+truy vấn Neo4j theo \texttt{project\_id} của snapshot, và bị tắt (trang vẫn hiện bảng) nếu Neo4j không giữ đúng snapshot.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Năm trang và thao tác chính.}
+\label{tab:b-system-pages}
+\begin{tabularx}{\linewidth}{@{}p{2.3cm}X@{}}
+\toprule
+Trang & Người dùng làm được gì \\
+\midrule
+1. Xu hướng & Chọn hội nghị (CVPR hoặc ICCV), cặp kỳ so sánh, kỳ xem độ phổ biến, loại chủ đề, tìm chủ đề, số chủ đề trên biểu đồ.
+Bốn thẻ: Phổ biến, Tăng/giảm, Mới nổi, CVPR và ICCV 2025. Hiện x/n, độ phủ, nhãn bằng chứng; tải bảng đã lọc; bấm sang trang Chủ đề. \\
+2a. Chủ đề & Chọn loại chủ đề, chủ đề, kỳ (hoặc cả năm kỳ), nguồn truy vấn (bản lưu H8 hoặc Neo4j), số kết quả.
+Bốn thẻ: Tổ chức (Q1), Hợp tác quốc gia (Q3), Bài và bằng chứng, Liên quan (embedding). Chọn một bài để xem đồ thị con có hướng và câu bằng chứng. \\
+2b. Nhóm & Chọn kỳ, chủ đề, rồi nhóm. Bảng ``nhóm nào đang làm chủ đề'' gồm hạng, bài có chủ đề, tổng bài của nhóm, tỷ trọng.
+Mỗi nhóm có hạng trong kỳ, thành viên, hạt nhân, bài nguồn; bấm chủ đề để quay lại trang Chủ đề. \\
+3. Mạng lưới & Chuyển mạng tác giả hoặc tổ chức; lọc theo kỳ, k-core, cộng đồng; bảng PageRank; đồ thị con; số cộng đồng, modularity,
+main core; nhóm nổi bật; kết luận thế giới nhỏ kèm mạng tham chiếu; độ phủ từng kỳ. \\
+4. Hỏi đáp & Hỏi tiếng Việt hoặc tiếng Anh, có ba câu mẫu. Thấy ý định, cách định tuyến, thời gian, ngữ cảnh đang xét, bài được trích,
+bảng và truy vấn đã dùng (kèm Cypher), đồ thị đường đi và liên kết đối chiếu trên trang Nhóm. Có công tắc bật tắt SLM và nút xóa hội thoại. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Các ảnh chụp dưới đây lấy từ lượt kiểm trình duyệt của giao diện trên Windows
+(\path{outputs/trend/rag_a_release/browser_demo} và \path{browser_pages}), dữ liệu thật, SLM tắt.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{app_trend.png}
+\caption{Trang Xu hướng: CVPR, cặp CVPR 2025 $\to$ CVPR 2026, thẻ Tăng/giảm, lọc theo chủ đề 3D Reconstruction.
+Bảng cho 4/350 $\to$ 7/350 bài, $\Delta=0{,}8571$ điểm phần trăm, $q=1$, nhãn \emph{chưa đủ bằng chứng}.
+Thẻ tóm tắt ghi 350/350 bài đủ điều kiện, 234/350 bài chưa có cạnh chủ đề (tính trên toàn kỳ CVPR 2026, không chỉ chủ đề đang lọc) và 0 biến động có bằng chứng trong bộ lọc.}
+\label{fig:b-app-trend}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{app_topic_graph.png}
+\caption{Trang Chủ đề: chủ đề Diffusion Model ở CVPR 2025, nguồn truy vấn Neo4j. Đồ thị con của bài
+``VerbDiff'' gồm 6 nút: chủ đề, bài, hai tác giả, tổ chức (Hanyang University) và quốc gia (KR).
+Bấm nút bài để mở trang CVF.}
+\label{fig:b-app-topic}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{app_group.png}
+\caption{Trang Nhóm, mở từ câu trả lời hỏi đáp: CVPR 2026, chủ đề 3D Reconstruction. Ba nhóm đầu C065, C213, C516 đều
+1/1 bài (100\,\%), khớp câu trả lời GraphRAG. Nhóm C065 xếp hạng 77/145 trong kỳ, 1 bài, 5 tác giả hoạt động, 12 thành viên.}
+\label{fig:b-app-rag-group}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{app_rag.png}
+\caption{Trang Hỏi đáp, lượt hai ``Nhóm nào đang làm chủ đề đó?'': ý định ``Nhóm làm chủ đề'', định tuyến bằng luật, thời gian ảnh hiện là 0,5 giây;
+ngữ cảnh bên trái giữ CVPR, cặp kỳ, chủ đề và nhóm; công tắc SLM đang tắt.}
+\label{fig:b-app-rag}
+\end{figure}
+
+\subsection{Truy vết số liệu về snapshot và paper ID}
+Mỗi con số trong ứng dụng truy ngược được về dữ liệu gốc:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Snapshot.} Mỗi dòng trong bảng chỉ số có cột \texttt{snapshot\_id}; các trang Nhóm và Mạng lưới hiện mã snapshot
+và từ chối đồ thị nếu \texttt{project\_id} khác. Snapshot hiện dùng là
+\texttt{snapshot:v2:7a183262}, mã băm nội dung \texttt{95073a7c}.
+\item \textbf{Mẫu số và tử số.} x/n là số paper ID riêng biệt có cạnh tới chủ đề trên số bài lõi đủ văn bản;
+bảng bằng chứng nhóm (\path{topic_leader_evidence.jsonl}) giữ danh sách paper ID của cả tử số lẫn mẫu số.
+\item \textbf{Bài nguồn.} Câu trả lời và trang Chủ đề liệt kê paper ID kèm đường dẫn CVF.
+\item \textbf{Bằng chứng.} Mỗi cạnh chủ đề có evidence ID, trỏ tới câu chữ và vị trí ký tự trong abstract
+(\path{data/processed/mxh_cv_trend/graph/evidence.jsonl}).
+\item \textbf{Truy vấn.} Trang Hỏi đáp mở được tên bảng, tham số và mã Cypher đã chạy cho từng câu trả lời.
+\end{itemize}
+
+\subsection{Kịch bản demo 5 phút}
+Kịch bản dùng đúng trạng thái dữ liệu thật: không có chủ đề nào tăng có ý nghĩa thống kê, nên demo
+một thay đổi quan sát được và đọc đúng nhãn.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Kịch bản demo gồm năm dòng. Kiểm trình duyệt tự động của A là một danh sách sáu bước riêng, đi qua các trang Xu hướng, Chủ đề, Nhóm và Hỏi đáp; sáu bước đó không trùng từng dòng với kịch bản này.}
+\label{tab:b-system-demo}
+\begin{tabularx}{\linewidth}{@{}p{1.9cm}p{2.6cm}X@{}}
+\toprule
+Thời gian & Trang & Thao tác và điều cần nói \\
+\midrule
+0:00--1:00 & Xu hướng & Chọn CVPR, cặp CVPR 2025 $\to$ CVPR 2026, mở thẻ Tăng/giảm; nói rõ đơn vị là điểm phần trăm trên 350 bài mỗi kỳ. \\
+1:00--2:00 & Xu hướng & Đọc dòng 3D Reconstruction: 4/350 $\to$ 7/350, $\Delta=+0{,}86$, nhãn ``chưa đủ bằng chứng''.
+Chỉ riêng Diffusion Model (21/350 $\to$ 2/350) có nhãn ``giảm có bằng chứng''; nói thêm rằng nhãn này chưa tính sai số của khâu NLP và độ phủ gắn nhãn
+thay đổi giữa hai kỳ (Mục~\ref{sec:b-slm-run}), nên không đọc là ``Diffusion giảm''. \\
+2:00--3:15 & Chủ đề, Nhóm & Bấm sang trang Chủ đề rồi Nhóm: ba nhóm C065, C213, C516 mỗi nhóm 1/1 bài, đọc hạt nhân và nói nhóm có thể khác lab chính thức. \\
+3:15--4:15 & Chủ đề & Chọn một bài, mở đồ thị con có hướng và câu bằng chứng, đối chiếu paper ID. \\
+4:15--5:00 & Hỏi đáp & Hỏi ``Chủ đề nào tăng mạnh nhất ở CVPR?'' rồi ``Nhóm nào đang làm chủ đề đó?'' và đối chiếu kết quả với trang Nhóm. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Kiểm thử}
+Bộ kiểm thử giao diện và hỏi đáp gồm 140 test chạy hết, không lỗi, không thất bại, không bỏ qua, trong 128,9 giây
+(Python 3.12.10, Streamlit 1.67.0, pandas 3.1.1, driver Neo4j 5.28.1, môi trường Windows riêng, bản sao Neo4j cục bộ của H8).
+Nguồn: \path{outputs/trend/rag_a_release/tests.json}. Các mô-đun gồm kiểm chỉ số xu hướng, mẫu truy vấn,
+bảng nhóm, các trang giao diện, bộ hỏi đáp và bộ nghiệm thu 20 câu. Ngoài ra có 13 luồng trình duyệt cho các trang
+Xu hướng và Chủ đề (máy tính và màn hình 390~px) và 6 bước kiểm trình duyệt tự động của phần demo, đều đạt, không có lỗi trang.
+Bảng người dẫn đầu theo chủ đề (nhóm, tổ chức, tác giả; 6.574 dòng gồm 831 nhóm, 1.717 tổ chức, 4.026 tác giả) cũng được đối chiếu paper ID và mẫu số với Cypher, gồm 1.112 cặp nhóm và kỳ, và nội dung đồ thị
+không đổi trước sau (\path{docs/H10B_TOPIC_LEADERS.md}). Đây là kiểm tự động tích hợp, không thay thế việc chấm tay.
+
+\subsection{Tái lập}
+Kết quả SNA và embedding được thiết kế để chạy lại cho ra cùng byte. SLM thì không bảo đảm giữa hai máy: cùng digest nhưng trên 25 bài dev chỉ 6/25 phản hồi giống nhau
+(\path{docs/H7_SLM_RUN.md}); vì vậy cache giữ phản hồi gốc. Các biện pháp tái lập:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Mã băm.} Snapshot khóa có mã băm nội dung \texttt{95073a7c}; các bảng chỉ số, SNA và embedding đều có manifest ghi
+mã băm SHA-256 của đầu ra, mã nguồn và cấu hình. Lệnh \texttt{src.trend verify} tính lại toàn bộ và so từng byte, không ghi file.
+\item \textbf{Hạt giống cố định.} Louvain và hoán đổi cạnh dùng hạt giống 42 (mạng tham chiếu thứ $i$ dùng $42+i$),
+FastRP dùng 42 đến 49, UMAP dùng \texttt{random\_state=42}, SLM dùng \texttt{seed=20261103} và \texttt{temperature=0}.
+\item \textbf{Cache SLM.} Phản hồi mô hình lưu theo $\mathrm{sha256}$(khóa gọi, prompt, digest), nên chạy lại từ cache
+không cần Ollama; digest cài đặt được so với cấu hình trước mỗi lần gọi.
+\item \textbf{Kiểm giống từng byte.} Lệnh \texttt{src.analysis.runtime} chạy lại SNA và embedding vào thư mục tạm, kiểm đầu ra giống từng byte
+với \path{outputs/trend/sna/} và \path{outputs/trend/embed/}, đo từng bước rồi ghi \path{runtime_h8.json}.
+\item \textbf{Phụ thuộc.} Thư viện ghim phiên bản trong \path{config/requirements_trend_b.txt}.
+\end{itemize}
+Các lệnh chính, chạy từ gốc kho mã với Python 3.12:
+\begin{small}
+\begin{verbatim}
+python -B -X utf8 -m src.analysis.sna \
+    --snapshot data/processed/mxh_cv_trend/graph
+python -B -X utf8 -m src.embed.embed \
+    --input data/processed/mxh_cv_trend/graph
+python -B -X utf8 -m src.analysis.runtime
+python -B -X utf8 -m src.rag.eval quality/rag/questions_A.jsonl \
+    src/rag/questions_B.jsonl --out outputs/trend/rag_20_B
+streamlit run app/Home.py
+\end{verbatim}
+\end{small}
+Lệnh đánh giá hỏi đáp ghi vào thư mục mới và không bật SLM; thêm \texttt{--explain} để gọi SLM (cần Ollama).
+Máy chạy lại cần khoảng 4~GB RAM trống cho embedding, và Neo4j phải đang giữ đúng snapshot.

@@ -1,0 +1,55 @@
+\section{Công trình liên quan}
+\label{sec:b-related}
+
+\paragraph{Mạng đồng tác giả và thế giới nhỏ.}
+Watts và Strogatz~\cite{watts1998collective} chỉ ra rằng nhiều mạng thực vừa có hệ số gom cụm cao
+vừa có đường đi ngắn; họ gọi đó là mạng thế giới nhỏ. Newman~\cite{newman2001structure}
+khảo sát cấu trúc các mạng đồng tác giả khoa học và đo các đại lượng này trên đó.
+Humphries và Gurney~\cite{humphries2008network} đề xuất một hệ số định lượng, so gom cụm và độ dài đường đi
+của mạng thật với mạng ngẫu nhiên; Maslov và Sneppen~\cite{maslov2002specificity} dùng việc đổi cạnh ngẫu nhiên giữ nguyên bậc để tạo
+mạng đối chứng (trên mạng protein). Chúng tôi dùng cùng ý tưởng (20 mạng đổi cạnh giữ bậc), nhưng
+khác ở chỗ: mạng của chúng tôi bị phân mảnh, nên chúng tôi báo thêm tỷ lệ cặp có đường đi và
+không kết luận chỉ từ thành phần lớn nhất.
+
+\paragraph{Xếp hạng, cộng đồng và lõi.}
+PageRank~\cite{brin1998anatomy} xếp hạng nút theo cấu trúc liên kết; Louvain~\cite{blondel2008fast} tìm cộng đồng bằng cách tăng
+độ modul (modularity), đại lượng được Newman và Girvan~\cite{newman2004finding} dùng để đánh giá cấu trúc cộng đồng; k-core~\cite{seidman1983network}
+tách phần lõi gắn kết nhất của mạng. Chúng tôi kế thừa cả ba, chạy bằng NetworkX~\cite{hagberg2008networkx}
+và SciPy~\cite{virtanen2020scipy} với hạt giống cố định. Leiden~\cite{traag2019leiden} là phương pháp cải tiến
+của Louvain; chúng tôi chưa dùng và để lại như hướng mở rộng.
+
+\paragraph{Trích xuất thông tin khoa học.}
+SciIE~\cite{luan2018sciie} học đồng thời nhận dạng thực thể, quan hệ và đồng tham chiếu trong
+văn bản khoa học. Chúng tôi không huấn luyện mô hình nào mới: tầng thực thể dùng từ điển, luật và
+một mô hình ngôn ngữ nhỏ chạy cục bộ, chỉ với ba loại (bài toán, phương pháp, tập dữ liệu),
+và đánh giá trên một tập nhỏ 25 bài. Kết quả thấp hơn mục tiêu nội bộ, nên chúng tôi báo cáo
+đúng như vậy.
+
+\paragraph{Đồ thị tri thức khoa học.}
+CSO~\cite{salatino2018cso} là bản thể (ontology) về các chủ đề nghiên cứu trong khoa học máy tính, và
+CS-KG~\cite{dessi2022cskg} là đồ thị tri thức khoa học xây từ văn bản. Cả hai hướng tới phạm vi rộng.
+Đồ thị của chúng tôi nhỏ hơn nhiều, nhưng nối trực tiếp tầng chủ đề với tầng xã hội
+(tác giả, tổ chức) để trả lời câu hỏi ``nhóm nào làm chủ đề nào''. Mỗi cạnh ngôn ngữ có câu bằng chứng
+và chỉ khái niệm trong từ điển đã duyệt mới trở thành nút. Siêu dữ liệu lấy từ OpenAlex~\cite{priem2022openalex}.
+
+\paragraph{Biểu diễn đồ thị.}
+node2vec~\cite{grover2016node2vec} học vector nút từ các bước đi ngẫu nhiên; FastRP~\cite{chen2019fastrp} dùng phép chiếu ngẫu nhiên nên
+nhanh hơn và không cần huấn luyện. Chúng tôi chỉ dùng FastRP, rồi chiếu xuống hai chiều bằng UMAP~\cite{mcinnes2018umap}
+để vẽ bản đồ chủ đề. Báo cáo này nêu thời gian chạy và kích thước đầu vào; chưa có đánh giá riêng chất lượng embedding.
+
+\paragraph{RAG, GraphRAG và suy luận nhiều bước.}
+RAG~\cite{lewis2020retrieval} đưa tài liệu truy xuất được vào ngữ cảnh của mô hình sinh. GraphRAG~\cite{edge2024graphrag} dựng đồ thị thực thể
+từ văn bản và tóm tắt theo cộng đồng để trả lời câu hỏi toàn cục. Các bài tổng quan~\cite{peng2024graphrag,han2025graphrag}
+mô tả GraphRAG rộng hơn: dùng cấu trúc quan hệ giữa các thực thể để truy xuất và sinh câu trả lời. HotpotQA~\cite{yang2018hotpotqa} là bộ câu hỏi suy luận nhiều bước
+trên văn bản. Chúng tôi khác ở hai điểm: đồ thị được dựng sẵn (tác giả và tổ chức từ siêu dữ liệu, chủ đề từ từ điển đã duyệt) chứ không dựng mới cho từng câu hỏi, và việc truy xuất
+là đi theo đường trên đồ thị bằng Cypher~\cite{francis2018cypher}. Bản GraphRAG toàn cục (tóm tắt cộng đồng) chưa làm.
+Bộ câu hỏi là 20 câu do nhóm tự soạn, không phải HotpotQA.
+
+\paragraph{Mô hình ngôn ngữ nhỏ.}
+Qwen3~\cite{yang2025qwen3} là một họ mô hình ngôn ngữ nhiều cỡ. Chúng tôi dùng các bản 8B và 4B chạy cục bộ
+để đáp ứng giới hạn không quá 9 tỷ tham số của đề, đo thử trên 20 bài mỗi mô hình (xem phần về mô hình ngôn ngữ nhỏ).
+
+\paragraph{Cơ sở dữ liệu đồ thị và đánh giá thống kê.}
+Cypher~\cite{francis2018cypher} là ngôn ngữ truy vấn đồ thị thuộc tính; Angles và cộng sự~\cite{angles2017foundations} khảo sát nền tảng của
+các ngôn ngữ truy vấn đồ thị. Phần đánh giá chất lượng dùng khoảng tin cậy Wilson~\cite{wilson1927probable}
+cho tỷ lệ và hệ số Cohen~\cite{cohen1960coefficient} cho mức đồng thuận. Hệ số này chỉ đo độ giống nhau giữa hai bộ nhãn hiện có, không chứng minh hai lượt gán nhãn độc lập; chi tiết nằm ở mục chất lượng dữ liệu của A.

@@ -1,0 +1,260 @@
+\section{Đáp ứng đề bài và cơ sở dữ liệu đồ thị}
+\label{sec:b-req}
+
+Mục này đối chiếu từng yêu cầu của đề với kết quả đo thật, nói rõ chỗ nào đạt, đạt một phần
+hoặc chưa đạt, rồi mô tả đồ thị đã khóa, cơ sở dữ liệu và thời gian chạy.
+Mọi đường dẫn tính từ gốc kho mã. Số đồ thị lấy từ
+\path{outputs/trend/snapshot_check.json}; số thời gian lấy từ
+\path{outputs/trend/sna/runtime_h8.json}.
+
+
+\subsection{Bảng đối chiếu yêu cầu}
+Cột ``Trạng thái'' có ba giá trị: \emph{đạt} (có số đo đủ ngưỡng), \emph{đạt một phần}
+(có kết quả nhưng còn giới hạn nêu ở cột kết quả) và \emph{chưa} (chưa có bằng chứng trong kho mã).
+``Đạt'' ở đây nghĩa là đã triển khai và đã kiểm tự động hoặc đo trên đồ thị đã khóa; chưa mục nào được nhóm nghiệm thu chung (A và B cùng chạy demo, đối chiếu và ký xác nhận).
+Các ngưỡng 2.000 nút, 5.000 cạnh, 10 loại quan hệ và độ chính xác trên 90\pct{} là yêu cầu
+môn học do nhóm nhận được; chúng tôi chưa có xác nhận của giảng viên về cách diễn giải
+``độ chính xác''. Bảng~\ref{tab:b-req} nói về quy mô, dữ liệu và cơ sở dữ liệu;
+Bảng~\ref{tab:b-req2} nói về thuật toán, ứng dụng và phần nộp bài.
+
+\begin{table}[!htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.1}
+\caption{Đối chiếu yêu cầu về quy mô, dữ liệu và cơ sở dữ liệu với kết quả đo trên đồ thị đã khóa.}
+\label{tab:b-req}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}Y>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Yêu cầu & Kết quả đo & Trạng thái & Bằng chứng \\
+\midrule
+Dữ liệu là bài báo khoa học & 1.750 bài main track, 5 kỳ, 350 bài mỗi kỳ, 2 hội nghị & Đạt &
+\path{outputs/trend/snapshot_check.json} \\
+Từ 2.000 nút & 9.141 nút, 8 nhãn & Đạt & như trên, mục \texttt{recount} \\
+Từ 5.000 cạnh & 39.359 cạnh; bỏ hai loại cạnh suy diễn vẫn còn 18.423 & Đạt & như trên \\
+Từ 10 loại quan hệ & Đúng 10 loại; ít nhất là EVALUATED\_ON với 124 cạnh & Đạt (sát ngưỡng) & như trên \\
+Mạng xây bằng NLP & 906 cạnh ngôn ngữ (2,3\pct) nối bài với chủ đề, có câu bằng chứng; phần còn lại từ siêu dữ liệu &
+Đạt một phần (tầng ngôn ngữ nhỏ) & như trên, mục \texttt{h7} \\
+Độ chính xác trên 90\pct{} & $P_{\mathrm{graph}}=98{,}35\pct$ và $P_{\mathrm{NLP}}=94{,}33\pct$ (ước lượng điểm, mẫu 195 cạnh), chưa có khoảng tin cậy chung; NER F1 61,69\pct{} và RE precision 81,82\pct{} chưa đạt mục tiêu nội bộ 80\pct{} và 85\pct &
+Đạt một phần &
+Mục~\ref{sec:a-r7-quality}; \path{outputs/trend/quality/r5_delegated_7ec03585_v1/result.json} \\
+CSDL đồ thị & Neo4j; nạp hai lần cùng mã băm nội dung; đếm lại khớp bản kê & Đạt &
+\path{outputs/trend/snapshot_check.json}, mục \texttt{conditions} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.1}
+\caption{Đối chiếu yêu cầu về thuật toán, ứng dụng và nộp bài với kết quả đo.}
+\label{tab:b-req2}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}Y>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Yêu cầu & Kết quả đo & Trạng thái & Bằng chứng \\
+\midrule
+Thời gian chạy thuật toán & Bước SNA và embedding đo một lần trên một máy; truy vấn lấy trung vị của 5 lần đo (Bảng~\ref{tab:b-runtime}) &
+Đạt, giới hạn ở mục~\ref{sec:b-runtime} &
+\path{outputs/trend/sna/runtime_h8.json} \\
+Thế giới nhỏ, xếp hạng, cộng đồng, lõi & Đã chạy cả ba. $L_{\mathrm{LCC}}=8{,}42$; $L_{\mathrm{reach}}=8{,}35$; chỉ 9,0\pct{} số cặp có đường đi.
+Louvain: 37 cộng đồng, $Q=0{,}9268$ (trong LCC). Lõi lớn nhất $k=20$. Thế giới nhỏ: \emph{chưa đủ bằng chứng} &
+Đạt (đã chạy); kết luận âm &
+\path{outputs/trend/sna/summary.json} \\
+Mô hình ngôn ngữ nhỏ, không quá 9 tỷ tham số & Qwen3 8B và 4B; đo thử 20 bài mỗi mô hình, JSON hợp lệ 20/20 cả hai;
+snapshot NLP dùng bản 4B &
+Đạt một phần (chưa đánh giá chất lượng riêng) &
+\path{outputs/trend/slm_pilot/summary.json}; \path{config/trend_slm.json} \\
+Đồ thị tri thức và GraphRAG & 20 câu, 20/20 đúng theo kiểm tự động (4 câu một bước, 9 nhiều bước, 3 tổng hợp, 4 ca rỗng);
+lượt kiểm A tắt mô hình (\texttt{model\_calls}=0); lượt có SLM trên M1 cũng 20/20, nguồn hợp lệ 19/20, đoạn diễn giải chưa chấm
+(Mục~\ref{sec:b-slm-run}) &
+Đạt một phần &
+\path{outputs/trend/rag_20_check/receipt.json}; \path{outputs/trend/rag_20_B_slm/summary.json} \\
+Suy luận nhiều bước & Ba mẫu Cypher Q1, Q1b, Q3; 9/9 câu nhiều bước đúng theo kiểm tự động & Đạt một phần &
+\path{queries/}; \path{outputs/trend/rag_20_check/summary.json} \\
+Biểu diễn đồ thị & FastRP trên 8.426 nút, 8.489 cạnh; 121 chủ đề; chiếu UMAP hai chiều & Đạt (đã chạy) &
+\path{outputs/trend/embed/manifest.json} \\
+Chấm tay RAG & Câu trả lời 20/20; bài nguồn đúng chủ đề 9/15 câu có bài nguồn; đoạn diễn giải SLM chưa chấm & Đạt một phần &
+\path{outputs/trend/rag_manual_B/manual_review.csv} \\
+Nghiệm thu chung & Demo chung có bấm giờ (chủ đề $\to$ nhóm $\to$ bài và câu bằng chứng) và kiểm tay danh tính tác giả, tổ chức trong demo chưa làm & Chưa & --- \\
+Nộp arXiv, slide, video & Chưa có minh chứng trong kho mã & Chưa & --- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Hai điểm cần đọc cùng hai bảng. Thứ nhất, 20/20 là kiểm tự động trên bộ câu đã biết,
+độ trễ trung bình 0,424 giây và lớn nhất 0,781 giây chỉ là lượt cuối của mỗi ca
+và không dùng mô hình ngôn ngữ. Luồng có SLM đo riêng một lần trên M1: trung bình 4,349 giây, lớn nhất 8,230 giây
+(Mục~\ref{sec:b-slm-run}). Không dùng các số này làm độ chính xác tổng quát; điểm ``đúng'' chỉ chấm phần số liệu truy vấn.
+Thứ hai, chế độ đánh giá R5 và hai cờ giới hạn được ghi ở mục chất lượng của phần A
+(Mục~\ref{sec:a-r7-quality}): \texttt{strict\_official\_AB\_complete=false} và
+\texttt{project\_quality\_claim=false}. Chúng tôi giữ nguyên các giới hạn đó và không diễn giải
+$P_{\mathrm{graph}}>90\pct$ thành bằng chứng chất lượng toàn dự án. Riêng kỳ CVPR 2026 chỉ có
+153 trong 350 bài có thông tin tổ chức (\path{outputs/trend/sna/summary.json}, mục \texttt{coverage}),
+nên các kết quả theo tổ chức của kỳ này kém đầy đủ hơn các kỳ khác.
+
+\subsection{Quy mô đồ thị đã khóa}
+Đồ thị đã khóa có snapshot \path{snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f}
+và mã băm nội dung (SHA-256) \path{95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6}.
+Bảng~\ref{tab:b-nodes} và~\ref{tab:b-edges} cho số nút theo nhãn và số cạnh theo loại.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Số nút theo nhãn trên đồ thị đã khóa (tổng 9.141).}
+\label{tab:b-nodes}
+\begin{tabular}{@{}lr@{\qquad}lr@{}}
+\toprule
+Nhãn & Số nút & Nhãn & Số nút \\
+\midrule
+Author & 6.555 & Country & 50 \\
+Paper & 1.750 & Task & 49 \\
+Institution & 660 & Method & 49 \\
+VenueEdition & 5 & Dataset & 23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Số cạnh theo loại quan hệ (tổng 39.359). Tỷ lệ tính trên tổng số cạnh.}
+\label{tab:b-edges}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Loại cạnh & Nhóm & Số cạnh & Tỷ lệ (\%) \\
+\midrule
+COAUTHORED\_WITH & Suy diễn & 18.798 & 47,76 \\
+AUTHORED & Siêu dữ liệu & 7.583 & 19,27 \\
+AFFILIATED\_WITH & Siêu dữ liệu & 6.831 & 17,36 \\
+COLLABORATED\_WITH & Suy diễn & 2.138 & 5,43 \\
+PUBLISHED\_IN & Siêu dữ liệu & 1.750 & 4,45 \\
+CITES & Siêu dữ liệu & 693 & 1,76 \\
+BASED\_IN & Siêu dữ liệu & 660 & 1,68 \\
+STUDIES\_TASK & Ngôn ngữ (NLP) & 464 & 1,18 \\
+USES\_METHOD & Ngôn ngữ (NLP) & 318 & 0,81 \\
+EVALUATED\_ON & Ngôn ngữ (NLP) & 124 & 0,32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Theo nhóm: siêu dữ liệu 17.517 cạnh (44,51\pct), suy diễn 20.936 cạnh (53,19\pct)
+và ngôn ngữ 906 cạnh (2,30\pct). Cạnh suy diễn (COAUTHORED\_WITH, COLLABORATED\_WITH) được
+tính từ cạnh siêu dữ liệu, không do mô hình đoán. Hình~\ref{fig:schema} là lược đồ.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig_schema.pdf}
+\caption{Lược đồ đồ thị: 8 nhãn nút và 10 loại quan hệ.}
+\label{fig:schema}
+\end{figure}
+
+\paragraph{Tách tầng ngôn ngữ và tầng xã hội.}
+Tầng ngôn ngữ chỉ có 906 cạnh trong 39.359 (2,3\pct), nối 1.750 bài với 121 nút chủ đề
+(49 Task, 49 Method, 23 Dataset). Số cạnh ngôn ngữ theo kỳ là 187 (CVPR 2024), 193 (CVPR 2025),
+137 (CVPR 2026), 218 (ICCV 2023) và 171 (ICCV 2025). Tầng xã hội có 38.453 cạnh (97,7\pct)
+nối tác giả, tổ chức, quốc gia và bài. Vai trò của hai tầng khác nhau: tầng xã hội cho
+cấu trúc mạng để chạy thuật toán; tầng ngôn ngữ là cầu nối từ bài báo sang chủ đề, nên
+mọi câu trả lời về xu hướng và về ``nhóm làm chủ đề gì'' đều đi qua 906 cạnh này.
+Vì vậy tầng ngôn ngữ nhỏ về số cạnh nhưng quyết định kết quả xu hướng. Độ chính xác của
+riêng ba loại cạnh này (ước lượng điểm 94,33\pct{} trên mẫu 90 cạnh) thấp hơn độ chính xác gộp
+của toàn đồ thị; xem mục chất lượng dữ liệu để biết giới hạn.
+
+\subsection{Cách đảm bảo snapshot}
+Trước khi khóa, chúng tôi kiểm ba điều kiện và ghi kết quả vào
+\path{outputs/trend/snapshot_check.json} (thời điểm kiểm 2026-12-01T11:11:01Z, trạng thái đã khóa,
+không còn mục chặn).
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item \textbf{Hợp đồng dữ liệu (contract v2).} Kiểm 204.499 bản ghi trong 12 bảng, cùng
+        5.159 nguồn thô và 3.500 phiên bản văn bản; đạt.
+  \item \textbf{Nạp hai lần.} Nạp snapshot vào Neo4j hai lần cho hai mã băm giống nhau, và
+        bằng mã băm của tệp CSV nguồn; đạt. Như vậy nạp lại không sinh nút hoặc cạnh trùng.
+  \item \textbf{Đếm lại.} Số nút theo nhãn và số cạnh theo loại đếm lại trên Neo4j (9.141 nút,
+        39.359 cạnh) khớp bản kê của snapshot; đạt. Tổng trọng số cạnh là 40.201 ở cả hai phía.
+\end{enumerate}
+Bản kê ghi đủ 5 kỳ, mỗi kỳ 350 bài đã nhận. Phần ngôn ngữ của snapshot là kết quả đã khóa
+của bước trích xuất (cấu hình H7), không phải dữ liệu mẫu.
+
+\subsection{Vì sao chọn Neo4j}
+Chúng tôi dùng Neo4j (bản Community, chạy cục bộ). Lý do kiểm được:
+\begin{itemize}[leftmargin=2em,itemsep=1pt]
+  \item Đồ thị có thuộc tính với cạnh có hướng và có thuộc tính (câu bằng chứng, danh sách bài,
+        trọng số), nên truy vấn nhiều bước viết trực tiếp thành mẫu đường đi trong
+        Cypher~\cite{francis2018cypher,angles2017foundations,neo4j_cypher_manual}.
+  \item Dự án giai đoạn trước đã có sẵn trình nạp và hợp đồng dữ liệu cho Neo4j, nên chuyển
+        sang hệ khác phải viết lại phần này.
+  \item Bản Community miễn phí và có hàm đường đi ngắn nhất. Bản đang dùng không có thư viện
+        GDS hay APOC, nên các thuật toán mạng xã hội chạy ngoài CSDL (mục dưới).
+\end{itemize}
+ElasticSearch và OpenSearch được thiết kế chủ yếu cho tìm kiếm văn bản; ArangoDB và Dgraph là
+các CSDL đồ thị khác. Chúng tôi \emph{không} thử bốn hệ này và không có số đo so sánh;
+lựa chọn dựa trên công sức chuyển đổi và độ khớp với Cypher, không dựa trên đo hiệu năng.
+
+\subsection{Thuật toán chạy ở đâu}
+\begin{table}[!htbp]
+\centering\small
+\caption{Nơi chạy từng nhóm thuật toán.}
+\label{tab:b-where}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.6cm}YY@{}}
+\toprule
+Thuật toán & Chạy ở đâu & Mã \\
+\midrule
+Truy vấn nhiều bước Q1, Q1b, Q3 & Cypher trên Neo4j & \path{queries/} \\
+Đếm lại nút và cạnh khi khóa & Cypher trên Neo4j & \path{src/graph/} \\
+PageRank có trọng số, Louvain, k-core, hệ số gom cụm & NetworkX trên cùng snapshot (kiểm mã băm) &
+\path{src/analysis/} \\
+Khoảng cách, mạng tham chiếu đổi cạnh & SciPy và NetworkX & \path{src/analysis/sna.py} \\
+FastRP, UMAP & numpy, SciPy, umap-learn & \path{src/embed/} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Các thuật toán mạng chạy trong bộ nhớ trên bản đọc từ snapshot, không chạy trong Neo4j.
+Chúng tôi chưa cài GDS để đối chiếu hai cách chạy.
+
+\subsection{Thời gian chạy trên đồ thị đã khóa}
+\label{sec:b-runtime}
+Chúng tôi đo thời gian trên đồ thị đã khóa và lưu ở \path{outputs/trend/sna/runtime_h8.json}.
+Môi trường đo (ghi trong tệp): Apple M1, RAM 16~GiB, Python 3.12.7, Neo4j Kernel 2026.10.1,
+NetworkX 3.4.2, SciPy 1.14.1, NumPy 2.2.6, scikit-learn 1.9.1, umap-learn 0.6.0, trình điều khiển
+neo4j 5.28.8; đo lúc 2026-12-02T06:28:03Z. Đầu ra SNA và embedding của lần chạy đo được so với tệp chính thức và
+giống từng byte; phép so này không áp dụng cho truy vấn hay SLM.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Thời gian chạy trên đồ thị đã khóa (giây). Truy vấn: trung vị của 5 lần đo sau 1 lần chạy nóng,
+giá trị thấp nhất và cao nhất theo các ca mẫu. Các bước SNA và embedding: một lần chạy.}
+\label{tab:b-runtime}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Nhóm & Bước hoặc ca & Giây \\
+\midrule
+Truy vấn Q1 (5 ca, giới hạn 10) & trung vị theo ca & 0,001--0,007 \\
+Truy vấn Q1b (5 kỳ, giới hạn 8) & trung vị theo kỳ & 0,004--0,005 \\
+Truy vấn Q3 (5 ca, giới hạn 10) & trung vị theo ca; ca chậm nhất là phương pháp diffusion-model & 0,001--0,013 \\
+\midrule
+SNA (đầu vào 9.141 nút, 39.359 cạnh) & nạp snapshot & 1,967 \\
+ & mạng tham chiếu và thế giới nhỏ & 24,999 \\
+ & khoảng cách & 0,700 \\
+ & lõi tác giả & 0,360 \\
+ & phát hiện cộng đồng & 0,082 \\
+ & tổng cả bước SNA & 28,494 \\
+\midrule
+Embedding (8.426 nút, 8.489 cạnh, 121 chủ đề) & FastRP (8 lần gọi) & 7,870 \\
+ & chiếu UMAP hai chiều & 7,271 \\
+ & đọc đồ thị & 0,514 \\
+ & tổng cả bước embedding & 15,740 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Phần chiếm nhiều thời gian nhất là mạng tham chiếu cho thế giới nhỏ: 24,999 trong 28,494 giây
+(87,7\pct) của toàn bộ SNA. Trung vị của mọi ca truy vấn Cypher mẫu đều dưới 0,02 giây (giá trị lớn nhất đo được là 0,022 giây). Hình~\ref{fig:runtime}
+tóm tắt các số này.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_runtime.pdf}
+\caption{Thời gian chạy trên đồ thị đã khóa (trục log), từ \texttt{runtime\_h8.json}: các bước SNA và embedding từ 0,05 giây trở lên (một lần đo); với Q1, Q3 và Q1b, mỗi loại lấy ca có trung vị 5 lần đo lớn nhất.}
+\label{fig:runtime}
+\end{figure}
+
+\paragraph{Giới hạn của phép đo.} Đây là một máy (Apple M1, 16~GiB), một phiên đo; chưa lặp lại
+trên máy khác hay lúc máy bận. Các bước SNA và embedding chỉ đo trong một lần chạy, nên không có độ phân tán. Truy vấn chỉ đo với tham số mẫu nhỏ (giới hạn 8 hoặc 10 dòng),
+không phải tải nhiều người dùng. Chúng tôi chưa đo trên đồ thị lớn hơn, chưa so sánh với GDS hay
+CSDL khác, và độ trễ của luồng GraphRAG có mô hình ngôn ngữ chỉ đo một lần trên M1 (không lặp). Độ trễ 0,424 giây nêu ở trên
+đến từ lượt kiểm tắt SLM và không chứa lời gọi mô hình.

@@ -1,0 +1,108 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{cmap}
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage[unicode]{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue!55!black,
+            urlcolor=blue!55!black, citecolor=blue!55!black,
+            pdftitle={CV Trend Radar}}
+
+\graphicspath{{figures/}}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\abstractname}{Tóm tắt}
+\emergencystretch=3em
+\setlength{\parskip}{3pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\pct}{\,\%}
+
+\title{CV Trend Radar: Đồ thị tri thức và phân tích xu hướng nghiên cứu\\
+Thị giác máy tính từ 1.750 bài CVPR và ICCV}
+
+\author{Đinh Tiến Hùng (23020538) \quad Nông Sơn Tùng (23020571)\\[4pt]
+Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội\\[2pt]
+Học phần: Phân tích mạng phương tiện xã hội trong kinh doanh (INT3235E\_1)\\
+Giảng viên: TS. Trần Mai Vũ\\[4pt]
+Mã nguồn: \url{https://github.com/Sntug/FinalTerm}}
+\date{Tháng 12 năm 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Chúng tôi xây dựng một đồ thị tri thức từ 1.750 bài báo chính thức của hai hội nghị
+Thị giác máy tính (CVPR 2024, 2025, 2026 và ICCV 2023, 2025), mỗi kỳ 350 bài.
+Bản đồ thị đã khóa gồm 9.141 nút thuộc 8 nhãn và 39.359 cạnh thuộc 10 loại quan hệ,
+lưu trong Neo4j; nạp hai lần cho cùng một mã băm nội dung. Tầng xã hội
+(tác giả, tổ chức, quốc gia, trích dẫn) đến từ siêu dữ liệu; tầng ngôn ngữ chỉ có
+906 cạnh (2,3\pct) nối bài báo với bài toán, phương pháp và tập dữ liệu, kèm câu bằng chứng.
+Trên mạng đồng tác giả, chúng tôi chạy PageRank, Louvain, k-core và đo khoảng cách ngắn nhất;
+bằng chứng cho tính chất thế giới nhỏ chưa đủ: trong thành phần liên thông lớn nhất,
+khoảng cách trung bình gấp 2,21 lần mạng ngẫu nhiên tham chiếu (vượt ngưỡng 1,5) và
+chỉ 9,0\pct{} số cặp tác giả có đường nối. Ứng dụng
+trả lời ba câu hỏi: chủ đề nào tăng giảm, nhóm nổi bật làm gì, ai làm chủ đề nào,
+bằng truy vấn nhiều bước và GraphRAG cục bộ. Bộ 20 câu GraphRAG đúng 20/20 theo kiểm tự động và 20/20 khi chấm tay câu trả lời; bài nguồn đúng chủ đề ở 9/15 câu có bài nguồn. Ước lượng điểm độ chính xác cạnh là
+98,35\pct, nhưng chưa chứng minh được ở mức tin cậy 95\pct; trích xuất thực thể mới đạt F1 61,69\pct.
+Báo cáo nêu rõ phần đã đạt, phần đạt một phần và phần chưa làm.
+
+\medskip
+\noindent\textbf{Từ khóa:} đồ thị tri thức; mạng đồng tác giả; xu hướng nghiên cứu;
+GraphRAG; Neo4j; thị giác máy tính.
+\end{abstract}
+
+\begingroup
+\renewcommand{\abstractname}{Abstract}
+\begin{abstract}
+We build a knowledge graph from 1,750 main-track papers of two computer vision
+conferences (CVPR 2024, 2025, 2026 and ICCV 2023, 2025), 350 papers per edition.
+The frozen graph has 9,141 nodes of 8 labels and 39,359 edges of 10 relation types,
+stored in Neo4j; two loads give the same content hash. The social layer
+(authors, institutions, countries, citations) comes from metadata; the language layer has
+only 906 edges (2.3\%) linking papers to tasks, methods and datasets, each with an evidence sentence.
+On the co-authorship network we run PageRank, Louvain, k-core and shortest-path distances;
+evidence for the small-world property is insufficient: in the largest connected component
+the mean distance is 2.21 times that of the reference random networks (above the 1.5 threshold),
+and only 9.0\% of author pairs are connected.
+The application answers three questions (which topics rise or fall, what notable groups work on,
+who works on a topic) with multi-hop queries and a local GraphRAG. The 20 GraphRAG questions pass 20/20 under the automatic check and 20/20 when the answers are scored by hand; the cited papers are on topic in 9 of the 15 questions that cite papers. The point estimate of edge
+precision is 98.35\%, which is not proven at the 95\% confidence level; entity extraction reaches
+an F1 of 61.69\%. We state clearly what is met, partly met, and not done.
+
+\medskip
+\noindent\textbf{Keywords:} knowledge graph; co-authorship network; research trends;
+GraphRAG; Neo4j; computer vision.
+\end{abstract}
+\endgroup
+
+\input{sections/b_intro}
+\input{sections/b_related}
+\input{sections/b_requirements}
+\input{sections/a_data}
+\input{sections/a_ner}
+\input{sections/a_re}
+\input{sections/a_quality}
+\input{sections/a_trend}
+\IfFileExists{sections/b_sna.tex}{\input{sections/b_sna}}{}
+\IfFileExists{sections/b_slm_graphrag.tex}{\input{sections/b_slm_graphrag}}{}
+\IfFileExists{sections/b_system.tex}{\input{sections/b_system}}{}
+\input{sections/b_conclusion}
+
+\bibliographystyle{unsrt}
+\bibliography{b,a}
+
+\end{document}

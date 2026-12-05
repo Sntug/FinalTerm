@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-12-03T18:12:35+00:00",
+  "done_reason": "stop",
+  "key": "3247a1f3f3973f9302053f14fb17cdcb9d8e583f3e6ec41b2df26c7e50b046b0",
+  "metrics": {
+    "eval_count": 44,
+    "eval_duration": 4010570000,
+    "load_duration": 987875,
+    "prompt_eval_count": 114,
+    "total_duration": 4629330000
+  },
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "params": {
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 1024,
+      "seed": 20261103,
+      "temperature": 0
+    },
+    "schema": null,
+    "system": null,
+    "think": false
+  },
+  "response": "Chủ đề phổ biến ở CVPR2025 là Diffusion Model, chiếm 6.00% tổng số bài. Có 21 bài nghiên cứu liên quan đến Diffusion Model."
+}

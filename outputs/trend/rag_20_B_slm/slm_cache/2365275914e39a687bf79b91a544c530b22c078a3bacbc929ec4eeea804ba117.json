@@ -1,0 +1,26 @@
+{
+  "created_at": "2026-12-03T18:12:05+00:00",
+  "done_reason": "stop",
+  "key": "2365275914e39a687bf79b91a544c530b22c078a3bacbc929ec4eeea804ba117",
+  "metrics": {
+    "eval_count": 30,
+    "eval_duration": 2756755000,
+    "load_duration": 580792,
+    "prompt_eval_count": 108,
+    "total_duration": 3927978125
+  },
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "params": {
+    "options": {
+      "num_ctx": 4096,
+      "num_predict": 1024,
+      "seed": 20261103,
+      "temperature": 0
+    },
+    "schema": null,
+    "system": null,
+    "think": false
+  },
+  "response": "Yonsei University submitted 2 papers to CVPR2025, as indicated by the evidence label \"2/21 papers\"."
+}
