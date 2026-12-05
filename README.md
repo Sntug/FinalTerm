@@ -22,7 +22,7 @@ Thang điểm lấy từ [final_term_requirements.md](final_term_requirements.md
 | 3.1 Mô hình ngôn ngữ nhỏ (1,0) | [H7_SLM_RUN](docs/H7_SLM_RUN.md); `src/slm/`; pilot `outputs/trend/slm_pilot/` |
 | 3.2 Đồ thị tri thức và RAG (0,5) | Snapshot H8 nạp Neo4j; `src/rag/`, `config/b_rag.json`; `queries/trend_*.cypher`; [RAG_QUESTIONS_A](docs/RAG_QUESTIONS_A.md); `outputs/trend/rag_20_check/` |
 | 3.3 Ứng dụng multi-hop (3,0) | `app/` (5 trang); [SPEC §6.3 đến §7](docs/SPEC_trend_app.md); truy vấn `queries/trend_q1.cypher`, `trend_q1b.cypher`, `trend_q3.cypher`; chỉ số xu hướng `outputs/trend/metrics/`; embedding `outputs/trend/embed/` |
-| 4. Slide, trình bày, báo cáo, trả lời câu hỏi (2,0) | Báo cáo trong `report/trend/` (xem mục 10; phần của A còn thiếu). Slide: chưa có trong repo |
+| 4. Slide, trình bày, báo cáo, trả lời câu hỏi (2,0) | Báo cáo trong `report/trend/` (xem mục 10). Slide: chưa có trong repo |
 
 Yêu cầu chung của đề (từ dòng đầu `final_term_requirements.md`: tối thiểu 2.000 nút, 5.000 cạnh, 10 loại quan hệ, độ chính xác trên 90 %) được đối chiếu ở [SPEC §0.1](docs/SPEC_trend_app.md).
 
@@ -103,9 +103,9 @@ Nguồn: `outputs/trend/rag_20_check/summary.json`, hướng dẫn bộ câu ở
 | Ca rỗng (hỏi điều không có trong dữ liệu) | 4/4 |
 | Toàn bộ | 20/20 |
 
-Đây là **kiểm tự động** so với đáp án truy vấn Cypher. Chấm tay (phiếu `outputs/trend/rag_manual_B/manual_review.csv`): câu trả lời đúng 20/20; bài nguồn đúng 9/15 câu có bài nguồn (6 câu có một bài chỉ nhắc chủ đề như phần phụ), 5 câu không áp dụng. Lượt này chạy với `fixture=false`, `explain=false`: không gọi mô hình ngôn ngữ. Độ trễ trung bình 0,424 s, tối đa 0,781 s chỉ áp dụng cho luồng không có mô hình, không phải độ trễ của luồng RAG có SLM. Kết quả bộ 10 câu của B nằm ở `outputs/trend/rag/`.
+Đây là **kiểm tự động** so với đáp án truy vấn Cypher. Chấm tay (phiếu `outputs/trend/rag_manual_B/manual_review_filled.csv`): câu trả lời đúng 17/20 (A06, B07 trình bày cặp hòa hạng như hợp tác riêng; B08 liệt kê thiếu chủ đề mà không báo); `manual_review.csv` là lượt chấm sớm hơn, ghi 20/20, không có bằng chứng hai lượt chấm độc lập; bài nguồn đúng 9/15 câu có bài nguồn (6 câu có một bài chỉ nhắc chủ đề như phần phụ), 5 câu không áp dụng. Lượt này chạy với `fixture=false`, `explain=false`: không gọi mô hình ngôn ngữ. Độ trễ trung bình 0,424 s, tối đa 0,781 s chỉ áp dụng cho luồng không có mô hình, không phải độ trễ của luồng RAG có SLM. Kết quả bộ 10 câu của B nằm ở `outputs/trend/rag/`.
 
-Hai lượt 20 câu chạy riêng trên Apple M1 16 GB (receipt ghi bắt đầu 2026-12-03T18:11Z, tức sáng sớm 04/12/2026 giờ Việt Nam): `outputs/trend/rag_20_B/` (không SLM, 20/20 tự động, trễ trung bình 0,221 s) và `outputs/trend/rag_20_B_slm/` (Qwen3-8B, cache SLM rỗng khi bắt đầu, 20/20 tự động, nguồn nhất quán 19/20, trễ trung bình 4,349 s, trung vị 4,535 s, lớn nhất 8,230 s). Điểm tự động chỉ chấm phần số liệu truy vấn; đoạn diễn giải của SLM chưa chấm và có lỗi lọt hậu kiểm (xem báo cáo, mục lượt có SLM). Phiếu chấm tay `outputs/trend/rag_manual_B/manual_review.csv` đã điền: câu trả lời 20/20, nguồn 9/15; đoạn diễn giải của SLM không nằm trong phiếu.
+Hai lượt 20 câu chạy riêng trên Apple M1 16 GB (receipt ghi bắt đầu 2026-12-03T18:11Z, tức sáng sớm 04/12/2026 giờ Việt Nam): `outputs/trend/rag_20_B/` (không SLM, 20/20 tự động, trễ trung bình 0,221 s) và `outputs/trend/rag_20_B_slm/` (Qwen3-8B, cache SLM rỗng khi bắt đầu, 20/20 tự động, nguồn nhất quán 19/20, trễ trung bình 4,349 s, trung vị 4,535 s, lớn nhất 8,230 s). Điểm tự động chỉ chấm phần số liệu truy vấn; đoạn diễn giải của SLM chưa chấm và có lỗi lọt hậu kiểm (xem báo cáo, mục lượt có SLM). Phiếu chấm tay `outputs/trend/rag_manual_B/manual_review_filled.csv` đã điền: câu trả lời 17/20, nguồn 9/15; đoạn diễn giải của SLM không nằm trong phiếu.
 
 ## 6. Cài đặt môi trường
 
@@ -164,7 +164,7 @@ Lần chạy ngày 04/12/2026 trên bản này: 135 test, kết quả OK. Test p
 
 ## 10. Báo cáo
 
-Thư mục `report/trend/` chứa báo cáo bản nộp. Thư mục gồm khung `main.tex`, các mục của B (`sections/b_*.tex`), thư viện `b.bib`, hình trong `figures/` và mục chất lượng của A (`sections/a_quality.tex`). Phần A chưa có trong báo cáo: `a_data.tex` (dữ liệu), `a_ner_re.tex` (trích xuất thực thể và quan hệ), `a_trend.tex` (chỉ số xu hướng) và `a.bib`; `main.tex` bỏ qua các tệp này nếu chưa có. File PDF chưa được dựng trong repo: dựng trên Overleaf (tải `report/trend/` lên và biên dịch `main.tex`) hoặc bằng `latexmk -pdf main.tex` trong `report/trend/`. `report/final_report.tex` và `report/a7_*`, `b7_*`, `a8_*` mô tả giai đoạn 1 (700 bài), không dùng cho bản nộp này. Hướng dẫn dựng hình và PDF: [RUN_B](docs/RUN_B.md#báo-cáo-r6-hình-và-pdf).
+Thư mục `report/trend/` chứa báo cáo bản nộp. Thư mục gồm khung `main.tex`, bảy mục của B (`sections/b_*.tex`), năm mục của A (`sections/a_data.tex`, `a_ner.tex`, `a_re.tex`, `a_quality.tex`, `a_trend.tex`), hai thư viện `b.bib` và `a.bib`, hình trong `figures/`. File PDF chưa được dựng trong repo: dựng trên Overleaf (tải `report/trend/` lên và biên dịch `main.tex`) hoặc bằng `latexmk -pdf main.tex` trong `report/trend/`. `report/final_report.tex` và `report/a7_*`, `b7_*`, `a8_*` mô tả giai đoạn 1 (700 bài), không dùng cho bản nộp này. Hướng dẫn dựng hình và PDF: [RUN_B](docs/RUN_B.md#báo-cáo-r6-hình-và-pdf).
 
 ## 11. Cấu trúc thư mục
 
@@ -202,11 +202,11 @@ Chi tiết quyền sửa file ở [PLAN §2](docs/PLAN_trend_app.md).
 
 - Chất lượng NLP chưa đạt mục tiêu nội bộ (NER F1 61,69 %; RE precision 81,82 %). P_graph 98,35 % và P_NLP 94,33 % là ước lượng điểm, không phải chứng minh trên 90 % ở mức tin cậy 95 %.
 - R5 chấm theo phạm vi ủy quyền; nghiệm thu A/B chặt chưa hoàn tất. Chưa có xác nhận của giảng viên về cách diễn giải "độ chính xác trên 90 %".
-- RAG: 20/20 là kiểm tự động; chấm tay câu trả lời 20/20, bài nguồn 9/15 (6 câu có bài chỉ nhắc chủ đề như phần phụ). Luồng có SLM đã đo một lần trên M1 (trễ trung bình 4,349 s) nhưng đoạn diễn giải chưa chấm.
+- RAG: 20/20 là kiểm tự động; chấm tay câu trả lời 17/20, bài nguồn 9/15 (6 câu có bài chỉ nhắc chủ đề như phần phụ). Luồng có SLM đã đo một lần trên M1 (trễ trung bình 4,349 s) nhưng đoạn diễn giải chưa chấm.
 - Thế giới nhỏ: "chưa đủ bằng chứng" (L/L_rand = 2,21 > 1,5 trong LCC; 9,0 % cặp có đường đi; mạng phân mảnh).
 - CVPR 2026 chỉ 153/350 bài có tổ chức; ICCV và CVPR các kỳ khác từ 322 đến 329/350.
 - Cạnh NLP chỉ chiếm khoảng 2,3 % số cạnh; chủ đề lấy từ từ điển, nên bài toán, phương pháp, bộ dữ liệu ngoài từ điển không có trong đồ thị.
-- Slide, video dự phòng và file PDF báo cáo chưa có trong repo; báo cáo thiếu các mục dữ liệu, trích xuất và xu hướng của A.
+- Slide, video dự phòng và file PDF báo cáo chưa có trong repo.
 
 ## 14. Tài liệu liên quan
 

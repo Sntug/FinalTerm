@@ -2,9 +2,9 @@
 \label{sec:b-slm}
 
 \subsection{Mô hình ngôn ngữ nhỏ (SLM)}
-Hệ thống dùng họ mô hình Qwen3~\cite{yang2025qwen3} chạy cục bộ qua Ollama~\cite{ollama}, tắt chế độ suy luận
+Hệ thống dùng họ mô hình Qwen3~\cite{aQwen3} chạy cục bộ qua Ollama~\cite{ollama}, tắt chế độ suy luận
 (\texttt{think=false}), \texttt{temperature=0}. Hai cỡ được dùng đều có không quá 9 tỷ tham số:
-Qwen3-8B (8,2 tỷ) và Qwen3-4B (4,0 tỷ); số tham số theo báo cáo kỹ thuật~\cite{yang2025qwen3}
+Qwen3-8B (8,2 tỷ) và Qwen3-4B (4,0 tỷ); số tham số theo báo cáo kỹ thuật~\cite{aQwen3}
 và model card của hai mô hình (ghi trong \path{docs/SPEC_trend_app.md}, quyết định D9). Mô hình chỉ làm việc ngôn ngữ; số liệu trong câu trả lời
 không do mô hình sinh ra (Mục~\ref{sec:b-graphrag}).
 
@@ -29,14 +29,14 @@ Cả hai mô hình đạt hai tiêu chí này.
 
 \begin{table}[!htbp]
 \centering\small
-\caption{Kết quả pilot 20 abstract trên Apple M1 16~GB (\texttt{outputs/trend/slm\_pilot/summary.json}).
+\caption{Kết quả pilot 20 abstract trên Apple M1 16~GB.
 Thời gian cho 1.750 bài là ngoại suy từ 20 bài, không phải đo thực.}
 \label{tab:b-slm-pilot}
-\begin{tabular}{@{}lrr@{}}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
 \toprule
 Đại lượng & Qwen3-4B & Qwen3-8B \\
 \midrule
-Số tham số (tỷ), theo \cite{yang2025qwen3} & 4,0 & 8,2 \\
+Số tham số (tỷ), theo \cite{aQwen3} & 4,0 & 8,2 \\
 JSON hợp lệ & 20/20 & 20/20 \\
 Token mỗi giây & 16,3 & 10,37 \\
 Giây mỗi bài (trung bình) & 6,45 & 9,29 \\
@@ -44,7 +44,8 @@ RAM đỉnh của tiến trình (GB) & 4,35 & 5,88 \\
 Bộ nhớ Ollama nạp mô hình (GB) & 2,96 & 4,73 \\
 Ngoại suy cho 1.750 bài (giờ) & 3,14 & 4,52 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
+\par\smallskip{\footnotesize Nguồn: \path{outputs/trend/slm_pilot/summary.json}.}
 \end{table}
 
 Pilot chỉ chứng minh mô hình chạy được trên máy demo và trả đúng cấu trúc JSON. JSON hợp lệ không có
@@ -150,7 +151,7 @@ Hai câu dưới là cặp câu hỏi nghiệm thu B01 và B02, lấy từ
 Hạng 2 và 3 nằm trong một nhóm hòa: có 7 chủ đề cùng mức $+0{,}57$ (\path{outputs/trend/metrics/topic_change.csv},
 cặp CVPR 2025 $\to$ CVPR 2026), nên hai dòng này chỉ là hai trong bảy chủ đề hòa hạng; câu trả lời không báo hòa hạng.
 Cả ba đều mang nhãn \emph{chưa đủ bằng chứng}: sau hiệu chỉnh nhiều phép thử theo
-Benjamini--Hochberg~\cite{benjamini1995controlling}, chưa chủ đề nào tăng có ý nghĩa thống kê.
+Benjamini--Hochberg~\cite{aBH1995}, chưa chủ đề nào tăng có ý nghĩa thống kê.
 Câu trả lời đi kèm 7 bài nguồn của 3D Reconstruction ở CVPR 2026 (hiển thị 5, ghi ``+2'').
 Đây là xếp hạng mô tả, không phải phát hiện về xu hướng.
 
@@ -200,7 +201,7 @@ nhưng bộ này nhỏ và đo chức năng, không so được với điểm c�
 \begin{table}[!htbp]
 \centering\small
 \caption{Kết quả tự động 20/20 theo nhóm câu (SLM tắt, không dữ liệu mẫu,
-\texttt{outputs/trend/rag\_20\_check/summary.json}). Chấm tay: câu trả lời 20/20, nguồn 9/15 (Mục~\ref{sec:b-slm-run}).}
+\texttt{outputs/trend/rag\_20\_check/summary.json}). Chấm tay: câu trả lời 17/20, nguồn 9/15 (Mục~\ref{sec:b-slm-run}).}
 \label{tab:b-slm-rag20}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
@@ -258,7 +259,7 @@ Giới hạn cần nhớ:
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item 20/20 là kiểm chức năng tự động trên mẫu đã khóa, không phải bộ kiểm giữ kín hay ngẫu nhiên.
 Câu hỏi và đáp án do nhóm tự viết khi đã biết dữ liệu.
-\item Chấm tay theo phiếu: câu trả lời đúng 20/20, bài nguồn đúng chủ đề ở 9/15 câu có bài nguồn. Chỉ số ``nguồn nhất quán''
+\item Chấm tay theo phiếu: câu trả lời đúng 17/20, bài nguồn đúng chủ đề ở 9/15 câu có bài nguồn. Chỉ số ``nguồn nhất quán''
 chỉ kiểm dữ liệu khớp nhau, không chứng minh nguồn đúng ý.
 \item Bảng~\ref{tab:b-slm-rag20} và độ trễ 0,424 giây là lượt kiểm A với SLM tắt. Lượt có SLM trên M1 được trình bày riêng ở Mục~\ref{sec:b-slm-run}:
 phần số liệu vẫn đúng 20/20 nhưng đoạn diễn giải của SLM không được chấm và có lỗi lọt hậu kiểm.
@@ -338,8 +339,11 @@ B08: câu trả lời liệt kê sáu chủ đề của nhóm L003 và không n�
 B06 và B07: bài ``Contrastive Denoising Score'' chủ yếu là chỉnh sửa ảnh bằng mô hình khuếch tán, NeRF chỉ là một ứng dụng
 (``NeRF editing'' trong abstract); bài ``Continuous Pose'' dùng NeRF trong thí nghiệm. Chủ đề được gắn đúng theo luật nhưng không phải chủ đề chính của bài.
 \end{itemize}
-Phiếu \path{outputs/trend/rag_manual_B/manual_review.csv} ghi kết quả chấm tay. Câu trả lời được chấm đúng nếu số liệu khớp dữ liệu: 20/20,
-kể cả các câu cắt hòa hạng hoặc liệt kê thiếu nêu trên (ghi ở cột \texttt{ghi\_chu}). Bài nguồn được chấm 0 nếu có một bài chỉ nhắc chủ đề như phần phụ:
+Phiếu \path{outputs/trend/rag_manual_B/manual_review_filled.csv} ghi kết quả chấm tay, có lý do ở cột \texttt{ghi\_chu}. Câu trả lời đúng 17/20.
+Ba câu bị chấm 0 dù số liệu khớp dữ liệu: A06 và B07 trình bày ba cặp hòa hạng như ba hợp tác riêng dù hai cặp đến từ cùng một bài,
+B08 chỉ liệt kê 6/14 chủ đề mà không báo thiếu. Các câu cắt hòa hạng khác (A01, A02, B01, B03, B05, B06) vẫn được chấm đúng.
+Phiếu \path{outputs/trend/rag_manual_B/manual_review.csv} là lượt chấm sớm hơn, chấm đúng cả ba câu này (20/20);
+hai lượt không được chứng minh là chấm độc lập, nên chúng tôi lấy 17/20 làm số chính. Bài nguồn được chấm 0 nếu có một bài chỉ nhắc chủ đề như phần phụ:
 6 câu (A03, A04, B01, B03, B06, B07); 9 câu đạt; 5 câu không áp dụng (4 ca từ chối và B05, câu so sánh bảng không có bài nguồn).
 Đoạn diễn giải của SLM không nằm trong phiếu này.
 

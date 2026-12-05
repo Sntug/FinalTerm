@@ -244,7 +244,7 @@ Nếu không đạt mục tiêu nội bộ: công bố kết quả, ví dụ l�
 | RE dev, cấu hình khóa | P = 12/12; R = 12/37 = 0,324 | P: [0,758; 1,000] | Chỉ 12 cạnh |
 | Audit cạnh A8 (snapshot cũ, 700 bài) | 99/100 đúng, 1 sai AFFILIATED_WITH | [0,946; 0,998] | 10 cạnh/loại, mẫu không trọng số. Áp tỷ lệ đúng từng loại lên số cạnh bản thử được 0,983, chỉ để định hướng |
 | Audit nút A8 | 20/50 đúng | — | Mẫu chọn theo rủi ro (42/50 là ca trùng tên khác ID), không phải mẫu ngẫu nhiên |
-| Gold test | Chưa gán nhãn | — | R4; chỉ chấm tập con 25/75 bài |
+| Gold test | Tập con 25/75 bài test: gói gán ở `outputs/trend/test_annotation_25/` (bản trong repo là bộ trắng); nhãn hòa giải R4 gồm 309 nhãn trên 25 bài ở `outputs/trend/quality/r4_reconciliation_07f7485f_v2/`; R5 trên tập này: NER F1 61,69 % | — | R4/R5; 50 bài test còn lại chưa gán nhãn. Hai lượt A/B là tự khai độc lập, công cụ không chứng nhận; R5 chấm theo phạm vi ủy quyền, `strict_official_AB_complete=false` |
 
 ### 4.5 Lưu trữ và khả năng chạy thuật toán
 

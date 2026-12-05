@@ -15,7 +15,7 @@
 \usepackage{tabularx}
 \usepackage{float}
 \usepackage{enumitem}
-\usepackage{url}
+\usepackage{xurl}
 \usepackage[unicode]{hyperref}
 \hypersetup{colorlinks=true, linkcolor=blue!55!black,
             urlcolor=blue!55!black, citecolor=blue!55!black,
@@ -56,7 +56,7 @@ bằng chứng cho tính chất thế giới nhỏ chưa đủ: trong thành ph�
 khoảng cách trung bình gấp 2,21 lần mạng ngẫu nhiên tham chiếu (vượt ngưỡng 1,5) và
 chỉ 9,0\pct{} số cặp tác giả có đường nối. Ứng dụng
 trả lời ba câu hỏi: chủ đề nào tăng giảm, nhóm nổi bật làm gì, ai làm chủ đề nào,
-bằng truy vấn nhiều bước và GraphRAG cục bộ. Bộ 20 câu GraphRAG đúng 20/20 theo kiểm tự động và 20/20 khi chấm tay câu trả lời; bài nguồn đúng chủ đề ở 9/15 câu có bài nguồn. Ước lượng điểm độ chính xác cạnh là
+bằng truy vấn nhiều bước và GraphRAG cục bộ. Bộ 20 câu GraphRAG đúng 20/20 theo kiểm tự động; chấm tay câu trả lời đúng 17/20, bài nguồn đúng chủ đề ở 9/15 câu có bài nguồn. Ước lượng điểm độ chính xác cạnh là
 98,35\pct, nhưng chưa chứng minh được ở mức tin cậy 95\pct; trích xuất thực thể mới đạt F1 61,69\pct.
 Báo cáo nêu rõ phần đã đạt, phần đạt một phần và phần chưa làm.
 
@@ -79,7 +79,7 @@ evidence for the small-world property is insufficient: in the largest connected 
 the mean distance is 2.21 times that of the reference random networks (above the 1.5 threshold),
 and only 9.0\% of author pairs are connected.
 The application answers three questions (which topics rise or fall, what notable groups work on,
-who works on a topic) with multi-hop queries and a local GraphRAG. The 20 GraphRAG questions pass 20/20 under the automatic check and 20/20 when the answers are scored by hand; the cited papers are on topic in 9 of the 15 questions that cite papers. The point estimate of edge
+who works on a topic) with multi-hop queries and a local GraphRAG. The 20 GraphRAG questions pass 20/20 under the automatic check; manual grading marks 17 of the 20 answers correct, and the cited papers are on topic in 9 of the 15 questions that cite papers. The point estimate of edge
 precision is 98.35\%, which is not proven at the 95\% confidence level; entity extraction reaches
 an F1 of 61.69\%. We state clearly what is met, partly met, and not done.
 
