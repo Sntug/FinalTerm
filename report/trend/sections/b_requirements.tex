@@ -71,8 +71,8 @@ Suy luận nhiều bước & Ba mẫu Cypher Q1, Q1b, Q3; 9/9 câu nhiều bư�
 \path{queries/}; \path{outputs/trend/rag_20_check/summary.json} \\
 Biểu diễn đồ thị & FastRP trên 8.426 nút, 8.489 cạnh; 121 chủ đề; chiếu UMAP hai chiều & Đạt (đã chạy) &
 \path{outputs/trend/embed/manifest.json} \\
-Chấm tay RAG & Câu trả lời 20/20; bài nguồn đúng chủ đề 9/15 câu có bài nguồn; đoạn diễn giải SLM chưa chấm & Đạt một phần &
-\path{outputs/trend/rag_manual_B/manual_review.csv} \\
+Chấm tay RAG & Câu trả lời 17/20 (lượt chấm sớm hơn ghi 20/20, khác ở A06, B07, B08); bài nguồn đúng chủ đề 9/15 câu có bài nguồn; đoạn diễn giải SLM chưa chấm & Đạt một phần &
+\path{outputs/trend/rag_manual_B/manual_review_filled.csv}; \path{outputs/trend/rag_manual_B/manual_review.csv} \\
 Nghiệm thu chung & Demo chung có bấm giờ (chủ đề $\to$ nhóm $\to$ bài và câu bằng chứng) và kiểm tay danh tính tác giả, tổ chức trong demo chưa làm & Chưa & --- \\
 Nộp arXiv, slide, video & Chưa có minh chứng trong kho mã & Chưa & --- \\
 \bottomrule
@@ -219,7 +219,7 @@ giống từng byte; phép so này không áp dụng cho truy vấn hay SLM.
 \caption{Thời gian chạy trên đồ thị đã khóa (giây). Truy vấn: trung vị của 5 lần đo sau 1 lần chạy nóng,
 giá trị thấp nhất và cao nhất theo các ca mẫu. Các bước SNA và embedding: một lần chạy.}
 \label{tab:b-runtime}
-\begin{tabular}{@{}llr@{}}
+\begin{tabularx}{\linewidth}{@{}p{4.8cm}Xr@{}}
 \toprule
 Nhóm & Bước hoặc ca & Giây \\
 \midrule
@@ -239,7 +239,7 @@ Embedding (8.426 nút, 8.489 cạnh, 121 chủ đề) & FastRP (8 lần gọi) &
  & đọc đồ thị & 0,514 \\
  & tổng cả bước embedding & 15,740 \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 Phần chiếm nhiều thời gian nhất là mạng tham chiếu cho thế giới nhỏ: 24,999 trong 28,494 giây

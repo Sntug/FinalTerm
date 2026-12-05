@@ -4,7 +4,7 @@
 \subsection{Kiến trúc}
 Hệ thống đi từ dữ liệu thô đến ứng dụng qua các bước độc lập, mỗi bước đọc đầu ra khóa của bước trước
 (Hình~\ref{fig:b-architecture}). Nguồn dữ liệu là CVF Open Access~\cite{cvf_openaccess}, OpenAlex~\cite{priem2022openalex}
-và arXiv. Văn bản được làm sạch, rồi trích thực thể và quan hệ bằng từ điển, luật và mô hình Qwen3-4B~\cite{yang2025qwen3}.
+và arXiv. Văn bản được làm sạch, rồi trích thực thể và quan hệ bằng từ điển, luật và mô hình Qwen3-4B~\cite{aQwen3}.
 Kết quả ghép thành đồ thị theo contract v2 và nạp vào Neo4j. Đồ thị đã khóa có 9.141 nút
 (1.750 Paper, 6.555 Author, 660 Institution, 50 Country, 49 Task, 49 Method, 23 Dataset, 5 VenueEdition)
 và 39.359 cạnh (\path{outputs/trend/sna/runtime_h8.json}). Bốn khối phân tích đọc hai nguồn khác nhau. SNA (\texttt{src.analysis.sna}), FastRP và UMAP (\texttt{src.embed.embed}) đọc
@@ -26,7 +26,7 @@ Lý do chọn Neo4j và các hệ cơ sở dữ liệu đã không thử nằm �
 \centering\small
 \caption{Công nghệ và phiên bản (đo trên Apple M1 16~GB cho SNA và embedding; giao diện kiểm trên Windows).}
 \label{tab:b-system-tech}
-\begin{tabularx}{\linewidth}{@{}p{3.1cm}Xl@{}}
+\begin{tabularx}{\linewidth}{@{}p{2.9cm}Xp{5cm}@{}}
 \toprule
 Thành phần & Công cụ & Phiên bản \\
 \midrule

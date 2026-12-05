@@ -26,4 +26,12 @@ Thư mục này chuẩn bị sẵn phiếu để người chốt tự kiểm 20 
 
 - Bài Jeong (CVPR 2025, Latent Space Super-Resolution for Higher-Resolution Image Generation with Diffusion Models) thuộc tập test giữ riêng. Nó xuất hiện ở A01 và A02. Phiếu chỉ ghi tiêu đề và link, không ghi abstract hay bằng chứng của bài này; người chốt tự quyết có mở bài này hay không.
 - Gợi ý "nghi ngờ" của A07 nói về ý nghĩa của mức giảm Diffusion Model (21 -> 2 bài), xem cột `ly_do_goi_y`.
-- Số trên đây là kiểm chức năng trên mẫu đã biết, không phải điểm chất lượng độc lập. Kết quả chấm tay: câu trả lời 20/20, bài nguồn 9/15 câu có bài nguồn, 5 câu không áp dụng.
+- Số trên đây là kiểm chức năng trên mẫu đã biết, không phải điểm chất lượng độc lập. Kết quả chấm tay theo `manual_review_filled.csv`: câu trả lời 17/20 (A06, B07, B08 chấm 0), bài nguồn 9/15 câu có bài nguồn, 5 câu không áp dụng. `manual_review.csv` là lượt chấm sớm hơn, ghi 20/20; không có bằng chứng hai lượt chấm độc lập.
+
+## Chấm đoạn diễn giải SLM (bản chưa duyệt)
+
+Phiếu `slm_explanation_review.csv` (UTF-8 có BOM) chấm trường `explanation` của lượt `outputs/trend/rag_20_B_slm`, đối chiếu với phần số liệu tất định `text` của cùng câu và phiếu chấm tay. Hậu kiểm tự động chỉ kiểm ID và số, nên phiếu này kiểm phần nghĩa.
+
+- Rubric: 1 điểm khi mọi khẳng định trong đoạn đúng với dữ liệu và không gán nghĩa sai cho con số; 0 điểm khi có ít nhất một khẳng định sai, bịa, hoặc nói quá dữ liệu (xu hướng khi nhãn là chưa đủ bằng chứng, sai đơn vị, sai kỳ, sai tên, trình bày một mục trong nhóm hòa như toàn bộ đáp án).
+- `loai_loi`: `khong`; `mo_ho` (diễn đạt dễ hiểu lệch nhưng không sai, vẫn 1 điểm); `bia_nghia` (gán nghĩa không có cho con số hoặc tiêu đề, như gọi "2/21" là nhãn bằng chứng); `sai_pham_vi` (khẳng định phạm vi sai); `n/a` (không có đoạn diễn giải).
+- Kết quả: 11/15 đoạn được 1 điểm. Chấm 0: A02, A04 (`bia_nghia`), A06, B07 (`sai_pham_vi`). B05, B08 được 1 nhưng ghi `mo_ho`. 5 câu `n/a`: A09, A10, B09, B10 từ chối; A07 bị hậu kiểm bỏ phần diễn giải.

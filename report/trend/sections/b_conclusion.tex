@@ -23,7 +23,7 @@ Thời gian chạy đã đo: toàn bộ bước SNA 28,494 giây và embedding 1
   \item Về thế giới nhỏ, kết luận là \emph{chưa đủ bằng chứng}: trong thành phần lớn nhất,
         khoảng cách trung bình gấp 2,21 lần mạng ngẫu nhiên tham chiếu ($L/L_{\mathrm{rand}}=2{,}21>1{,}5$); thành phần này chỉ chứa
         29,9\pct{} số tác giả và chỉ 9,0\pct{} số cặp tác giả có đường đi.
-  \item Kiểm GraphRAG 20/20 là kiểm tự động; chấm tay cho câu trả lời đúng 20/20, nhưng bài nguồn chỉ đúng chủ đề ở 9/15 câu có bài nguồn.
+  \item Kiểm GraphRAG 20/20 là kiểm tự động; chấm tay cho câu trả lời đúng 17/20, và bài nguồn chỉ đúng chủ đề ở 9/15 câu có bài nguồn.
         Lượt có SLM (Qwen3-8B) trên M1 đã chạy một lần: độ trễ trung bình 4,349 giây, trung vị 4,535 giây, lớn nhất 8,230 giây;
         15 đoạn diễn giải được giữ, 1 bị hậu kiểm loại (A07), 4 ca từ chối không gọi diễn giải. Đoạn diễn giải không được chấm
         và có lỗi lọt hậu kiểm, ví dụ gọi tỷ số 2/21 là ``nhãn bằng chứng'' (câu A02); hậu kiểm chỉ kiểm ID và số.
@@ -39,8 +39,9 @@ Thời gian chạy đã đo: toàn bộ bước SNA 28,494 giây và embedding 1
   \item Kỳ CVPR 2026 chỉ có 153/350 bài có thông tin tổ chức;
         trích dẫn trong mẫu thưa (693 cạnh; 19,5\pct{} bài được trích bởi bài khác trong mẫu), nên
         không dùng trích dẫn để xếp hạng bài.
-  \item Recall của trích xuất thấp: các chủ đề và quan hệ có thể bị thiếu, nên tỷ trọng chủ đề là
-        tỷ trọng trong phần đã trích được.
+  \item Recall của trích xuất thấp: các chủ đề và quan hệ có thể bị thiếu. Tỷ trọng chủ đề lấy mẫu số là mọi bài
+        đủ điều kiện ($n=350$ mỗi kỳ), kể cả bài không có cạnh chủ đề, nhưng tử số chỉ đếm bài đã được gắn chủ đề,
+        nên tỷ trọng thật có thể cao hơn số báo cáo.
   \item Thời gian chạy đo một lần trên một máy; chưa so sánh với GDS hay CSDL khác.
   \item Kết quả Diffusion Model 21/350 $\to$ 2/350 (nhãn ``giảm có bằng chứng'') không được dùng như kết luận ``Diffusion giảm'':
         phép thử Fisher không tính sai số NLP, và số bài nhắc ``diffusion'' trong abstract chỉ giảm từ 88 xuống 68 trên 335 bài ngoài tập test

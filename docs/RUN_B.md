@@ -143,7 +143,7 @@ python -B -X utf8 -m src.rag.eval quality/rag/questions_A.jsonl src/rag/question
 python -B -X utf8 -m src.rag.eval quality/rag/questions_A.jsonl src/rag/questions_B.jsonl --out outputs/trend/rag_20_B_slm --explain
 ```
 
-Lệnh đầu không dùng SLM. Lệnh sau cần Ollama và là lượt đo riêng; không gộp thời gian hai lượt. Chấm tay: sao chép `scores.csv` của lượt kiểm vào `outputs/trend/rag_manual_B/` và chỉ điền `correct_manual`, `sources_manual` sau khi đọc câu trả lời và bài nguồn thật; giữ nguyên bản tự động gốc. Ba thư mục `rag_20_B`, `rag_20_B_slm`, `rag_manual_B` đã có trong repo. Kết quả: lượt không SLM 20/20 tự động (trễ trung bình 0,221 s); lượt có SLM (Qwen3-8B) 20/20 tự động, nguồn nhất quán 19/20, trễ trung bình 4,349 s, trung vị 4,535 s, lớn nhất 8,230 s, chạy một lần trên Apple M1 16 GB. Receipt ghi bắt đầu 2026-12-03T18:11:19Z (không SLM) và 18:11:57Z (có SLM), tức sáng sớm 04/12/2026 giờ Việt Nam. Đoạn diễn giải của SLM chưa chấm. Chấm tay vẫn 0/20: `manual_review.csv` còn trống hai cột chấm tay. Kết quả kiểm của A (20/20 tự động, chấm tay 0/20) ở `outputs/trend/rag_20_check/`.
+Lệnh đầu không dùng SLM. Lệnh sau cần Ollama và là lượt đo riêng; không gộp thời gian hai lượt. Chấm tay: sao chép `scores.csv` của lượt kiểm vào `outputs/trend/rag_manual_B/` và chỉ điền `correct_manual`, `sources_manual` sau khi đọc câu trả lời và bài nguồn thật; giữ nguyên bản tự động gốc. Ba thư mục `rag_20_B`, `rag_20_B_slm`, `rag_manual_B` đã có trong repo. Kết quả: lượt không SLM 20/20 tự động (trễ trung bình 0,221 s); lượt có SLM (Qwen3-8B) 20/20 tự động, nguồn nhất quán 19/20, trễ trung bình 4,349 s, trung vị 4,535 s, lớn nhất 8,230 s, chạy một lần trên Apple M1 16 GB. Receipt ghi bắt đầu 2026-12-03T18:11:19Z (không SLM) và 18:11:57Z (có SLM), tức sáng sớm 04/12/2026 giờ Việt Nam. Đoạn diễn giải của SLM chưa chấm. Chấm tay: `manual_review_filled.csv` cho câu trả lời 17/20, nguồn 9/15 (5 câu không áp dụng); `manual_review.csv` là lượt chấm sớm hơn, ghi 20/20. Kết quả kiểm của A (20/20 tự động; hai cột chấm tay trong `scores.csv` còn trống) ở `outputs/trend/rag_20_check/`.
 
 Để đo lại độ trễ SLM với cache trống, dùng `run_pass.py` (bản sao nằm trong `outputs/trend/rag_20_B/` và `outputs/trend/rag_20_B_slm/`; nó gọi `src.rag.eval.run` và không sửa mã trong repo). Chạy từ gốc repo, Neo4j đang giữ đúng H8, Ollama đã chạy và đã nạp `qwen3:8b` (nạp mô hình trước bằng một lần gọi riêng để thời gian nạp không lẫn vào 20 ca). Thư mục đầu ra phải chưa có hoặc rỗng, nếu không script dừng:
 
@@ -171,7 +171,7 @@ cd report/trend
 latexmk -pdf main.tex
 ```
 
-File PDF chưa được dựng trong repo. Báo cáo chưa có các mục của A (`sections/a_data.tex`, `a_ner_re.tex`, `a_trend.tex`) và `a.bib`; `main.tex` bỏ qua các tệp đó nếu chưa có nên vẫn biên dịch được. Không tạo lại các tệp này ở phía B.
+File PDF chưa được dựng trong repo. `main.tex` ghép bảy mục B và năm mục A (`a_data`, `a_ner`, `a_re`, `a_quality`, `a_trend`), nạp `b.bib` và `a.bib`. Không sửa các tệp của A ở phía B.
 
 ## Kiểm thử
 

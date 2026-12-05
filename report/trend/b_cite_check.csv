@@ -22,13 +22,13 @@ edge2024graphrag,"b_related,b_slm_graphrag","GraphRAG dựng đồ thị thực 
 peng2024graphrag,"b_related,b_slm_graphrag",tổng quan GraphRAG: dùng cấu trúc quan hệ giữa thực thể để truy xuất,https://arxiv.org/abs/2408.08921,ok (thêm vào b_related)
 han2025graphrag,"b_related,b_slm_graphrag",tổng quan GraphRAG: đồ thị mã hóa quan hệ cho RAG,https://arxiv.org/abs/2501.00309,"ok (thêm vào b_related; năm bib 2024 theo arXiv v1, khóa ghi 2025)"
 yang2018hotpotqa,"b_related,b_slm_graphrag",bộ câu hỏi đa bước trên Wikipedia,https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/d18-1259,ok
-yang2025qwen3,"b_related,b_slm_graphrag,b_system","Qwen3 là họ LLM nhiều cỡ (0,6B-235B), có chế độ nghĩ/không nghĩ",https://arxiv.org/abs/2505.09388,ok
+aQwen3,"b_related,b_slm_graphrag,b_system","Qwen3 là họ LLM nhiều cỡ (0,6B-235B), có chế độ nghĩ/không nghĩ",https://arxiv.org/abs/2505.09388,ok
 francis2018cypher,"b_related,b_requirements,b_slm_graphrag",Cypher là ngôn ngữ truy vấn đồ thị thuộc tính,https://api.crossref.org/works/10.1145/3183713.3190657,ok (thư mục khớp; không có abstract tự động)
 angles2017foundations,"b_related,b_requirements","khảo sát nền tảng ngôn ngữ truy vấn đồ thị, gồm property graph",https://api.semanticscholar.org/graph/v1/paper/DOI:10.1145/3104031,ok
 hogan2021knowledge,b_intro,"tổng quan đồ thị tri thức (nút, cạnh có kiểu)",https://api.crossref.org/works/10.1145/3447772,"ok cho b_intro; trích dẫn ở b_slm_graphrag đã đổi sang edge2024graphrag,peng2024graphrag,han2025graphrag"
-wilson1927probable,b_related,khoảng tin cậy Wilson cho tỷ lệ,https://api.crossref.org/works/10.1080/01621459.1927.10502953,ok (thư mục khớp)
+aWilson1927,b_related,khoảng tin cậy Wilson cho tỷ lệ,https://api.crossref.org/works/10.1080/01621459.1927.10502953,ok (thư mục khớp)
 cohen1960coefficient,b_related,hệ số kappa đo đồng thuận,https://api.crossref.org/works/10.1177/001316446002000104,ok (thư mục khớp)
-benjamini1995controlling,b_slm_graphrag,hiệu chỉnh nhiều phép thử Benjamini-Hochberg,https://api.crossref.org/works/10.1111/j.2517-6161.1995.tb02031.x,ok (thư mục khớp)
+aBH1995,b_slm_graphrag,hiệu chỉnh nhiều phép thử Benjamini-Hochberg,https://api.crossref.org/works/10.1111/j.2517-6161.1995.tb02031.x,ok (thư mục khớp)
 cvf_openaccess,"b_intro,b_system",siêu dữ liệu và nguồn bài báo lấy từ trang CVF Open Access,https://openaccess.thecvf.com/,"ok (trang web truy cập 2026-12-04; chỉ dùng để chỉ nguồn, không có khẳng định nội dung riêng)"
 neo4j_cypher_manual,b_requirements,tài liệu chính thức của ngôn ngữ Cypher cho truy vấn nhiều bước,https://neo4j.com/docs/cypher-manual/current/,"ok (trang web truy cập 2026-12-04; chỉ dùng để chỉ nguồn, không có khẳng định nội dung riêng)"
 ollama,b_slm_graphrag,Ollama là công cụ chạy mô hình ngôn ngữ cục bộ,https://ollama.com/,"ok (trang web truy cập 2026-12-04; chỉ dùng để chỉ nguồn, không có khẳng định nội dung riêng)"
