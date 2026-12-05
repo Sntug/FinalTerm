@@ -14,7 +14,7 @@
  ## 10. Báo cáo
  
 -Thư mục `report/trend/` chứa báo cáo bản nộp. Thư mục gồm khung `main.tex`, các mục của B (`sections/b_*.tex`), thư viện `b.bib`, hình trong `figures/` và mục chất lượng của A (`sections/a_quality.tex`). Phần A chưa có trong báo cáo: `a_data.tex` (dữ liệu), `a_ner_re.tex` (trích xuất thực thể và quan hệ), `a_trend.tex` (chỉ số xu hướng) và `a.bib`; `main.tex` bỏ qua các tệp này nếu chưa có. File PDF chưa được dựng trong repo: dựng trên Overleaf (tải `report/trend/` lên và biên dịch `main.tex`) hoặc bằng `latexmk -pdf main.tex` trong `report/trend/`. `report/final_report.tex` và `report/a7_*`, `b7_*`, `a8_*` mô tả giai đoạn 1 (700 bài), không dùng cho bản nộp này. Hướng dẫn dựng hình và PDF: [RUN_B](docs/RUN_B.md#báo-cáo-r6-hình-và-pdf).
-+Thư mục `report/trend/` đã có main.tex, 7 mục B và 5 mục A (a_data, a_ner, a_re, a_quality, a_trend), a.bib/b.bib và hình. Còn đọc chéo, kiểm PDF tích hợp và nghiệm thu nhóm. Báo cáo giai đoạn 1 là lịch sử. Hướng dẫn build: RUN_B.md.
++Thư mục `report/trend/` chứa nguồn báo cáo tích hợp: khung `main.tex`, 7 mục B (`sections/b_*.tex`), 5 mục A (`sections/a_data.tex`, `a_ner.tex`, `a_re.tex`, `a_quality.tex`, `a_trend.tex`), thư viện `a.bib`, `b.bib` và hình trong `figures/`. Nguồn A đã được ghép; còn đọc chéo PDF tích hợp và nghiệm thu nhóm. PDF nộp chính thức còn cần kiểm dựng và nghiệm thu: dựng trên Overleaf (tải `report/trend/` lên và biên dịch `main.tex`) hoặc bằng `latexmk -pdf main.tex` trong `report/trend/`. `report/final_report.tex` và `report/a7_*`, `b7_*`, `a8_*` mô tả giai đoạn 1 (700 bài), không dùng cho bản nộp này. Hướng dẫn dựng hình và PDF: [RUN_B](docs/RUN_B.md#báo-cáo-r6-hình-và-pdf).
  
  ## 11. Cấu trúc thư mục
  
@@ -45,7 +45,7 @@
  | Audit cạnh A8 (snapshot cũ, 700 bài) | 99/100 đúng, 1 sai AFFILIATED_WITH | [0,946; 0,998] | 10 cạnh/loại, mẫu không trọng số. Áp tỷ lệ đúng từng loại lên số cạnh bản thử được 0,983, chỉ để định hướng |
  | Audit nút A8 | 20/50 đúng | — | Mẫu chọn theo rủi ro (42/50 là ca trùng tên khác ID), không phải mẫu ngẫu nhiên |
 -| Gold test | Chưa gán nhãn | — | R4; chỉ chấm tập con 25/75 bài |
-+| Gold test | Đã có nhãn hòa giải 25/75 bài và R5 theo phạm vi ủy quyền; 50 bài còn lại giữ riêng | Không chứng minh hai lượt gán độc lập; strict_official_AB_complete=false | R4/R5; giữ hồ sơ gốc và giới hạn provenance |
++| Gold test | Đã có nhãn hòa giải 25/75 bài và R5 theo phạm vi ủy quyền; 50 bài còn lại giữ riêng | — | R4/R5; chưa chứng minh hai lượt gán độc lập; `strict_official_AB_complete=false`; giữ hồ sơ gốc và giới hạn provenance |
  
  ### 4.5 Lưu trữ và khả năng chạy thuật toán
  
@@ -60,12 +60,15 @@
          Lượt có SLM (Qwen3-8B) trên M1 đã chạy một lần: độ trễ trung bình 4,349 giây, trung vị 4,535 giây, lớn nhất 8,230 giây;
          15 đoạn diễn giải được giữ, 1 bị hậu kiểm loại (A07), 4 ca từ chối không gọi diễn giải. Đoạn diễn giải không được chấm
          và có lỗi lọt hậu kiểm, ví dụ gọi tỷ số 2/21 là ``nhãn bằng chứng'' (câu A02); hậu kiểm chỉ kiểm ID và số.
-@@ -40,7 +40,7 @@
+@@ -39,8 +39,9 @@
+   \item Kỳ CVPR 2026 chỉ có 153/350 bài có thông tin tổ chức;
          trích dẫn trong mẫu thưa (693 cạnh; 19,5\pct{} bài được trích bởi bài khác trong mẫu), nên
          không dùng trích dẫn để xếp hạng bài.
-   \item Recall của trích xuất thấp: các chủ đề và quan hệ có thể bị thiếu, nên tỷ trọng chủ đề là
+-  \item Recall của trích xuất thấp: các chủ đề và quan hệ có thể bị thiếu, nên tỷ trọng chủ đề là
 -        tỷ trọng trong phần đã trích được.
-+        tỷ trọng bài được gắn chủ đề trên mọi bài đủ điều kiện ($n=350$ mỗi kỳ), kể cả bài không có cạnh chủ đề.
++  \item Tỷ trọng chủ đề dùng mẫu số là toàn bộ bài đủ điều kiện ($n=350$ mỗi kỳ),
++        kể cả bài không có cạnh chủ đề. Recall trích xuất thấp có thể làm thiếu tử số do bỏ sót
++        chủ đề và quan hệ.
    \item Thời gian chạy đo một lần trên một máy; chưa so sánh với GDS hay CSDL khác.
    \item Kết quả Diffusion Model 21/350 $\to$ 2/350 (nhãn ``giảm có bằng chứng'') không được dùng như kết luận ``Diffusion giảm'':
          phép thử Fisher không tính sai số NLP, và số bài nhắc ``diffusion'' trong abstract chỉ giảm từ 88 xuống 68 trên 335 bài ngoài tập test
@@ -76,7 +79,7 @@
  chỉ 9,0\pct{} số cặp tác giả có đường nối. Ứng dụng
  trả lời ba câu hỏi: chủ đề nào tăng giảm, nhóm nổi bật làm gì, ai làm chủ đề nào,
 -bằng truy vấn nhiều bước và GraphRAG cục bộ. Bộ 20 câu GraphRAG đúng 20/20 theo kiểm tự động và 20/20 khi chấm tay câu trả lời; bài nguồn đúng chủ đề ở 9/15 câu có bài nguồn. Ước lượng điểm độ chính xác cạnh là
-+bằng truy vấn nhiều bước và GraphRAG cục bộ. Bộ 20 câu GraphRAG đúng 20/20 theo kiểm tự động ; hai phiếu chấm tay hiện ghi 20/20 và 17/20, chưa chốt; bài nguồn đúng chủ đề ở 9/15 câu có bài nguồn. Ước lượng điểm độ chính xác cạnh là
++bằng truy vấn nhiều bước và GraphRAG cục bộ. Bộ 20 câu GraphRAG đúng 20/20 theo kiểm tự động; hai phiếu chấm tay hiện ghi 20/20 và 17/20, chưa chốt; bài nguồn đúng chủ đề ở 9/15 câu có bài nguồn. Ước lượng điểm độ chính xác cạnh là
  98,35\pct, nhưng chưa chứng minh được ở mức tin cậy 95\pct; trích xuất thực thể mới đạt F1 61,69\pct.
  Báo cáo nêu rõ phần đã đạt, phần đạt một phần và phần chưa làm.
  
@@ -85,21 +88,24 @@
  and only 9.0\% of author pairs are connected.
  The application answers three questions (which topics rise or fall, what notable groups work on,
 -who works on a topic) with multi-hop queries and a local GraphRAG. The 20 GraphRAG questions pass 20/20 under the automatic check and 20/20 when the answers are scored by hand; the cited papers are on topic in 9 of the 15 questions that cite papers. The point estimate of edge
-+who works on a topic) with multi-hop queries and a local GraphRAG. The 20 GraphRAG questions pass 20/20 under the automatic check ; the two manual grading files record 20/20 and 17/20, pending reconciliation; the cited papers are on topic in 9 of the 15 questions that cite papers. The point estimate of edge
++who works on a topic) with multi-hop queries and a local GraphRAG. The 20 GraphRAG questions pass 20/20 under the automatic check; the two manual grading files record 20/20 and 17/20, pending reconciliation; the cited papers are on topic in 9 of the 15 questions that cite papers. The point estimate of edge
  precision is 98.35\%, which is not proven at the 95\% confidence level; entity extraction reaches
  an F1 of 61.69\%. We state clearly what is met, partly met, and not done.
  
 --- a/report/trend/sections/b_requirements.tex
 +++ b/report/trend/sections/b_requirements.tex
-@@ -71,7 +71,7 @@
+@@ -71,8 +71,9 @@
  \path{queries/}; \path{outputs/trend/rag_20_check/summary.json} \\
  Biểu diễn đồ thị & FastRP trên 8.426 nút, 8.489 cạnh; 121 chủ đề; chiếu UMAP hai chiều & Đạt (đã chạy) &
  \path{outputs/trend/embed/manifest.json} \\
 -Chấm tay RAG & Câu trả lời 20/20; bài nguồn đúng chủ đề 9/15 câu có bài nguồn; đoạn diễn giải SLM chưa chấm & Đạt một phần &
+-\path{outputs/trend/rag_manual_B/manual_review.csv} \\
 +Chấm tay RAG & Hai phiếu ghi 20/20 và 17/20, chưa chốt ba ca; nguồn 9/15 câu có nguồn; đoạn diễn giải SLM chưa chấm & Đạt một phần &
- \path{outputs/trend/rag_manual_B/manual_review.csv} \\
++\path{outputs/trend/rag_manual_B/manual_review.csv};
++\path{outputs/trend/rag_manual_B/manual_review_filled.csv} \\
  Nghiệm thu chung & Demo chung có bấm giờ (chủ đề $\to$ nhóm $\to$ bài và câu bằng chứng) và kiểm tay danh tính tác giả, tổ chức trong demo chưa làm & Chưa & --- \\
  Nộp arXiv, slide, video & Chưa có minh chứng trong kho mã & Chưa & --- \\
+ \bottomrule
 --- a/report/trend/sections/b_slm_graphrag.tex
 +++ b/report/trend/sections/b_slm_graphrag.tex
 @@ -200,7 +200,7 @@
@@ -120,12 +126,24 @@
  chỉ kiểm dữ liệu khớp nhau, không chứng minh nguồn đúng ý.
  \item Bảng~\ref{tab:b-slm-rag20} và độ trễ 0,424 giây là lượt kiểm A với SLM tắt. Lượt có SLM trên M1 được trình bày riêng ở Mục~\ref{sec:b-slm-run}:
  phần số liệu vẫn đúng 20/20 nhưng đoạn diễn giải của SLM không được chấm và có lỗi lọt hậu kiểm.
-@@ -338,7 +338,7 @@
+@@ -338,8 +338,10 @@
  B06 và B07: bài ``Contrastive Denoising Score'' chủ yếu là chỉnh sửa ảnh bằng mô hình khuếch tán, NeRF chỉ là một ứng dụng
  (``NeRF editing'' trong abstract); bài ``Continuous Pose'' dùng NeRF trong thí nghiệm. Chủ đề được gắn đúng theo luật nhưng không phải chủ đề chính của bài.
  \end{itemize}
 -Phiếu \path{outputs/trend/rag_manual_B/manual_review.csv} ghi kết quả chấm tay. Câu trả lời được chấm đúng nếu số liệu khớp dữ liệu: 20/20,
-+Phiếu \path{outputs/trend/rag_manual_B/manual_review.csv} ghi kết quả chấm tay. Phiếu gốc ghi 20/20 theo khớp số liệu; bản filled ghi 17/20 và chưa được hòa giải hoặc ký xác nhận,
- kể cả các câu cắt hòa hạng hoặc liệt kê thiếu nêu trên (ghi ở cột \texttt{ghi\_chu}). Bài nguồn được chấm 0 nếu có một bài chỉ nhắc chủ đề như phần phụ:
+-kể cả các câu cắt hòa hạng hoặc liệt kê thiếu nêu trên (ghi ở cột \texttt{ghi\_chu}). Bài nguồn được chấm 0 nếu có một bài chỉ nhắc chủ đề như phần phụ:
++Phiếu \path{outputs/trend/rag_manual_B/manual_review.csv} ghi 20/20 theo tiêu chí khớp số liệu,
++kể cả các câu cắt hòa hạng hoặc liệt kê thiếu nêu trên (ghi ở cột \texttt{ghi\_chu}).
++Bản \path{outputs/trend/rag_manual_B/manual_review_filled.csv} ghi 17/20, với A06, B07, B08 được chấm 0.
++Hai phiếu chưa được hòa giải hoặc ký xác nhận. Bài nguồn được chấm 0 nếu có một bài chỉ nhắc chủ đề như phần phụ:
  6 câu (A03, A04, B01, B03, B06, B07); 9 câu đạt; 5 câu không áp dụng (4 ca từ chối và B05, câu so sánh bảng không có bài nguồn).
  Đoạn diễn giải của SLM không nằm trong phiếu này.
+ 
+--- a/outputs/trend/rag_manual_B/README.md
++++ b/outputs/trend/rag_manual_B/README.md
+@@ -26,4 +26,4 @@
+ 
+ - Bài Jeong (CVPR 2025, Latent Space Super-Resolution for Higher-Resolution Image Generation with Diffusion Models) thuộc tập test giữ riêng. Nó xuất hiện ở A01 và A02. Phiếu chỉ ghi tiêu đề và link, không ghi abstract hay bằng chứng của bài này; người chốt tự quyết có mở bài này hay không.
+ - Gợi ý "nghi ngờ" của A07 nói về ý nghĩa của mức giảm Diffusion Model (21 -> 2 bài), xem cột `ly_do_goi_y`.
+-- Số trên đây là kiểm chức năng trên mẫu đã biết, không phải điểm chất lượng độc lập. Kết quả chấm tay: câu trả lời 20/20, bài nguồn 9/15 câu có bài nguồn, 5 câu không áp dụng.
++- Số trên đây là kiểm chức năng trên mẫu đã biết, không phải điểm chất lượng độc lập. `manual_review.csv` ghi câu trả lời 20/20; `manual_review_filled.csv` ghi 17/20, khác ở A06, B07, B08. Chưa hòa giải và chưa ký xác nhận; B cần xác nhận phiếu dùng trước khi nhóm chốt báo cáo. Cả hai phiếu ghi bài nguồn phù hợp ở 9/15 câu có bài nguồn, 6 câu không đạt và 5 câu không áp dụng.

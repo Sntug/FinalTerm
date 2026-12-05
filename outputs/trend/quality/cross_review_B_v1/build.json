@@ -10,9 +10,17 @@
   "native_pdflatex_latexmk_verified": false,
   "compile_exit": 0,
   "source_files_modified": false,
-  "layout_copy_changes": "Bounded wrapping columns in technology/runtime/pilot tables; see proposed_layout_changes.patch",
+  "layout_copy_changes": "Archived preview: bounded technology/runtime/pilot tables plus preview-only global relaxation. Current proposed_layout_changes.patch excludes the global relaxation.",
   "preview_only_preamble": "xurl, emergency stretch, sloppy and draft label",
   "original_snapshot_unchanged": true,
   "draft_stamp": "Compact first-page notice, RAG manual scores pending",
-  "build_input_hashing": "SHA256 of UTF-8 LF compiler stdin; normalize CRLF to LF when checking build_input_preview.tex. Published-file raw hashes are recorded separately in files.json."
+  "build_input_hashing": "SHA256 of UTF-8 LF compiler stdin; normalize CRLF to LF when checking build_input_preview.tex. Published-file raw hashes are recorded separately in files.json.",
+  "patch_revision_preview_status": {
+    "preview_from_commit": "b783750b4730219e487c11016349bfb2c3fe3c02",
+    "pdf_and_build_input_unchanged": true,
+    "rebuilt_for_patch_revision": false,
+    "matches_current_content_patch": false,
+    "current_native_proposal": "xurl and bounded table columns only; preserve original emergencystretch=3em; no sloppy",
+    "native_build_after_revision_verified": false
+  }
 }

@@ -65,11 +65,18 @@
   "patch_check": [
     {
       "patch": "proposed_changes.patch",
-      "exit_code": 0
+      "sha256": "e7f62f60217872d498cb95fa40644bfbf6dce68e31edd58e16f67ee7101b107f",
+      "exit_code": 0,
+      "scope": "revised patch checked individually on fixed main and sequentially in both orders on isolated copies"
     },
     {
       "patch": "proposed_layout_changes.patch",
-      "exit_code": 0
+      "sha256": "012bb59a9b44b11040823c9535316db40f715275e54e4ebb0d38dfb35247e90f",
+      "exit_code": 0,
+      "scope": "revised patch checked individually on fixed main and sequentially in both orders on isolated copies"
     }
-  ]
+  ],
+  "patch_revision_validation_file": "patch_revision_validation.json",
+  "pdf_checks_scope": "Original 42-page preview retained byte-for-byte from b783750; no new PDF build/render in patch revision.",
+  "pdf_rebuilt_for_patch_revision": false
 }

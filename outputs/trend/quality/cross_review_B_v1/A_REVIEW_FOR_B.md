@@ -12,7 +12,7 @@ Các số chính của H8/R5 được trình bày phù hợp phạm vi đã khai
 
 | Ưu tiên | Vị trí trên main nguồn | Vấn đề | Đề nghị cụ thể |
 |---|---|---|---|
-| 1 | `outputs/trend/rag_manual_B/manual_review.csv` và `manual_review_filled.csv`; abstract, b_requirements, b_slm_graphrag, b_conclusion | Phiếu đầu ghi 20/20, bản filled ghi 17/20; A06, B07, B08 đổi 1 → 0. README phiếu ghi chưa ký tên/ngày/hash | Nhóm xác định bản và tiêu chí được chấp nhận. Trong lúc chưa chốt, báo cả hai kết quả theo file, không ghi chung “chấm tay 20/20” như kết luận đã nghiệm thu. Không tự sửa nhãn hay tạo xác nhận |
+| 1 | `outputs/trend/rag_manual_B/manual_review.csv`, `manual_review_filled.csv` và `README.md:29`; abstract, b_requirements, b_slm_graphrag, b_conclusion | Phiếu đầu ghi 20/20, bản filled ghi 17/20; A06, B07, B08 đổi 1 → 0. README phiếu ghi chưa ký tên/ngày/hash | Nhóm xác định bản và tiêu chí được chấp nhận. Trong lúc chưa chốt, báo cả hai kết quả theo file, không ghi chung “chấm tay 20/20” như kết luận đã nghiệm thu. Không tự sửa nhãn hay tạo xác nhận |
 | 1 | `b_slm_graphrag` mục lượt có SLM; `rag_20_B_slm/receipt.json` | 20/20 tự động chỉ kiểm phần số liệu. 15 đoạn diễn giải được giữ, 1 bị loại, 4 ca không gọi; A02/A04 có lỗi ngữ nghĩa lọt hậu kiểm. Cả 20 câu định tuyến bằng luật | Tách rõ điểm truy xuất, nguồn và diễn giải; giữ nhãn “diễn giải chưa chấm”. Không coi lượt này đã kiểm nhánh router SLM hoặc đã đạt chất lượng ngôn ngữ |
 | 1 | `README.md:25,167,209`; `docs/RUN_B.md:174` | Vẫn ghi thiếu phần A và tên `a_ner_re.tex`, trong khi main đã có `a_ner.tex`, `a_re.tex` và a.bib | Sửa mô tả thành đủ nguồn A+B; còn cần kiểm PDF, đọc chéo và nghiệm thu. Không tạo lại các mục A |
 | 1 | `docs/SPEC_trend_app.md:247`, §4.4 | “Gold test: Chưa gán nhãn” không còn phản ánh bộ 25 bài và kết quả theo ủy quyền | Ghi đã có nhãn hòa giải 25/75, nêu giới hạn provenance R4 và R5; 50 bài còn lại giữ riêng. Không đổi thành gold độc lập hoặc đạt A/B chuẩn |
@@ -37,9 +37,15 @@ Hai phiếu đều có nguồn 9/15, 6 câu không đạt và 5 không áp dụn
 
 `proposed_changes.patch` là bản sửa đề nghị trên bản sao, **chưa áp dụng** vào nguồn B. B/nhóm xem từng thay đổi trước khi dùng; phần chấm tay được diễn đạt ở trạng thái chưa chốt, không chọn hoặc sửa nhãn.
 
+## Patch đã sửa sau phản hồi B
+
+Đã sửa khoảng trắng trước dấu chấm phẩy trong hai abstract; giữ cột Wilson 95% là “—” và chuyển giới hạn provenance sang ghi chú; khôi phục hướng dẫn Overleaf/latexmk, tên file lịch sử và link RUN_B trong README; dẫn cả hai phiếu trong bảng yêu cầu và đoạn chấm tay; sửa câu nối, nêu rõ bỏ sót trích xuất làm thiếu tử số, và bổ sung trạng thái hai phiếu trong README RAG. Patch bố cục chỉ còn `xurl` và sửa bảng, không đưa `\sloppy` hoặc mức `\emergencystretch` của bản xem thử vào nguồn native. Bằng chứng kiểm trên bản sao: [patch_revision_validation.json](patch_revision_validation.json). B xác nhận phiếu và lý do chấm của mình; A/B thống nhất cách trình bày trước khi chốt báo cáo.
+
 ## PDF và giới hạn kiểm dựng
 
 Trình biên dịch hiện có là Tectonic/XeTeX. Chỉ trên bản dựng kiểm: bỏ chỉ thị `\pdfoutput`, đổi bộ font T5/pdfLaTeX sang fontspec với Times New Roman/Arial/Consolas, thêm xurl và sửa cột bảng để xuống dòng. Nguồn B gốc được giữ nguyên; `proposed_layout_changes.patch` ghi đề nghị bố cục, chưa áp dụng vào repo. PDF có nhãn “BẢN ĐỌC CHÉO; RAG chưa chốt”. `build.json` ghi rõ phương pháp; chưa kiểm native `latexmk -pdf`/pdfLaTeX hoặc nộp arXiv. `validation.json` ghi kiểm render thực tế; PDF chưa phải bản đã nghiệm thu và chưa áp patch nội dung chấm tay.
+
+PDF 42 trang và đầu vào dựng giữ nguyên từ `b783750`, không dựng lại sau sửa patch. Các thiết lập `\sloppy` và `\emergencystretch=10em` trong đầu vào đó chỉ mô tả bản xem thử cũ; không còn là đề nghị sửa nguồn native.
 
 Đã tái kiểm riêng thống kê mô tả Diffusion của B: loại 75 ID test, còn 335 bài/kỳ; số abstract chứa chuỗi và số bài có cạnh Diffusion Model khớp cả 5 kỳ. Đây không phải đo recall/gold mới; xem `diffusion_crosscheck.json`.
 

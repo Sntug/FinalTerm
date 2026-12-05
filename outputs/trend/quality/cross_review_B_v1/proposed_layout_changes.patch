@@ -65,13 +65,3 @@
  \usepackage[unicode]{hyperref}
  \hypersetup{colorlinks=true, linkcolor=blue!55!black,
              urlcolor=blue!55!black, citecolor=blue!55!black,
-@@ -26,7 +26,8 @@
- \renewcommand{\figurename}{Hình}
- \renewcommand{\refname}{Tài liệu tham khảo}
- \renewcommand{\abstractname}{Tóm tắt}
--\emergencystretch=3em
-+\emergencystretch=10em
-+\sloppy
- \setlength{\parskip}{3pt}
- \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
- \newcommand{\pct}{\,\%}
