@@ -1,0 +1,65 @@
+\section{Nhận dạng và chuẩn hóa thực thể}
+\label{sec:a-ner}
+Pipeline nhận abstract đã chuẩn hóa, trả các span Task, Method và Dataset,
+kèm ID từ điển khi có căn cứ. T1 dùng từ điển và luật ngữ cảnh spaCy;
+T2 dùng SLM đề xuất thực thể; bước chuẩn hóa nối alias với từ điển v3,
+giữ ID rỗng khi chưa có khái niệm phù hợp. Thực thể được nhắc tới chưa
+chắc tạo thành quan hệ nghiên cứu hoặc sử dụng~\cite{aH7}.
+
+\subsection{Cấu hình thực chạy và đóng băng}
+H7 dùng cấu hình \path{T1_v3_T2_precision_round1_no_technical},
+khóa trong \path{config/a_h7_freeze_v1.json}. SLM NLP thực chạy là
+\texttt{qwen3:4b}~\cite{aQwen3}, với digest:\par
+{\noindent\small\path{359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7}\par}
+Không suy từ model được chọn cho pilot rằng H7 đã dùng 8B.
+Inference đặt temperature 0, seed 20261103, tắt thinking, context 4096 và
+giới hạn đầu ra 1536; retry lỗi độ dài/context tối đa một lần với
+8192/3072 theo cấu hình đã khóa. Python 3.12, spaCy 3.8.18 dùng pipeline
+\texttt{blank} và sentencizer. Prompt, schema, few-shot, digest và luật hậu
+xử lý có hash trong hồ sơ H7; cache giữ đầu ra thực tế~\cite{aH7}.
+
+Gold được tách trước khi khai thác ứng viên. Cấu hình chọn trên 25 bài dev;
+không dùng test làm few-shot hoặc chọn luật. V3 có 137 ID trong catalog,
+trong khi H8 chỉ có 121 chủ đề được chấp nhận và có cạnh. Prompt yêu cầu
+chép đúng bề mặt và loại, phân biệt khái niệm với mô tả chung, và không ép
+tên phương pháp mới vào kiến trúc mẹ. Các ứng viên chưa ánh xạ không được
+tự thêm vào từ điển sau khi đọc test. Đầu ra SLM còn phải qua hậu xử lý và
+kiểm offset, không được coi trực tiếp là nhãn đúng.
+
+\subsection{Kết quả và ví dụ đã có}
+Trên 25 bài test đã khóa, H7 đạt precision $157/200=78{,}50\%$,
+recall $157/309=50{,}81\%$, F1 $61{,}69\%$; T1 đạt F1 $30{,}15\%$.
+Đây là kết quả theo bộ nhãn có hỗ trợ và giới hạn provenance ở
+Mục~\ref{sec:a-r7-quality}, không phải chứng nhận gold độc lập.
+Ví dụ dưới lấy từ ledger R5 và đúng text version, không phải kết quả chạy mới~\cite{aR5}.
+
+\paragraph{Khớp đúng.}
+Trong bài \emph{Explaining CLIP's Performance Disparities on Data from
+Blind/Low Vision Users} (Massiceti và cộng sự, CVPR 2024),
+\texttt{LMMs} ở $[26,30)$ khớp nhãn Method của bộ hòa giải.
+``Đúng'' ở đây là khớp span và loại; không khẳng định từ viết tắt tự động
+có quan hệ USES\_METHOD.
+
+\paragraph{Sai biên span.}
+Cùng bài, ngữ cảnh ``Testing 25 CLIP variants in a zero-shot classification
+task'' dẫn tới dự đoán Task $[379,408)$ là
+\texttt{zero-shot classification task}, trong khi nhãn hòa giải kết thúc
+ở 403, bỏ từ \texttt{task}. Với exact match, span dự đoán được tính FP,
+span gold là FN; không diễn giải đây là hai sự kiện độc lập hay toàn bộ
+cụm từ không liên quan đến bài toán.
+
+\paragraph{Bỏ sót.}
+Trong \emph{Learn from View Correlation: An Anchor Enhancement Strategy for
+Multi-view Clustering} (Liu và cộng sự, CVPR 2024), gold có
+\texttt{multi-view clustering} ở $[73,94)$ và
+\texttt{anchor enhancement} ở $[572,590)$ trong ngữ cảnh
+``we propose a novel plug-and-play anchor enhancement strategy''.
+H7 không khớp hai span này. Đây là minh họa recall còn thấp với thuật ngữ
+ngoài danh mục hoặc tên mô tả; ledger không đủ để quy riêng nguyên nhân
+cho SLM hay một luật hậu xử lý.
+
+Paper ID đầy đủ, text version, offset và trích đoạn đối chiếu nằm trong
+\path{outputs/trend/quality/r7_a_sections_v1/examples.json}.
+Trong 152 FN NER, Method chiếm 110 và Task 41. Lỗi span ảnh hưởng điểm NER;
+chỉ các lỗi đi tiếp thành quan hệ có ID mới trực tiếp thay đổi số đếm chủ đề
+trong H8. Không sửa luật hoặc từ điển từ các ví dụ test này.

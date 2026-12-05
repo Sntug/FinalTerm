@@ -1,95 +1,131 @@
-# Trend app · Dữ liệu CVPR
+# RUN_A — CV Trend Radar trên snapshot đã khóa
 
-## Khóa mẫu (H1/H3)
+Phạm vi: chạy kiểm offline và hai trang A trên H8 hiện hành; tham chiếu `main` commit `400887c71b583cac3eb79b6d3ffb34a6499a5f49` (PR 39 đã merge). Lệnh chạy từ **gốc repo**, dùng Python 3.12. H7/H8, từ điển, prompt và luật đã khóa; luồng dưới không gọi model hoặc chấm lại R5. Không reset/clean/pull đè workspace có thay đổi local.
 
-Từ gốc repo, dùng Python 3.12 để replay từ listing đã lưu trong Git và chạy test offline.
+## 1. Đầu vào và trạng thái hiện hành
 
-```powershell
-py -3.12 -B -m src.collect.trend_selection
-py -3.12 -B -m src.collect.trend_selection --year 2026
-py -3.12 -B -m unittest src.collect.test_trend_selection
-```
+| Đầu vào/đầu ra | Đường dẫn chuẩn | Trạng thái |
+|---|---|---|
+| H3/H4/R0 | `config/*350*selection.json`, `data/gold/gold_set.csv`, `data/gold/test_subset_25.csv` | 5 kỳ × 350 bài; 100 gold = 25 dev + 75 test; tập con test khóa 25/75 |
+| H7 thật | `data/processed/mxh_cv_trend/nlp/snapshot_manifest.json` | `fixture=false`, 1.750 abstract, 906 cạnh NLP; cấu hình `h7-nlp-v1` |
+| H8 và R1 | `data/processed/mxh_cv_trend/graph/snapshot_manifest.json`, `outputs/trend/snapshot_check.json` | `locked=true`, 9.141 nút/39.359 cạnh/10 loại quan hệ; không dùng fixture A8/700 bài |
+| H10a/H10b | `outputs/trend/metrics/` | Bảng xu hướng, leader, evidence và manifest cùng H8 |
+| H11 | `outputs/trend/h11_a/` | Kết quả Q1/Q3 tham chiếu offline và manifest; khác bộ 20 câu RAG |
+| H9/H12 của B | `outputs/trend/sna/`, `outputs/trend/embed/` | Đã có đầu ra gắn H8; trang A kiểm binding trước khi dùng |
+| R5 và báo cáo A | [R5_EVALUATION.md](R5_EVALUATION.md), [gói báo cáo A](../outputs/trend/quality/r7_a_sections_v1/README.md) | Có điểm thật theo ủy quyền và preview 8 trang; chưa phải nghiệm thu nhóm cuối |
 
-**CVPR 2025.** [Cấu hình H1](../config/a_trend_project.json) cố định seed `20261103`. Từ listing CVF main track, parser chỉ lấy URL trang chi tiết bài đúng kỳ, bỏ trùng URL chuẩn, xếp tăng theo SHA-256 của UTF-8 `seed + "\n" + canonical_url`, hòa thì xét URL. Chọn 350/2.871 bài đầu. Khi thu metadata, bài thiếu abstract vẫn giữ ID và thứ hạng. [Danh sách xếp hạng](../data/processed/cvpr2025/candidates_ranked.csv) ghi toàn bộ ứng viên. [Lock](../config/a_cvpr2025_350_selection.json) ghi nguồn listing, hash raw, hash thứ hạng và hash registry. B và A dùng [input registry](../data/processed/cvpr2025/input_registry.csv) cho H4/H5. DOI và source ID của trang chi tiết để trống đến khi có bằng chứng từng bài. Replay từ chối ghi đè file khác byte.
+H8 snapshot: `snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f`; content SHA256: `95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6`. Bộ nạp kiểm manifest, toàn bộ hash bảng, R1, H7 và listing/lock H3. Không lấy file từ snapshot khác để lấp chỗ thiếu.
 
-**CVPR 2024.** Replay kiểm hash listing, hash bảng xếp hạng và registry đầu vào của lock cũ, rồi đối chiếu ID theo thứ tự với registry A5. Trong 2.715 ứng viên, mẫu thực tế khớp top 350 ở **350/350 ID và 350/350 vị trí**, kể cả 30 bài pilot giữ lại. Điều kiện chọn mẫu đạt. Độ phủ văn bản và tỷ lệ NLP chạy thành công cần đo riêng trước khi gắn nhãn xu hướng. [Kết quả đối chiếu](../outputs/trend/quality/cvpr2024_selection.csv)
+Các mốc “PR đang mở”, “H8 dryrun”, “chưa có điểm thật” trong tài liệu bàn giao cũ mô tả thời điểm ghi hồ sơ, không phải trạng thái hiện tại. Protocol và lệnh chuyên biệt vẫn dẫn tới tài liệu chuẩn; không sửa các gói lịch sử để đồng bộ câu chữ.
 
-**D5.** Giữ schema v2, 8 nhãn và 10 loại cạnh. Fixture kiểm đường đi `Paper → PUBLISHED_IN → venue:CVPR:2025:main` qua graph exporter và bước đọc/kiểm hash trước import với `project_id=mxh_cv_trend`. Verifier metadata hiện đối chiếu project với `mxh_cv_700` trong contract cũ. H5 có thể tiếp tục xuất metadata trung gian theo quy ước này. Exporter và verifier H7 dùng `mxh_cv_trend` và `graph_ready=true` theo giao diện H8 trong PR #24. H8 vẫn cần kiểm contract đầy đủ và hai lượt nạp Neo4j trên snapshot thật.
+## 2. Môi trường
 
-**CVPR 2026.** Cùng seed và quy tắc trên, khóa 350/4.042 ứng viên main track. H4 dùng [registry theo thứ hạng](../data/processed/cvpr2026/input_registry.csv). [Lock](../config/a_cvpr2026_350_selection.json) lưu hash của listing và registry. Pilot metadata ở phần H5 đo độ phủ trên 20 bài đầu tiên.
-
-## Tạo và kiểm tập gold (H4)
-
-Từ gốc repo, dùng lệnh đầu để sinh CSV, lệnh sau để đối chiếu từng byte mà không ghi file.
-
-```powershell
-py -3.12 -B -m src.gold
-py -3.12 -B -m src.gold --check
-```
-
-Script chỉ đọc cấu hình H1 và năm lock H3, dùng bản `trend` cho ICCV 2023. Mỗi kỳ có 350 ID. Sau khi kiểm hash danh sách trong lock, script xếp ID tăng dần theo SHA-256 của UTF-8 `H4\n20261103\n<paper_id>` (hai dấu `\n` là ký tự xuống dòng), hòa thì xét ID. Lấy 5 ID đầu làm dev, 15 ID kế làm test. Trong [gold_set.csv](../data/gold/gold_set.csv), `selection_rank` là thứ hạng gốc trong H3 và `source_snapshot_id` xác định lock nguồn. Chạy lại gặp CSV khác byte sẽ báo lỗi.
-
-A và B cùng duyệt danh sách 100/1.750 ID. Loại cả 100 ID khỏi pilot SLM, few-shot và khai thác ứng viên từ điển. Hai người gán nhãn dev độc lập, chỉ mở abstract test sau khi đóng băng từ điển, prompt và cấu hình. Nếu nhóm bỏ một kỳ, bỏ đúng 20 ID của kỳ đó theo PLAN.
-
-## Chuẩn bị abstract cho H7
-
-Chạy từ gốc repo. Chọn `dev` để chuẩn bị abstract cho hai người gán nhãn độc lập. Chọn `candidates` để lấy văn bản ngoài toàn bộ tập gold cho bước đề xuất khái niệm.
+Tạo **môi trường UI riêng**, không cài thêm vào môi trường NLP đã khóa. Nếu đã có UI Python 3.12 phù hợp thì dùng interpreter đó và bỏ hai lệnh tạo/cài đầu. Các lệnh cài cần mạng; kiểm offline ở mục 4 không cần mạng hay Ollama.
 
 ```powershell
-py -3.12 -B -m src.nlp.h7_inputs --edition CVPR2025 --manifest data/processed/cvpr2025/h5/snapshot_manifest.json --group dev
-py -3.12 -B -m src.nlp.h7_inputs --edition CVPR2025 --manifest data/processed/cvpr2025/h5/snapshot_manifest.json --group candidates
+py -3.12 -m venv .venv-trend-ui
+$aPython = Join-Path (Get-Location) '.venv-trend-ui/Scripts/python.exe'
+& $aPython -m pip install -r config/requirements_trend_a.txt
+$env:PYTHONPATH='.;quality/checks;handoff/mxh_contract_v2;src/graph'
+& $aPython --version
 ```
 
-| Kỳ | Thư mục chứa `snapshot_manifest.json` | Abstract dev / ID dev |
-|---|---|---:|
-| CVPR2024 | `data/processed/cvpr2024/a5_350` | 5/5 |
-| CVPR2025 | `data/processed/cvpr2025/h5` | 5/5 |
-| CVPR2026 | `data/processed/cvpr2026/h5` | 5/5 |
-| ICCV2023 | `data/processed/iccv2023/trend/h5` | 5/5 |
-| ICCV2025 | `data/processed/iccv2025/h5` (PR #24, commit `f913f51`) | 5/5 |
+`requirements_trend_a.txt` là bộ UI, không phải bộ inference. Môi trường NLP dùng Python 3.12/spaCy 3.8.18 và protocol đã khóa trong [H7_SLM_RUN.md](H7_SLM_RUN.md); không dùng môi trường UI để xuất lại H7. Trên macOS, interpreter venv là `bin/python`, `PYTHONPATH` dùng dấu `:`; không chép đường dẫn `.venv-a4/python.exe` local của người khác làm yêu cầu chung.
 
-Đầu ra ở `outputs/trend/nlp/inputs/<kỳ>_<nhóm>.jsonl`. Mỗi dòng gồm ID bài, văn bản chuẩn hóa, `text_version_id`, nguồn CVF, hash H4 và ID snapshot. Script kiểm lại H4, đối chiếu registry với H3 và lọc ID trước khi mở HTML của từng bài. Bài ngoài phạm vi core/main, chưa xác minh hoặc thiếu provenance abstract được bỏ qua. Nguồn abstract ngoài CVF hoặc hash sai sẽ báo lỗi. Khi gán nhãn dev, tính offset trên trường `normalized_text`. Manifest NLP cuối được tạo ở bước sau khi đã duyệt và đóng băng cấu hình.
+Chạy từng lệnh và dừng khi mã thoát khác 0. Không sửa hash, manifest hay ngưỡng để bỏ qua lỗi.
 
-## Gán nhãn gold độc lập
+## 3. Checkout sạch: khôi phục H8 nếu thiếu bảng
 
-Mỗi người làm việc trên bản CSV local của mình. Dùng 25 abstract dev từ năm gói ở trên. Gold theo SPEC §4.4 chỉ chấm abstract. Pipeline sản xuất đọc cả title và abstract; khi chấm gold, chỉ lấy dự đoán gắn đúng `text_version_id` của abstract. Hai người hoàn thành lượt gán độc lập rồi mới chia sẻ để hòa giải. Test chỉ mở sau khi đóng băng từ điển, prompt và cấu hình.
+Manifest và receipt đã có trong Git; một số bảng H8 được đóng trong [ZIP H8](../outputs/trend/h8_lock_7a183262.zip). Hướng dẫn chuẩn và điều kiện ghi ở [H10A_TREND.md — Chạy](H10A_TREND.md#chạy).
 
-| Cột CSV | Cách điền |
+1. Kiểm ZIP có SHA256 `cb516cdfc27866822185ca4d6b14fb4a6be4cc1be18738ce7e4589455ee718f5`.
+2. Giải nén vào **thư mục mới**; không giải nén thẳng đè repo:
+
+```powershell
+$h8Zip = 'outputs/trend/h8_lock_7a183262.zip'
+if ((Get-FileHash -Algorithm SHA256 -LiteralPath $h8Zip).Hash.ToLowerInvariant() -ne 'cb516cdfc27866822185ca4d6b14fb4a6be4cc1be18738ce7e4589455ee718f5') { throw 'Sai hash ZIP H8' }
+$h8Restore = Join-Path (Get-Location) '.venv-trend-ui/h8_restore'
+if (Test-Path -LiteralPath $h8Restore) { throw 'Chọn thư mục khôi phục mới' }
+& $aPython -B -m zipfile -e $h8Zip $h8Restore
+```
+
+3. Đối chiếu đủ 12 bảng trong `files` của manifest H8 đã commit với hash byte gốc ở thư mục giải nén. Chỉ chép bảng thiếu vào đúng đường dẫn tương đối repo. Nếu đích tồn tại, chỉ so hash; khác byte thì dừng, không ghi đè. Không thay manifest/receipt đã commit bằng file trong ZIP. Chạy mục 4 sau khi đủ bảng.
+
+H7 và raw listing H3 đã có trong gói Git. H7 thiếu hoặc sai hash thì kiểm checkout/gói bàn giao, không chạy lệnh luật cũ để tạo H7 thay thế. Thiếu cache/raw được tham chiếu phải khôi phục đúng nguồn, không thêm vào ignore để bỏ lỗi.
+
+## 4. Kiểm offline hiện hành — chỉ đọc
+
+```powershell
+& $aPython -B -X utf8 -m src.gold --check
+& $aPython -B -X utf8 -m src.gold.test_subset --check
+& $aPython -B -X utf8 -m src.trend verify
+& $aPython -B -X utf8 -m src.trend.leaders verify
+& $aPython -B -X utf8 -m src.trend.query_check verify
+```
+
+| Lệnh | Input/điều kiện | Kết quả mong đợi |
+|---|---|---|
+| `src.gold --check` | H3 và policy H4 | CSV khóa khớp 100/1.750 ID; không sinh/gán lại nhãn |
+| `test_subset --check` | H4, rank/ID và manifest tập con | 25/75 test, 5/kỳ; không đọc văn bản/đầu ra model để chọn lại mẫu |
+| `src.trend verify` | H8/H7/R1, H3, config H10a | So byte 605 M1, 363 M2, 363 M4, 121 M5, 3 comparability |
+| `leaders verify` | Các nguồn trên và H9 đúng binding | 6.574 hàng leader (831 Group, 1.717 Institution, 4.026 Author) |
+| `query_check verify` | H8/H10a, template Q1/Q3 | 10 ca tham chiếu offline; không mở kết nối Neo4j |
+
+Ba lệnh trend `verify` tính lại kết quả từ file để so byte, không ghi đè đầu ra, không inference hoặc đọc nhãn test để tune. Chúng không đo chất lượng NLP mới. Hai lệnh gold chỉ kiểm lựa chọn đã khóa. Lượt rà 05/12/2026 đã chạy đủ 5/5 lệnh thành công; bằng chứng tại [verification.json](../outputs/trend/quality/run_a_spec_review_v1/verification.json).
+
+Chi tiết schema, null, công thức và cách đọc: [H10a](H10A_TREND.md), [H10b](H10B_TOPIC_LEADERS.md), [H11](H11_QUERIES_A.md). `export` là chế độ tạo đầu ra, không thuộc lượt kiểm này. Không dùng CLI audit `--check-only` như một lệnh chỉ đọc: nó còn ghi `integrity_check.json`.
+
+## 5. Mở app và kiểm phần A
+
+Sau khi đủ dữ liệu và các lệnh verify đạt:
+
+```powershell
+& $aPython -m streamlit run app/Home.py --server.address 127.0.0.1 --server.port 18501 --browser.gatherUsageStats false
+```
+
+Mở `http://127.0.0.1:18501/Xu_huong` hoặc `/a_Chu_de`, chọn nguồn **Bản lưu H8 đã khóa**. Trang 1 dùng H10a; trang 2a dùng Q1/Q3 tham chiếu, evidence, H9/H12 cùng snapshot và link sang 2b. Top-5 chủ đề tương tự dùng cosine của embedding gốc; hình UMAP nằm trong báo cáo A, không phải thuật toán xếp hạng.
+
+Home của B có thử kết nối Neo4j và có thể báo chưa kết nối. File mode của trang A không tự import/xóa DB; thiếu DB không được coi là Cypher live đã đạt. Muốn dùng nguồn Neo4j, B phải có instance đúng H8 và cấu hình credential local theo [RUN_B.md](RUN_B.md). Trang A kiểm content và parity trước hiển thị; mismatch phải dừng, không quay sang snapshot thử. Không đưa password vào URL/Git.
+
+Ca cần đối chiếu khi nghiệm thu chung: x/n và đơn vị điểm phần trăm; chủ đề → nhóm → paper/evidence; mẫu số 0/ca rỗng; affiliation đúng bài; bài nhiều thành viên không đếm trùng; nhóm ít bài. H9/H12 thiếu hoặc sai binding là lỗi dữ liệu, không diễn giải thành “0 nhóm/0 tương tự”. Các thao tác, thông báo và kiểm browser ở [A_PAGES.md](A_PAGES.md), [H10B_TOPIC_LEADERS.md](H10B_TOPIC_LEADERS.md). Hồ sơ cũ trong A_PAGES có đoạn chờ H9/H12; trạng thái hiện hành dùng manifest H9/H12 đã có và cấu hình `a_pages_v1.json`.
+
+Lượt sửa tài liệu này không khởi động app, Neo4j hoặc GraphRAG. RAG có bộ A riêng tại [RAG_QUESTIONS_A.md](RAG_QUESTIONS_A.md): 20/20 tự động không thay chấm tay nguồn, lượt có SLM hay C3 chung. Không gọi model chỉ để đọc/chạy file mode của phần A.
+
+## 6. H7, R5 và báo cáo: đọc đúng nguồn
+
+- **H7:** nguồn hiện hành là `h7_export` từ cache hai shard đã khóa, không phải `src.nlp --config config/trend_nlp.json` dùng đường luật cũ. Xem [protocol H7](H7_SLM_RUN.md). Chỉ khi cần đối chiếu H7 và có đúng môi trường NLP/cache đã khóa mới dùng `python -B -m src.nlp.h7_export verify --cache-dir <cache-merged-đã-kiểm>`; đây là replay hậu xử lý offline, không phải lệnh inference. Không chạy `slm_shards run`, pilot hoặc candidate discovery trong luồng kiểm tài liệu.
+- **R5:** đọc [kết quả và giới hạn](R5_EVALUATION.md), không chạy lại `score` hoặc sửa receipt. Có điểm thật theo `user_authorized_assisted_audit`, nhưng `strict_official_AB_complete=false`, `project_quality_claim=false`. Đính chính provenance R4 ở [gói A](../outputs/trend/quality/r7_a_sections_v1/provenance_correction.json); không gọi nhãn có bản nháp model là hai lượt gán độc lập. Giữ nhãn, tracking, quyết định và receipt gốc.
+- **Báo cáo:** [hướng dẫn ghép 5 mục A và a.bib](../outputs/trend/quality/r7_a_sections_v1/README.md), kèm coverage 5 kỳ, ví dụ R5 và preview 8 trang. [Script UMAP](../report/trend/figures/a_topic_umap.py) chỉ vẽ 121 tọa độ đã khóa; cần môi trường vẽ riêng có Matplotlib/NumPy nếu muốn dựng lại hình, không cài vào môi trường NLP. Không chạy lại embedding của B.
+- **SPEC:** [đối chiếu phần A](SPEC_REVIEW_A.md) ghi bằng chứng và phần còn chờ; không tự thay xác nhận A/B/giảng viên trong SPEC chung.
+
+## 7. Lỗi và bàn giao
+
+| Lỗi | Xử lý |
 |---|---|
-| `annotator`, `annotation_origin` | Bên chịu trách nhiệm (A hoặc B) và nguồn tạo nhãn thực tế. Phân biệt lượt người tự gán, nhãn có hỗ trợ và lượt người đã duyệt. |
-| `split`, `venue_edition`, `paper_id` | Chép split từ H4 và kỳ/ID từ gói văn bản. |
-| `text_version_id`, `normalized_text_sha256` | Chép nguyên từ dòng JSONL của bài để cố định văn bản. |
-| `start_char`, `end_char`, `evidence_text` | Một dòng cho mỗi lần nhắc. Chọn cụm ngắn nhất còn đủ nhận diện khái niệm, giữ thành phần phân biệt phiên bản hoặc biến thể. Đếm ký tự Unicode từ 0, đầu đóng và cuối mở. Sao chép nguyên văn chữ hoa, dấu và khoảng trắng. Kiểm `normalized_text[start_char:end_char] == evidence_text`. |
-| `entity_type` | `Task` cho bài toán, `Method` cho phương pháp/mô hình, `Dataset` cho bộ dữ liệu cụ thể. Tên đầy đủ và chữ viết tắt riêng biệt có thể có hai span trỏ cùng khái niệm. |
-| `entity_id`, `entity_name` | Với khái niệm đã biết, dùng ID và tên chuẩn theo từ điển. Với khái niệm mới, để ID rỗng, điền tên mô tả nhất quán trong cột tên để hòa giải. Gold được giữ riêng khỏi nguồn khai thác ứng viên v3. |
-| `relation_type` | Ghi `STUDIES_TASK` khi tác giả nghiên cứu bài toán, `USES_METHOD` khi họ sử dụng hoặc triển khai phương pháp, `EVALUATED_ON` khi họ đánh giá trên bộ dữ liệu. Để trống nếu lần nhắc chỉ là bối cảnh, so sánh, phủ định, dự định, dữ liệu huấn luyện hoặc chưa đủ bằng chứng. |
+| Thiếu H8/raw/cache | Kiểm clone/gói khôi phục và hash; không sinh dữ liệu mới để thay |
+| `Input hash mismatch` / `replay mismatch` | Dừng, đối chiếu manifest/code/config đúng main và newline policy; không sửa hash hoặc rule |
+| `ModuleNotFoundError` | Kiểm interpreter/PYTHONPATH; UI và NLP là hai môi trường; không nâng thư viện NLP để chữa UI |
+| H9/H12 khác snapshot hoặc không có dữ liệu | Bàn giao lại nguồn đúng hash; A không tính thay kết quả B |
+| Neo4j không khả dụng | Dùng file mode để đọc phần A; phối hợp B nếu cần Cypher live; ghi rõ chưa đo/kiểm live |
 
-Ví dụ giả lập: trong `We evaluate on ExampleSet.`, span Dataset là `ExampleSet`, offset `[15,25)`, quan hệ `EVALUATED_ON`. Khi một cụm xuất hiện nhiều lần, xác định vị trí và quan hệ riêng theo ngữ cảnh từng lần.
+B nhận main có phần A đã merge qua PR 39, khôi phục H8 khi cần, chạy 5 lệnh kiểm, ghép báo cáo và cùng nghiệm thu. Dữ liệu chỉ đại diện mẫu 1.750 bài; số bài có chủ đề khác số bài NLP thành công. Không suy từ verify cấu trúc hoặc P_graph thành chất lượng toàn dự án >90%.
 
-## Xuất và verify NLP Trend sau khi đóng băng
+## 8. Lịch sử và ghi chú local được bảo toàn
 
-Cấu hình `config/trend_nlp.json` đọc danh sách H5 theo đúng thứ tự trong `config/trend_graph.json` của PR #24. Đường chạy luật dùng từ điển hợp nhất có `version="v3"` và ba danh sách `tasks`, `methods`, `datasets`. Tham số `model="blank"` chọn tokenizer spaCy tiếng Anh. Nhóm cần hoàn tất duyệt từ điển và chọn cấu hình trên dev trước khi chạy toàn corpus.
+H1/H3 → H4 → H5 → khai thác ứng viên/dev → khóa H7 → khóa H8 là thứ tự xây dựng đã thực hiện. Collector/cleaner có thể tạo timestamp/snapshot mới nên không replay vào thư mục khóa chỉ để mở app. Hướng dẫn gán nhãn/schema ở [TEST_ANNOTATION.md](TEST_ANNOTATION.md); protocol inference/export ở H7_SLM_RUN. Các gói A1/v2/A8 và fixture là lịch sử, không dùng CLI đó làm tuyến hiện hành.
 
-```powershell
-py -3.12 -B -m src.nlp --config config/trend_nlp.json
-py -3.12 -B -m src.nlp.verify --config config/trend_nlp.json
-```
+Khối dưới là thay đổi local có sẵn, được giữ nguyên văn để bảo toàn công việc đang làm. Nó tham chiếu `src/nlp/h7_candidates.py` hiện còn untracked; không phải bước bắt buộc của bản chạy H8 và không được dùng để gọi model hoặc đổi từ điển đã khóa trong lượt này.
 
-Đích bàn giao là `data/processed/mxh_cv_trend/nlp/`. Kiểm tra `summary.json` có số cạnh dương cho đủ năm kỳ, verify replay pass và manifest có `graph_ready=true`, phiên bản code/model, hash từ điển và hash các bảng. Prefix evidence mới có dạng `v3-task-…`, `slm-method-…` hoặc tương tự theo đúng loại thực thể. Các bản A4/B5 cũ dùng cấu hình và kiểu manifest trung gian của chúng.
+## Đề xuất ứng viên từ điển bằng SLM
 
-## Metadata CVPR 2025 và 2026 (H5)
-
-Chạy từ gốc repo với Python 3.12. Replay dùng các phản hồi CVF và OpenAlex đã lưu. Để thu lần đầu, bỏ `--offline` ở lệnh collector và cấu hình `OPENALEX_API_KEY` trong môi trường hoặc file `.env` local.
+Chạy sau khi checkout có `src/slm`, cấu hình Ollama và đủ năm manifest H5 từ PR #24. Dùng local Ollama với model và digest trong `config/trend_slm.json`.
 
 ```powershell
-$year = 2026  # Đổi thành 2025 để replay kỳ trước
-py -3.12 -B -X utf8 -m src.collect --config "config/a_cvpr${year}_350.json" --offline
-py -3.12 -B -X utf8 -m src.clean --config "config/a_cvpr${year}_h5.json"
-py -3.12 -B -X utf8 -m src.clean.h5_coverage --year $year
+py -3.12 -B -m src.nlp.h7_candidates --output-dir outputs/trend/nlp/candidate_review
 ```
 
-H7 đọc từng bảng theo trường `files` của [manifest 2025](../data/processed/cvpr2025/h5/snapshot_manifest.json) hoặc [manifest 2026](../data/processed/cvpr2026/h5/snapshot_manifest.json). Bảng dùng chung với snapshot collector có thể nằm ngoài thư mục `h5/`. Lệnh cuối verify lại snapshot, so rank, ID và URL với lock rồi xuất [độ phủ 2025](../outputs/trend/quality/cvpr2025_h5.json) hoặc [độ phủ 2026](../outputs/trend/quality/cvpr2026_h5.json). Một bài có affiliation khi có ít nhất một tác giả liên kết được với tổ chức qua bằng chứng của chính bài đó. Ở mức lượt tác giả, đếm `authorship_id` riêng biệt để một tác giả có nhiều tổ chức vẫn chỉ tính một lần. Các liên kết thiếu bằng chứng giữ null. Xem `needs_review.csv` theo manifest.
+Script đối chiếu H4 và loại 100 ID gold trước khi đọc HTML từng bài. Prompt lấy ví dụ từ một bài CVPR 2024 ngoài gold, kiểm đúng span và ghi ID cùng hash prompt vào `summary.json`. Tập ứng viên tối đa 330 bài mỗi kỳ. Có thể thêm `--per-edition 5` và dùng thư mục đầu ra riêng để chạy thử 5 bài mỗi kỳ.
 
-Để tái tạo [pilot metadata CVPR 2026](../outputs/trend/quality/cvpr2026_pilot.json), chạy `py -3.12 -B -X utf8 -m src.integration.cvpr_metadata_pilot`. Pilot đếm tổ chức xuất hiện trong Work OpenAlex đã khớp. H5 đo liên kết đã qua bước xác minh danh tính và affiliation theo bài.
+`candidates.csv` đếm mỗi tên chuẩn hóa một lần mỗi bài và giữ ví dụ có ID, phiên bản văn bản, span cùng số bài theo kỳ. Cột `existing_entity_ids` gợi ý tên trùng từ điển cũ. Lọc `passes_min_five=true` để tìm tên có ít nhất năm bài trong lượt chạy. Khi duyệt, gộp alias cùng khái niệm, xác định ID chuẩn và điền `decision`, `canonical_id`, `review_notes`. Chỉ đưa mục hai người duyệt vào v3. Xem số bài thành công, lỗi và số cụm bị loại do thiếu span trong `summary.json`. Khi chạy lại, client dùng cache theo model và prompt. Giữ bản CSV đang duyệt ở thư mục riêng để bảo toàn quyết định.
 
-Với CVPR 2026, quy tắc `openalex-work-match` v1.2.0 kiểm tra tiêu đề, đủ tác giả theo đúng thứ tự và bằng chứng DOI, hội nghị/năm hoặc liên kết phiên bản. Dạng tên “họ, tên” được đối chiếu với cách ghi gốc tại cùng vị trí trên CVF. Liên kết arXiv kiểm mã bài trên URL chính thức, phiên bản chỉ định và năm xuất bản. Trong báo cáo H5, nhóm `linked_version_only` cho biết tổ chức được ghi trên Work liên kết. Khi dùng Q1/Q3, cần ghi rõ nguồn này vì affiliation có thể thay đổi giữa bản preprint và thời điểm hội nghị.
+Nguồn đối chiếu hiện hành vẫn là các mục 1–7 ở trên.

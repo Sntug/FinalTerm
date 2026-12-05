@@ -1,0 +1,17 @@
+{
+  "source_main": "400887c71b583cac3eb79b6d3ffb34a6499a5f49",
+  "scope": "Publication of RUN_A, A SPEC review and existing verification only",
+  "verification_file": "outputs/trend/quality/run_a_spec_review_v1/verification.json",
+  "verification_sha256": "33692878cfac7de9bf7cbf5882e75251aa85de518e0100168b3bbb453922a0a7",
+  "workspace_documents_raw_sha256": {
+    "docs/RUN_A.md": "3b02b42f6216421ccb7899ca5826d448290790bb2e0c6f7943d3a382e6815949",
+    "docs/SPEC_REVIEW_A.md": "8c61f449ca516cdc5f0960809a438255a14234517ef8d2c3a1e7228c133d1063"
+  },
+  "published_documents_lf_sha256": {
+    "docs/RUN_A.md": "3358cb075e6f5a9c54c39a54b0baf28c60c357b332b7b5ed34ad9ab91ac74373",
+    "docs/SPEC_REVIEW_A.md": "8c61f449ca516cdc5f0960809a438255a14234517ef8d2c3a1e7228c133d1063"
+  },
+  "hash_policy": "Verification documents hashes refer to original workspace bytes; published Markdown Git blobs use LF. Original workspace bytes are preserved. Verification JSON is published byte-exact.",
+  "model_calls_during_publication": 0,
+  "checks_reused": "5/5 offline checks and 12/12 restored H8 table hashes from verification.json; no unnecessary rerun."
+}

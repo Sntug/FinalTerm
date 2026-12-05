@@ -1,0 +1,80 @@
+\section{Chỉ số và kết quả xu hướng trên mẫu}
+\label{sec:a-trend}
+H10a tính chỉ số từ cùng H8 khóa; H10b nối chủ đề với nhóm, tác giả và tổ
+chức theo các bảng H9. Miền chủ đề là 121 node accepted của H8
+(49 Task, 49 Method, 23 Dataset), không phải toàn bộ 137 ID trong catalog~\cite{aMetrics}.
+
+\subsection{Mẫu số, cổng so sánh và nhãn}
+M1 là $x/n$: $x$ đếm paper ID riêng biệt có cạnh hợp lệ tới chủ đề,
+$n$ gồm mọi bài đủ văn bản và NLP thành công, kể cả bài không trích được
+chủ đề nào. Mỗi kỳ có $n=350$.
+M2 là $\Delta=100(x_2/n_2-x_1/n_1)$, đơn vị điểm phần trăm.
+So sánh chính là CVPR 2025--2026; hai so sánh phụ là CVPR 2024--2025 và
+ICCV 2023--2025. Không dùng chênh lệch khác hội nghị để kết luận tăng theo thời gian.
+
+Cổng yêu cầu chọn mẫu đã xác minh, văn bản mỗi kỳ ít nhất $95\%$,
+chênh độ phủ không quá 5 điểm phần trăm và NLP thành công ít nhất $95\%$.
+Cả ba cặp qua cổng, văn bản và NLP đều 350/350 mỗi kỳ. Nếu cổng không đạt,
+chỉ hiện $x/n$, $\Delta$ và nhãn mô tả. Với cặp qua cổng, Fisher exact hai
+phía và Benjamini--Hochberg~\cite{aBH1995} được áp cho đủ 121 chủ đề trước khi lọc UI;
+nhãn có bằng chứng yêu cầu $q<0{,}05$ và đúng dấu $\Delta$.
+Wilson 95\%~\cite{aWilson1927} đi cùng tỷ trọng M1. Các khoảng và kiểm định không tính sai số NLP.
+Config H10a được hiện thực hóa ngày 02/12 từ ngưỡng đã nêu trong SPEC/PLAN,
+không khóa file từ C0 và không được mô tả như vậy; summary ghi không chọn
+ngưỡng từ kết quả H10a~\cite{aMetrics}.
+
+M4 gọi ứng viên mới nổi khi kỳ trước dưới $1\%$, kỳ sau ít nhất $3\%$ và
+$x_2\geq15$. M5 đối chiếu CVPR/ICCV 2025, chỉ là khác biệt hai mẫu.
+M8--M9 xếp nhóm/tổ chức/tác giả theo số bài riêng biệt và tỷ trọng trong nhóm;
+một bài có nhiều thành viên cùng viết vẫn tính một lần. Mẫu số nhóm và
+bài nguồn phải hiển thị cùng thứ hạng, không diễn giải thành danh tiếng ngoài đời.
+
+\subsection{Kết quả thực đo}
+Trong 363 hàng so sánh (3 cặp $\times$ 121 chủ đề), 362 hàng chưa đủ bằng
+chứng, một hàng giảm có bằng chứng và không có hàng tăng có bằng chứng.
+Diffusion Model ở CVPR 2025--2026 giảm từ $21/350=6{,}00\%$ xuống
+$2/350=0{,}57\%$, $\Delta=-5{,}43$ điểm phần trăm,
+$p=0{,}00005119$, $q=0{,}006194$. Không có ứng viên M4 đạt ngưỡng.
+Đây là kết quả trong mẫu và theo cấu hình trích xuất, không chứng minh
+toàn hội nghị hoặc lĩnh vực suy giảm chủ đề đó.
+
+Tuyến demo 3D Reconstruction ở CVPR 2025--2026 có $4/350$ và $7/350$,
+tăng mô tả $0{,}86$ điểm phần trăm nhưng vẫn ``chưa đủ bằng chứng'';
+không gọi đây là chủ đề tăng có ý nghĩa. Bảng H10b và đường đi Q1/Q3/Q1b
+cho phép kiểm paper ID đứng sau chủ đề và nhóm. Các số tự động này không
+thay bước nghiệm thu demo chung hoặc kiểm tay danh tính.
+
+\subsection{Trực quan embedding từ tọa độ khóa}
+Hình~\ref{fig:a-topic-umap} dùng nguyên 121 tọa độ trong
+\path{outputs/trend/embed/topic_umap.csv} của H12: 49 Task, 49 Method và
+23 Dataset. Tọa độ gắn với cùng snapshot/content H8; chỉ dựng hình,
+không huấn luyện lại FastRP, không fit lại UMAP và không gọi model.
+Màu và hình dạng phân biệt loại chủ đề; diện tích marker tăng theo
+$20+9\sqrt{n_{\mathrm{papers}}}$, trong đó số bài lấy từ CSV H12.
+
+\begin{figure}[!htbp]
+\centering
+\graphicspath{{report/trend/figures/}{figures/}}
+\includegraphics[width=\linewidth]{a_topic_umap.pdf}
+\caption{UMAP của 121 chủ đề H8 từ tọa độ H12 đã khóa (seed UMAP 42).
+Đây là phép chiếu để trực quan; trục không có đơn vị ngữ nghĩa và không
+dùng khoảng cách 2D để kết luận chất lượng, mức tăng trưởng hay thứ hạng.
+Danh sách chủ đề tương tự trong app lấy cosine của embedding gốc,
+không lấy khoảng cách trên hình này.}
+\label{fig:a-topic-umap}
+\end{figure}
+
+Nguồn và hash tọa độ ở manifest H12~\cite{aH12}; script chỉ vẽ tại
+\path{report/trend/figures/a_topic_umap.py} kiểm hash trước khi xuất PDF/PNG.
+Hình này đáp ứng phần trực quan trong báo cáo, không thay kiểm nghiệm
+top-5 chủ đề tương tự trên trang 2a hoặc nghiệm thu demo chung.
+
+\subsection{Đầu ra và giới hạn}
+\path{outputs/trend/metrics/} có 605 hàng tỷ trọng, 363 hàng thay đổi,
+363 hàng kiểm M4, 121 hàng khác biệt hội nghị và 3 dòng comparability.
+H10b giữ bảng leader và mẫu số nhóm; hướng dẫn chuẩn nằm ở
+\path{docs/H10A_TREND.md} và \path{docs/H10B_TOPIC_LEADERS.md}.
+Không tái tính metrics hoặc thay ngưỡng khi soạn báo cáo này.
+Mẫu cố định, abstract-only, thiếu ID và affiliation cùng recall thấp giới
+hạn khả năng suy rộng. Việc không thấy chủ đề trong mẫu không có nghĩa
+chủ đề không tồn tại, và nhãn thống kê không bảo đảm sai số NLP bằng không.

@@ -1,0 +1,257 @@
+{
+  "date": "2026-12-05",
+  "source_main": "400887c71b583cac3eb79b6d3ffb34a6499a5f49",
+  "scope": "RUN_A current workflow and A technical SPEC cross-check; no B/group/teacher approval inferred",
+  "commands": [
+    {
+      "case": "h4",
+      "exit_code": 0,
+      "output": "gold_set.csv: 100 papers, 5 dev + 15 test per edition, sha256=2b47626335e9c3c990574e7a496ea8af7113eb00115bfb8d163a67734e21f3d8\r\n"
+    },
+    {
+      "case": "r0",
+      "exit_code": 0,
+      "output": "{\r\n  \"version\": \"test-subset-25-v1\",\r\n  \"status\": \"locked_metadata_selection\",\r\n  \"source\": \"data/gold/gold_set.csv\",\r\n  \"source_sha256\": \"2b47626335e9c3c990574e7a496ea8af7113eb00115bfb8d163a67734e21f3d8\",\r\n  \"output\": \"data/gold/test_subset_25.csv\",\r\n  \"output_sha256\": \"2d6bb7eb02e58cbef1d4e1e7579f8ae0a20a4591ebc4158a56b3eb851109513f\",\r\n  \"code_sha256_lf\": \"4d1588f9406eaab50c232f076f725bfced1a29f6925d332707f557ed39b2ef5a\",\r\n  \"papers\": 25,\r\n  \"per_edition\": 5,\r\n  \"remaining_test_papers\": 50,\r\n  \"rule\": \"Within split=test per venue_edition, sort by integer selection_rank then paper_id; take first five.\",\r\n  \"before_stage\": \"R0b: full-corpus cache merge and postprocessing\",\r\n  \"selection_inputs\": [\r\n    \"venue_edition\",\r\n    \"split\",\r\n    \"selection_rank\",\r\n    \"paper_id\"\r\n  ],\r\n  \"text_or_model_output_read\": false,\r\n  \"unchanged_H4\": true,\r\n  \"remaining_test_policy\": \"Still held out; never candidate discovery or few-shot.\"\r\n}\r\n"
+    },
+    {
+      "case": "h10a",
+      "exit_code": 0,
+      "output": "{\r\n  \"passed\": true,\r\n  \"mode\": \"verify\",\r\n  \"deterministic_replay\": true,\r\n  \"snapshot_id\": \"snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f\",\r\n  \"row_counts\": {\r\n    \"topic_share.csv\": 605,\r\n    \"topic_change.csv\": 363,\r\n    \"emerging.csv\": 363,\r\n    \"venue_gap_2025.csv\": 121,\r\n    \"comparability.csv\": 3\r\n  },\r\n  \"model_calls\": 0,\r\n  \"network_requests\": 0,\r\n  \"manifest_sha256\": \"fae30c6d2e6d457edc1984c3feb8bc91d7ad6b9397b4397c7c6a176c7661084c\"\r\n}\r\n"
+    },
+    {
+      "case": "h10b",
+      "exit_code": 0,
+      "output": "{\r\n  \"passed\": true,\r\n  \"mode\": \"verify\",\r\n  \"snapshot_id\": \"snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f\",\r\n  \"rows\": 6574,\r\n  \"rows_by_type\": {\r\n    \"Group\": 831,\r\n    \"Institution\": 1717,\r\n    \"Author\": 4026\r\n  },\r\n  \"network_requests\": 0,\r\n  \"model_calls\": 0,\r\n  \"manifest_sha256\": \"cea289a8d77aeb795f4da9f4052fb6f8b4aca8db7db9c4553d15434568368ec7\"\r\n}\r\n"
+    },
+    {
+      "case": "h11",
+      "exit_code": 0,
+      "output": "{\r\n  \"passed\": true,\r\n  \"mode\": \"verify\",\r\n  \"snapshot_id\": \"snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f\",\r\n  \"cases\": 10,\r\n  \"manifest_sha256\": \"185993c9fd8e8abe30753a6fb80320d30ff5e54b7736144b2700fe408dbdb2a9\",\r\n  \"network_requests\": 0,\r\n  \"model_calls\": 0\r\n}\r\n"
+    }
+  ],
+  "offline_checks_passed": 5,
+  "model_calls": 0,
+  "new_R5_scoring": false,
+  "UI_browser_Neo4j_not_run": true,
+  "H8_archive_sha256": "cb516cdfc27866822185ca4d6b14fb4a6be4cc1be18738ce7e4589455ee718f5",
+  "restore_new_directory": true,
+  "restored_tables_hash_verified": 12,
+  "preexisting_files_checked": 21170,
+  "preexisting_changed": [
+    "docs/RUN_A.md"
+  ],
+  "RUN_A_local_addition_preserved_verbatim": true,
+  "B_SPEC_PLAN_locked_sources_other_local_preserved": true,
+  "staged_files": [],
+  "links": [
+    {
+      "document": "docs/RUN_A.md",
+      "target": "R5_EVALUATION.md",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/RUN_A.md",
+      "target": "../outputs/trend/quality/r7_a_sections_v1/README.md",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/RUN_A.md",
+      "target": "H7_SLM_RUN.md",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/RUN_A.md",
+      "target": "../outputs/trend/h8_lock_7a183262.zip",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/RUN_A.md",
+      "target": "H10A_TREND.md#chạy",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/RUN_A.md",
+      "target": "../outputs/trend/quality/run_a_spec_review_v1/verification.json",
+      "verified": "new evidence"
+    },
+    {
+      "document": "docs/RUN_A.md",
+      "target": "H10A_TREND.md",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/RUN_A.md",
+      "target": "H10B_TOPIC_LEADERS.md",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/RUN_A.md",
+      "target": "H11_QUERIES_A.md",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/RUN_A.md",
+      "target": "RUN_B.md",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/RUN_A.md",
+      "target": "A_PAGES.md",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/RUN_A.md",
+      "target": "H10B_TOPIC_LEADERS.md",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/RUN_A.md",
+      "target": "RAG_QUESTIONS_A.md",
+      "verified": "main (local checkout predates PR36)"
+    },
+    {
+      "document": "docs/RUN_A.md",
+      "target": "H7_SLM_RUN.md",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/RUN_A.md",
+      "target": "R5_EVALUATION.md",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/RUN_A.md",
+      "target": "../outputs/trend/quality/r7_a_sections_v1/provenance_correction.json",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/RUN_A.md",
+      "target": "../outputs/trend/quality/r7_a_sections_v1/README.md",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/RUN_A.md",
+      "target": "../report/trend/figures/a_topic_umap.py",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/RUN_A.md",
+      "target": "SPEC_REVIEW_A.md",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/RUN_A.md",
+      "target": "TEST_ANNOTATION.md",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "SPEC_trend_app.md#3-quyết-định-kỹ-thuật",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "PLAN_trend_app.md#2-quyền-sở-hữu-thư-mục",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "../config/a_h7_freeze_v1.json",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "../outputs/trend/quality/r7_a_sections_v1/coverage.csv",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "../report/trend/sections/a_quality.tex",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "../outputs/trend/snapshot_check.json",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "../data/processed/mxh_cv_trend/graph/snapshot_manifest.json",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "../outputs/trend/embed/similar_topics.csv",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "../config/a_pages_v1.json",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "../report/trend/figures/a_topic_umap.pdf",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "../outputs/trend/quality/r7_a_sections_v1/umap_figure.json",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "../outputs/trend/rag_a_release/manifest.json",
+      "verified": "main (local checkout predates PR36)"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "../config/a_slm_inference_v1.json",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "../data/processed/mxh_cv_trend/nlp/snapshot_manifest.json",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "RAG_QUESTIONS_A.md",
+      "verified": "main (local checkout predates PR36)"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "../outputs/trend/rag_20_check/receipt.json",
+      "verified": "main (local checkout predates PR36)"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "../outputs/trend/quality/r7_a_sections_v1/provenance_correction.json",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "R5_EVALUATION.md",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "H10A_TREND.md",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "RUN_A.md",
+      "verified": "workspace"
+    },
+    {
+      "document": "docs/SPEC_REVIEW_A.md",
+      "target": "../outputs/trend/quality/run_a_spec_review_v1/verification.json",
+      "verified": "new evidence"
+    }
+  ],
+  "documents": {
+    "docs/RUN_A.md": "3b02b42f6216421ccb7899ca5826d448290790bb2e0c6f7943d3a382e6815949",
+    "docs/SPEC_REVIEW_A.md": "8c61f449ca516cdc5f0960809a438255a14234517ef8d2c3a1e7228c133d1063"
+  }
+}
