@@ -1,0 +1,36 @@
+{
+  "source_main": "90e7a22088d7329c4d65e446dd70c63c165012b6",
+  "labels": 55,
+  "duplicate_labels": [],
+  "missing_refs": [],
+  "missing_citations": [],
+  "duplicate_bib_keys": [],
+  "citation_keys_used": 43,
+  "manual_original": {
+    "1": 20
+  },
+  "manual_filled": {
+    "1": 17,
+    "0": 3
+  },
+  "manual_differences": [
+    {
+      "id": "A06",
+      "original": "1",
+      "filled": "0",
+      "reason": "Số khớp nhưng ba cặp đầu đều 1/21 và hòa; AE-CZ, AE-GB cùng một bài nên không phải ba hợp tác riêng"
+    },
+    {
+      "id": "B07",
+      "original": "1",
+      "filled": "0",
+      "reason": "Ba cặp đầu đều 1/9 và hòa; AE-CN, AE-SG cùng bài GP-NeRF; nguồn có bài NeRF chỉ là phụ"
+    },
+    {
+      "id": "B08",
+      "original": "1",
+      "filled": "0",
+      "reason": "L003 có 14 chủ đề, câu trả lời chỉ liệt kê 6 và không báo còn thiếu"
+    }
+  ]
+}
