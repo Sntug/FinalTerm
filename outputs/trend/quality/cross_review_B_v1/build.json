@@ -1,0 +1,18 @@
+{
+  "source_main": "90e7a22088d7329c4d65e446dd70c63c165012b6",
+  "compiler": "Tectonic/XeTeX",
+  "compatibility_changes": [
+    "Removed pdfTeX-specific pdfoutput instruction on build input only",
+    "Replaced cmap/inputenc/T5/lmodern with fontspec and Times New Roman/Arial/Consolas on build input only"
+  ],
+  "source_main_sha256": "33be93451a42b1db13f042cc7b3be37fef75130169f45e866ed633a3d90ef866",
+  "build_input_sha256": "fa6d1088e4f6b93da03fda397359e169f40a30c1b2658173d4b4b7cdce45d3a1",
+  "native_pdflatex_latexmk_verified": false,
+  "compile_exit": 0,
+  "source_files_modified": false,
+  "layout_copy_changes": "Bounded wrapping columns in technology/runtime/pilot tables; see proposed_layout_changes.patch",
+  "preview_only_preamble": "xurl, emergency stretch, sloppy and draft label",
+  "original_snapshot_unchanged": true,
+  "draft_stamp": "Compact first-page notice, RAG manual scores pending",
+  "build_input_hashing": "SHA256 of UTF-8 LF compiler stdin; normalize CRLF to LF when checking build_input_preview.tex. Published-file raw hashes are recorded separately in files.json."
+}

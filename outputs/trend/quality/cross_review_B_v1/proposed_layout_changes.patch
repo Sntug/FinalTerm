@@ -1,0 +1,77 @@
+--- a/report/trend/sections/b_system.tex
++++ b/report/trend/sections/b_system.tex
+@@ -26,7 +26,7 @@
+ \centering\small
+ \caption{Công nghệ và phiên bản (đo trên Apple M1 16~GB cho SNA và embedding; giao diện kiểm trên Windows).}
+ \label{tab:b-system-tech}
+-\begin{tabularx}{\linewidth}{@{}p{3.1cm}Xl@{}}
++\begin{tabularx}{\linewidth}{@{}p{2.9cm}Xp{5cm}@{}}
+ \toprule
+ Thành phần & Công cụ & Phiên bản \\
+ \midrule
+--- a/report/trend/sections/b_requirements.tex
++++ b/report/trend/sections/b_requirements.tex
+@@ -219,7 +219,7 @@
+ \caption{Thời gian chạy trên đồ thị đã khóa (giây). Truy vấn: trung vị của 5 lần đo sau 1 lần chạy nóng,
+ giá trị thấp nhất và cao nhất theo các ca mẫu. Các bước SNA và embedding: một lần chạy.}
+ \label{tab:b-runtime}
+-\begin{tabular}{@{}llr@{}}
++\begin{tabularx}{\linewidth}{@{}p{4.8cm}Xr@{}}
+ \toprule
+ Nhóm & Bước hoặc ca & Giây \\
+ \midrule
+@@ -239,7 +239,7 @@
+  & đọc đồ thị & 0,514 \\
+  & tổng cả bước embedding & 15,740 \\
+ \bottomrule
+-\end{tabular}
++\end{tabularx}
+ \end{table}
+ 
+ Phần chiếm nhiều thời gian nhất là mạng tham chiếu cho thế giới nhỏ: 24,999 trong 28,494 giây
+--- a/report/trend/sections/b_slm_graphrag.tex
++++ b/report/trend/sections/b_slm_graphrag.tex
+@@ -29,10 +29,10 @@
+ 
+ \begin{table}[!htbp]
+ \centering\small
+-\caption{Kết quả pilot 20 abstract trên Apple M1 16~GB (\texttt{outputs/trend/slm\_pilot/summary.json}).
++\caption{Kết quả pilot 20 abstract trên Apple M1 16~GB.
+ Thời gian cho 1.750 bài là ngoại suy từ 20 bài, không phải đo thực.}
+ \label{tab:b-slm-pilot}
+-\begin{tabular}{@{}lrr@{}}
++\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+ \toprule
+ Đại lượng & Qwen3-4B & Qwen3-8B \\
+ \midrule
+@@ -44,7 +44,8 @@
+ Bộ nhớ Ollama nạp mô hình (GB) & 2,96 & 4,73 \\
+ Ngoại suy cho 1.750 bài (giờ) & 3,14 & 4,52 \\
+ \bottomrule
+-\end{tabular}
++\end{tabularx}
++\par\smallskip{\footnotesize Nguồn: \path{outputs/trend/slm_pilot/summary.json}.}
+ \end{table}
+ 
+ Pilot chỉ chứng minh mô hình chạy được trên máy demo và trả đúng cấu trúc JSON. JSON hợp lệ không có
+--- a/report/trend/main.tex
++++ b/report/trend/main.tex
+@@ -15,7 +15,7 @@
+ \usepackage{tabularx}
+ \usepackage{float}
+ \usepackage{enumitem}
+-\usepackage{url}
++\usepackage{xurl}
+ \usepackage[unicode]{hyperref}
+ \hypersetup{colorlinks=true, linkcolor=blue!55!black,
+             urlcolor=blue!55!black, citecolor=blue!55!black,
+@@ -26,7 +26,8 @@
+ \renewcommand{\figurename}{Hình}
+ \renewcommand{\refname}{Tài liệu tham khảo}
+ \renewcommand{\abstractname}{Tóm tắt}
+-\emergencystretch=3em
++\emergencystretch=10em
++\sloppy
+ \setlength{\parskip}{3pt}
+ \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+ \newcommand{\pct}{\,\%}

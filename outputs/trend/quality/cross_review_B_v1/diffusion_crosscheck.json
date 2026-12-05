@@ -1,0 +1,33 @@
+{
+  "excluded_test_ids": 75,
+  "per_edition": {
+    "ICCV2025": {
+      "papers": 335,
+      "mentions_diffusion": 60,
+      "tagged_diffusion": 7
+    },
+    "ICCV2023": {
+      "papers": 335,
+      "mentions_diffusion": 30,
+      "tagged_diffusion": 5
+    },
+    "CVPR2025": {
+      "papers": 335,
+      "mentions_diffusion": 88,
+      "tagged_diffusion": 20
+    },
+    "CVPR2026": {
+      "papers": 335,
+      "mentions_diffusion": 68,
+      "tagged_diffusion": 2
+    },
+    "CVPR2024": {
+      "papers": 335,
+      "mentions_diffusion": 72,
+      "tagged_diffusion": 21
+    }
+  },
+  "matches_B_report": true,
+  "new_NLP_or_scoring": false,
+  "limitation": "Descriptive substring check is not an independent gold/recall measurement."
+}
