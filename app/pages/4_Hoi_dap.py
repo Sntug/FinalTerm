@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT))
 
 from app.lib import apply_theme, render_subgraph
 from app.lib.data import TABLES
+from app.lib.theme import page_intro
 from src import slm
 from src.rag import data, engine
 
@@ -34,7 +35,7 @@ def show(answer):
         if answer["fixture"]:
             st.badge("dữ liệu mẫu", color="orange")
         route = "luật" if answer["route_by"] == "rules" else "SLM"
-        st.caption(f"Ý định: {INTENTS[answer['intent']]} · định tuyến bằng {route} · {answer['latency_s']:.1f} giây")
+        st.caption(f"{INTENTS[answer['intent']]} · {answer['latency_s']:.1f} giây")
         if answer["explanation"]:
             st.info(answer["explanation"])
         st.markdown(marked(answer))
@@ -71,7 +72,7 @@ def show(answer):
 
 
 apply_theme("Hỏi đáp")
-st.title("Hỏi đáp trên đồ thị")
+page_intro("Hỏi đáp trên đồ thị", "Chọn câu hỏi mẫu hoặc nhập điều bạn muốn tìm hiểu. Mở bài nguồn để kiểm tra câu trả lời.")
 config = data.load_config()
 if config["use_fixtures"] and any(not (ROOT / TABLES[name]).exists() for name in H10):
     st.warning("Chưa có đủ bảng xu hướng và bảng nhóm chính thức: phần thiếu đang lấy từ **dữ liệu mẫu**, "
@@ -86,8 +87,14 @@ if summary.exists():
     if measured != config["project_id"]:
         st.caption(f"Bảng nhóm H9 đang tính trên {measured}, truy vấn chạy trên {config['project_id']}: "
                    "trang Nhóm có thể khác cho tới khi chạy lại H9 trên snapshot chính thức.")
+with st.expander("Cách tìm câu trả lời · GraphRAG & mô hình ngôn ngữ"):
+    st.write("Ứng dụng tìm số liệu và lần theo nhiều bước kết nối: nhóm → tác giả → bài báo → chủ đề. Bài nguồn và đường đi được đính kèm khi có dữ liệu truy vấn (GraphRAG / multi-hop).")
+    settings = engine.slm_config(config)
+    st.caption("Mô hình cấu hình: " + str(settings.get("model", "xem cấu hình SLM")) + ". Bật diễn giải trong Tùy chọn trả lời khi Ollama sẵn sàng. Số liệu được đối chiếu trước khi hiển thị.")
 turns = st.session_state.setdefault("rag_turns", [])
-use_slm = st.sidebar.toggle("Diễn giải bằng SLM (cần Ollama)", value=True)
+with st.sidebar.expander("Tùy chọn trả lời"):
+    use_slm = st.toggle("Thêm diễn giải bằng mô hình ngôn ngữ (SLM)", value=False,
+                            help="Bật khi Ollama đã sẵn sàng. Khi tắt, câu trả lời vẫn truy xuất bảng và đồ thị theo luật.")
 if st.sidebar.button("Xóa hội thoại"):
     turns.clear()
 context = turns[-1]["context"] if turns else {}
@@ -100,8 +107,10 @@ st.sidebar.markdown("**Ngữ cảnh đang xét**")
 st.sidebar.write(" · ".join(part for part in parts if part) or "chưa có")
 
 asked = None
+if not turns:
+    st.info("Chọn câu hỏi để bắt đầu. Sau đó bạn có thể hỏi tiếp về chủ đề vừa tìm được.")
 for column, example in zip(st.columns(len(EXAMPLES)), EXAMPLES):
-    if column.button(example):
+    if column.button(example, disabled=(example == EXAMPLES[1] and not context.get("topic_id")), width="stretch"):
         asked = example
 history = st.container()
 asked = st.chat_input("Hỏi bằng tiếng Việt hoặc tiếng Anh", height=96) or asked

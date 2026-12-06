@@ -1,152 +1,212 @@
+"""Explore saved SNA results and a snapshot-verified collaboration graph."""
 import sys
 from pathlib import Path
 
 import pandas as pd
+import plotly.graph_objects as go
 import streamlit as st
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from lib import apply_theme, load_table, render_subgraph, run_cypher
+from lib import load_table
 from lib.sna import edition_order, ranked_groups, snapshot_header
+from app.a.graph_view import render_subgraph
+from app.lib.network_view import display_graph, edition_members, network_records
+from app.lib.theme import apply_theme, page_intro, bar_chart, finding
 
-HEADERS = {"name": "Tên", "country_code": "Quốc gia", "pagerank": "PageRank", "rank": "Hạng", "degree": "Bậc",
-           "strength": "Bậc có trọng số", "n_papers": "Số bài", "n_edition_papers": "Số bài trong kỳ",
-           "core_number": "k-core", "in_main_core": "Main core", "community_id": "Cộng đồng", "is_community_core": "Hạt nhân",
+HEADERS = {"name": "Tên", "country_code": "Quốc gia", "pagerank": "PageRank", "rank": "Hạng toàn mạng",
+           "degree": "Số đối tác", "strength": "Tổng trọng số", "n_papers": "Số bài (mọi kỳ)",
+           "n_edition_papers": "Số bài trong kỳ", "core_number": "k-core", "in_main_core": "Thuộc lõi lớn nhất",
+           "community_id": "Cộng đồng", "is_community_core": "Hạt nhân nhóm",
            "n_active_authors": "Tác giả hoạt động", "hub": "Hạt nhân"}
 
-apply_theme("Mạng lưới")
-st.title("Mạng lưới đồng tác giả và tổ chức")
-summary, graph_ok = snapshot_header()
-project_id = summary["snapshot"]["project_id"]
-periods = summary.get("periods", {})
-editions = sorted(periods.get("with_data", []), key=edition_order)
+apply_theme("Phân tích mạng xã hội")
+page_intro("Phân tích mạng xã hội",
+           "Tìm tác giả nổi bật, các nhóm hợp tác và khoảng cách giữa mọi người.")
+summary, _ = snapshot_header(check_graph=False)
+try:
+    communities = load_table("communities")
+    kcore = load_table("kcore")
+    author_pagerank = load_table("pagerank_author")
+    ranking = load_table("group_ranking")
+except (OSError, ValueError):
+    st.error("Thiếu bảng phân tích mạng. Cần đủ gói SNA cùng bản dữ liệu để xem kết quả.")
+    st.stop()
 
-communities = load_table("communities")
-kcore = load_table("kcore")
-author_pagerank = load_table("pagerank_author")
-ranking = load_table("group_ranking")
+network = summary["coauthor"]
+distances = summary["distances"]
+louvain, core = summary["louvain"], summary["kcore"]
 names = dict(zip(kcore.author_id, kcore["name"]))
 sizes = communities.community_id.value_counts()
 hubs = dict(zip(kcore.community_id[kcore.is_community_core == 1], kcore["name"][kcore.is_community_core == 1]))
+editions = sorted(summary.get("periods", {}).get("with_data", []), key=edition_order)
+graph = None
+try:
+    with st.spinner("Đang kiểm tra dữ liệu đồ thị…"):
+        graph = display_graph(summary["snapshot"])
+except (OSError, ValueError, KeyError):
+    st.warning("Chưa có đồ thị đúng bản dữ liệu để hiển thị. Các bảng SNA đã lưu vẫn xem được; bộ lọc kỳ tạm tắt.")
 
+a, b, c, d = st.columns(4)
+a.metric("Tác giả · toàn mạng", f"{network['nodes']:,}")
+b.metric("Cặp đồng tác giả · toàn mạng", f"{network['edges']:,}")
+c.metric("Nhóm trong cụm lớn nhất", louvain["communities"], help="Louvain chỉ chạy trên thành phần liên thông lớn nhất.")
+d.metric("Tác giả trong cụm lớn nhất / tổng (LCC)", f"{network['lcc_nodes']:,}/{network['nodes']:,}")
+st.caption("Số liệu toàn mẫu · Bộ lọc chỉ đổi danh sách và hình kết nối ở tab đầu tiên.")
+
+st.sidebar.header("Lọc xếp hạng & kết nối")
 kind = st.sidebar.radio("Mạng", ["Tác giả", "Tổ chức"])
-choice = st.sidebar.selectbox("Kỳ", ["Tất cả"] + editions)
-edition = None if choice == "Tất cả" else choice
-top_n = st.sidebar.slider("Số node hạng đầu", 5, 100, 20)
-
+choice = st.sidebar.selectbox("Kỳ", ["Tất cả"] + editions, disabled=graph is None)
+edition = None if choice == "Tất cả" or graph is None else choice
+with st.sidebar.expander("Số kết quả hiển thị"):
+    top_n = st.slider("Số tác giả / tổ chức", 5, 100, 20)
 if kind == "Tác giả":
-    id_column, label = "author_id", "Author"
+    id_column = "author_id"
     table = author_pagerank.merge(kcore.drop(columns="name"), on="author_id", how="left")
-    min_core = st.sidebar.slider("k-core tối thiểu", 0, int(kcore.core_number.max()), 0, key="min_core")
+    max_core = int(kcore.core_number.max()) if len(kcore) else 0
+    with st.sidebar.expander("Lọc nhóm kết nối chặt chẽ"):
+        min_core = st.slider("Số kết nối tối thiểu trong lõi (k-core)", 0, max(1, max_core), 0, key="min_core",
+                                help="Giữ tác giả thuộc lõi k: mỗi người có ít nhất k kết nối trong lõi.")
     table = table[table.core_number >= min_core]
     in_edition = ranked_groups(ranking, edition).community_id if edition else sizes.index
-    community = st.sidebar.selectbox(
-        "Cộng đồng", ["Tất cả"] + list(in_edition),
-        format_func=lambda c: c if c == "Tất cả" else f"{c} · {sizes[c]} tác giả · {hubs.get(c, '?')}")
+    community = st.sidebar.selectbox("Nhóm hợp tác", ["Tất cả"] + list(in_edition), key="network_group",
+        format_func=lambda cid: cid if cid == "Tất cả" else f"{cid} · {sizes[cid]} tác giả · {hubs.get(cid, '?')}")
     if community != "Tất cả":
         table = table[table.community_id == community]
 else:
-    id_column, label, community = "institution_id", "Institution", "Tất cả"
+    id_column, community = "institution_id", "Tất cả"
     table = load_table("pagerank_institution")
-
-if periods.get("without_data"):
-    st.info("Chưa có dữ liệu cho kỳ: " + ", ".join(periods["without_data"]))
-
-if edition and graph_ok:
-    counts = {r["id"]: r["n_edition_papers"]
-              for r in run_cypher("trend_net_members", project_id=project_id, venue_edition=edition)}
+search = st.sidebar.text_input("Tìm tác giả / tổ chức", placeholder="Nhập tên cần tìm", key="network_search")
+if edition:
+    counts = edition_members(graph, edition)
     table = table[table[id_column].isin(counts)]
     table = table.assign(n_edition_papers=table[id_column].map(counts))
-elif edition:
-    st.warning("Không lọc được theo kỳ khi không có Neo4j; bảng dưới là toàn snapshot.")
-    edition = None
-
+if search.strip():
+    table = table[table["name"].str.contains(search.strip(), case=False, regex=False, na=False)]
 top = table.sort_values("rank").head(top_n)
 
-st.subheader(f"PageRank {kind.lower()}")
-st.caption("PageRank tính trên toàn snapshot (mọi kỳ, gồm cả node đứng riêng), trọng số là số bài chung. "
-           "Bộ lọc kỳ, k-core và cộng đồng chỉ chọn node hiển thị; thứ hạng giữ nguyên.")
-if top.empty:
-    st.info("Không có node nào khớp bộ lọc.")
-else:
-    hidden = [id_column, "community_pagerank"]
-    st.dataframe(top.drop(columns=[c for c in hidden if c in top.columns]).rename(columns=HEADERS), hide_index=True)
+rank_tab, groups_tab, distance_tab, coverage_tab = st.tabs(
+    ["Ai nổi bật?", "Nhóm hợp tác", "Khoảng cách kết nối", "Dữ liệu & giới hạn"])
+with rank_tab:
+    st.subheader("Ai có vị trí nổi bật trong mạng?")
+    st.caption(f"Đang xem: {kind} · {edition or 'Tất cả kỳ'} · {len(top)}/{len(table)} kết quả khớp bộ lọc.")
+    if top.empty:
+        st.info("Không có kết quả khớp. Thử xóa bộ lọc để xem lại danh sách.")
+        def reset_network_filters():
+            st.session_state["network_search"] = ""
+            st.session_state["network_group"] = "Tất cả"
+            st.session_state["min_core"] = 0
+        st.button("Xóa bộ lọc tên, nhóm và lõi", on_click=reset_network_filters)
+    else:
+        finding(str(top.iloc[0]["name"]) + " đứng đầu danh sách đang xem",
+                "Xem hình bên dưới để biết những kết nối giữa các tác giả hoặc tổ chức.")
+        left, right = st.columns([1, 1.3])
+        with left:
+            bar_chart(top.head(10), "name", "pagerank", "Vị trí trong mạng · 10 kết quả đầu")
+            st.caption("Vị trí trong mạng hợp tác của mẫu; không đánh giá chất lượng công trình.")
+        with right:
+            st.markdown("#### Kết nối giữa các kết quả đang xem")
+            if graph is not None:
+                records = network_records(graph, top[id_column], edition)
+                render_subgraph(records, height=430)
+                edge_count = sum("source" in row for row in records)
+                st.caption(f"{len(top)} nút · {edge_count} cạnh trong đồ thị con. "
+                           "Kéo nút để sắp xếp, cuộn để phóng to. Số trên cạnh = số bài chung trong phạm vi đang xem.")
+                with st.expander("Cách đọc hình kết nối"):
+                    st.write("Mỗi chấm là một tác giả (cam) hoặc tổ chức (xanh lá). Đường nối = có bài chung; không có chiều mũi tên. Một người không có đường trong hình vẫn có thể kết nối với người ngoài danh sách.")
+            else:
+                st.info("Đồ thị đang chờ dữ liệu cùng snapshot; xem bảng xếp hạng bên dưới.")
+        with st.expander("Bảng xếp hạng chi tiết & tải dữ liệu"):
+            hidden = [id_column, "community_pagerank"]
+            st.dataframe(top.drop(columns=[c for c in hidden if c in top]).rename(columns=HEADERS),
+                         hide_index=True, width="stretch", column_config={
+                             "PageRank": st.column_config.NumberColumn(format="%.6f")})
+            st.download_button("Tải toàn bộ kết quả khớp bộ lọc", table.sort_values("rank").to_csv(index=False).encode("utf-8-sig"),
+                               file_name="network_ranking.csv", mime="text/csv")
+        if community != "Tất cả":
+            st.page_link("pages/2b_Nhom.py", label=f"Khám phá nhóm {community}",
+                         query_params={"community": community, **({"edition": edition} if edition else {})})
 
-st.subheader("Đồ thị con")
-if not graph_ok:
-    st.info("Cần Neo4j đúng snapshot để vẽ đồ thị con.")
-elif not top.empty:
-    render_subgraph(run_cypher("trend_net_edges", project_id=project_id, ids=list(top[id_column]), venue_edition=edition))
-    st.caption(f"{len(top)} node hạng đầu theo bộ lọc (nhãn {label}) và các cạnh hợp tác giữa chúng. "
-               "Quan hệ hợp tác không có hướng; mũi tên chỉ là chiều lưu trong đồ thị.")
+    with st.expander("Cách xếp hạng · PageRank"):
+        st.write("PageRank tính vị trí từ mạng hợp tác, có trọng số là số bài chung. Điểm và hạng tính trên toàn mẫu; bộ lọc chỉ chọn người hiển thị.")
 
-st.subheader("Cộng đồng và main core")
-louvain, small, core = summary.get("louvain"), summary.get("small_components"), summary.get("kcore")
-isolated = summary.get("coauthor", {}).get("isolated_authors")
-if louvain and small and core:
-    a, b, c, d, e = st.columns(5)
-    a.metric("Cộng đồng Louvain (LCC)", louvain["communities"])
-    b.metric("Modularity", f"{louvain['modularity']:.2f}")
-    c.metric("Nhóm thành phần nhỏ", small["groups"])
-    d.metric("k_max", core["k_max"])
-    e.metric("Tác giả main core", core["main_core_size"])
-    st.caption("Louvain chỉ chạy trên thành phần liên thông lớn nhất (mã L); mỗi thành phần nhỏ từ 2 người là một nhóm (mã C)"
-               + (f"; mỗi tác giả không có đồng tác giả nào là một nhóm riêng (mã S, {isolated} nhóm). " if isolated is not None else ". ")
-               + "Cộng đồng suy từ đồng tác giả có thể khác lab chính thức.")
-if community != "Tất cả":
-    query = {"community": community, **({"edition": edition} if edition else {})}
-    st.page_link("pages/2b_Nhom.py", label=f"Mở trang Nhóm cho {community}", query_params=query)
-
-left, right = st.columns(2)
-with left:
-    shown = edition or (editions[-1] if editions else None)
-    if shown:
-        st.markdown(f"**Nhóm nổi bật trong {shown}**")
-        groups = ranked_groups(ranking, shown).head(20)
-        groups = groups.assign(hub=groups.core_author_id.map(names))
-        st.dataframe(groups[["rank", "community_id", "n_papers", "n_active_authors", "hub"]].rename(columns=HEADERS), hide_index=True)
-with right:
-    st.markdown("**Main core**")
-    st.dataframe(kcore.loc[kcore.in_main_core == 1, ["name", "core_number", "community_id"]].rename(columns=HEADERS), hide_index=True)
-
-st.subheader("Thế giới nhỏ")
-st.caption("Mạng đồng tác giả vô hướng, toàn snapshot (không lọc theo kỳ); khoảng cách tính theo số cạnh.")
-distances, network = summary.get("distances"), summary.get("coauthor")
-if distances and network:
+with groups_tab:
+    st.subheader("Những cộng đồng nào cùng nghiên cứu?")
+    st.write("Nhóm hợp tác được nhận diện từ các bài viết chung. Người nổi bật trong nhóm là người có vị trí kết nối cao nhất trong nhóm đó.")
+    with st.expander("Phương pháp phân tích · Louvain, hạt nhân & k-core"):
+        st.write("Louvain phát hiện cộng đồng trong cụm liên thông lớn nhất (LCC). Hạt nhân là người có PageRank nội bộ cao nhất. Lõi k-core giữ những người có ít nhất k kết nối với nhau trong lõi. Modularity đo mức phân chia cộng đồng.")
     a, b, c = st.columns(3)
-    a.metric("Khoảng cách trung bình trong LCC", f"{distances['l_lcc']:.2f}")
-    b.metric("Trung bình mọi cặp có đường đi", f"{distances['l_reachable']:.2f}")
-    c.metric("Tỷ lệ cặp liên thông", f"{distances['reachable_share']:.1%}")
-    st.write(f"{network['nodes']} tác giả, {network['edges']} cạnh, {network['components']} thành phần liên thông. "
-             f"LCC: {network['lcc_nodes']} tác giả ({network['lcc_share']:.1%}), {network['lcc_edges']} cạnh, "
-             f"đường kính {distances['lcc_diameter']}.")
-else:
-    st.info("summary.json chưa có ba số khoảng cách.")
-world = summary.get("small_world")
-if world:
-    st.markdown(f"**So với {world['networks']} mạng tham chiếu liên thông giữ dãy bậc (trên LCC)**")
-    st.dataframe(pd.DataFrame([
-        {"Chỉ số": "Khoảng cách trung bình L", "LCC thật": distances["l_lcc"], "Tham chiếu (TB)": world["l_rand"]["mean"],
-         "Min": world["l_rand"]["min"], "Max": world["l_rand"]["max"]},
-        {"Chỉ số": "Hệ số gom cụm C", "LCC thật": world["clustering_lcc"], "Tham chiếu (TB)": world["c_rand"]["mean"],
-         "Min": world["c_rand"]["min"], "Max": world["c_rand"]["max"]},
-    ]), hide_index=True)
-    verdict = world["conclusion"]
-    st.info(verdict["text"])
-    st.caption(f"Quy tắc kết luận: {verdict['rule']}. Hệ số gom cụm bị đẩy cao vì mỗi bài tạo một clique.")
+    a.metric("Mức phân chia nhóm", f"{louvain['modularity']:.3f}")
+    b.metric("Số kết nối tối thiểu ở lõi lớn nhất", core["k_max"])
+    c.metric("Tác giả trong lõi lớn nhất", f"{core['main_core_size']}/{network['nodes']}")
+    with st.expander("Phạm vi nhóm và cách đọc mã"):
+        st.write("Toàn mẫu, không theo bộ lọc tab đầu. Nhóm L: cộng đồng Louvain trong cụm lớn nhất; C: cụm nhỏ từ 2 người; S: tác giả đứng riêng. Các nhóm suy từ bài chung có thể khác phòng nghiên cứu chính thức.")
+        st.caption(f"Ngoài cụm lớn nhất: {summary['small_components']['groups']} nhóm nhỏ và {network['isolated_authors']} tác giả đứng riêng.")
+    left, right = st.columns(2)
+    with left:
+        largest = sizes.head(12).rename_axis("Nhóm").reset_index(name="Số tác giả")
+        bar_chart(largest, "Nhóm", "Số tác giả", "Quy mô 12 nhóm lớn nhất", color="#54A24B", suffix=" tác giả")
+    with right:
+        st.markdown("#### Những người thuộc lõi kết nối chặt chẽ")
+        st.dataframe(kcore.loc[kcore.in_main_core == 1, ["name", "core_number", "community_id"]].rename(columns=HEADERS),
+                     hide_index=True, width="stretch")
+        st.caption("Hạt nhân cộng đồng và lõi k-core là hai khái niệm khác nhau; một người có thể thuộc cả hai.")
+    if editions:
+        group_edition = st.selectbox("Kỳ xem nhóm nổi bật", editions, index=len(editions)-1)
+        groups = ranked_groups(ranking, group_edition).head(20)
+        groups = groups.assign(hub=groups.core_author_id.map(names))
+        st.dataframe(groups[["rank", "community_id", "n_papers", "n_active_authors", "hub"]]
+                     .rename(columns={**HEADERS, "rank": "Hạng trong kỳ"}), hide_index=True, width="stretch")
+        if not groups.empty:
+            selected = st.selectbox("Mở chi tiết nhóm", list(groups.community_id),
+                                    format_func=lambda cid: f"{cid} · {hubs.get(cid, 'Chưa xác định hạt nhân')}")
+            st.page_link("pages/2b_Nhom.py", label="Xem thành viên, chủ đề và bài nguồn",
+                         query_params={"community": selected, "edition": group_edition})
 
-st.subheader("Độ phủ và giới hạn")
-coverage = summary.get("coverage", {})
-if coverage:
-    st.dataframe(pd.DataFrame([
-        {"Kỳ": period, "Số bài": row["papers"],
-         "Có tác giả định danh": f"{row.get('with_resolved_author', 0)} ({row.get('with_resolved_author', 0) / row['papers']:.1%})",
-         "Có tổ chức": f"{row.get('with_affiliation', 0)} ({row.get('with_affiliation', 0) / row['papers']:.1%})"}
-        for period, row in sorted(coverage.items(), key=lambda kv: edition_order(kv[0]))
-    ]), hide_index=True)
+with distance_tab:
+    st.subheader("Các tác giả cách nhau bao nhiêu bước?")
+    st.caption("Một bước = hai người cùng viết bài. Tính trên toàn mẫu; trung bình chỉ gồm các cặp có đường nối.")
+    a, b, c = st.columns(3)
+    a.metric("Số bước trung bình · cụm lớn nhất (LCC)", f"{distances['l_lcc']:.2f}")
+    b.metric("Trung bình mọi cặp có đường đi", f"{distances['l_reachable']:.2f}")
+    c.metric("Tỷ lệ cặp có đường đi", f"{distances['reachable_share']:.1%}")
+    st.caption(f"{distances['reachable_pairs']:,}/{distances['total_pairs']:,} cặp có đường đi · "
+               f"{network['components']:,} thành phần liên thông · đường kính LCC: {distances['lcc_diameter']} bước.")
+    world = summary.get("small_world")
+    if world:
+        confirmed = world["conclusion"]["whole_network"] != "insufficient_evidence"
+        finding("Kết quả kiểm tra tính chất thế giới nhỏ",
+                "Chưa đủ bằng chứng: nhiều nhóm tác giả chưa có đường kết nối với nhau." if not confirmed else world["conclusion"]["text"])
+    histogram = distances.get("histogram_reachable", {})
+    if histogram:
+        x = sorted(map(int, histogram))
+        figure = go.Figure(go.Bar(x=x, y=[histogram[str(k)] for k in x], marker_color="#4C78A8",
+                                  hovertemplate="%{x} bước · %{y:,} cặp<extra></extra>"))
+        figure.update_layout(title="Phân bố khoảng cách giữa các cặp có đường đi",
+                             xaxis_title="Khoảng cách ngắn nhất (số bước)", yaxis_title="Số cặp tác giả", height=340)
+        st.plotly_chart(figure, width="stretch", config={"displayModeBar": False})
+    if world:
+        with st.expander(f"Đối chiếu với {world['networks']} mạng tham chiếu & quy tắc kết luận"):
+            st.dataframe(pd.DataFrame([
+                {"Chỉ số": "Khoảng cách L", "LCC thật": distances["l_lcc"], "Tham chiếu (TB)": world["l_rand"]["mean"],
+                 "Tham chiếu nhỏ nhất": world["l_rand"]["min"], "Tham chiếu lớn nhất": world["l_rand"]["max"]},
+                {"Chỉ số": "Hệ số gom cụm C", "LCC thật": world["clustering_lcc"], "Tham chiếu (TB)": world["c_rand"]["mean"],
+                 "Tham chiếu nhỏ nhất": world["c_rand"]["min"], "Tham chiếu lớn nhất": world["c_rand"]["max"]},
+            ]), hide_index=True, width="stretch")
+            st.write(world["conclusion"]["text"])
+            st.write(world["conclusion"]["rule"])
+            st.caption("Mạng tham chiếu liên thông giữ dãy bậc, chỉ so trên LCC. Hệ số gom cụm bị đẩy cao vì mỗi bài tạo một clique (mọi đồng tác giả nối nhau).")
+
+with coverage_tab:
+    st.subheader("Dữ liệu bao phủ đến đâu?")
+    st.write("Thiếu tác giả hoặc tổ chức làm giảm phần dữ liệu tham gia mạng. Đọc độ phủ trước khi so sánh các kỳ.")
+    rows = [{"Kỳ": period, "Số bài": row["papers"],
+             "Có tác giả định danh": f"{row.get('with_resolved_author', 0)}/{row['papers']}",
+             "Có tổ chức": f"{row.get('with_affiliation', 0)}/{row['papers']}"}
+            for period, row in sorted(summary.get("coverage", {}).items(), key=lambda kv: edition_order(kv[0]))]
+    if rows:
+        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     st.caption("Bài thiếu tác giả định danh không vào mạng tác giả; bài thiếu tổ chức không vào mạng tổ chức.")
-else:
-    st.info("summary.json chưa có số liệu độ phủ.")
-cites = summary.get("cites")
-if cites:
-    st.caption(f"Trích dẫn trong mẫu: {cites['edges']} cạnh, {cites['share_citing_inside']:.1%} số bài có trích dẫn nội bộ; "
-               "không dùng để xếp hạng.")
+    cites = summary.get("cites")
+    if cites:
+        st.caption(f"Trích dẫn nội bộ mẫu: {cites['edges']} cạnh; {cites['share_citing_inside']:.1%} trên {cites['papers']} bài có trích dẫn nội bộ. Không dùng để xếp hạng ở đây.")

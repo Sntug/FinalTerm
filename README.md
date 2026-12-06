@@ -145,6 +145,8 @@ Kết quả đúng là `True`. Cách khôi phục tương tự cho các bảng H
 
 ## 8. Nạp Neo4j và chạy ứng dụng
 
+**Giao diện tương tác:** xem [hướng dẫn UI và demo](docs/UI_GUIDE.md) để khám phá xu hướng, kết nối tác giả và bằng chứng.
+
 Neo4j Community (bản đã dùng: Kernel 2026.10.1) nghe ở Bolt `127.0.0.1:17687`, heap tối thiểu 2 GB. Tạo `.env` từ `.env.example` và điền `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD` (không commit `.env`). Nạp snapshot H8 thay toàn bộ phạm vi `project_id = mxh_cv_trend` trong một transaction, nên chỉ chạy trên instance bạn kiểm soát:
 
 ```bash
@@ -152,7 +154,7 @@ Neo4j Community (bản đã dùng: Kernel 2026.10.1) nghe ở Bolt `127.0.0.1:17
 streamlit run app/Home.py
 ```
 
-Lệnh nạp chưa được chạy lại trong lượt viết README này; kết quả nạp hai lần đã lưu ở `outputs/trend/snapshot_check.json`. App đọc bảng trong `outputs/trend/` và truy vấn Neo4j; thiếu Neo4j thì các phần đồ thị bị tắt, bảng vẫn hiện. Chạy lại phân tích, embedding, GraphRAG và đo thời gian: xem [RUN_B](docs/RUN_B.md).
+Lệnh nạp chưa được chạy lại trong lượt viết README này; kết quả nạp hai lần đã lưu ở `outputs/trend/snapshot_check.json`. App đọc bảng trong `outputs/trend/` và truy vấn Neo4j; trang xu hướng, chủ đề ở chế độ bản lưu và hình kết nối tác giả dùng được khi thiếu Neo4j; truy vấn trực tiếp vẫn cần DB đúng snapshot. Chạy lại phân tích, embedding, GraphRAG và đo thời gian: xem [RUN_B](docs/RUN_B.md).
 
 ## 9. Chạy test
 

@@ -22,14 +22,14 @@ def _collect(value, nodes, edges):
         _collect(list(value.relationships), nodes, edges)
     elif hasattr(value, "start_node") and hasattr(value, "end_node"):
         _collect([value.start_node, value.end_node], nodes, edges)
-        edges.append((value.start_node.element_id, value.end_node.element_id, value.type))
+        edges.append((value.start_node.element_id, value.end_node.element_id, value.type, value.get("weight", 1)))
     elif hasattr(value, "labels") and hasattr(value, "element_id"):
         p = _props(value)
         label = next(iter(sorted(value.labels)), "")
         nodes.setdefault(value.element_id, dict(p, label=label, name=p.get("name", p.get("id", value.element_id))))
     elif isinstance(value, dict):
         if "source" in value and "target" in value:
-            edges.append((value["source"], value["target"], value.get("type", "")))
+            edges.append((value["source"], value["target"], value.get("type", ""), value.get("weight", 1)))
         elif "id" in value:
             nodes.setdefault(value["id"], dict(value, label=value.get("label", (value.get("labels") or [""])[0])))
         else:
@@ -46,9 +46,16 @@ def build_network(records, height=600):
         title = "\n".join([f"{label}: {n['name']}"] + [f"{k}: {v}" for k, v in n.items() if k in ("id", "year", "doi", "cvf_url", "url") and v])
         kw = {"href": url} if label == "Paper" and url else {}
         net.add_node(nid, label=str(n["name"])[:40], title=title, color=THEME["label_colors"].get(label, THEME["default_node_color"]), **kw)
-    for s, t, ty in dict.fromkeys(edges):
+    for s, t, ty, weight in dict.fromkeys(edges):
         if s in nodes and t in nodes:
-            net.add_edge(s, t, label=ty, title=ty, color=THEME["edge_color"], arrows="to")
+            collaboration = ty in ("COAUTHORED_WITH", "COLLABORATED_WITH")
+            net.add_edge(s, t, label=str(weight) if collaboration else ty,
+                         title=f"{weight} bài chung" if collaboration else ty,
+                         color=THEME["edge_color"], arrows="" if collaboration else "to",
+                         width=min(6, 1 + float(weight) ** .5) if collaboration else 1)
+    net.set_options('''{"layout":{"randomSeed":42},"interaction":{"hover":true,"navigationButtons":true},
+        "physics":{"stabilization":{"iterations":200}},"nodes":{"font":{"size":14}},
+        "edges":{"smooth":{"type":"continuous"},"font":{"size":10,"align":"middle"}}}''')
     return net
 
 

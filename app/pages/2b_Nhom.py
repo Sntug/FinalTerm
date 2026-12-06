@@ -7,13 +7,14 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lib import apply_theme, load_table, render_subgraph, run_cypher
 from lib.sna import edition_order, evidence_texts, leader_rows, leader_view, members, ranked_groups, snapshot_header
+from lib.theme import page_intro
 
 TOPIC_PAGE = Path(__file__).with_name("2a_Chu_de.py")
 KINDS = {"Task": "Bài toán", "Method": "Phương pháp", "Dataset": "Bộ dữ liệu"}
 NO_TOPIC = "(không lọc)"
 
 apply_theme("Nhóm")
-st.title("Nhóm nghiên cứu")
+page_intro("Nhóm nghiên cứu", "Chọn một nhóm để xem thành viên, chủ đề quan tâm và bài nghiên cứu.")
 summary, graph_ok = snapshot_header()
 project_id = summary["snapshot"]["project_id"]
 ranking = load_table("group_ranking")
@@ -46,12 +47,15 @@ else:
     topics = sorted(rows.topic_id.unique())
     if asked_topic and asked_topic not in topics:
         st.info(f"H10b chưa có nhóm nào cho chủ đề {asked_topic} ở {edition}.")
+    topic_names = dict(zip(rows.topic_id, rows.topic_name)) if "topic_name" in rows else {}
     topic = st.selectbox("Chủ đề", [NO_TOPIC] + topics, key="topic",
+                         format_func=lambda tid: topic_names.get(tid, tid),
                          index=topics.index(asked_topic) + 1 if asked_topic in topics else 0)
     if topic != NO_TOPIC:
         found = rows[rows.topic_id == topic]
-        st.dataframe(leader_view(found), hide_index=True)
-        st.caption("Mỗi bài chỉ tính một lần. Tỷ trọng = bài có chủ đề / tổng bài của nhóm trong kỳ.")
+        with st.expander("Các nhóm có bài về chủ đề đã chọn"):
+            st.dataframe(leader_view(found), hide_index=True, width="stretch")
+            st.caption("Mỗi bài chỉ tính một lần. Tỷ trọng = bài có chủ đề / tổng bài của nhóm trong kỳ.")
         topic_groups = list(dict.fromkeys(found.community_id))
 
 st.subheader("Nhóm")
@@ -77,7 +81,7 @@ def describe(cid):
     return f"{cid} · hạng {row['rank']} · {row.n_papers} bài · {names.get(row.core_author_id, '?')}"
 
 
-community = st.selectbox("Cộng đồng", options, format_func=describe, key="community",
+community = st.selectbox("Nhóm hợp tác", options, format_func=describe, key="community",
                          index=options.index(preferred) if preferred else 0)
 group = members(communities, kcore, pagerank, community)
 hub = group[group.is_community_core == 1]
@@ -94,17 +98,21 @@ else:
 d.metric("Thành viên", len(group))
 scope = {"L": "Louvain trên thành phần liên thông lớn nhất", "C": "một thành phần liên thông nhỏ",
          "S": "một tác giả không có đồng tác giả trong dữ liệu"}[community[0]]
-st.caption(f"Hạt nhân: {names.get(core_id, 'không xác định')} (PageRank nội bộ cao nhất). Nhóm là {scope}; "
-           "suy từ đồng tác giả nên có thể khác lab chính thức. Hạng xếp theo số bài, rồi số tác giả hoạt động, rồi mã nhóm.")
+st.success(f"Người kết nối nổi bật trong nhóm: {names.get(core_id, 'chưa xác định')}")
+with st.expander("Cách xác định nhóm và người nổi bật"):
+    st.write(f"Nhóm được suy từ đồng tác giả: {scope}; có thể khác lab chính thức. Hạt nhân là người có PageRank nội bộ cao nhất. Hạng nhóm tính theo số bài, rồi số tác giả hoạt động, rồi mã nhóm.")
 
-st.markdown("**Thành viên**")
-st.dataframe(group[["name", "author_id", "is_community_core", "community_pagerank", "core_number", "rank", "n_papers"]].rename(columns={
-    "name": "Tên", "author_id": "ID", "is_community_core": "Hạt nhân", "community_pagerank": "PageRank nội bộ",
-    "core_number": "k-core", "rank": "Hạng PageRank chung", "n_papers": "Số bài (mọi kỳ)"}), hide_index=True)
+with st.expander(f"Thành viên và vị trí trong mạng · {len(group)} tác giả", expanded=False):
+    st.dataframe(group[["name", "is_community_core", "community_pagerank", "core_number", "rank", "n_papers"]].rename(columns={
+        "name": "Tên", "is_community_core": "Hạt nhân", "community_pagerank": "PageRank nội bộ",
+        "core_number": "k-core", "rank": "Hạng PageRank chung", "n_papers": "Số bài (mọi kỳ)"}),
+        hide_index=True, width="stretch", column_config={"PageRank nội bộ": st.column_config.NumberColumn(format="%.4f")})
+    st.caption("PageRank nội bộ đo vị trí trong nhóm; hạng PageRank chung so với toàn mạng. k-core biểu thị mức kết nối trong lõi.")
 
 st.subheader(f"Chủ đề của nhóm trong {edition}")
 if not graph_ok:
-    st.info("Cần Neo4j đúng snapshot để chạy truy vấn Q1b.")
+    st.info("Chưa kết nối được dữ liệu trực tiếp (Neo4j). Bạn vẫn có thể xem chủ đề và tổ chức từ bản lưu.")
+    st.page_link("pages/2a_Chu_de.py", label="Khám phá chủ đề từ bản lưu", icon=":material/search:")
     st.stop()
 limit = st.slider("Số chủ đề mỗi loại", 3, 20, 8)
 result = run_cypher("trend_q1b", project_id=project_id, author_ids=list(group.author_id), core_author_id=core_id,
@@ -116,6 +124,9 @@ if asked_topic and not any(r["topic_id"] == asked_topic for r in result):
     if requested:
         result += requested
         st.caption("Hiển thị thêm chủ đề trong liên kết để giữ ngữ cảnh xem bằng chứng.")
+if not result:
+    st.info("Không có bài của nhóm trong kỳ đã chọn. Hãy chọn kỳ khác.")
+    st.stop()
 totals = result[0]
 st.caption(f"Nhóm có {totals['n_group_papers']} bài ({totals['n_group_text_papers']} bài đủ văn bản) "
            f"trên {totals['n_total_papers']} bài của {edition}. Mỗi bài đếm một lần cho mỗi chủ đề.")
@@ -126,7 +137,7 @@ if not found_topics:
 st.dataframe(pd.DataFrame([
     {"Loại": KINDS[r["topic_type"]], "Chủ đề": r["topic_name"], "ID": r["topic_id"],
      "Bài / bài đủ văn bản": f"{r['n_topic_papers']}/{r['n_group_text_papers']}",
-     "Tỷ trọng": f"{r['n_topic_papers'] / r['n_group_text_papers']:.1%}"}
+     "Tỷ trọng": f"{r['n_topic_papers'] / r['n_group_text_papers']:.1%}" if r['n_group_text_papers'] else "N/A"}
     for r in found_topics.values()
 ]), hide_index=True)
 
