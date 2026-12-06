@@ -169,3 +169,7 @@
 /report/trend/sections/a_re.tex text eol=lf
 /report/trend/sections/a_trend.tex text eol=lf
 /report/trend/a.bib text eol=lf
+
+# Preserve published A cross-review evidence and unified-diff context bytes.
+/outputs/trend/quality/cross_review_B_v1/** -text whitespace=cr-at-eol
+/outputs/trend/quality/cross_review_B_v1/*.patch whitespace=-blank-at-eol,cr-at-eol

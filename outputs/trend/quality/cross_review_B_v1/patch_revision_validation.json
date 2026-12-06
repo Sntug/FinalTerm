@@ -1,0 +1,129 @@
+{
+  "checked_at_utc": "2026-12-05T15:37:51.786479+00:00",
+  "source_main": "90e7a22088d7329c4d65e446dd70c63c165012b6",
+  "previous_PR_commit": "b783750b4730219e487c11016349bfb2c3fe3c02",
+  "scope": "Proposal patch revision after B review; applied only to isolated verification copies; no native/PDF or model run.",
+  "patches": {
+    "proposed_changes.patch": {
+      "sha256": "e7f62f60217872d498cb95fa40644bfbf6dce68e31edd58e16f67ee7101b107f",
+      "targets": [
+        "README.md",
+        "docs/RUN_B.md",
+        "docs/SPEC_trend_app.md",
+        "report/trend/sections/b_conclusion.tex",
+        "report/trend/main.tex",
+        "report/trend/sections/b_requirements.tex",
+        "report/trend/sections/b_slm_graphrag.tex",
+        "outputs/trend/rag_manual_B/README.md"
+      ]
+    },
+    "proposed_layout_changes.patch": {
+      "sha256": "012bb59a9b44b11040823c9535316db40f715275e54e4ebb0d38dfb35247e90f",
+      "targets": [
+        "report/trend/sections/b_system.tex",
+        "report/trend/sections/b_requirements.tex",
+        "report/trend/sections/b_slm_graphrag.tex",
+        "report/trend/main.tex"
+      ]
+    }
+  },
+  "patch_checks": [
+    {
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "--directory=.venv-a4/cross_review_B/patch_revision_20261205/verify_content_then_layout",
+        "outputs/trend/quality/cross_review_B_v1/proposed_changes.patch"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "--directory=.venv-a4/cross_review_B/patch_revision_20261205/verify_layout_then_content",
+        "outputs/trend/quality/cross_review_B_v1/proposed_layout_changes.patch"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "--directory=.venv-a4/cross_review_B/patch_revision_20261205/verify_content_then_layout",
+        "outputs/trend/quality/cross_review_B_v1/proposed_layout_changes.patch"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "--directory=.venv-a4/cross_review_B/patch_revision_20261205/verify_layout_then_content",
+        "outputs/trend/quality/cross_review_B_v1/proposed_changes.patch"
+      ],
+      "exit_code": 0,
+      "stderr": ""
+    }
+  ],
+  "applied_to_isolated_copies_only": true,
+  "both_application_orders_byte_identical": true,
+  "B_review_checks": {
+    "abstract_semicolon_spacing": true,
+    "Wilson_column_dash_provenance_in_notes": true,
+    "README_build_history_and_RUN_B_anchor_retained": true,
+    "requirements_links_both_manual_files": true,
+    "SLM_manual_paragraph_complete_and_links_both_files": true,
+    "conclusion_denominator_350_and_recall_numerator_limit": true,
+    "manual_README_both_scores_pending_and_sources_9_of_15": true,
+    "layout_preamble_only_xurl_no_global_relaxation": true
+  },
+  "static_after_both_patches": {
+    "unique_labels": 55,
+    "used_citation_keys": 43,
+    "unresolved_refs": [],
+    "missing_citation_keys": [],
+    "duplicate_bib_keys": [],
+    "semantic_duplicate_bibliography_not_resolved": [
+      "Wilson",
+      "Benjamini-Hochberg",
+      "Qwen3"
+    ]
+  },
+  "manual_labels_changed": false,
+  "manual_file_selection": "pending B confirmation and group reporting agreement",
+  "manual_answer_counts": {
+    "manual_review.csv": "20/20",
+    "manual_review_filled.csv": "17/20"
+  },
+  "manual_answer_label_differences": [
+    "A06",
+    "B07",
+    "B08"
+  ],
+  "manual_sources_both": {
+    "passed": 9,
+    "applicable": 15,
+    "failed": 6,
+    "not_applicable": 5
+  },
+  "original_snapshot_files_hash_verified": 64,
+  "preexisting_workspace_files_checked": 21186,
+  "preexisting_files_changed_outside_packet": [],
+  "root_HEAD_unchanged": "7508eb87c635babd6fd8e12e3102c33401dd8b55",
+  "root_index_tree_unchanged": "6ccb6fdb52f4c030b2d27fe1f7906f59602a49cc",
+  "pdf_sha256_unchanged": "2bbe6a22e7e68854af02cc435c3c5c3a45f78c900598604d423e70559518a878",
+  "pdf_rebuilt": false,
+  "native_pdflatex_verified": false,
+  "C3_executed": false,
+  "model_calls": 0,
+  "R5_rerun": false,
+  "B_source_files_modified": false
+}
