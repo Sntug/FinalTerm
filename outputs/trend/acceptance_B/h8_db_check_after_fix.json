@@ -1,0 +1,102 @@
+{
+ "project_id": "mxh_cv_trend",
+ "neo4j": "Neo4j Kernel 2026.10.1",
+ "bolt": "bolt://127.0.0.1:17687",
+ "projects_in_db": {
+  "mxh_cv_trend": 9141,
+  "mxh_cv_700": 4182
+ },
+ "db_snapshot_ids": [
+  "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f"
+ ],
+ "expected_snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+ "db_content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+ "csv_content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+ "expected_content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+ "recount": {
+  "node_count": 9141,
+  "edge_count": 39359,
+  "counts_by_label": {
+   "Author": 6555,
+   "Paper": 1750,
+   "Institution": 660,
+   "VenueEdition": 5,
+   "Task": 49,
+   "Method": 49,
+   "Dataset": 23,
+   "Country": 50
+  },
+  "counts_by_type": {
+   "COAUTHORED_WITH": 18798,
+   "AFFILIATED_WITH": 6831,
+   "AUTHORED": 7583,
+   "PUBLISHED_IN": 1750,
+   "STUDIES_TASK": 464,
+   "USES_METHOD": 318,
+   "CITES": 693,
+   "EVALUATED_ON": 124,
+   "BASED_IN": 660,
+   "COLLABORATED_WITH": 2138
+  },
+  "total_weight": 40201,
+  "weight_by_type": {
+   "COAUTHORED_WITH": 19154,
+   "AFFILIATED_WITH": 6831,
+   "AUTHORED": 7583,
+   "PUBLISHED_IN": 1750,
+   "STUDIES_TASK": 464,
+   "USES_METHOD": 318,
+   "CITES": 693,
+   "EVALUATED_ON": 124,
+   "BASED_IN": 660,
+   "COLLABORATED_WITH": 2624
+  }
+ },
+ "expected_recount": {
+  "node_count": 9141,
+  "edge_count": 39359,
+  "counts_by_label": {
+   "Author": 6555,
+   "Country": 50,
+   "Dataset": 23,
+   "Institution": 660,
+   "Method": 49,
+   "Paper": 1750,
+   "Task": 49,
+   "VenueEdition": 5
+  },
+  "counts_by_type": {
+   "AFFILIATED_WITH": 6831,
+   "AUTHORED": 7583,
+   "BASED_IN": 660,
+   "CITES": 693,
+   "COAUTHORED_WITH": 18798,
+   "COLLABORATED_WITH": 2138,
+   "EVALUATED_ON": 124,
+   "PUBLISHED_IN": 1750,
+   "STUDIES_TASK": 464,
+   "USES_METHOD": 318
+  },
+  "total_weight": 40201,
+  "weight_by_type": {
+   "AFFILIATED_WITH": 6831,
+   "AUTHORED": 7583,
+   "BASED_IN": 660,
+   "CITES": 693,
+   "COAUTHORED_WITH": 19154,
+   "COLLABORATED_WITH": 2624,
+   "EVALUATED_ON": 124,
+   "PUBLISHED_IN": 1750,
+   "STUDIES_TASK": 464,
+   "USES_METHOD": 318
+  }
+ },
+ "pass": {
+  "snapshot_id": true,
+  "content_hash": true,
+  "node_count": true,
+  "edge_count": true,
+  "counts_by_label": true,
+  "counts_by_type": true
+ }
+}

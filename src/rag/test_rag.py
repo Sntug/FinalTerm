@@ -154,6 +154,17 @@ class EngineTest(RagCase):
         self.assertIn("1/1 bài", answer["text"])
         self.assertEqual(answer["violations"], [])
 
+    def test_more_groups_than_top_k_are_counted(self):
+        path = self.root / "outputs/trend/metrics/topic_leaders.csv"
+        write_csv(path, ["topic_id", "venue_edition", "community_id", "n_papers"],
+                  [[VLM, "CVPR2026", f"C01{i}", 1] for i in range(5)])
+        context = {"conference": "CVPR", "edition_to": "CVPR2026", "topic_id": VLM}
+        answer = self.ask(DEMO_2, context)
+        self.assertIn("(+2 nhóm khác, tổng 5 nhóm)", answer["text"])
+        self.assertEqual(answer["violations"], [])
+        write_csv(path, ["topic_id", "venue_edition", "community_id", "n_papers"], [[VLM, "CVPR2026", "C016", 1]])
+        self.assertNotIn("nhóm khác", self.ask(DEMO_2, context)["text"])
+
     def test_default_pair_skips_failed_gate(self):
         self.assertIn("chỉ mô tả", self.ask("Chủ đề nào tăng mạnh nhất ở ICCV?")["text"])
         path = self.root / "src/rag/fixtures/comparability.csv"

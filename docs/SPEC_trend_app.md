@@ -2,8 +2,8 @@
 
 | Mục | Giá trị |
 |---|---|
-| Phiên bản | 0.4.3 (chờ A duyệt) |
-| Ngày | 04/12/2026 (v0.3: 20/11, v0.3.2: 23/11, v0.4: 30/11, v0.4.1: 30/11, v0.4.2: 02/12) |
+| Phiên bản | 0.4.4 (chờ A duyệt) |
+| Ngày | 06/12/2026 (v0.3: 20/11, v0.3.2: 23/11, v0.4: 30/11, v0.4.1: 30/11, v0.4.2: 02/12, v0.4.3: 04/12) |
 | Tác giả | B (Sntug), có tiếp nhận các đề xuất góp ý cho v0.2 |
 | Người duyệt | A (TienHung229), giảng viên |
 | Mô hình | Agile/Scrum rút gọn cho nhóm 2 người; kế hoạch triển khai ở `docs/PLAN_trend_app.md` |
@@ -43,13 +43,13 @@
 |---|---|---|---|---|---|
 | 1a | Dữ liệu là bài báo khoa học | 1.750 bài main track CVPR/ICCV, 5 kỳ; nguồn CVF Open Access, OpenAlex, arXiv | Đạt | §2.1, §4.1; `outputs/trend/snapshot_check.json` | Không cần |
 | 1b | Mạng dựa trên kỹ thuật NLP | NER hai tầng (từ điển + SLM) và RE tạo STUDIES_TASK, USES_METHOD, EVALUATED_ON có câu bằng chứng. Mạng đồng tác giả đến từ metadata; cạnh NLP chỉ 2,3% số cạnh H8 khóa (906/39.359) | Đạt về thiết kế, dễ bị hỏi | §4.2–4.3; bảng kiểm dưới | Báo cáo tách tầng NLP (Paper–Topic, có bằng chứng) khỏi tầng xã hội (tác giả, tổ chức); nói rõ NLP là thứ nối tầng xã hội với chủ đề (Q1, Q1b, M8–M9). Không đổi dữ liệu |
-| 2a | ≥ 2.000 nút | 9.141 nút trên H8 khóa (8 nhãn) | Đạt | Neo4j, `snapshot_check.json` mục `recount` | Không cần |
-| 2b | ≥ 5.000 cạnh | 39.359 cạnh trên H8 khóa; bỏ hai loại suy diễn vẫn còn 18.423 | Đạt | Như trên | Không cần |
-| 2c | ≥ 10 loại quan hệ chi tiết | Đúng 10 loại trên H8 khóa, mỗi loại có định nghĩa và hướng trong contract v2; loại ít cạnh nhất là EVALUATED_ON (124) | Đạt (sát ngưỡng) | §4.3; Neo4j `db.relationshipTypes()`; `snapshot_check.json` mục `recount` | Không cần: cả ba loại NLP đều có cạnh sau H7 thật. Bảng dự phòng dưới chỉ để tham khảo |
+| 2a | ≥ 2.000 nút | 9.141 nút trên H8 khóa (8 nhãn) | Đạt; đã triển khai; nghiệm thu đạt (chạy thật 06/12, `outputs/trend/acceptance_B/h8_db_check.json`) | Neo4j, `snapshot_check.json` mục `recount` | Không cần |
+| 2b | ≥ 5.000 cạnh | 39.359 cạnh trên H8 khóa; bỏ hai loại suy diễn vẫn còn 18.423 | Đạt; đã triển khai; nghiệm thu đạt (chạy thật 06/12, `outputs/trend/acceptance_B/h8_db_check.json`) | Như trên | Không cần |
+| 2c | ≥ 10 loại quan hệ chi tiết | Đúng 10 loại trên H8 khóa, mỗi loại có định nghĩa và hướng trong contract v2; loại ít cạnh nhất là EVALUATED_ON (124) | Đạt (sát ngưỡng); đã triển khai; nghiệm thu đạt (chạy thật 06/12, `outputs/trend/acceptance_B/h8_db_check.json`) | §4.3; Neo4j `db.relationshipTypes()`; `snapshot_check.json` mục `recount` | Không cần: cả ba loại NLP đều có cạnh sau H7 thật. Bảng dự phòng dưới chỉ để tham khảo |
 | 3 | Độ chính xác > 90% | Đã định nghĩa P_graph, P_NLP (§4.4) và chấm R5 trên 25/75 bài gold test, theo phạm vi ủy quyền (`user_authorized_assisted_audit`). NER micro F1 = 61,69%, RE precision (ID đã biết) = 81,82%, chưa đạt mục tiêu nội bộ 0,80 và 0,85. Audit 195 cạnh chính: P_graph = 98,35%, P_NLP = 94,33%. RE chỉ ánh xạ được 71/200 lượt nhắc (35,50%) | Ước lượng điểm đạt (P_graph, P_NLP > 90%); NER/RE chưa đạt mục tiêu nội bộ; nghiệm thu A/B chặt chưa hoàn tất | `outputs/trend/quality/r5_delegated_7ec03585_v1/result.json`; `docs/R5_EVALUATION.md` | Giữ nguyên số đã đo, không chỉnh luật hay ngưỡng theo test. `strict_official_AB_complete = false`, `project_quality_claim = false`. P_graph, P_NLP là ước lượng điểm, có Wilson 95% riêng từng loại cạnh, không có khoảng gộp; không có nghĩa đã chứng minh độ chính xác thật > 90% với độ tin cậy 95%, và chưa có xác nhận của giảng viên về cách diễn giải. Hoàn tất nghiệm thu A/B chặt là việc còn lại |
 | 4a | Nút có nghĩa cụ thể | Topic lấy từ từ điển v3 đã duyệt; Author/Institution theo OpenAlex ID. Audit nút H8 (R5, phạm vi ủy quyền): 29/30 đúng, gồm Author 20/20 và Institution 9/10, 1 nút không kiểm chứng được (tính là chưa đúng). Audit nút A8 cũ (700 bài, mẫu chọn theo rủi ro trùng tên): 20/50 đúng | Đạt một phần (mẫu 30 nút, chỉ Author và Institution) | `outputs/trend/quality/r5_delegated_7ec03585_v1/result.json` mục `graph_audit.node_identity_audit`; `outputs/a8/audit/a6_human_summary.json` | Báo rủi ro danh tính (tách hoặc gộp tên) trong giới hạn; audit chỉ phủ hai nhãn nút |
 | 4b | Cạnh có nghĩa rõ | Cạnh NLP có `evidence_text` và offset; cạnh suy diễn truy được `paper_ids` | Đạt | §4.3 | Không cần |
-| 5a | Lưu trong CSDL đồ thị | Neo4j Community 2026.10.1; H8 khóa nạp hai lần cùng content hash `95073a7c…761af6`; đếm lại khớp manifest | Đạt | `snapshot_check.json` mục `conditions` | Không cần |
+| 5a | Lưu trong CSDL đồ thị | Neo4j Community 2026.10.1; H8 khóa nạp hai lần cùng content hash `95073a7c…761af6`; đếm lại khớp manifest | Đạt; đã triển khai; nghiệm thu đạt (chạy thật 06/12, `outputs/trend/acceptance_B/h8_db_check.json`, và sau khi khởi động lại Neo4j: `h8_db_check_after_restart.json`) | `snapshot_check.json` mục `conditions` | Không cần |
 | 5b | Đánh giá khả năng chạy thuật toán | Đã có §4.5 và số đo thời gian trên H8 (máy Apple M1, 16 GB, Neo4j Kernel 2026.10.1, 02/12/2026): SNA 28,494 s, embedding 15,74 s, Q1, Q1b, Q3 mỗi lần tối đa 0,022 s trên 15 ca đo; đầu ra chạy lại giống từng byte với kết quả chính thức | Đạt (phần Lõi, đã đo) | `outputs/trend/sna/runtime_h8.json`; §4.5 | Phần [Mở rộng] (GDS Community) chưa làm |
 
 **Nguồn số.** Số đồ thị là **số đo** trên Neo4j `bolt://127.0.0.1:17687` (truy vấn chỉ đọc ngày 02/12, lọc `project_id = 'mxh_cv_trend'` vì cùng CSDL còn project `mxh_cv_700` của giai đoạn 1), khớp `recount.neo4j` trong `outputs/trend/snapshot_check.json` của H8 khóa (`locked: true`), đủ 5 kỳ; phần NLP là H7 thật (commit `aab001dd`, 906 cạnh, cấu hình đã khóa `h7-nlp-v1`). Số khái niệm v3 đo trên `outputs/trend/pre_h7_review/v3/a_trend_dictionary_v3.draft.json`.
@@ -297,6 +297,8 @@ PageRank có trọng số (số bài chung) trên mạng đồng tác giả và 
 
 **[Mở rộng]:** Leiden, NMI giữa các seed.
 
+**Trạng thái trang SNA (06/12).** Trang Mạng lưới (3): đã triển khai; nghiệm thu đạt (chạy thật): toàn snapshot khớp `summary.json` (6.555 tác giả, 18.798 cạnh, 37 cộng đồng, Q = 0,93, k_max 20, main core 21), lọc CVPR2026 + C065 và lọc rỗng đúng. Trang Nhóm (2b): đã triển khai; nghiệm thu đạt. Bằng chứng: `outputs/trend/acceptance_B/REPORT.md` mục 2, 3. Trang 1 và 2a: chờ A.
+
 ---
 
 ## 6. Phần III — Ứng dụng đồ thị tri thức (4,5 điểm)
@@ -329,6 +331,15 @@ PageRank có trọng số (số bài chung) trên mạng đồng tác giả và 
 **Nghiệm thu [Lõi]:** bộ ≥ 20 câu (1-hop, multi-hop, tổng hợp, ca rỗng; có ít nhất một cặp câu Việt/Anh cho cùng kết quả), đáp án đối chiếu bằng Cypher và kiểm tay bài nguồn. Báo số đúng/tổng theo nhóm câu, tỷ lệ dẫn đúng nguồn, thời gian trả lời.
 **[Mở rộng]:** 30 câu, so ba cấu hình SLM đơn / vector RAG / GraphRAG.
 
+**Trạng thái (06/12).**
+
+| Hạng mục | Đã triển khai | Nghiệm thu đạt (chạy thật 06/12) | Bằng chứng |
+|---|---|---|---|
+| Trang Hỏi đáp, phần dữ liệu (xu hướng, nhóm, tổ chức, ngoài phạm vi) | Có | Đạt (không có SLM). B-3 đã sửa: câu "nhóm làm chủ đề" nêu 3 nhóm đầu và báo "(+2 nhóm khác, tổng 5 nhóm)" | `outputs/trend/acceptance_B/REPORT.md` mục 2, 3, 5 |
+| Đường truy vấn Cypher live | Có | Đạt: tắt Neo4j thì mất phần đồ thị, bật lại có số như cũ. B-2 đã sửa: báo mất kết nối sau khoảng 2 s (trang 2b) và 5,4 s (một câu Hỏi đáp), trước đó 37 s và 88,5 s | `outputs/trend/acceptance_B/REPORT.md` mục 2, 5 |
+| SLM diễn giải trên UI | Có | Chưa nghiệm thu: Ollama không chạy | `outputs/trend/acceptance_B/REPORT.md` mục 2 (B-5) |
+| Bộ 20 câu, chấm tay | Phiếu đã có giá trị: câu trả lời 17/20, bài nguồn 9/15 (5 câu `n/a`), đoạn diễn giải SLM 11/15 | Chưa nghiệm thu: phiếu chưa ký; A06, B07, B08 khác nhau giữa `manual_review.csv` và `manual_review_filled.csv`; chờ B xác nhận và A đối chiếu | `outputs/trend/rag_manual_B/manual_review_filled.csv`, `slm_explanation_review.csv` |
+
 ### 6.3 Chỉ số xu hướng
 
 Ký hiệu: **n** = số bài lõi riêng biệt, accepted, có đủ văn bản (tiêu đề + abstract), NLP chạy thành công, kể cả bài không trích được chủ đề nào; **x** = số paper ID riêng biệt có cạnh hợp lệ tới chủ đề k. **Mỗi chủ đề đếm một lần trên mỗi bài**, bất kể số tác giả hay số lần nhắc.
@@ -359,6 +370,8 @@ Mỗi truy vấn dùng đúng chiều cạnh theo contract, có tham số kỳ/h
 | Q4 | Nhóm làm k trích dẫn nhóm nào? | Bài về k – CITES → bài được trích → tác giả/nhóm; tập rỗng là hợp lệ | Mở rộng |
 | Q5 | Hai tác giả/tổ chức liên hệ thế nào? | Đường ngắn nhất có giới hạn độ dài, mở bài tạo liên kết | Mở rộng |
 
+**Trạng thái Q1b (06/12).** Đã triển khai (`queries/trend_q1b.cypher`); nghiệm thu đạt (chạy thật): số trên UI trùng kết quả chạy trực tiếp trên Neo4j cho các nhóm đã kiểm (T2c, T2e, T3b, T3f). Bằng chứng: `outputs/trend/acceptance_B/c3_crosscheck.json`. Trạng thái nghiệm thu phần A của §6.4: chờ A.
+
 ### 6.5 Biểu diễn đồ thị
 
 | Phần | Nội dung | Mức |
@@ -385,6 +398,18 @@ Màn hình riêng cho Mới nổi, Bản đồ chủ đề, Tiến hóa mạng l
 
 **Kiểm thử giao diện [Lõi]:** đối chiếu một chủ đề và một nhóm giữa UI, Cypher và danh sách paper ID; các ca mẫu số 0, không có bằng chứng, tác giả nhiều affiliation, một bài do nhiều thành viên của nhóm cùng viết, nhóm ít bài.
 
+**Trạng thái màn hình (06/12).** Bằng chứng: `outputs/trend/acceptance_B/REPORT.md`, ảnh trong `outputs/trend/acceptance_B/screenshots/`.
+
+| Màn hình | Đã triển khai | Nghiệm thu đạt (chạy thật 06/12) |
+|---|---|---|
+| Home | Có | Đạt sau khi sửa B-1: đếm theo `mxh_cv_trend` (9.141 node, 39.359 cạnh; Paper 1.750, Author 6.555) và hiện content_sha256 |
+| 1, 2a | Chờ A | Chờ A |
+| 2b. Nhóm | Có | Đạt. Chưa kiểm link "Mở trang Chủ đề cho chủ đề này" |
+| 3. Mạng lưới | Có | Đạt |
+| 4. Hỏi đáp | Có | Phần dữ liệu đạt; diễn giải SLM chưa nghiệm thu (Ollama tắt) |
+
+Ca kiểm thử phía B đã đạt: đối chiếu chủ đề và nhóm giữa UI, Cypher, paper ID; nhóm không có bài trong kỳ, nhóm không có chủ đề trích được, nhóm ít bài, một bài do nhiều thành viên cùng viết; tác giả nhiều affiliation (đối chiếu Neo4j với OpenAlex thô).
+
 ---
 
 ## 8. Báo cáo, demo, nộp bài
@@ -403,6 +428,8 @@ Các mốc dưới đây lấy theo đề bài đầy đủ do nhóm cung cấp 
 
 **Kịch bản demo 5 phút:** 0:00–1:00 chọn cặp kỳ CVPR và một chủ đề có thật trong kết quả; 1:00–2:00 đọc x/n và Δ; 2:00–3:15 mở nhóm và các chủ đề nhóm đang làm; 3:15–4:15 lần đường đi đến bài và câu bằng chứng; 4:15–5:00 hỏi lại qua GraphRAG và đối chiếu. Có video dự phòng. Nếu không có chủ đề nào tăng có ý nghĩa, demo một thay đổi quan sát được và giải thích nhãn.
 
+**Trạng thái đường demo C3/D4 (06/12).** C3 phía B: đã triển khai; nghiệm thu đạt 21/21 (chạy thật, `outputs/trend/acceptance_B/c3_crosscheck.json`; chủ đề `task:3d-reconstruction`, CVPR 2025 → 2026; diễn giải SLM không nằm trong kết quả đạt). D4 phía B: đã kiểm 48/48 đạt (35 tác giả, 13 tổ chức, `outputs/trend/acceptance_B/d4_identity_B.csv`); 8/37 authorship của 7 bài không có ID định danh nên nằm ngoài D4. C3, D4 phía A: chờ A. Kịch bản 5 phút trọn vẹn và video dự phòng chưa được nghiệm thu trong lượt này.
+
 **Slide** 15–20 trang. **Báo cáo:** quy trình, công thức, kết quả thực đo, lỗi, giới hạn, phân công, nguồn. **Câu hỏi dự kiến:** chọn mẫu, lẫn yếu tố hội nghị, phạm vi LCC, cách xác định nhóm nổi bật, cách kiểm SLM dẫn nguồn, vì sao Qwen3-8B, GraphRAG khác vector RAG ở đâu.
 
 ---
@@ -416,6 +443,22 @@ Các mốc dưới đây lấy theo đề bài đầy đủ do nhóm cung cấp 
 5. Phần app chỉ xong khi chạy đủ ba thao tác: xem thay đổi trong cùng hội nghị → mở nhóm xem chủ đề → kiểm bằng chứng trên đường đi multi-hop và trong câu trả lời GraphRAG.
 6. Bảng nghiệm thu ghi kết quả thực đạt và phần còn thiếu, tách chỉ tiêu nội bộ khỏi điểm giảng viên chấm.
 7. Bảng §0.1 đã điền số thật trên H8 khóa; P_graph, P_NLP, NER/RE trên tập con 25/75 bài test và chất lượng nút có trong báo cáo kèm cỡ mẫu và Wilson 95% theo từng loại; có bảng thời gian chạy thuật toán §4.5.
+
+**Bảng nghiệm thu theo mục 6, phần B (chạy thật 06/12/2026).** Đây là chỉ tiêu nghiệm thu nội bộ, không phải điểm giảng viên chấm. "Đã triển khai" không đồng nghĩa "nghiệm thu đạt". Đường dẫn tính từ `outputs/trend/`.
+
+| Hạng mục | Đã triển khai | Nghiệm thu đạt | Bằng chứng | Còn thiếu |
+|---|---|---|---|---|
+| Neo4j = H8 | Có | Đạt, cả sau khi khởi động lại | `acceptance_B/h8_db_check.json`, `h8_db_check_after_restart.json` | — |
+| Home | Có | Đạt (sau khi sửa B-1) | `acceptance_B/REPORT.md` mục 2, 5; ảnh `15_home_fixed_B1.jpg` | — |
+| Trang 2b Nhóm | Có | Đạt | `acceptance_B/REPORT.md` mục 2, 3 | Kiểm link sang trang Chủ đề |
+| Trang 3 Mạng lưới | Có | Đạt | `acceptance_B/REPORT.md` mục 2, 3 | — |
+| Trang 4 Hỏi đáp, phần dữ liệu | Có | Đạt (B-2, B-3 đã sửa) | `acceptance_B/REPORT.md` mục 2, 3, 5 | — |
+| Trang 4, diễn giải SLM | Có | Chưa nghiệm thu | `acceptance_B/REPORT.md` (B-5) | Chạy với Ollama |
+| Đường Cypher live | Có | Đạt | `acceptance_B/REPORT.md` mục 2 | — |
+| C3 phía B | Có | Đạt 21/21 | `acceptance_B/c3_crosscheck.json` | — |
+| D4 phía B | Có | Đạt 48/48 | `acceptance_B/d4_identity_B.csv` | — |
+| Phiếu chấm tay RAG/SLM | Có giá trị (17/20, 9/15, SLM 11/15) | Chưa nghiệm thu | `rag_manual_B/manual_review_filled.csv`, `slm_explanation_review.csv` | B xác nhận và ký; A đối chiếu; chốt A06, B07, B08 |
+| Trang 1, 2a; C3, D4 phía A | Chờ A | Chờ A | — | Chờ A |
 
 ---
 
@@ -456,3 +499,4 @@ Các mốc dưới đây lấy theo đề bài đầy đủ do nhóm cung cấp 
 | 0.4.1 (30/11) | Sửa câu chữ sau review của A. §0.1: thêm nguồn các ngưỡng (chờ tài liệu gốc); ô dựa trên bản thử đổi thành "Bản thử đạt; chờ xác nhận trên H8 thật" (`snapshot_check.json` có `locked: false`, H7 là fixture); hàng 3 ghi rõ P_graph > 0,90 chỉ là ước lượng điểm theo cách nhóm diễn giải, chưa có xác nhận của giảng viên. §4.4: bỏ cận dưới bảo thủ chung, Wilson 95% chỉ báo theo từng loại cạnh; chốt tập con gold test 25/75 bài và cách chọn; ghi việc A viết thêm code `src/audit` cho mẫu phân tầng và luật chấm (không tính chấm chéo hai lần, không giảm mẫu sau khi thấy lỗi); nút chọn ngẫu nhiên phân tầng, không đại diện mọi loại nút. Không đổi NLP đã khóa hay mục H nào |
 | 0.4.2 (02/12) | §0.1: thay các ô dựa trên bản thử H8 (hàng 1b, 2a, 2b, 2c, 5a) bằng kết quả trên H8 khóa: 9.141 nút, 39.359 cạnh, 10 loại cạnh, `snapshot_check.json` có `locked: true` (snapshot `7a183262…03926f`, content_sha256 `95073a7c…761af6`); điền cột "H8 khóa" của bảng kiểm; cập nhật câu mở đầu bảng đối chiếu. Không đổi NLP đã khóa hay mục H nào |
 | 0.4.3 (04/12) | Cập nhật §0.1 theo nguồn hiện hành: sửa câu "Nguồn ngưỡng" (`final_term_requirements.md` có các ngưỡng từ commit `3768d33c` của A); hàng 3 (R5 chấm 25/75 bài theo phạm vi ủy quyền, NER/RE/P_graph/P_NLP, giới hạn); hàng 4a (audit nút H8 29/30); hàng 5b (đã đo thời gian, `runtime_h8.json`); §4.5 thêm đường dẫn kết quả R6. Không đổi số H8 đã khóa, không đổi NLP đã khóa, không sửa §4.4. Chờ A duyệt |
+| 0.4.4 (06/12) | Cập nhật trạng thái phần B theo lượt chạy thật 06/12, tách "đã triển khai" khỏi "nghiệm thu đạt": §0.1 (hàng 2a, 2b, 2c, 5a), §5, §6.2, §6.4 (Q1b), §7, §8 (C3/D4), §9 (bảng nghiệm thu mục 6). Sửa và chạy lại B-1 (Home đếm theo `mxh_cv_trend`, hiện content_sha256), B-2 (timeout kết nối Neo4j ngắn), B-3 (báo số nhóm còn lại); Home đạt. Diễn giải SLM trên UI và phiếu chấm tay RAG/SLM chưa nghiệm thu; phần A chờ A. Không đổi số H8 đã khóa, không đổi NLP đã khóa. Chờ A duyệt |

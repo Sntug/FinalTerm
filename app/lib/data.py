@@ -55,7 +55,8 @@ def _driver():
     from neo4j import GraphDatabase
 
     uri, user, password = credentials()
-    driver = GraphDatabase.driver(uri, auth=(user, password))
+    driver = GraphDatabase.driver(uri, auth=(user, password), connection_timeout=3, connection_acquisition_timeout=3,
+                                  max_transaction_retry_time=1)
     try:
         driver.verify_connectivity()
     except Exception as exc:

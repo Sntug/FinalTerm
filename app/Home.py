@@ -14,17 +14,21 @@ st.write("Xu hướng nghiên cứu Computer Vision từ đồ thị CVPR/ICCV: 
 
 st.subheader("Snapshot")
 check = ROOT / "outputs/trend/snapshot_check.json"
-if check.exists():
-    info = json.loads(check.read_text(encoding="utf-8"))
-    st.write({k: info[k] for k in ("snapshot_id", "content_hash") if k in info} or "snapshot_check.json không có snapshot_id")
+info = json.loads(check.read_text(encoding="utf-8")) if check.exists() else {}
+if info:
+    st.write({k: info[k] for k in ("project_id", "snapshot_id", "content_sha256") if k in info} or "snapshot_check.json không có snapshot_id")
 else:
     st.info("Chưa có outputs/trend/snapshot_check.json (H8 chưa khóa).")
-try:
-    rows = run_cypher("count_by_type")
-    st.success("Neo4j: kết nối được")
-    st.dataframe(rows, hide_index=True)
-except Exception as exc:
-    st.warning(f"Neo4j không khả dụng: {exc}")
+if info.get("project_id"):
+    try:
+        rows = run_cypher("trend_count_by_type", project_id=info["project_id"])
+        st.success("Neo4j: kết nối được")
+        totals = {kind: sum(r["count"] for r in rows if r["kind"] == kind) for kind in ("node", "edge")}
+        nodes, edges = (f"{totals[k]:_}".replace("_", ".") for k in ("node", "edge"))
+        st.caption(f"Project {info['project_id']}: {nodes} node, {edges} cạnh")
+        st.dataframe(rows, hide_index=True)
+    except Exception as exc:
+        st.warning(f"Neo4j không khả dụng: {exc}")
 
 st.subheader("Trang")
 pages = sorted((Path(__file__).parent / "pages").glob("*.py"))

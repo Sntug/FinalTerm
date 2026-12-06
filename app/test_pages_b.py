@@ -67,6 +67,16 @@ class PageTest(unittest.TestCase):
         self.assertEqual([e.value for e in at.exception], [])
         self.assertEqual([e.value for e in at.error], [])
 
+    def test_home_counts_snapshot_project_and_shows_hash(self):
+        rows = [{"kind": "node", "type": "Paper", "count": 1750}, {"kind": "node", "type": "Author", "count": 6555},
+                {"kind": "edge", "type": "AUTHORED", "count": 100}]
+        with mock.patch("lib.run_cypher", return_value=rows) as run:
+            at = AppTest.from_file(str(APP / "Home.py"), default_timeout=120)
+            at.run()
+        run.assert_called_once_with("trend_count_by_type", project_id="mxh_cv_trend")
+        self.assertEqual("Project mxh_cv_trend: 8.305 node, 100 cạnh", at.caption[0].value)
+        self.assertIn("95073a7c04488af7", str(at.json[0].value))
+
     def test_network_page_all_filters(self):
         at = page("3_Mang_luoi.py")
         self.assert_clean(at)

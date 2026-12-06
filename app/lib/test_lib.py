@@ -22,6 +22,17 @@ class LibTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 query_path(bad)
         self.assertTrue(query_path("count_by_type").exists())
+        self.assertTrue(query_path("trend_count_by_type").exists())
+
+    def test_driver_has_short_timeouts(self):
+        from lib import data
+        data._driver.clear()
+        self.addCleanup(data._driver.clear)
+        with mock.patch.dict("os.environ", {"NEO4J_PASSWORD": "x"}), mock.patch("neo4j.GraphDatabase.driver") as make:
+            data._driver()
+        kwargs = make.call_args.kwargs
+        for key in ("connection_timeout", "connection_acquisition_timeout", "max_transaction_retry_time"):
+            self.assertLessEqual(kwargs[key], 5)
 
     def test_load_table_registry(self):
         self.assertTrue(table_path("communities").as_posix().endswith("outputs/trend/sna/communities.csv"))

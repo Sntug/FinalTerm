@@ -1,0 +1,498 @@
+{
+ "topic": "task:3d-reconstruction",
+ "edition": "CVPR2026",
+ "topic_papers": [
+  "cvf:CVPR2026:Chen_GIFSplat_Generative_Prior-Guided_Iterative_Feed-Forward_3D_Gaussian_Splatting_from_Sparse_CVPR_2026",
+  "cvf:CVPR2026:Ernst_Rewis3d_Reconstruction_Improves_Weakly-Supervised_Semantic_Segmentation_CVPR_2026",
+  "cvf:CVPR2026:Fan_SMVRT_Implicit_Human_3D_Modeling_Using_Sparse_Multi-View_Volumetric_Reconstruction_CVPR_2026",
+  "cvf:CVPR2026:Han_Emergent_Outlier_View_Rejection_in_Visual_Geometry_Grounded_Transformers_CVPR_2026",
+  "cvf:CVPR2026:Wang_PoInit-of-View_Poisoning_Initialization_of_Views_Transfers_Across_Multiple_3D_Reconstruction_CVPR_2026",
+  "cvf:CVPR2026:Yang_RAP_Fast_Feedforward_Rendering-Free_Attribute-Guided_Primitive_Importance_Score_Prediction_for_CVPR_2026",
+  "cvf:CVPR2026:Yu_SE3-Equivariance_with_Geometric_and_Topological_Guidance_for_Category-Level_Object_Pose_CVPR_2026"
+ ],
+ "group_papers": {
+  "C065": [
+   "cvf:CVPR2026:Wang_PoInit-of-View_Poisoning_Initialization_of_Views_Transfers_Across_Multiple_3D_Reconstruction_CVPR_2026"
+  ],
+  "C213": [
+   "cvf:CVPR2026:Chen_GIFSplat_Generative_Prior-Guided_Iterative_Feed-Forward_3D_Gaussian_Splatting_from_Sparse_CVPR_2026"
+  ],
+  "C516": [
+   "cvf:CVPR2026:Yang_RAP_Fast_Feedforward_Rendering-Free_Attribute-Guided_Primitive_Importance_Score_Prediction_for_CVPR_2026"
+  ],
+  "L020": [
+   "cvf:CVPR2026:Han_Emergent_Outlier_View_Rejection_in_Visual_Geometry_Grounded_Transformers_CVPR_2026"
+  ],
+  "L035": [
+   "cvf:CVPR2026:Ernst_Rewis3d_Reconstruction_Improves_Weakly-Supervised_Semantic_Segmentation_CVPR_2026"
+  ]
+ },
+ "checks": [
+  {
+   "id": "T1",
+   "item": "Trend hop: top rising CVPR2025->2026 topic (UI Hoi dap)",
+   "expected": [
+    "task:3d-reconstruction",
+    4,
+    350,
+    7,
+    350
+   ],
+   "observed": [
+    "task:3d-reconstruction",
+    4,
+    350,
+    7,
+    350
+   ],
+   "evidence": "outputs/trend/metrics/topic_change.csv",
+   "result": "PASS"
+  },
+  {
+   "id": "T1c",
+   "item": "Trend hop: numerators/denominators from direct Cypher",
+   "expected": [
+    4,
+    350,
+    7,
+    350
+   ],
+   "observed": [
+    4,
+    350,
+    7,
+    350
+   ],
+   "evidence": "Neo4j STUDIES_TASK count",
+   "result": "PASS"
+  },
+  {
+   "id": "T2",
+   "item": "Topic->group hop: groups on page Nhom = topic_leaders.csv",
+   "expected": [
+    [
+     "C065",
+     1,
+     1
+    ],
+    [
+     "C213",
+     1,
+     1
+    ],
+    [
+     "C516",
+     1,
+     1
+    ],
+    [
+     "L020",
+     1,
+     2
+    ],
+    [
+     "L035",
+     1,
+     1
+    ]
+   ],
+   "observed": [
+    [
+     "C065",
+     1,
+     1
+    ],
+    [
+     "C213",
+     1,
+     1
+    ],
+    [
+     "C516",
+     1,
+     1
+    ],
+    [
+     "L020",
+     1,
+     2
+    ],
+    [
+     "L035",
+     1,
+     1
+    ]
+   ],
+   "evidence": "outputs/trend/metrics/topic_leaders.csv",
+   "result": "PASS"
+  },
+  {
+   "id": "T2r",
+   "item": "GraphRAG answer lists top-3 groups of H10b",
+   "expected": [
+    "C065",
+    "C213",
+    "C516"
+   ],
+   "observed": [
+    "C065",
+    "C213",
+    "C516"
+   ],
+   "evidence": "outputs/trend/metrics/topic_leaders.csv",
+   "result": "PASS"
+  },
+  {
+   "id": "T2c",
+   "item": "Topic->group hop: Q1b live Cypher gives same numerators/denominators",
+   "expected": [
+    [
+     "C065",
+     1,
+     1
+    ],
+    [
+     "C213",
+     1,
+     1
+    ],
+    [
+     "C516",
+     1,
+     1
+    ],
+    [
+     "L020",
+     1,
+     2
+    ],
+    [
+     "L035",
+     1,
+     1
+    ]
+   ],
+   "observed": [
+    [
+     "C065",
+     1,
+     1
+    ],
+    [
+     "C213",
+     1,
+     1
+    ],
+    [
+     "C516",
+     1,
+     1
+    ],
+    [
+     "L020",
+     1,
+     2
+    ],
+    [
+     "L035",
+     1,
+     1
+    ]
+   ],
+   "evidence": "queries/trend_q1b.cypher on Neo4j",
+   "result": "PASS"
+  },
+  {
+   "id": "T2e",
+   "item": "Topic->group hop: H10b evidence paper IDs = Q1b paper IDs",
+   "expected": {
+    "C065": [
+     "cvf:CVPR2026:Wang_PoInit-of-View_Poisoning_Initialization_of_Views_Transfers_Across_Multiple_3D_Reconstruction_CVPR_2026"
+    ],
+    "C213": [
+     "cvf:CVPR2026:Chen_GIFSplat_Generative_Prior-Guided_Iterative_Feed-Forward_3D_Gaussian_Splatting_from_Sparse_CVPR_2026"
+    ],
+    "C516": [
+     "cvf:CVPR2026:Yang_RAP_Fast_Feedforward_Rendering-Free_Attribute-Guided_Primitive_Importance_Score_Prediction_for_CVPR_2026"
+    ],
+    "L020": [
+     "cvf:CVPR2026:Han_Emergent_Outlier_View_Rejection_in_Visual_Geometry_Grounded_Transformers_CVPR_2026"
+    ],
+    "L035": [
+     "cvf:CVPR2026:Ernst_Rewis3d_Reconstruction_Improves_Weakly-Supervised_Semantic_Segmentation_CVPR_2026"
+    ]
+   },
+   "observed": {
+    "C065": [
+     "cvf:CVPR2026:Wang_PoInit-of-View_Poisoning_Initialization_of_Views_Transfers_Across_Multiple_3D_Reconstruction_CVPR_2026"
+    ],
+    "C213": [
+     "cvf:CVPR2026:Chen_GIFSplat_Generative_Prior-Guided_Iterative_Feed-Forward_3D_Gaussian_Splatting_from_Sparse_CVPR_2026"
+    ],
+    "C516": [
+     "cvf:CVPR2026:Yang_RAP_Fast_Feedforward_Rendering-Free_Attribute-Guided_Primitive_Importance_Score_Prediction_for_CVPR_2026"
+    ],
+    "L020": [
+     "cvf:CVPR2026:Han_Emergent_Outlier_View_Rejection_in_Visual_Geometry_Grounded_Transformers_CVPR_2026"
+    ],
+    "L035": [
+     "cvf:CVPR2026:Ernst_Rewis3d_Reconstruction_Improves_Weakly-Supervised_Semantic_Segmentation_CVPR_2026"
+    ]
+   },
+   "evidence": "outputs/trend/metrics/topic_leader_evidence.jsonl",
+   "result": "PASS"
+  },
+  {
+   "id": "T2u",
+   "item": "All leader papers belong to the 7 topic papers of CVPR2026",
+   "expected": true,
+   "observed": true,
+   "evidence": "Neo4j",
+   "result": "PASS"
+  },
+  {
+   "id": "T3a",
+   "item": "Group hop C065/CVPR2026: rank, papers, active authors, members (group_ranking.csv, communities.csv)",
+   "expected": [
+    "77/145",
+    1,
+    5,
+    12
+   ],
+   "observed": [
+    "77/145",
+    1,
+    5,
+    12
+   ],
+   "evidence": "outputs/trend/sna/group_ranking.csv",
+   "result": "PASS"
+  },
+  {
+   "id": "T3b",
+   "item": "Group hop C065/CVPR2026: Q1b totals (group papers, text papers, edition papers, core)",
+   "expected": [
+    1,
+    1,
+    350,
+    "author:openalex:A5030948871"
+   ],
+   "observed": [
+    1,
+    1,
+    350,
+    "author:openalex:A5030948871"
+   ],
+   "evidence": "queries/trend_q1b.cypher",
+   "result": "PASS"
+  },
+  {
+   "id": "T3c",
+   "item": "Paper hop: C065 evidence paper ID",
+   "expected": [
+    "cvf:CVPR2026:Wang_PoInit-of-View_Poisoning_Initialization_of_Views_Transfers_Across_Multiple_3D_Reconstruction_CVPR_2026"
+   ],
+   "observed": [
+    "cvf:CVPR2026:Wang_PoInit-of-View_Poisoning_Initialization_of_Views_Transfers_Across_Multiple_3D_Reconstruction_CVPR_2026"
+   ],
+   "evidence": "Neo4j + UI table",
+   "result": "PASS"
+  },
+  {
+   "id": "T3d",
+   "item": "Evidence hop: evidence IDs resolve in evidence.jsonl to the paper and the shown sentence",
+   "expected": [
+    [
+     "cvf:CVPR2026:Wang_PoInit-of-View_Poisoning_Initialization_of_Views_Transfers_Across_Multiple_3D_Reconstruction_CVPR_2026",
+     "3D reconstruction"
+    ]
+   ],
+   "observed": [
+    [
+     "cvf:CVPR2026:Wang_PoInit-of-View_Poisoning_Initialization_of_Views_Transfers_Across_Multiple_3D_Reconstruction_CVPR_2026",
+     "3D reconstruction"
+    ]
+   ],
+   "evidence": "data/processed/mxh_cv_trend/graph/evidence.jsonl",
+   "result": "PASS"
+  },
+  {
+   "id": "T3e",
+   "item": "Edge case: several group members co-author one paper; paper counted once",
+   "expected": [
+    5,
+    1
+   ],
+   "observed": [
+    5,
+    1
+   ],
+   "evidence": "Neo4j AUTHORED",
+   "result": "PASS"
+  },
+  {
+   "id": "T3f",
+   "item": "Group hop L020/CVPR2026: rank, papers, active authors, members, evidence paper",
+   "expected": [
+    "18/145",
+    2,
+    10,
+    48,
+    [
+     "cvf:CVPR2026:Han_Emergent_Outlier_View_Rejection_in_Visual_Geometry_Grounded_Transformers_CVPR_2026"
+    ]
+   ],
+   "observed": [
+    "18/145",
+    2,
+    10,
+    48,
+    [
+     "cvf:CVPR2026:Han_Emergent_Outlier_View_Rejection_in_Visual_Geometry_Grounded_Transformers_CVPR_2026"
+    ]
+   ],
+   "evidence": "group_ranking.csv + Q1b",
+   "result": "PASS"
+  },
+  {
+   "id": "T4a",
+   "item": "Edge case: group with few papers, C065/ICCV2023 (1 paper, no topic extracted)",
+   "expected": [
+    "80/218",
+    1,
+    6,
+    0
+   ],
+   "observed": [
+    "80/218",
+    1,
+    6,
+    0
+   ],
+   "evidence": "group_ranking.csv + Q1b",
+   "result": "PASS"
+  },
+  {
+   "id": "T4b",
+   "item": "Edge case: group absent from edition, C065/CVPR2024",
+   "expected": [
+    null,
+    0
+   ],
+   "observed": [
+    null,
+    0
+   ],
+   "evidence": "group_ranking.csv + Q1b",
+   "result": "PASS"
+  },
+  {
+   "id": "T4c",
+   "item": "Edge case: single-author group S004/CVPR2025",
+   "expected": [
+    "246/250",
+    1,
+    0
+   ],
+   "observed": [
+    "246/250",
+    1,
+    0
+   ],
+   "evidence": "group_ranking.csv + Q1b",
+   "result": "PASS"
+  },
+  {
+   "id": "T4d",
+   "item": "Edge case: unknown topic has no H10b rows",
+   "expected": 0,
+   "observed": 0,
+   "evidence": "topic_leaders.csv",
+   "result": "PASS"
+  },
+  {
+   "id": "T4e",
+   "item": "Edge case: k-core >= 20 inside C065 gives no node",
+   "expected": 0,
+   "observed": 0,
+   "evidence": "outputs/trend/sna/kcore.csv",
+   "result": "PASS"
+  },
+  {
+   "id": "T5a",
+   "item": "Edge case: author with two affiliations on one paper (Weijie Wang on PoInit-of-View)",
+   "expected": [
+    "institution:openalex:I193223587",
+    "institution:openalex:I2277624104"
+   ],
+   "observed": [
+    "institution:openalex:I193223587",
+    "institution:openalex:I2277624104"
+   ],
+   "evidence": "Neo4j AFFILIATED_WITH.paper_ids",
+   "result": "PASS"
+  },
+  {
+   "id": "T5b",
+   "item": "Edge case: paper with several institutions (PoInit-of-View)",
+   "expected": [
+    "institution:openalex:I193223587",
+    "institution:openalex:I2277624104",
+    "institution:openalex:I87445476"
+   ],
+   "observed": [
+    "institution:openalex:I193223587",
+    "institution:openalex:I2277624104",
+    "institution:openalex:I87445476"
+   ],
+   "evidence": "Neo4j AFFILIATED_WITH.paper_ids",
+   "result": "PASS"
+  },
+  {
+   "id": "T6",
+   "item": "GraphRAG org answer (NeRF): institution paper counts / topic papers, and coverage",
+   "expected": [
+    {
+     "institution:openalex:I35440088": [
+      2,
+      9
+     ],
+     "institution:openalex:I1291425158": [
+      1,
+      9
+     ],
+     "institution:openalex:I157485424": [
+      1,
+      9
+     ]
+    },
+    [
+     8,
+     9
+    ]
+   ],
+   "observed": [
+    {
+     "institution:openalex:I35440088": [
+      2,
+      9
+     ],
+     "institution:openalex:I1291425158": [
+      1,
+      9
+     ],
+     "institution:openalex:I157485424": [
+      1,
+      9
+     ]
+    },
+    [
+     8,
+     9
+    ]
+   ],
+   "evidence": "Neo4j USES_METHOD + AFFILIATED_WITH",
+   "result": "PASS"
+  }
+ ]
+}

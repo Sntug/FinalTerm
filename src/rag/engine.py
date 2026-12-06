@@ -334,6 +334,10 @@ class Turn:
                      + (f"; bài: {listed}" if listed else ""),
                      f"- Group {group} (core: {core or 'unknown'}): {share_en}"
                      + (f"; papers: {listed}" if listed else ""))
+        if len(leaders) > len(rows):
+            self.facts.number(len(leaders), len(leaders) - len(rows))
+            self.say(f"(+{len(leaders) - len(rows)} nhóm khác, tổng {len(leaders)} nhóm)",
+                     f"(+{len(leaders) - len(rows)} more groups, {len(leaders)} in total)")
         self.notes.append("Nhóm là cộng đồng đồng tác giả trong bảng H9, có thể khác lab chính thức; "
                           "tác giả ngoài bảng H9 không thuộc nhóm nào.")
         self.answered = True
