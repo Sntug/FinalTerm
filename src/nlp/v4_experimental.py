@@ -39,7 +39,7 @@ _CONTRAST_MARKERS = (
     r"compared\s+(?:to|with)|similar\s+to|in\s+contrast\s+to|as\s+opposed\s+to"
 )
 _CLAUSE_SPLIT_RE = re.compile(
-    rf"[;:]|,(?=\s*\b(?:{_CLAUSE_STARTERS})\b)|\b(?:{_CONTRAST_MARKERS})\b",
+    rf"[;:]|--|—|,(?=\s*\b(?:{_CLAUSE_STARTERS})\b)|\b(?:{_CONTRAST_MARKERS})\b",
     re.I,
 )
 _PRE_NEG_RE = re.compile(
@@ -69,10 +69,14 @@ _TITLE_INSTRUMENT_RE = re.compile(
     r"\b(?:via|with|using|by|through|based\s+on|powered\s+by|built\s+on|guided\s+by|driven\s+by|leveraging|employing)\b",
     re.I,
 )
+_TITLE_BOUNDARY_PREP_RE = re.compile(
+    r"\b(?:for|against|to|into|toward|towards|on|in|about|over|under)\b",
+    re.I,
+)
 _TITLE_PREFIX_TARGET_RE = re.compile(
-    r"\b(?:defend\w*|attacks?|backdoor\w*|poison\w*|jailbreak\w*|unlearn\w*|watermark\w*|"
-    r"copyright|privacy|trojan\w*|fingerprinting|membership\s+inference|extraction\s+attacks?|"
-    r"red[- ]?team\w*|disrupt\w*|vulnerab\w*|adversarial\s+(?:attacks?|robustness)|"
+    r"\b(?:defend\w*|attack\w*|backdoor\w*|poison\w*|jailbreak\w*|unlearn\w*|watermark\w*|"
+    r"copyright|privacy|trojan\w*|fingerprinting|membership\s+inference|extraction\s+attack\w*|"
+    r"red[- ]?team\w*|disrupt\w*|vulnerab\w*|adversarial\s+(?:attack\w*|robustness)|"
     r"robustness\s+of|safety\s+of|protect\w*|guard\w*|"
     r"benchmark(?:ing)?(?:\s+[\w-]+){0,5}\s+(?:for|of|in|on)|"
     r"evaluat(?:e|ing|ion\s+of)|probing|measuring|empirical\s+study\s+of|"
@@ -85,10 +89,25 @@ _TITLE_PREFIX_TARGET_RE = re.compile(
     re.I,
 )
 _TITLE_SUFFIX_TARGET_RE = re.compile(
-    r"^\s*(?:extraction\s+attacks?|attacks?|vulnerabilit\w*|hallucinations?|biases?|"
+    r"^\s*(?:extraction\s+attack\w*|attack\w*|vulnerabilit\w*|hallucinations?|biases?|"
     r"memorization|watermarking|unlearning|backdoors?|poisoning|benchmarks?|evaluation\s+benchmarks?)\b",
     re.I,
 )
+_NON_AUTHOR_CAPABILITY_CLAUSE_RE = re.compile(
+    r"^\s*(?:which|that)\s+(?:reveals?|shows?|exhibits?|demonstrates?|has|offers?|provides?|achieves?)\b.*\b(?:capacity|capabilit\w*|abilit\w*|performance)\b",
+    re.I,
+)
+
+
+def _is_locally_introduced_by_instrument(clause_prefix: str) -> bool:
+    """Return True only when an instrumental preposition directly governs the mention without a later boundary preposition."""
+    matches = list(_TITLE_INSTRUMENT_RE.finditer(clause_prefix))
+    if not matches:
+        return False
+    tail = clause_prefix[matches[-1].end():]
+    if _TITLE_BOUNDARY_PREP_RE.search(tail):
+        return False
+    return len(tail.split()) <= 8
 _SLM_AUTHOR_CUE_RE = re.compile(
     r"\b(?:we|our|proposed)\b|\bthis\s+(?:paper|work|study)\b",
     re.I,
@@ -130,7 +149,7 @@ class V4Extractor(Extractor):
         for match in _CLAUSE_SPLIT_RE.finditer(text):
             if match.end() <= rel_start or match.start() >= rel_end:
                 splits.append(match.start())
-                if match.group(0)[0] in ";:,":
+                if match.group(0) in (";", ":", "--", "—") or match.group(0).startswith(","):
                     splits.append(match.end())
         left = max(s for s in splits if s <= rel_start)
         right = min(s for s in splits if s >= rel_end)
@@ -167,9 +186,12 @@ class V4Extractor(Extractor):
         if re.search(r"\b(?:for example|such as|e\.g\.|applications? (?:include|including|in|like)|can be (?:used|applied))\b", clause_low):
             return None, "application_example"
 
+        if entity["label"] == "Task" and _NON_AUTHOR_CAPABILITY_CLAUSE_RE.search(clause_low) and not _SLM_AUTHOR_CUE_RE.search(clause_low):
+            return None, "non_author_capability_clause"
+
         if field == "title":
             if entity["label"] == "Method":
-                if not _TITLE_INSTRUMENT_RE.search(clause_prefix) and (
+                if not _is_locally_introduced_by_instrument(clause_prefix) and (
                     _TITLE_PREFIX_TARGET_RE.search(clause_prefix) or _TITLE_SUFFIX_TARGET_RE.search(clause_suffix)
                 ):
                     return None, "title_method_as_target_or_subject"
@@ -274,6 +296,7 @@ def v4_veto_relations(extractor, papers, t1_relations, t1_mentions, t2_mentions)
         "application_example",
         "training_or_mixed_roles",
         "mixed_clause_roles",
+        "non_author_capability_clause",
     }
     candidates = {
         p["paper_id"]: list(extractor.candidates(p["normalized_text"], "abstract", p["normalized_text"]))

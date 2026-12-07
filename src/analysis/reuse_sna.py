@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import subprocess
 
 from src.collect.common import REPO_ROOT, within
 from src.graph.load_neo4j import content_hash, read_snapshot
@@ -17,11 +18,22 @@ SNA_CSVS = (
     "pagerank_institution.csv",
 )
 NON_TOPIC_LABELS = {"Paper", "Author", "Institution", "Country", "VenueEdition"}
-NON_TOPIC_EDGES = {"AUTHORED", "AFFILIATED_WITH", "BASED_IN", "PUBLISHED_IN", "COAUTHORED_WITH", "COLLABORATED_WITH", "CITED"}
+NON_TOPIC_EDGES = {"AUTHORED", "AFFILIATED_WITH", "BASED_IN", "PUBLISHED_IN", "COAUTHORED_WITH", "COLLABORATED_WITH", "CITES"}
 
 
 def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _lf_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def _git_head(root: Path) -> str | None:
+    try:
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True, stderr=subprocess.DEVNULL).strip()
+    except (subprocess.SubprocessError, OSError):
+        return None
 
 
 def _non_topic_signature(nodes, rels):
@@ -101,26 +113,46 @@ def reuse_sna(root: Path, cfg_rel: str = "config/trend_sna_v4.json") -> dict:
         files.append(entry)
 
     runtime_src = json.loads((v3_sna / "runtime_h8.json").read_text("utf-8"))
+    v3_runtime_sha = _sha256(v3_sna / "runtime_h8.json")
+    v3_man_sha = _sha256(v3_sna / "manifest.json")
+    code_paths = sorted({*(entry["path"] for entry in v3_man["code"]), "src/analysis/reuse_sna.py"})
+    code_entries = [{"path": p, "sha256": _lf_sha256(within(root, p))} for p in code_paths]
+    sna_code_map = {e["path"]: e["sha256"] for e in code_entries if e["path"].startswith(("src/analysis/", "src/graph/"))}
+    v4_label_counts = v4_manifest.get("counts_by_label", {})
     runtime_v4 = {
-        **runtime_src,
         "environment": {
             **runtime_src["environment"],
             "project_id": v4_proj,
             "snapshot_id": v4_manifest["snapshot_id"],
             "content_hash": v4_content_hash,
         },
+        "input_sizes": {
+            **runtime_src.get("input_sizes", {}),
+            "h8_edges": v4_manifest.get("edge_count"),
+            "h8_nodes": v4_manifest.get("node_count"),
+            "h8_nodes_by_label": v4_label_counts,
+        },
+        "reused_from": {
+            "path": cfg["source_sna"] + "/runtime_h8.json",
+            "sha256": v3_runtime_sha,
+            "snapshot_id": v3_manifest["snapshot_id"],
+            "note": "SNA metrics were computed identically on v3 H8 and verified unchanged on v4 H8.",
+        },
         "sna": {
             **runtime_src["sna"],
-            "config": {"path": cfg_rel, "sha256": _sha256(cfg_path)},
+            "code": sna_code_map,
+            "config": {"path": cfg_rel, "sha256": _lf_sha256(cfg_path)},
             "files": {e["path"]: e["sha256"] for e in files},
         },
-        "reused_from": cfg["source_sna"] + "/runtime_h8.json",
     }
     (v4_sna / "runtime_h8.json").write_text(json.dumps(runtime_v4, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
+    head_commit = _git_head(root)
     manifest = {
         **v3_man,
-        "config": {"path": cfg_rel, "sha256": _sha256(cfg_path)},
+        "code": code_entries,
+        "code_commit": head_commit or v3_man["code_commit"],
+        "config": {"path": cfg_rel, "sha256": _lf_sha256(cfg_path)},
         "snapshot_id": v4_manifest["snapshot_id"],
         "content_sha256": v4_content_hash,
         "project_id": v4_proj,
@@ -132,7 +164,11 @@ def reuse_sna(root: Path, cfg_rel: str = "config/trend_sna_v4.json") -> dict:
         },
         "reused_from": {
             "manifest": cfg["source_sna"] + "/manifest.json",
+            "manifest_sha256": v3_man_sha,
+            "code_commit": v3_man["code_commit"],
             "snapshot_id": v3_manifest["snapshot_id"],
+            "runtime_path": cfg["source_sna"] + "/runtime_h8.json",
+            "runtime_sha256": v3_runtime_sha,
             "verified_identical_non_topic_nodes": len(v4_sig[0]),
             "verified_identical_non_topic_edges": len(v4_sig[1]),
         },

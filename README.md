@@ -120,13 +120,9 @@ python3.12 -m venv .venv-a4
 
 `requirements_trend_b.txt` gồm spaCy 3.8.18, NetworkX, SciPy, NumPy, Neo4j driver 5.28.8, Streamlit, Plotly, pandas và UMAP. Mọi lệnh sau chạy từ gốc repo, gọi thẳng `.venv-a4/bin/python`, không cần activate. Neo4j server và Ollama không được cài tự động.
 
-## 7. Khôi phục snapshot H8
+## 7. Khôi phục snapshot H8 (mặc định: v4)
 
-### Phiên bản mặc định hiện hành: **v4** (`snapshot:v2:b1f206d9e78eba140d016cf8ea5f9e1c3f3afe27d1ae441b5e25f97e9fb50a76`)
-
-App và GraphRAG mặc định đọc cấu hình **v4** qua `config/active_release.json` (`default: "v4"`). Để đối chiếu hoặc quay về bản **v3** đã khóa, đặt biến môi trường `MXH_RELEASE=v3`.
-
-Git chứa `data/processed/mxh_cv_trend_v4/graph/snapshot_manifest.json` và `outputs/trend/v4/snapshot_check.json`. 12 bảng còn lại nằm trong gói [outputs/trend/v4/h8_lock_b1f206d9.zip](outputs/trend/v4/h8_lock_b1f206d9.zip) (SHA-256 trong [h8_lock_b1f206d9.zip.sha256](outputs/trend/v4/h8_lock_b1f206d9.zip.sha256): `4cfe73c37f970ba5b1e3a20e6eeee8ef612164f87f18cba8bedb8080467199e4`):
+App và GraphRAG mặc định đọc bản **v4** qua `config/active_release.json` (`default: "v4"`). Git chứa `data/processed/mxh_cv_trend_v4/graph/snapshot_manifest.json` và `outputs/trend/v4/snapshot_check.json`. 12 bảng còn lại nằm trong gói [outputs/trend/v4/h8_lock_b1f206d9.zip](outputs/trend/v4/h8_lock_b1f206d9.zip) (SHA-256 trong [h8_lock_b1f206d9.zip.sha256](outputs/trend/v4/h8_lock_b1f206d9.zip.sha256): `4cfe73c37f970ba5b1e3a20e6eeee8ef612164f87f18cba8bedb8080467199e4`):
 
 ```bash
 (cd outputs/trend/v4 && shasum -a 256 -c h8_lock_b1f206d9.zip.sha256)
@@ -139,22 +135,24 @@ done
 .venv-a4/bin/python -B -c "import json; from src.graph import snapshot as s; print(s.verify_graph_contract(s.ROOT, json.load(open('data/processed/mxh_cv_trend_v4/graph/snapshot_manifest.json')))['passed'])"
 ```
 
-Nạp snapshot v4 vào Neo4j và chạy ứng dụng:
+Kết quả đúng là `h8_lock_b1f206d9.zip: OK` và `True`. Trên máy Linux không có `shasum`, thay bằng `sha256sum -c`.
+
+## 8. Nạp Neo4j và chạy ứng dụng (mặc định: v4)
+
+**Giao diện tương tác:** xem [hướng dẫn UI và demo](docs/UI_GUIDE.md) để khám phá xu hướng, kết nối tác giả và bằng chứng.
+
+Neo4j Community (bản đã dùng: Kernel 2026.10.1) nghe ở Bolt `127.0.0.1:17687`, heap tối thiểu 2 GB. Tạo `.env` từ `.env.example` và điền `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD` (không commit `.env`). Nạp snapshot H8 **v4** thay toàn bộ phạm vi `project_id = mxh_cv_trend` trong một transaction, sau đó chạy app mặc định (hoặc chạy `./run_app.sh` nếu dùng `.neo4j-pilot` kèm repo):
 
 ```bash
 .venv-a4/bin/python -B -X utf8 -m src.graph.load_neo4j --snapshot data/processed/mxh_cv_trend_v4/graph --project-id mxh_cv_trend
 streamlit run app/Home.py
 ```
 
-Chạy đối chiếu trên bản v3 đã khóa (giữ nguyên toàn bộ file gốc của v3):
+Kết quả khóa và kiểm chứng Neo4j cho bản v4 lưu ở `outputs/trend/v4/snapshot_check.json`. App đọc bảng trong `outputs/trend/v4/` và truy vấn Neo4j; trang xu hướng, chủ đề ở chế độ bản lưu và hình kết nối tác giả dùng được khi thiếu Neo4j; truy vấn trực tiếp vẫn cần DB đúng snapshot v4.
 
-```bash
-MXH_RELEASE=v3 streamlit run app/Home.py
-```
+### Đối chiếu / rollback về bản v3 đã khóa
 
-### Bản v3 đã khóa để đối chiếu (`snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f`)
-
-Git chứa `snapshot_manifest.json` của H8 và `outputs/trend/snapshot_check.json`. 12 bảng còn lại không lưu rời trong Git mà nằm trong gói [outputs/trend/h8_lock_7a183262.zip](outputs/trend/h8_lock_7a183262.zip) (SHA-256 trong [h8_lock_7a183262.zip.sha256](outputs/trend/h8_lock_7a183262.zip.sha256): `cb516cdfc27866822185ca4d6b14fb4a6be4cc1be18738ce7e4589455ee718f5`). Lệnh sau kiểm mã băm gói, giải nén vào thư mục tạm, chỉ chép file còn thiếu và dừng nếu file đã có khác byte:
+Toàn bộ snapshot và kết quả đánh giá lịch sử của **v3** (`snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f`, các số liệu R5/RAG cũ vẫn giữ nhãn phiên bản v3) được giữ nguyên để đối chiếu. Để chạy lại đúng bản v3 (gồm cả khôi phục bảng, nạp lại Neo4j sang DB v3 và bật app ở chế độ v3):
 
 ```bash
 (cd outputs/trend && shasum -a 256 -c h8_lock_7a183262.zip.sha256)
@@ -164,29 +162,12 @@ for f in "$tmp"/data/processed/mxh_cv_trend/graph/*; do
   dest="data/processed/mxh_cv_trend/graph/$(basename "$f")"
   if [ -e "$dest" ]; then cmp -s "$f" "$dest" || { echo "KHAC BYTE: $dest"; exit 1; }; else cp "$f" "$dest"; fi
 done
-ls data/processed/mxh_cv_trend/graph | wc -l
-```
-
-Kết quả đúng: `h8_lock_7a183262.zip: OK` và 13 file (12 bảng và manifest). Trên máy Linux không có `shasum`, thay bằng `sha256sum -c`. Kiểm contract của snapshot đã khôi phục (đọc, không ghi):
-
-```bash
 .venv-a4/bin/python -B -c "import json; from src.graph import snapshot as s; print(s.verify_graph_contract(s.ROOT, json.load(open('data/processed/mxh_cv_trend/graph/snapshot_manifest.json')))['passed'])"
-```
-
-Kết quả đúng là `True`. Cách khôi phục tương tự cho các bảng H10a có ở [H10A_TREND](docs/H10A_TREND.md#chạy).
-
-## 8. Nạp Neo4j và chạy ứng dụng
-
-**Giao diện tương tác:** xem [hướng dẫn UI và demo](docs/UI_GUIDE.md) để khám phá xu hướng, kết nối tác giả và bằng chứng.
-
-Neo4j Community (bản đã dùng: Kernel 2026.10.1) nghe ở Bolt `127.0.0.1:17687`, heap tối thiểu 2 GB. Tạo `.env` từ `.env.example` và điền `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD` (không commit `.env`). Nạp snapshot H8 thay toàn bộ phạm vi `project_id = mxh_cv_trend` trong một transaction, nên chỉ chạy trên instance bạn kiểm soát:
-
-```bash
 .venv-a4/bin/python -B -X utf8 -m src.graph.load_neo4j --snapshot data/processed/mxh_cv_trend/graph --project-id mxh_cv_trend
-streamlit run app/Home.py
+MXH_RELEASE=v3 streamlit run app/Home.py
 ```
 
-Lệnh nạp chưa được chạy lại trong lượt viết README này; kết quả nạp hai lần đã lưu ở `outputs/trend/snapshot_check.json`. App đọc bảng trong `outputs/trend/` và truy vấn Neo4j; trang xu hướng, chủ đề ở chế độ bản lưu và hình kết nối tác giả dùng được khi thiếu Neo4j; truy vấn trực tiếp vẫn cần DB đúng snapshot. Chạy lại phân tích, embedding, GraphRAG và đo thời gian: xem [RUN_B](docs/RUN_B.md).
+Kết quả kiểm chứng Neo4j cho v3 lưu ở `outputs/trend/snapshot_check.json`; khi quay lại v4 mặc định, nạp lại DB từ `data/processed/mxh_cv_trend_v4/graph`. Cách khôi phục bảng H10a xem ở [H10A_TREND](docs/H10A_TREND.md#chạy); chạy lại phân tích, embedding, GraphRAG và đo thời gian xem [RUN_B](docs/RUN_B.md).
 
 ## 9. Chạy test
 

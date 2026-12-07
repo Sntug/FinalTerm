@@ -2,15 +2,34 @@
 import argparse
 from collections import Counter
 import csv
+from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import platform
+import subprocess
+import sys
+import time
 from unittest.mock import patch
+
+import numpy as np
 
 from src.clean.text import canonical_json, sha256
 from src.collect.common import REPO_ROOT, json_bytes, publish, record_bytes, within
+from src.embed import embed as embed_mod
 from src.graph.load_neo4j import content_hash, read_snapshot
 from . import leaders, query_check
+
+
+def _git_head(root: Path) -> str | None:
+    try:
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True, stderr=subprocess.DEVNULL).strip()
+    except (subprocess.SubprocessError, OSError):
+        return None
+
+
+def _lf_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def run_h11(root: Path, mode: str, config_path: str = "config/a_trend_queries_v4.json") -> dict:
@@ -95,7 +114,11 @@ def run_h10b(root: Path, mode: str, config_path: str = "config/a_topic_leaders_v
     )
 
 
-def write_embed_manifest(root: Path, config_path: str = "config/b_embed_v4.json") -> dict:
+def run_h11_neo4j(root: Path, http_url: str, all_cases: bool = False, config_path: str = "config/a_trend_queries_v4.json") -> dict:
+    with patch.object(query_check, "CONFIG", config_path):
+        return query_check.check_neo4j(root, http_url, all_cases, lambda msg: print(msg, flush=True))
+def run_embed_v4(root: Path, config_path: str = "config/b_embed_v4.json") -> dict:
+    root = Path(root).resolve()
     cfg_file = within(root, config_path)
     cfg = json.loads(cfg_file.read_text("utf-8"))
     graph_dir = within(root, cfg["input_dir"])
@@ -104,7 +127,51 @@ def write_embed_manifest(root: Path, config_path: str = "config/b_embed_v4.json"
     manifest_h8, nodes, rels = read_snapshot(graph_dir, project_id)
     chash = content_hash(nodes, rels)
 
-    ref = json.loads(within(root, "outputs/trend/embed/manifest.json").read_text("utf-8"))
+    steps = {}
+    t_all = time.perf_counter()
+
+    t0 = time.perf_counter()
+    ids, labels, adjacency = embed_mod.read_graph(graph_dir, cfg)
+    steps["read_graph"] = {"calls": 1, "seconds": round(time.perf_counter() - t0, 3)}
+
+    degree = np.diff(adjacency.indptr)
+    all_topics = [i for i, node in enumerate(ids) if labels[node] in cfg["topic_labels"]]
+    kept = [i for i in all_topics if degree[i] > 0]
+    if len(kept) < 3:
+        raise ValueError(f"Need at least 3 connected topics, found {len(kept)}")
+    topics = [ids[i] for i in kept]
+
+    t0 = time.perf_counter()
+    seeds = range(cfg["seed"], cfg["seed"] + cfg["seed_count"])
+    vectors = np.hstack([
+        embed_mod.normalize(
+            embed_mod.fastrp(adjacency, cfg["dimension"], cfg["iteration_weights"], cfg["normalization_beta"], seed)[kept]
+        )
+        for seed in seeds
+    ])
+    steps["fastrp"] = {"calls": len(list(seeds)), "seconds": round(time.perf_counter() - t0, 3)}
+
+    t0 = time.perf_counter()
+    similar = embed_mod.nearest(topics, vectors, cfg["top_k"], cfg["min_cosine"])
+    steps["nearest"] = {"calls": 1, "seconds": round(time.perf_counter() - t0, 3)}
+
+    t0 = time.perf_counter()
+    coordinates = embed_mod.project_2d(vectors, cfg)
+    steps["project_2d"] = {"calls": 1, "seconds": round(time.perf_counter() - t0, 3)}
+
+    t0 = time.perf_counter()
+    embed_mod.write_csv(out_dir / "similar_topics.csv", ["topic_id", "similar_topic_id", "rank", "cosine"], similar)
+    embed_mod.write_csv(
+        out_dir / "topic_umap.csv",
+        ["topic_id", "x", "y", "n_papers"],
+        [(t, f"{x:.6f}", f"{y:.6f}", degree[i]) for t, i, (x, y) in zip(topics, kept, coordinates)],
+    )
+    steps["write_csv"] = {"calls": 2, "seconds": round(time.perf_counter() - t0, 3)}
+    total_s = round(time.perf_counter() - t_all, 3)
+
+    code_paths = ("src/embed/__init__.py", "src/embed/embed.py", "src/trend/v4_release.py")
+    code_entries = [{"path": p, "sha256": _lf_sha256(within(root, p))} for p in code_paths]
+    cfg_sha = _lf_sha256(cfg_file)
     files = []
     for name in ("similar_topics.csv", "topic_umap.csv"):
         fpath = out_dir / name
@@ -117,20 +184,72 @@ def write_embed_manifest(root: Path, config_path: str = "config/b_embed_v4.json"
             "sha256": hashlib.sha256(fpath.read_bytes()).hexdigest(),
         })
 
+    ref = json.loads(within(root, "outputs/trend/embed/manifest.json").read_text("utf-8"))
+    runtime_path = (out_dir / "runtime_h12.json")
+    runtime_rel = runtime_path.relative_to(root).as_posix()
+    measured_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    runtime_doc = {
+        "environment": {
+            "content_hash": chash,
+            "machine": platform.machine(),
+            "measured_at": measured_at,
+            "project_id": project_id,
+            "python": platform.python_version(),
+            "snapshot_id": manifest_h8["snapshot_id"],
+        },
+        "embed": {
+            "code": {e["path"]: e["sha256"] for e in code_entries},
+            "config": {"path": config_path, "sha256": cfg_sha},
+            "files": {e["path"]: e["sha256"] for e in files},
+            "other_s": round(max(0.0, total_s - sum(s["seconds"] for s in steps.values())), 3),
+            "steps": steps,
+            "total_s": total_s,
+        },
+        "input_sizes": {
+            "edges": adjacency.nnz // 2,
+            "nodes": len(ids),
+            "topics": len(topics),
+        },
+    }
+    runtime_path.write_text(json.dumps(runtime_doc, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
     manifest = {
-        **ref,
-        "code": [
-            {"path": p, "sha256": sha256(within(root, p).read_bytes().replace(b"\r\n", b"\n"))}
-            for p in ("src/embed/__init__.py", "src/embed/embed.py", "src/trend/v4_release.py")
-        ],
-        "config": {"path": config_path, "sha256": hashlib.sha256(cfg_file.read_bytes()).hexdigest()},
-        "content_sha256": chash,
-        "files": files,
+        "version": ref["version"],
         "project_id": project_id,
         "snapshot_id": manifest_h8["snapshot_id"],
+        "content_sha256": chash,
+        "code": code_entries,
+        "code_commit": _git_head(root) or ref["code_commit"],
+        "config": {"path": config_path, "sha256": cfg_sha},
+        "files": files,
+        "hashing": ref["hashing"],
+        "libraries": {
+            "numpy": np.__version__,
+            "python": platform.python_version(),
+        },
+        "runtime": {
+            "measured_at": measured_at,
+            "path": runtime_rel,
+            "sha256": hashlib.sha256(runtime_path.read_bytes()).hexdigest(),
+            "steps": steps,
+            "total_s": total_s,
+        },
+        "seed": {
+            "fastrp": list(seeds),
+            "umap": cfg["seed"],
+        },
     }
     (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    return dict(passed=True, snapshot_id=manifest_h8["snapshot_id"], content_sha256=chash, files=files)
+    return dict(
+        passed=True,
+        snapshot_id=manifest_h8["snapshot_id"],
+        content_sha256=chash,
+        topics=len(topics),
+        topics_without_edges=sorted(ids[i] for i in all_topics if degree[i] == 0),
+        topics_without_neighbours=sorted(set(topics) - {r[0] for r in similar}),
+        runtime_path=runtime_rel,
+        files=files,
+    )
 
 
 def main():
@@ -141,20 +260,27 @@ def main():
     p11.add_argument("mode", choices=("export", "verify"))
     p11.add_argument("--config", default="config/a_trend_queries_v4.json")
 
+    p11n = sub.add_parser("h11-neo4j")
+    p11n.add_argument("--config", default="config/a_trend_queries_v4.json")
+    p11n.add_argument("--http-url", required=True)
+    p11n.add_argument("--all", action="store_true")
+
     p10 = sub.add_parser("h10b")
     p10.add_argument("mode", choices=("export", "verify"))
     p10.add_argument("--config", default="config/a_topic_leaders_v4.json")
 
-    pem = sub.add_parser("embed-manifest")
+    pem = sub.add_parser("embed")
     pem.add_argument("--config", default="config/b_embed_v4.json")
 
     args = parser.parse_args()
     if args.cmd == "h11":
         res = run_h11(REPO_ROOT, args.mode, args.config)
+    elif args.cmd == "h11-neo4j":
+        res = run_h11_neo4j(REPO_ROOT, args.http_url, args.all, args.config)
     elif args.cmd == "h10b":
         res = run_h10b(REPO_ROOT, args.mode, args.config)
     else:
-        res = write_embed_manifest(REPO_ROOT, args.config)
+        res = run_embed_v4(REPO_ROOT, args.config)
     print(json.dumps(res, ensure_ascii=False, indent=2))
 
 

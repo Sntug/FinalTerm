@@ -17,6 +17,8 @@ def mini_dict():
             {"id": "task:3d-reconstruction", "name": "3D Reconstruction", "aliases": ["3D reconstruction", "3D scene reconstruction"]},
             {"id": "task:novel-view-synthesis", "name": "Novel View Synthesis", "aliases": ["novel view synthesis"]},
             {"id": "task:image-generation", "name": "Image Generation", "aliases": ["image generation"]},
+            {"id": "task:instance-segmentation", "name": "Instance Segmentation", "aliases": ["instance segmentation"]},
+            {"id": "task:semantic-segmentation", "name": "Semantic Segmentation", "aliases": ["semantic segmentation"]},
         ],
         "methods": [
             {"id": "method:diffusion-model", "name": "Diffusion Model", "aliases": ["Diffusion Model", "diffusion model", "diffusion models"]},
@@ -155,6 +157,8 @@ class V4ExperimentalTests(unittest.TestCase):
             ("Cracking Instance Jigsaw Puzzles: An Alternative to Multiple Instance Learning for Whole Slide Image Analysis", "method:multiple-instance-learning"),
             ("nnWNet: Rethinking the Use of Transformers in Biomedical Image Segmentation", "method:transformer"),
             ("Towards Understanding Cross-Attention in Diffusion Models", "method:diffusion-model"),
+            ("Attacking Diffusion Models with Adversarial Prompts", "method:diffusion-model"),
+            ("Robust Watermarking with Security Guarantees for Diffusion Models", "method:diffusion-model"),
         ]
         for title, eid in cases:
             with self.subTest(title=title, eid=eid):
@@ -211,6 +215,17 @@ class V4ExperimentalTests(unittest.TestCase):
         self.assertEqual(kept, {})
         self.assertEqual(len(removed), 1)
         self.assertIn("output_representation_not_method", removed[0]["filter_reason"])
+
+    def test_parenthetical_non_author_capability_task_veto(self):
+        text = (
+            "This paper tackles how to transfer knowledge from SAM -- "
+            "which reveals impressive zero-shot instance segmentation capacity -- "
+            "to learn a compact panoramic semantic segmentation model."
+        )
+        cands = self.candidates_by_id(text, field="abstract")
+        self.assertIn("task:instance-segmentation", cands)
+        self.assertIsNone(cands["task:instance-segmentation"].rule_id)
+        self.assertEqual(cands["task:instance-segmentation"].reason, "non_author_capability_clause")
 
     def test_official_freeze_and_r5_bindings_unchanged(self):
         r5 = json.loads((REPO_ROOT / "config/a_r5_evaluation_v1.json").read_text("utf-8"))

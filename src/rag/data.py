@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from app.lib.data import ROOT, TABLES, run_cypher
+from app.lib.data import ROOT, table_rel, run_cypher
 from app.lib.release import active_release
 
 CONFIG_PATH = ROOT / active_release(ROOT)["b_rag"]
@@ -73,9 +73,7 @@ class Store:
             self.used.append(entry)
 
     def table(self, name):
-        rel = active_release(self.root)["tables"].get(name, TABLES[name]) if name in TABLES else TABLES[name]
-        if name in TABLES and TABLES[name] != active_release(ROOT)["tables"][name]:
-            rel = TABLES[name]
+        rel = table_rel(name, self.root)
         path = self.root / rel
         fixture = False
         if not path.exists():
