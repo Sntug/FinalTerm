@@ -153,6 +153,19 @@ class V4ExperimentalTests(unittest.TestCase):
             raw = (REPO_ROOT / item["path"]).read_bytes().replace(b"\r\n", b"\n")
             self.assertEqual(hashlib.sha256(raw).hexdigest(), item["sha256"], f"Baseline file changed: {item['path']}")
 
+    def test_dev_evaluation_tracks_exported_and_cache_sources(self):
+        dev_eval = json.loads((REPO_ROOT / "outputs/trend/v4_experimental/dev_evaluation.json").read_text("utf-8"))
+        edges_sha = hashlib.sha256((REPO_ROOT / "outputs/trend/v4_experimental/nlp/edges.csv").read_bytes()).hexdigest()
+        progress_sha = hashlib.sha256(
+            (REPO_ROOT / "outputs/trend/dev_round1/slm_v4_qwen3_4b/progress.json").read_bytes()
+        ).hexdigest()
+        self.assertEqual(dev_eval["sources"]["exported_nlp"]["edges_csv_sha256"], edges_sha)
+        self.assertEqual(dev_eval["sources"]["dev_round1_cache"]["progress_json_sha256"], progress_sha)
+        exp_abs = dev_eval["exported_nlp_metrics"]["exported_abstract_only_RE_all_gold"]
+        self.assertEqual((exp_abs["tp"], exp_abs["fp"]), (13, 1))
+        cache_abs = dev_eval["dev_round1_cache_metrics"]["T1_v4_T2_prec_abstract_RE_all_gold"]
+        self.assertEqual((cache_abs["tp"], cache_abs["fp"]), (14, 0))
+
 
 if __name__ == "__main__":
     unittest.main()

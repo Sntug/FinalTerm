@@ -500,12 +500,21 @@ def export_v4(root, bundle_dir, output_rel):
     return summary
 
 
-def evaluate_dev_v4(root, output_dir):
-    """Evaluate experimental v4 on 25 locked dev abstracts (replay-only) and list title edges."""
+def _file_sha256(path):
+    path = Path(path)
+    return sha256(path.read_bytes()) if path.is_file() else None
+
+
+def evaluate_dev_v4(root, output_dir, nlp_dir=None):
+    """Evaluate both exported v4 NLP edges (full bundle) and dev_round1 cache on the 25 locked dev papers."""
     root = Path(root).resolve()
     out = Path(output_dir).resolve()
+    nlp_path = Path(nlp_dir).resolve() if nlp_dir is not None else (out / "nlp")
+    if not nlp_path.is_absolute():
+        nlp_path = (root / nlp_path).resolve()
     out.mkdir(parents=True, exist_ok=True)
     gold, papers = load_dev(root)
+    dev_ids = {p["paper_id"] for p in papers}
     v3_dict = shards.read(root / "outputs/trend/pre_h7_review/v3/a_trend_dictionary_v3.draft.json")
     v4_dict = shards.read(root / "config/a_trend_dictionary_v4.json")
     ext3 = Extractor(v3_dict, "blank")
@@ -583,11 +592,78 @@ def evaluate_dev_v4(root, output_dir):
         for k in sorted(set(combined_re) - gold_re)
     ]
 
+    # Score the actual committed exported v4 NLP output (built from full merged bundle) on the 25 dev papers.
+    ev_by_id = {}
+    with (nlp_path / "evidence.jsonl").open(encoding="utf-8") as stream:
+        for line in stream:
+            rec = json.loads(line)
+            ev_by_id[rec["evidence_id"]] = rec
+    exp_all_edges, exp_abs_edges = {}, {}
+    with (nlp_path / "edges.csv").open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            if row["src"] not in dev_ids:
+                continue
+            key = (row["src"], row["type"], row["dst"])
+            evs = [ev_by_id[eid] for eid in json.loads(row["evidence_ids"])]
+            exp_all_edges[key] = evs
+            if any(ev["field_path"] == "html:div#abstract.text" for ev in evs):
+                exp_abs_edges[key] = evs
+
+    exp_abs_fps = [
+        dict(
+            key=list(k),
+            rule_ids=sorted({ev["rule_id"] for ev in exp_abs_edges[k]}),
+            evidence_texts=[ev["evidence_text"] for ev in exp_abs_edges[k]],
+        )
+        for k in sorted(set(exp_abs_edges) - gold_re)
+    ]
+    exp_all_extra = [
+        dict(
+            key=list(k),
+            field_paths=sorted({ev["field_path"] for ev in exp_all_edges[k]}),
+            rule_ids=sorted({ev["rule_id"] for ev in exp_all_edges[k]}),
+            evidence_texts=[ev["evidence_text"] for ev in exp_all_edges[k]],
+        )
+        for k in sorted(set(exp_all_edges) - gold_re)
+    ]
+
+    cache_dir = root / "outputs/trend/dev_round1/slm_v4_qwen3_4b"
+    bundle_dir = root / "outputs/trend/slm_runs/merged"
+    sources = {
+        "exported_nlp": {
+            "nlp_dir": str(nlp_path.relative_to(root)),
+            "edges_csv": str((nlp_path / "edges.csv").relative_to(root)),
+            "edges_csv_sha256": _file_sha256(nlp_path / "edges.csv"),
+            "evidence_jsonl_sha256": _file_sha256(nlp_path / "evidence.jsonl"),
+            "summary_json_sha256": _file_sha256(nlp_path / "summary.json"),
+            "bundle_zip": "outputs/trend/h7_for_B_2026-12-01.zip",
+            "bundle_zip_sha256": _file_sha256(root / "outputs/trend/h7_for_B_2026-12-01.zip"),
+            "bundle_json": "outputs/trend/slm_runs/merged/bundle.json",
+            "bundle_json_sha256": _file_sha256(bundle_dir / "bundle.json"),
+        },
+        "dev_round1_cache": {
+            "cache_dir": "outputs/trend/dev_round1/slm_v4_qwen3_4b",
+            "progress_json_sha256": _file_sha256(cache_dir / "progress.json"),
+            "protocol_json_sha256": _file_sha256(cache_dir / "protocol.json"),
+        },
+    }
+
     report = dict(
         status="experimental",
         scope="25_locked_dev_abstracts_only_for_gold_scoring",
-        caveat="data/gold/adjudicated.csv only annotates abstracts; title edges are listed separately for inspection and do NOT replace full-graph precision audit.",
-        metrics=dict(
+        caveat=(
+            "dev_round1 cache (14 TP / 0 FP) and the full 1,750-paper merged bundle used for exported NLP "
+            "(13 TP / 1 FP on abstract edges) use different SLM response caches. Do NOT use dev_round1 cache "
+            "scores to represent the full exported v4 output; data/gold/adjudicated.csv also only annotates abstracts."
+        ),
+        sources=sources,
+        exported_nlp_metrics=dict(
+            exported_abstract_only_RE_all_gold=score(gold_re, set(exp_abs_edges)),
+            exported_all_with_title_RE_vs_abstract_only_gold=score(gold_re, set(exp_all_edges)),
+        ),
+        exported_abstract_false_positives=exp_abs_fps,
+        exported_all_extra_vs_abstract_only_gold=exp_all_extra,
+        dev_round1_cache_metrics=dict(
             T1_v4_abstract_RE_all_gold=score(gold_re, set(t1_re)),
             T1_v4_abstract_RE_known_v4_gold=score(gold_re_known_v4, set(t1_re)),
             T1_v4_T2_prec_abstract_RE_all_gold=score(gold_re, set(v4_re)),
@@ -716,6 +792,7 @@ def main():
 
     p_dev = sub.add_parser("evaluate-dev")
     p_dev.add_argument("--output", type=Path, default=Path("outputs/trend/v4_experimental"))
+    p_dev.add_argument("--nlp-dir", type=Path, default=Path("outputs/trend/v4_experimental/nlp"))
 
     p_un = sub.add_parser("analyze-unmatched")
     p_un.add_argument("--nlp-dir", type=Path, default=Path("outputs/trend/v4_experimental/nlp"))
@@ -726,7 +803,7 @@ def main():
     if args.command == "export":
         res = export_v4(REPO_ROOT, args.bundle, args.output)
     elif args.command == "evaluate-dev":
-        res = evaluate_dev_v4(REPO_ROOT, args.output)
+        res = evaluate_dev_v4(REPO_ROOT, args.output, args.nlp_dir)
     else:
         res = analyze_unmatched_v4(REPO_ROOT, args.nlp_dir, args.bundle, args.output)
     print(json.dumps(res, ensure_ascii=False, indent=2))

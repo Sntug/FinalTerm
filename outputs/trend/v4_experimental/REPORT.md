@@ -22,23 +22,41 @@ Khắc phục các lỗi rò cạnh trong bản nháp đầu:
 4. **Giữ strict SLM author cue** (`\b(?:we|our|proposed)\b|\bthis\s+(?:paper|work|study)\b`), bỏ các cue bị động như `applied`/`based on` gây dương tính giả ở câu nền (`Li_RemedyGS`).
 5. **Bộ test âm & bất biến (`src/nlp/test_v4_experimental.py`)**: 6 nhóm test kiểm tra rò baseline/contrastive, phủ định xa/đồng vị/hậu tố, tiêu đề phủ định/`Beyond`, câu bị động nền SLM, bảo toàn câu khẳng định và toàn vẹn SHA256 freeze/R5.
 
-## 3. Đo lại chất lượng v4 trên tập dev (25 bài) — gồm cả phần tiêu đề
+## 3. Đo lại chất lượng v4 trên tập dev (25 bài) — phân biệt bản xuất thực tế và cache `dev_round1`
 
-> **Lưu ý quan trọng:** `data/gold/adjudicated.csv` chỉ gán nhãn phần **abstract** (37 quan hệ RE, 249 mention NER). Vì vậy, điểm dev abstract dưới đây **không phải** độ chính xác toàn graph (chưa có audit/gold chính thức cho các cạnh từ tiêu đề và toàn bộ 1.750 bài).
+> **Lưu ý quan trọng:**
+> 1. **Hai nguồn SLM khác nhau:** Bảng xuất `outputs/trend/v4_experimental/nlp/edges.csv` dùng cache từ **bundle toàn tập 1.750 bài** (`outputs/trend/h7_for_B_2026-12-01.zip`), còn nhánh đối chiếu dev dùng cache riêng ở `outputs/trend/dev_round1/slm_v4_qwen3_4b`. **Không dùng điểm cache `dev_round1` (14 TP / 0 FP) để đại diện cho toàn bộ output v4 đã xuất.**
+> 2. **Phạm vi gold:** `data/gold/adjudicated.csv` chỉ gán nhãn phần **abstract** (37 quan hệ RE, 249 mention NER). Vì vậy, điểm dev dưới đây **không phải** độ chính xác toàn graph (chưa có audit/gold chính thức cho các cạnh từ tiêu đề và toàn bộ 1.750 bài).
 
-| Cấu hình | Phạm vi đối chiếu | TP | FP | FN | Precision | Recall | F1 |
+### Nguồn dữ liệu & SHA256 (`outputs/trend/v4_experimental/dev_evaluation.json`)
+
+- **Bản xuất v4 thực tế (`exported_nlp`):**
+  - `outputs/trend/v4_experimental/nlp/edges.csv` (`sha256`: `bcec71b281b4c0d7dbf2003427793c4c819db0340368c7b618b3626abda72d29`)
+  - `outputs/trend/v4_experimental/nlp/evidence.jsonl` (`sha256`: `0a9bc8380e3fd13b11271ccdd623cb65c49f4c7775843f6e63697c8682690082`)
+  - Bundle nguồn: `outputs/trend/h7_for_B_2026-12-01.zip` (`sha256`: `876b5df485cee39213308fda10175e5f7bef7811151bf7262437b772372a055f`), `outputs/trend/slm_runs/merged/bundle.json` (`sha256`: `a948b51dca479b52bfcb61ce623e1aa44fcf74a20e25c65c29483f6ff65ce12d`)
+- **Nhánh đối chiếu cache `dev_round1` (`dev_round1_cache`, chỉ để tham khảo local):**
+  - `outputs/trend/dev_round1/slm_v4_qwen3_4b/progress.json` (`sha256`: `c7840c8b938006d7e46030bfb99c166ea85208c2e2b3460254caf5e173a3d85a`)
+  - `outputs/trend/dev_round1/slm_v4_qwen3_4b/protocol.json` (`sha256`: `ab72173c0d13fedb2db4ebd5f942cfde1b2d28c90748d89a7cefaeb180c571fb`)
+
+### So sánh điểm trên 25 bài dev (`adjudicated.csv`)
+
+| Nguồn / Cấu hình | Phạm vi đối chiếu | TP | FP | FN | Precision | Recall | F1 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `T1_v4` (luật từ điển) | 25 abstract dev vs `adjudicated.csv` | 3 | 0 | 34 | 100,0% | 8,1% | 0,150 |
-| `T1_v4 + T2_prec` (SLM strict cue) | 25 abstract dev vs `adjudicated.csv` | 14 | 0 | 23 | 100,0% | 37,8% | 0,549 |
-| `T1_v4 + T2_prec + Title` | 25 bài dev vs **abstract-only** gold | 18 | 3* | 19 | 85,7% | 48,6% | 0,621 |
-| `T1_v4 + T2_prec` (NER) | 25 abstract dev vs `adjudicated.csv` | 153 | 46 | 96 | 76,9% | 61,4% | 0,683 |
+| **Bản xuất `edges.csv` (chỉ cạnh abstract)** | 25 abstract dev vs `adjudicated.csv` | **13** | **1\*\*** | **24** | **92,9%** | 35,1% | 0,510 |
+| **Bản xuất `edges.csv` (abstract + title)** | 25 bài dev vs **abstract-only** gold | **18** | **4\*** | **19** | **81,8%** | 48,6% | 0,610 |
+| Cache `dev_round1` (`T1_v4`, luật từ điển) | 25 abstract dev vs `adjudicated.csv` | 3 | 0 | 34 | 100,0% | 8,1% | 0,150 |
+| Cache `dev_round1` (`T1_v4 + T2_prec`) | 25 abstract dev vs `adjudicated.csv` | 14 | 0 | 23 | 100,0% | 37,8% | 0,549 |
+| Cache `dev_round1` (`T1_v4 + T2_prec + Title`) | 25 bài dev vs **abstract-only** gold | 18 | 3\* | 19 | 85,7% | 48,6% | 0,621 |
+| Cache `dev_round1` (`T1_v4 + T2_prec`, NER) | 25 abstract dev vs `adjudicated.csv` | 153 | 46 | 96 | 76,9% | 61,4% | 0,683 |
 
-\* Chi tiết **16 cạnh sinh từ tiêu đề** trên 25 bài dev được ghi trong `outputs/trend/v4_experimental/dev_title_edges.csv` (`13` cạnh trùng gold abstract; `7` cạnh mới chưa có ở nhánh abstract). Ba cạnh chưa có trong `adjudicated.csv` gồm:
+\*\* 1 FP ở cạnh abstract của bản xuất `edges.csv` (bundle toàn tập): `cvf:ICCV2025:Xiang_Repurposing_2D_Diffusion_Models_with_Gaussian_Atlas_for_3D_Generation_ICCV_2025` → `USES_METHOD method:3d-gaussian-splatting` (`slm-method-experimental-v4`, `"3D Gaussians"`).
+
+\* Chi tiết **16 cạnh sinh từ tiêu đề** trên 25 bài dev được ghi trong `outputs/trend/v4_experimental/dev_title_edges.csv` (`13` cạnh trùng gold abstract; `7` cạnh mới chưa có ở nhánh abstract). Ba cạnh từ title chưa có trong `adjudicated.csv` gồm:
 - `Patashnik` (`... with Text-to-Image Diffusion Models` → `USES_METHOD method:diffusion-model`): có cơ sở dùng Diffusion Models trong bài.
 - `Bouniot` (`From Alexnet to Transformers: Measuring...` → `USES_METHOD method:transformer`): đối tượng được đo/khảo sát, không phải phương pháp đề xuất.
 - `Li_RemedyGS` (`Defend 3D Gaussian Splatting Against...` → `USES_METHOD method:3d-gaussian-splatting`): đối tượng bị tấn công/được bảo vệ, **không** phải phương pháp phòng thủ (`FP` thật nếu không tách mục tiêu bị bảo vệ khỏi phương pháp đề xuất).
 
-Điều này cho thấy trước khi xem xét nâng cấp snapshot chính thức, **bắt buộc phải chạy audit mẫu cạnh toàn graph (bao gồm cạnh `b5-method-title` / `a4-task-title`)** thay vì ngoại suy từ độ chính xác abstract.
+Điều này cho thấy trước khi xem xét nâng cấp snapshot chính thức, **bắt buộc phải chạy audit mẫu cạnh toàn graph (bao gồm cạnh `b5-method-title` / `a4-task-title` và nhánh từ bundle toàn tập)** thay vì ngoại suy từ độ chính xác abstract hay cache `dev_round1`.
 
 ## 4. Kết quả xuất thử nghiệm toàn tập 1.750 bài & phân nhóm 634 bài trống
 

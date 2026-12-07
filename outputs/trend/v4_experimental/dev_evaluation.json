@@ -1,8 +1,129 @@
 {
   "status": "experimental",
   "scope": "25_locked_dev_abstracts_only_for_gold_scoring",
-  "caveat": "data/gold/adjudicated.csv only annotates abstracts; title edges are listed separately for inspection and do NOT replace full-graph precision audit.",
-  "metrics": {
+  "caveat": "dev_round1 cache (14 TP / 0 FP) and the full 1,750-paper merged bundle used for exported NLP (13 TP / 1 FP on abstract edges) use different SLM response caches. Do NOT use dev_round1 cache scores to represent the full exported v4 output; data/gold/adjudicated.csv also only annotates abstracts.",
+  "sources": {
+    "exported_nlp": {
+      "nlp_dir": "outputs/trend/v4_experimental/nlp",
+      "edges_csv": "outputs/trend/v4_experimental/nlp/edges.csv",
+      "edges_csv_sha256": "bcec71b281b4c0d7dbf2003427793c4c819db0340368c7b618b3626abda72d29",
+      "evidence_jsonl_sha256": "0a9bc8380e3fd13b11271ccdd623cb65c49f4c7775843f6e63697c8682690082",
+      "summary_json_sha256": "47357cc2a5467c45ce48eb766e4fde32bc61c879e33db016911b0447b8bd80b0",
+      "bundle_zip": "outputs/trend/h7_for_B_2026-12-01.zip",
+      "bundle_zip_sha256": "876b5df485cee39213308fda10175e5f7bef7811151bf7262437b772372a055f",
+      "bundle_json": "outputs/trend/slm_runs/merged/bundle.json",
+      "bundle_json_sha256": "a948b51dca479b52bfcb61ce623e1aa44fcf74a20e25c65c29483f6ff65ce12d"
+    },
+    "dev_round1_cache": {
+      "cache_dir": "outputs/trend/dev_round1/slm_v4_qwen3_4b",
+      "progress_json_sha256": "c7840c8b938006d7e46030bfb99c166ea85208c2e2b3460254caf5e173a3d85a",
+      "protocol_json_sha256": "ab72173c0d13fedb2db4ebd5f942cfde1b2d28c90748d89a7cefaeb180c571fb"
+    }
+  },
+  "exported_nlp_metrics": {
+    "exported_abstract_only_RE_all_gold": {
+      "tp": 13,
+      "fp": 1,
+      "fn": 24,
+      "gold": 37,
+      "predicted": 14,
+      "precision": 0.9285714285714286,
+      "recall": 0.35135135135135137,
+      "f1": 0.5098039215686274
+    },
+    "exported_all_with_title_RE_vs_abstract_only_gold": {
+      "tp": 18,
+      "fp": 4,
+      "fn": 19,
+      "gold": 37,
+      "predicted": 22,
+      "precision": 0.8181818181818182,
+      "recall": 0.4864864864864865,
+      "f1": 0.6101694915254238
+    }
+  },
+  "exported_abstract_false_positives": [
+    {
+      "key": [
+        "cvf:ICCV2025:Xiang_Repurposing_2D_Diffusion_Models_with_Gaussian_Atlas_for_3D_Generation_ICCV_2025",
+        "USES_METHOD",
+        "method:3d-gaussian-splatting"
+      ],
+      "rule_ids": [
+        "slm-method-experimental-v4"
+      ],
+      "evidence_texts": [
+        "3D Gaussians"
+      ]
+    }
+  ],
+  "exported_all_extra_vs_abstract_only_gold": [
+    {
+      "key": [
+        "cvf:CVPR2025:Bouniot_From_Alexnet_to_Transformers_Measuring_the_Non-linearity_of_Deep_Neural_CVPR_2025",
+        "USES_METHOD",
+        "method:transformer"
+      ],
+      "field_paths": [
+        "html:meta[name=citation_title]@content"
+      ],
+      "rule_ids": [
+        "b5-method-title"
+      ],
+      "evidence_texts": [
+        "From Alexnet to Transformers: Measuring the Non-linearity of Deep Neural Networks with Affine Optimal Transport"
+      ]
+    },
+    {
+      "key": [
+        "cvf:CVPR2026:Li_RemedyGS_Defend_3D_Gaussian_Splatting_Against_Computation_Cost_Attacks_CVPR_2026",
+        "USES_METHOD",
+        "method:3d-gaussian-splatting"
+      ],
+      "field_paths": [
+        "html:meta[name=citation_title]@content"
+      ],
+      "rule_ids": [
+        "b5-method-title"
+      ],
+      "evidence_texts": [
+        "RemedyGS: Defend 3D Gaussian Splatting Against Computation Cost Attacks"
+      ]
+    },
+    {
+      "key": [
+        "cvf:ICCV2023:Patashnik_Localizing_Object-Level_Shape_Variations_with_Text-to-Image_Diffusion_Models_ICCV_2023",
+        "USES_METHOD",
+        "method:diffusion-model"
+      ],
+      "field_paths": [
+        "html:meta[name=citation_title]@content"
+      ],
+      "rule_ids": [
+        "b5-method-title"
+      ],
+      "evidence_texts": [
+        "Localizing Object-Level Shape Variations with Text-to-Image Diffusion Models"
+      ]
+    },
+    {
+      "key": [
+        "cvf:ICCV2025:Xiang_Repurposing_2D_Diffusion_Models_with_Gaussian_Atlas_for_3D_Generation_ICCV_2025",
+        "USES_METHOD",
+        "method:3d-gaussian-splatting"
+      ],
+      "field_paths": [
+        "html:div#abstract.text"
+      ],
+      "rule_ids": [
+        "slm-method-experimental-v4"
+      ],
+      "evidence_texts": [
+        "3D Gaussians"
+      ]
+    }
+  ],
+  "dev_round1_cache_metrics": {
     "T1_v4_abstract_RE_all_gold": {
       "tp": 3,
       "fp": 0,
