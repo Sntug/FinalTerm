@@ -36,7 +36,7 @@ class DataTests(unittest.TestCase):
 
     def test_all_605_topic_counts_match_actual_h8(self):
         rows = self.bundle["tables"]["topic_share"]
-        self.assertEqual(len(rows), 715)
+        self.assertEqual(len(rows), 605)
         for row in rows:
             self.assertEqual(len(self.graph.paper_sources(row["topic_id"], row["edition"])[1]), row["x"])
             self.assertEqual(row["n"], 350)
@@ -46,15 +46,15 @@ class DataTests(unittest.TestCase):
         original = next(r for r in rows if r["topic_id"] == "method:diffusion-model")
         filtered = data.filter_topics(rows, "Method", "DIFFUSION", limit=1)
         self.assertEqual(filtered, [original])
-        self.assertEqual(filtered[0]["bh_family_size"], 143)
-        self.assertAlmostEqual(filtered[0]["q_value"], 0.10411212959693453)
+        self.assertEqual(filtered[0]["bh_family_size"], 121)
+        self.assertAlmostEqual(filtered[0]["q_value"], 0.006193908674823426)
         self.assertEqual((filtered[0]["n_before"], filtered[0]["n_after"]), (350, 350))
         self.assertEqual(data.filter_topics(rows, search="there-is-no-such-topic"), [])
 
     def test_all_editions_use_1750_denominator_not_topic_paper_count(self):
         self.assertEqual(data.topic_share(self.bundle, "method:diffusion-model", None)["n"], 1750)
-        self.assertEqual(data.topic_share(self.bundle, "method:diffusion-model", None)["x"], 129)
-        self.assertEqual(data.topic_share(self.bundle, "method:diffusion-model", "CVPR2025")["x"], 38)
+        self.assertEqual(data.topic_share(self.bundle, "method:diffusion-model", None)["x"], 57)
+        self.assertEqual(data.topic_share(self.bundle, "method:diffusion-model", "CVPR2025")["x"], 21)
 
     def copy_metric_inputs(self, root):
         cfg = data.config(ROOT)
@@ -73,7 +73,7 @@ class DataTests(unittest.TestCase):
             root = Path(folder).resolve()
             self.assertTrue(root.is_relative_to(ROOT / ".venv-a4"))
             self.copy_metric_inputs(root)
-            self.assertEqual(len(data.load_metrics(root)["tables"]["topic_share"]), 715)
+            self.assertEqual(len(data.load_metrics(root)["tables"]["topic_share"]), 605)
             sig = data.signature(root)
             path = root / "outputs/trend/metrics/topic_share.csv"
             path.write_bytes(path.read_bytes().replace(b"CVPR2024", b"CVPR2099", 1))
@@ -228,7 +228,7 @@ class PageTests(unittest.TestCase):
     def test_trend_default_metrics_and_three_pair_options(self):
         app = self.app("1_Xu_huong.py")
         self.assertEqual(app.selectbox(key="a_pair").value, "CVPR2025_2026")
-        self.assertEqual([m.value for m in app.metric], ["350/350", "143", "131/350", "0"])
+        self.assertEqual([m.value for m in app.metric], ["350/350", "121", "234/350", "1"])
         self.assertEqual(len(app.tabs), 4)
 
     def test_change_venue_resets_incompatible_periods(self):
@@ -251,7 +251,7 @@ class PageTests(unittest.TestCase):
         frame = next(d.value for d in app.dataframe if "Kiểm định đã hiệu chỉnh (q)" in d.value.columns)
         row = frame.loc[frame["Chủ đề"] == "Diffusion Model"]
         self.assertEqual(len(row), 1)
-        self.assertAlmostEqual(row.iloc[0]["Kiểm định đã hiệu chỉnh (q)"], 0.10411212959693453)
+        self.assertAlmostEqual(row.iloc[0]["Kiểm định đã hiệu chỉnh (q)"], 0.006193908674823426)
 
     def test_search_empty_and_emerging_empty_are_honest(self):
         app = self.app("1_Xu_huong.py")
@@ -280,10 +280,10 @@ class PageTests(unittest.TestCase):
 
     def test_topic_deep_link_counts_and_scope_change(self):
         app = self.app("2a_Chu_de.py", dict(topic_id="method:diffusion-model", venue_edition="CVPR2025"))
-        self.assertEqual(app.metric[0].value, "38/350")
+        self.assertEqual(app.metric[0].value, "21/350")
         app.selectbox(key="a_topic_edition").select(None).run()
         self.assertEqual([e.message for e in app.exception], [])
-        self.assertEqual(app.metric[0].value, "129/1750")
+        self.assertEqual(app.metric[0].value, "57/1750")
         self.assertEqual(app.query_params["venue_edition"], "all")
 
     def test_invalid_topic_link_does_not_silently_choose_another(self):
@@ -319,7 +319,7 @@ class PageTests(unittest.TestCase):
         app = self.app("2a_Chu_de.py", dict(topic="method:diffusion-model", edition="CVPR2025"))
         self.assertEqual(app.selectbox(key="a_topic_id").value, "method:diffusion-model")
         self.assertEqual(app.selectbox(key="a_topic_edition").value, "CVPR2025")
-        self.assertEqual(app.metric[0].value, "38/350")
+        self.assertEqual(app.metric[0].value, "21/350")
 
     def test_canonical_topic_link_wins_over_legacy_alias(self):
         app = self.app("2a_Chu_de.py", dict(topic="dataset:ade20k", edition="CVPR2024",
@@ -370,7 +370,7 @@ class PageTests(unittest.TestCase):
         app.run()
         self.assertEqual([e.value for e in app.exception], [])
         self.assertEqual(app.selectbox(key="a_topic_id").value, "method:diffusion-model")
-        self.assertEqual(app.metric[0].value, "38/350")
+        self.assertEqual(app.metric[0].value, "21/350")
 
     def test_requested_topic_outside_group_top_k_keeps_its_evidence_link(self):
         from app.test_pages_b import page as group_page

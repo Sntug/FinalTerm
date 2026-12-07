@@ -40,7 +40,7 @@ class H7ExportTest(unittest.TestCase):
             self.papers.append(dict(text, venue_edition=name))
         save(root / "config/trend_graph.json", dict(project_id="mxh_cv_trend", editions=editions,
             nlp_manifest="data/processed/mxh_cv_trend/nlp/snapshot_manifest.json"))
-        save(root / shards.FREEZE, dict(configuration=h7.CONFIGURATION, technical_terms_enabled=False, abstract_only=False))
+        save(root / shards.FREEZE, dict(configuration=h7.CONFIGURATION, technical_terms_enabled=False, abstract_only=True))
         save(root / shards.RUNTIME_PATCH, dict(fixture=True))
         self.folder = root / "merged"
         save(self.folder / "bundle.json", dict(version="slm-bundle-v1", scope="all", protocol_sha256=self.protocol,
@@ -76,8 +76,10 @@ class H7ExportTest(unittest.TestCase):
                 result = h7.run(root, self.folder)
                 self.assertEqual((result["papers"], result["machines"]), (2, {"a-cuda": 1, "b-m1": 1}))
                 edges = load_records(self.out / "edges.csv")
-                self.assertEqual(len(edges), 6)
-                self.assertEqual({e["dst"] for e in edges}, {"method:transformer", "dataset:coco", "task:object-detection"})
+                self.assertEqual(len(edges), 4)
+                self.assertEqual({e["dst"] for e in edges}, {"method:transformer", "dataset:coco"})
+                # A task appearing only in the title must not enter the abstract-only output.
+                self.assertNotIn("task:object-detection", {e["dst"] for e in edges})
                 review = load_records(self.out / "needs_review.csv")
                 self.assertEqual(len(review), 2)
                 self.assertTrue(all(r["entity_id"] is None and not r["candidate_ids"] for r in review))
@@ -164,12 +166,12 @@ class H7ExportTest(unittest.TestCase):
                 save(final_path, final)
                 row["attempts"].append(dict(cache_key=key, sha256=sha256(final_path.read_bytes()), valid=True))
                 save(path, row)
-                self.assertEqual(h7.run(root, self.folder)["edges"], 6)
+                self.assertEqual(h7.run(root, self.folder)["edges"], 4)
                 provenance = [json.loads(line) for line in (self.out / "inference_provenance.jsonl").read_text().splitlines()]
                 self.assertEqual(len(provenance[0]["attempts"]), 2)
 
     def test_unsupported_postprocess_configuration_blocked(self):
-        for key, value in (("configuration", "other"), ("technical_terms_enabled", True), ("abstract_only", True)):
+        for key, value in (("configuration", "other"), ("technical_terms_enabled", True), ("abstract_only", False)):
             with self.subTest(key=key), tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
                 with self.setup_fixture(root):

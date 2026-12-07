@@ -18,19 +18,19 @@
   "path": "config/b_embed.json",
   "sha256": "65177dc13e4b9ccb6dadd13b314de6b570ae0726b91d8c98541c48af281efead"
  },
- "content_sha256": "8a04493549435bc7d6c5ad8720614feff05dc4502326ec1fa0a4dfd402cc62b4",
+ "content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
  "files": [
   {
-   "bytes": 39703,
+   "bytes": 26468,
    "path": "similar_topics.csv",
-   "record_count": 680,
-   "sha256": "5487ba54c10c82fec73d323bfd97366be43b2d616d28f07ad4cf9c3852827918"
+   "record_count": 458,
+   "sha256": "35d4cfa144b7db39af9396f1ce50643a1877fcc69bbddccf096f1166357312b8"
   },
   {
-   "bytes": 6354,
+   "bytes": 5429,
    "path": "topic_umap.csv",
-   "record_count": 143,
-   "sha256": "f5fda291e43e4cce8884dba375a638dbca621b262ac11cac5e4c67533bf9a4bd"
+   "record_count": 121,
+   "sha256": "7dfe9e977d14e85b80e4fe45a1e7a9a2027975a8eafdaca33a5509a1ec832f20"
   }
  ],
  "hashing": "Hash của file kết quả tính trên byte gốc. Hash của code và config là hash byte trong commit git (LF); kiểm tra bằng git show <code_commit>:<path>.",
@@ -48,33 +48,33 @@
  "project_id": "mxh_cv_trend",
  "runtime": {
   "cpu": "Apple M1",
-  "measured_at": "2026-12-07T09:40:04Z",
+  "measured_at": "2026-12-02T06:28:03Z",
   "path": "outputs/trend/sna/runtime_h8.json",
   "ram_bytes": 17179869184,
-  "sha256": "371bcc0789dd4a1bd63e5f913d47d38a4c3d3348c7d54d8a96ebb04752e983f8",
+  "sha256": "40d36d8a6c5de94fb7718bab0eb51964f287b061556f3efe1ab8d938dd584119",
   "steps": {
    "fastrp": {
     "calls": 8,
-    "seconds": 8.136
+    "seconds": 7.87
    },
    "nearest": {
     "calls": 1,
-    "seconds": 0.081
+    "seconds": 0.058
    },
    "project_2d": {
     "calls": 1,
-    "seconds": 7.331
+    "seconds": 7.271
    },
    "read_graph": {
     "calls": 1,
-    "seconds": 0.517
+    "seconds": 0.514
    },
    "write_csv": {
     "calls": 2,
     "seconds": 0.002
    }
   },
-  "total_s": 16.099
+  "total_s": 15.74
  },
  "seed": {
   "fastrp": [
@@ -89,6 +89,6 @@
   ],
   "umap": 42
  },
- "snapshot_id": "snapshot:v2:db95b425fdc28c203c6620649762453dbd6a60880edbb8782d5edede5ee138ac",
+ "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
  "version": "h12-b-1.0.0"
 }

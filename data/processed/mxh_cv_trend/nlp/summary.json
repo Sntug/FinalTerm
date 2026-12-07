@@ -1,21 +1,21 @@
 {
-  "configuration": "T1_v4_T2_precision_round2_title_clause",
-  "abstract_only": false,
+  "configuration": "T1_v3_T2_precision_round1_no_technical",
+  "abstract_only": true,
   "papers": 1750,
   "network_requests": 0,
-  "nodes": 143,
-  "edges": 1845,
-  "ner_mentions": 14942,
-  "unresolved_mentions": 8216,
+  "nodes": 121,
+  "edges": 906,
+  "ner_mentions": 14487,
+  "unresolved_mentions": 8749,
   "counts_by_label": {
-    "Dataset": 27,
-    "Method": 56,
-    "Task": 60
+    "Dataset": 23,
+    "Method": 49,
+    "Task": 49
   },
   "counts_by_type": {
-    "EVALUATED_ON": 172,
-    "USES_METHOD": 894,
-    "STUDIES_TASK": 779
+    "EVALUATED_ON": 124,
+    "USES_METHOD": 318,
+    "STUDIES_TASK": 464
   },
   "papers_by_edition": {
     "CVPR2024": 350,
@@ -25,21 +25,21 @@
     "ICCV2025": 350
   },
   "edges_by_edition": {
-    "CVPR2025": 373,
-    "ICCV2023": 406,
-    "ICCV2025": 371,
-    "CVPR2024": 353,
-    "CVPR2026": 342
+    "CVPR2025": 193,
+    "ICCV2023": 218,
+    "ICCV2025": 171,
+    "CVPR2024": 187,
+    "CVPR2026": 137
   },
   "machines": {
     "a-cuda": 875,
     "b-m1": 875
   },
   "inference_sha256": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab",
-  "freeze_sha256": "88358fc6e718fbc048af27e670aea9e642773efb586631a18cfdecab1b7c6329",
-  "runtime_patch_sha256": "dd2e4a0e4119ff38a7515f80c646dae73a65daa8418ebce4e09db8fc1335831e",
+  "freeze_sha256": "796ec5ddd66f749679183fff00cb25f14fa86b5d3779729ec53a99de611a7fcf",
+  "runtime_patch_sha256": "e55ee0741d18e7719978840d0340883f8ff44cb1504b68901a8326febc88bbcb",
   "bundle_sha256": "a948b51dca479b52bfcb61ce623e1aa44fcf74a20e25c65c29483f6ff65ce12d",
-  "exporter_sha256": "9fadc5f49925f89206c24fa34b557b78a9f786f3672a8556334e99fa4079e2c7",
+  "exporter_sha256": "a7461de18fe7c864135fc540f61fd3af91bd173a128ecd912f46978335093f33",
   "input_manifests": [
     {
       "path": "data/processed/cvpr2024/a5_350/snapshot_manifest.json",

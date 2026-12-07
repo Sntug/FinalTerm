@@ -1,18 +1,11 @@
 {
   "version": "h10b-1.0.0",
   "query_config": "config/a_trend_queries_v1.json",
-  "query_config_sha256": "f3e35a32cec49adf6aba8678ce3d8bd8f952e4d5263dd974c4c29e3b6d035920",
+  "query_config_sha256": "1a340a55afb10b7e889eec762ca4073e3fb81d9cb822fb9b79791de061092f7c",
   "h9_manifest": "outputs/trend/sna/manifest.json",
-  "h9_manifest_sha256": "e83e9e18f5b97edce2b368939bfe33fd3495e64bae98d3f851765698026ca498",
-  "leader_types": [
-    "Group",
-    "Institution",
-    "Author"
-  ],
-  "ranking": [
-    "n_papers descending",
-    "leader_id ascending"
-  ],
+  "h9_manifest_sha256": "1b69827987d348c2cf6fc5449adbf8b6656fcb20d083a98dbb5b617492615f7d",
+  "leader_types": ["Group", "Institution", "Author"],
+  "ranking": ["n_papers descending", "leader_id ascending"],
   "rows": "All positive topic/leader/edition counts; consumers apply their own display limit after ranking.",
   "denominator": "Distinct H10a-eligible papers attributed to the leader in the same edition, including papers without any NLP edge.",
   "institution_attribution": "AUTHORED and AFFILIATED_WITH must refer to the same paper; missing affiliation is not inferred.",

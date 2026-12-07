@@ -1,0 +1,217 @@
+{
+  "status": "experimental",
+  "scope": "25_locked_dev_abstracts_only_for_gold_scoring",
+  "caveat": "data/gold/adjudicated.csv only annotates abstracts; title edges are listed separately for inspection and do NOT replace full-graph precision audit.",
+  "metrics": {
+    "T1_v4_abstract_RE_all_gold": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 34,
+      "gold": 37,
+      "predicted": 3,
+      "precision": 1.0,
+      "recall": 0.08108108108108109,
+      "f1": 0.15
+    },
+    "T1_v4_abstract_RE_known_v4_gold": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 34,
+      "gold": 37,
+      "predicted": 3,
+      "precision": 1.0,
+      "recall": 0.08108108108108109,
+      "f1": 0.15
+    },
+    "T1_v4_T2_prec_abstract_RE_all_gold": {
+      "tp": 14,
+      "fp": 0,
+      "fn": 23,
+      "gold": 37,
+      "predicted": 14,
+      "precision": 1.0,
+      "recall": 0.3783783783783784,
+      "f1": 0.5490196078431373
+    },
+    "T1_v4_T2_prec_abstract_RE_known_v4_gold": {
+      "tp": 14,
+      "fp": 0,
+      "fn": 23,
+      "gold": 37,
+      "predicted": 14,
+      "precision": 1.0,
+      "recall": 0.3783783783783784,
+      "f1": 0.5490196078431373
+    },
+    "T1_v4_T2_prec_with_title_vs_abstract_only_gold": {
+      "tp": 18,
+      "fp": 3,
+      "fn": 19,
+      "gold": 37,
+      "predicted": 21,
+      "precision": 0.8571428571428571,
+      "recall": 0.4864864864864865,
+      "f1": 0.6206896551724138
+    },
+    "T1_v4_T2_prec_abstract_NER": {
+      "tp": 153,
+      "fp": 46,
+      "fn": 96,
+      "gold": 249,
+      "predicted": 199,
+      "precision": 0.7688442211055276,
+      "recall": 0.6144578313253012,
+      "f1": 0.6830357142857143
+    }
+  },
+  "abstract_re_false_positives": [],
+  "abstract_re_false_negatives": [
+    [
+      "cvf:CVPR2024:Fan_Test-Time_Linear_Out-of-Distribution_Detection_CVPR_2024",
+      "STUDIES_TASK",
+      "task:out-of-distribution-detection"
+    ],
+    [
+      "cvf:CVPR2024:Liang_OMG_Towards_Open-vocabulary_Motion_Generation_via_Mixture_of_Controllers_CVPR_2024",
+      "USES_METHOD",
+      "method:attention-mechanism"
+    ],
+    [
+      "cvf:CVPR2024:Liang_OMG_Towards_Open-vocabulary_Motion_Generation_via_Mixture_of_Controllers_CVPR_2024",
+      "USES_METHOD",
+      "method:clip"
+    ],
+    [
+      "cvf:CVPR2024:Liang_OMG_Towards_Open-vocabulary_Motion_Generation_via_Mixture_of_Controllers_CVPR_2024",
+      "USES_METHOD",
+      "method:diffusion-model"
+    ],
+    [
+      "cvf:CVPR2024:Lu_3D_Geometry-Aware_Deformable_Gaussian_Splatting_for_Dynamic_View_Synthesis_CVPR_2024",
+      "STUDIES_TASK",
+      "task:3d-reconstruction"
+    ],
+    [
+      "cvf:CVPR2024:Lu_3D_Geometry-Aware_Deformable_Gaussian_Splatting_for_Dynamic_View_Synthesis_CVPR_2024",
+      "USES_METHOD",
+      "method:3d-gaussian-splatting"
+    ],
+    [
+      "cvf:CVPR2024:Noohdani_Decompose-and-Compose_A_Compositional_Approach_to_Mitigating_Spurious_Correlation_CVPR_2024",
+      "STUDIES_TASK",
+      "task:image-classification"
+    ],
+    [
+      "cvf:CVPR2025:Bouniot_From_Alexnet_to_Transformers_Measuring_the_Non-linearity_of_Deep_Neural_CVPR_2025",
+      "USES_METHOD",
+      "method:optimal-transport"
+    ],
+    [
+      "cvf:CVPR2025:Liang_Wonderland_Navigating_3D_Scenes_from_a_Single_Image_CVPR_2025",
+      "STUDIES_TASK",
+      "task:3d-generation"
+    ],
+    [
+      "cvf:CVPR2025:Liang_Wonderland_Navigating_3D_Scenes_from_a_Single_Image_CVPR_2025",
+      "STUDIES_TASK",
+      "task:3d-reconstruction"
+    ],
+    [
+      "cvf:CVPR2025:Liang_Wonderland_Navigating_3D_Scenes_from_a_Single_Image_CVPR_2025",
+      "USES_METHOD",
+      "method:3d-gaussian-splatting"
+    ],
+    [
+      "cvf:CVPR2025:Liang_Wonderland_Navigating_3D_Scenes_from_a_Single_Image_CVPR_2025",
+      "USES_METHOD",
+      "method:diffusion-model"
+    ],
+    [
+      "cvf:CVPR2025:Wang_Continuous_3D_Perception_Model_with_Persistent_State_CVPR_2025",
+      "STUDIES_TASK",
+      "task:3d-reconstruction"
+    ],
+    [
+      "cvf:CVPR2025:Wang_Mamba-Reg_Vision_Mamba_Also_Needs_Registers_CVPR_2025",
+      "EVALUATED_ON",
+      "dataset:imagenet"
+    ],
+    [
+      "cvf:CVPR2025:Wang_Mamba-Reg_Vision_Mamba_Also_Needs_Registers_CVPR_2025",
+      "USES_METHOD",
+      "method:state-space-model"
+    ],
+    [
+      "cvf:CVPR2025:Wei_Mono3DVLT_Monocular-Video-Based_3D_Visual_Language_Tracking_CVPR_2025",
+      "STUDIES_TASK",
+      "task:object-tracking"
+    ],
+    [
+      "cvf:CVPR2025:Wei_Mono3DVLT_Monocular-Video-Based_3D_Visual_Language_Tracking_CVPR_2025",
+      "USES_METHOD",
+      "method:large-language-model"
+    ],
+    [
+      "cvf:CVPR2026:Katsikas_Your_Dissimilarities_Define_You_Complementary_Learning_Exploiting_Class_Diversities_CVPR_2026",
+      "STUDIES_TASK",
+      "task:domain-generalization"
+    ],
+    [
+      "cvf:ICCV2023:Huang_PHRIT_Parametric_Hand_Representation_with_Implicit_Template_ICCV_2023",
+      "STUDIES_TASK",
+      "task:3d-reconstruction"
+    ],
+    [
+      "cvf:ICCV2023:Huang_PHRIT_Parametric_Hand_Representation_with_Implicit_Template_ICCV_2023",
+      "USES_METHOD",
+      "method:signed-distance-function"
+    ],
+    [
+      "cvf:ICCV2023:Patashnik_Localizing_Object-Level_Shape_Variations_with_Text-to-Image_Diffusion_Models_ICCV_2023",
+      "USES_METHOD",
+      "method:attention-mechanism"
+    ],
+    [
+      "cvf:ICCV2023:Qin_GlueGen_Plug_and_Play_Multi-modal_Encoders_for_X-to-image_Generation_ICCV_2023",
+      "USES_METHOD",
+      "method:latent-diffusion"
+    ],
+    [
+      "cvf:ICCV2025:Zhong_AIM_Adaptive_Inference_of_Multi-Modal_LLMs_via_Token_Merging_and_ICCV_2025",
+      "USES_METHOD",
+      "method:vision-language-model"
+    ]
+  ],
+  "combined_extra_vs_abstract_only_gold": [
+    {
+      "key": [
+        "cvf:CVPR2025:Bouniot_From_Alexnet_to_Transformers_Measuring_the_Non-linearity_of_Deep_Neural_CVPR_2025",
+        "USES_METHOD",
+        "method:transformer"
+      ],
+      "rule_id": "b5-method-title",
+      "evidence_text": "From Alexnet to Transformers: Measuring the Non-linearity of Deep Neural Networks with Affine Optimal Transport"
+    },
+    {
+      "key": [
+        "cvf:CVPR2026:Li_RemedyGS_Defend_3D_Gaussian_Splatting_Against_Computation_Cost_Attacks_CVPR_2026",
+        "USES_METHOD",
+        "method:3d-gaussian-splatting"
+      ],
+      "rule_id": "b5-method-title",
+      "evidence_text": "RemedyGS: Defend 3D Gaussian Splatting Against Computation Cost Attacks"
+    },
+    {
+      "key": [
+        "cvf:ICCV2023:Patashnik_Localizing_Object-Level_Shape_Variations_with_Text-to-Image_Diffusion_Models_ICCV_2023",
+        "USES_METHOD",
+        "method:diffusion-model"
+      ],
+      "rule_id": "b5-method-title",
+      "evidence_text": "Localizing Object-Level Shape Variations with Text-to-Image Diffusion Models"
+    }
+  ],
+  "dev_title_edges_count": 16,
+  "dev_title_new_edges_count": 7,
+  "dev_title_edges_in_abstract_gold": 13
+}

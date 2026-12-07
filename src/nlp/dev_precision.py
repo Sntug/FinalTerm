@@ -65,11 +65,8 @@ def veto_relations(extractor, papers, t1_relations, t1_mentions, t2_mentions):
         if row["entity_type"] == "Method":
             sentences = [texts[row["paper_id"]][c.start:c.end] for c in candidates[row["paper_id"]]
                          if c.entity_id == row["entity_id"] and c.start <= int(row["start_char"]) < c.end]
-            cue = (r"\b(?:we|our|proposed)\b|\bthis (?:paper|work|study)\b|"
-                   r"\b(?:employ\w*|adopt\w*|leverag\w*|utiliz\w*|apply|applies|applied|"
-                   r"propos\w*|introduc\w*|present\w*|integrat\w*|incorporat\w*|build\w*|"
-                   r"design\w*|formulat\w*|based on)\b")
-            if not any(re.search(cue, s, re.I) for s in sentences):
+            if not any(re.search(r"\b(?:we|our|proposed)\b|\bthis (?:paper|work|study)\b", s, re.I)
+                       for s in sentences):
                 reasons.add("no_author_cue_for_slm_method")
         if reasons:
             removed.append(dict(**row, filter_reason="|".join(sorted(reasons))))

@@ -10,36 +10,36 @@
    "sha256": "65177dc13e4b9ccb6dadd13b314de6b570ae0726b91d8c98541c48af281efead"
   },
   "files": {
-   "similar_topics.csv": "5487ba54c10c82fec73d323bfd97366be43b2d616d28f07ad4cf9c3852827918",
-   "topic_umap.csv": "f5fda291e43e4cce8884dba375a638dbca621b262ac11cac5e4c67533bf9a4bd"
+   "similar_topics.csv": "35d4cfa144b7db39af9396f1ce50643a1877fcc69bbddccf096f1166357312b8",
+   "topic_umap.csv": "7dfe9e977d14e85b80e4fe45a1e7a9a2027975a8eafdaca33a5509a1ec832f20"
   },
-  "other_s": 0.032,
+  "other_s": 0.025,
   "steps": {
    "fastrp": {
     "calls": 8,
-    "seconds": 8.136
+    "seconds": 7.87
    },
    "nearest": {
     "calls": 1,
-    "seconds": 0.081
+    "seconds": 0.058
    },
    "project_2d": {
     "calls": 1,
-    "seconds": 7.331
+    "seconds": 7.271
    },
    "read_graph": {
     "calls": 1,
-    "seconds": 0.517
+    "seconds": 0.514
    },
    "write_csv": {
     "calls": 2,
     "seconds": 0.002
    }
   },
-  "total_s": 16.099
+  "total_s": 15.74
  },
  "environment": {
-  "content_hash": "8a04493549435bc7d6c5ad8720614feff05dc4502326ec1fa0a4dfd402cc62b4",
+  "content_hash": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
   "cpu": "Apple M1",
   "libraries": {
    "neo4j": "5.28.8",
@@ -51,12 +51,12 @@
    "scipy": "1.14.1",
    "umap-learn": "0.6.0"
   },
-  "measured_at": "2026-12-07T09:40:04Z",
+  "measured_at": "2026-12-02T06:28:03Z",
   "neo4j": "Neo4j Kernel 2026.10.1",
   "project_id": "mxh_cv_trend",
   "python": "3.12.7",
   "ram_bytes": 17179869184,
-  "snapshot_id": "snapshot:v2:db95b425fdc28c203c6620649762453dbd6a60880edbb8782d5edede5ee138ac"
+  "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f"
  },
  "input_sizes": {
   "coauthor": {
@@ -64,20 +64,20 @@
    "nodes": 6555
   },
   "embed": {
-   "edges": 9428,
-   "nodes": 8448,
-   "topics": 143
+   "edges": 8489,
+   "nodes": 8426,
+   "topics": 121
   },
-  "h8_edges": 40298,
-  "h8_nodes": 9163,
+  "h8_edges": 39359,
+  "h8_nodes": 9141,
   "h8_nodes_by_label": {
    "Author": 6555,
    "Country": 50,
-   "Dataset": 27,
+   "Dataset": 23,
    "Institution": 660,
-   "Method": 56,
+   "Method": 49,
    "Paper": 1750,
-   "Task": 60,
+   "Task": 49,
    "VenueEdition": 5
   },
   "institution": {
@@ -101,20 +101,20 @@
    "cases": {
     "q1_dataset": {
      "limit": 10,
-     "max_s": 0.008,
-     "median_s": 0.003,
-     "min_s": 0.003,
+     "max_s": 0.002,
+     "median_s": 0.002,
+     "min_s": 0.002,
      "repeats": 5,
-     "rows": 6,
+     "rows": 3,
      "rows_match_example": true,
-     "topic_id": "dataset:imagenet",
+     "topic_id": "dataset:nuscenes",
      "venue_edition": "ICCV2025"
     },
     "q1_en": {
      "limit": 10,
-     "max_s": 0.031,
-     "median_s": 0.014,
-     "min_s": 0.013,
+     "max_s": 0.007,
+     "median_s": 0.006,
+     "min_s": 0.006,
      "repeats": 5,
      "rows": 10,
      "rows_match_example": true,
@@ -123,18 +123,18 @@
     },
     "q1_method": {
      "limit": 10,
-     "max_s": 0.005,
-     "median_s": 0.005,
-     "min_s": 0.005,
+     "max_s": 0.001,
+     "median_s": 0.001,
+     "min_s": 0.001,
      "repeats": 5,
-     "rows": 9,
+     "rows": 1,
      "rows_match_example": true,
      "topic_id": "method:diffusion-model",
      "venue_edition": "CVPR2026"
     },
     "q1_unknown": {
      "limit": 10,
-     "max_s": 0.002,
+     "max_s": 0.001,
      "median_s": 0.001,
      "min_s": 0.001,
      "repeats": 5,
@@ -145,9 +145,9 @@
     },
     "q1_vi": {
      "limit": 10,
-     "max_s": 0.019,
-     "median_s": 0.017,
-     "min_s": 0.016,
+     "max_s": 0.007,
+     "median_s": 0.007,
+     "min_s": 0.006,
      "repeats": 5,
      "rows": 10,
      "rows_match_example": true,
@@ -162,18 +162,18 @@
    "cases": {
     "q3_dataset": {
      "limit": 10,
-     "max_s": 0.006,
-     "median_s": 0.005,
-     "min_s": 0.005,
+     "max_s": 0.005,
+     "median_s": 0.004,
+     "min_s": 0.004,
      "repeats": 5,
-     "rows": 1,
+     "rows": 5,
      "rows_match_example": true,
-     "topic_id": "dataset:imagenet",
+     "topic_id": "dataset:nuscenes",
      "venue_edition": "ICCV2023"
     },
     "q3_empty_edition": {
      "limit": 10,
-     "max_s": 0.003,
+     "max_s": 0.001,
      "median_s": 0.001,
      "min_s": 0.001,
      "repeats": 5,
@@ -184,20 +184,20 @@
     },
     "q3_en": {
      "limit": 10,
-     "max_s": 0.029,
-     "median_s": 0.01,
-     "min_s": 0.01,
+     "max_s": 0.003,
+     "median_s": 0.003,
+     "min_s": 0.003,
      "repeats": 5,
-     "rows": 10,
+     "rows": 2,
      "rows_match_example": true,
      "topic_id": "task:image-generation",
      "venue_edition": "CVPR2025"
     },
     "q3_method": {
      "limit": 10,
-     "max_s": 0.032,
-     "median_s": 0.029,
-     "min_s": 0.027,
+     "max_s": 0.022,
+     "median_s": 0.013,
+     "min_s": 0.012,
      "repeats": 5,
      "rows": 10,
      "rows_match_example": true,
@@ -206,11 +206,11 @@
     },
     "q3_vi": {
      "limit": 10,
-     "max_s": 0.012,
-     "median_s": 0.011,
-     "min_s": 0.01,
+     "max_s": 0.003,
+     "median_s": 0.003,
+     "min_s": 0.003,
      "repeats": 5,
-     "rows": 10,
+     "rows": 2,
      "rows_match_example": true,
      "topic_id": "task:image-generation",
      "venue_edition": "CVPR2025"
@@ -221,11 +221,11 @@
   },
   "config": {
    "path": "config/a_trend_queries_v1.json",
-   "sha256": "f3e35a32cec49adf6aba8678ce3d8bd8f952e4d5263dd974c4c29e3b6d035920"
+   "sha256": "1a340a55afb10b7e889eec762ca4073e3fb81d9cb822fb9b79791de061092f7c"
   },
   "examples": {
    "path": "outputs/trend/h11_a/examples.jsonl",
-   "sha256": "551c2d0eaa862294fc45fb43d790c8819a38b856587c59b5941e947b94631c8a"
+   "sha256": "8dee8a7ca1bce90957788aed0dd778a03d2e0280ccbdca3ce04dd521c5032eaa"
   }
  },
  "q1b": {
@@ -233,51 +233,51 @@
    "author_ids": 86,
    "community_id": "L003",
    "limit": 8,
-   "max_s": 0.011,
-   "median_s": 0.008,
-   "min_s": 0.007,
+   "max_s": 0.007,
+   "median_s": 0.005,
+   "min_s": 0.004,
    "repeats": 5,
-   "rows": 11
+   "rows": 7
   },
   "CVPR2025": {
    "author_ids": 79,
    "community_id": "L007",
    "limit": 8,
-   "max_s": 0.021,
-   "median_s": 0.006,
-   "min_s": 0.006,
+   "max_s": 0.004,
+   "median_s": 0.004,
+   "min_s": 0.004,
    "repeats": 5,
-   "rows": 6
+   "rows": 2
   },
   "CVPR2026": {
    "author_ids": 83,
    "community_id": "L005",
    "limit": 8,
-   "max_s": 0.006,
-   "median_s": 0.006,
-   "min_s": 0.006,
+   "max_s": 0.004,
+   "median_s": 0.004,
+   "min_s": 0.004,
    "repeats": 5,
-   "rows": 3
+   "rows": 1
   },
   "ICCV2023": {
    "author_ids": 72,
    "community_id": "L009",
    "limit": 8,
-   "max_s": 0.007,
-   "median_s": 0.006,
-   "min_s": 0.006,
+   "max_s": 0.005,
+   "median_s": 0.004,
+   "min_s": 0.004,
    "repeats": 5,
-   "rows": 11
+   "rows": 9
   },
   "ICCV2025": {
    "author_ids": 86,
    "community_id": "L003",
    "limit": 8,
-   "max_s": 0.007,
-   "median_s": 0.007,
-   "min_s": 0.006,
+   "max_s": 0.005,
+   "median_s": 0.005,
+   "min_s": 0.004,
    "repeats": 5,
-   "rows": 5
+   "rows": 2
   }
  },
  "sna": {
@@ -305,29 +305,29 @@
    "kcore.csv": "5f55d5e26f1acf2582968945362f9b90c558971537007967dd3ddaba8ae9d6f4",
    "pagerank_author.csv": "a989bb023c2ac8e7d88117d58ecd2ca0feff1649b868cfcd4b7b54dece0adfa6",
    "pagerank_institution.csv": "b5fcc6321e0d12d60d17b5ced9315082c5faa63a8291efd0ce60b4865a95517e",
-   "summary.json": "702f7e58c8e4492d19745f412d76cd838543f1862134599756fe7520ad29054a"
+   "summary.json": "e96fa1448361588fb051ab0db51926b18d7e73e4bde3096d9d706b7b799a67ab"
   },
   "other_s": 0.108,
   "steps": {
    "cites": {
     "calls": 1,
-    "seconds": 0.015
+    "seconds": 0.016
    },
    "communities": {
     "calls": 1,
-    "seconds": 0.081
+    "seconds": 0.082
    },
    "components": {
     "calls": 1,
-    "seconds": 0.004
+    "seconds": 0.005
    },
    "core_authors": {
     "calls": 1,
-    "seconds": 0.351
+    "seconds": 0.36
    },
    "core_numbers": {
     "calls": 1,
-    "seconds": 0.008
+    "seconds": 0.012
    },
    "coverage": {
     "calls": 1,
@@ -335,33 +335,33 @@
    },
    "distances": {
     "calls": 1,
-    "seconds": 0.708
+    "seconds": 0.7
    },
    "group_ranking": {
     "calls": 1,
-    "seconds": 0.022
+    "seconds": 0.024
    },
    "load_snapshot": {
     "calls": 1,
-    "seconds": 2.064
+    "seconds": 1.967
    },
    "ordered_graph": {
     "calls": 2,
-    "seconds": 0.051
+    "seconds": 0.104
    },
    "ranked_table": {
     "calls": 2,
-    "seconds": 0.064
+    "seconds": 0.063
    },
    "small_world": {
     "calls": 1,
-    "seconds": 25.077
+    "seconds": 24.999
    },
    "write_csv": {
     "calls": 5,
-    "seconds": 0.021
+    "seconds": 0.02
    }
   },
-  "total_s": 28.609
+  "total_s": 28.494
  }
 }

@@ -16,7 +16,7 @@ from .rules import Extractor, RULE_VERSION
 from .validation import TABLES, TREND_PROJECT, field_binding, load_inputs, validate_nlp
 
 VERSION = "h7-cache-export-1.0.0"
-CONFIGURATION = "T1_v4_T2_precision_round2_title_clause"
+CONFIGURATION = "T1_v3_T2_precision_round1_no_technical"
 
 
 def complete_bundle(root, folder):
@@ -24,7 +24,7 @@ def complete_bundle(root, folder):
     spec, protocol_hash = shards.verify_freeze(root)
     freeze = shards.read(root / shards.FREEZE)
     if (freeze["configuration"] != CONFIGURATION or freeze["technical_terms_enabled"] is not False
-            or freeze["abstract_only"] is not False):
+            or freeze["abstract_only"] is not True):
         raise ValueError("Unsupported frozen H7 configuration")
     papers = shards.inventory(root, "all")
     header = shards.read(folder / "bundle.json")
@@ -55,10 +55,9 @@ def complete_bundle(root, folder):
     return spec, protocol_hash, papers, rows
 
 
-def replay(papers, extractor, responses, schema, title_by_id=None):
+def replay(papers, extractor, responses, schema):
     """Apply the exact selected algorithm per paper; no annotation reads or model calls."""
     mentions, relations, audit = {}, {}, []
-    relation_map = {"Task": "STUDIES_TASK", "Method": "USES_METHOD", "Dataset": "EVALUATED_ON"}
     for paper in papers:
         record = responses(paper)
         proposals = shards.client.parse_json(record, schema)
@@ -67,21 +66,6 @@ def replay(papers, extractor, responses, schema, title_by_id=None):
                                    technical=False)
         mentions.update(nn)
         relations.update(rr)
-        if title_by_id is not None and paper["paper_id"] in title_by_id:
-            title = title_by_id[paper["paper_id"]]
-            context = title["normalized_text"] + "\n" + paper["normalized_text"]
-            for candidate in extractor.candidates(title["normalized_text"], "title", context):
-                if candidate.reason:
-                    continue
-                entity = extractor.entities[candidate.entity_id]
-                row = dict(paper_id=paper["paper_id"], text_version_id=title["text_version_id"],
-                           normalized_text_sha256=title["normalized_text_sha256"],
-                           entity_type=entity["label"], entity_id=entity["id"],
-                           relation_type=relation_map[entity["label"]],
-                           start_char=candidate.start, end_char=candidate.end,
-                           evidence_text=title["normalized_text"][candidate.start:candidate.end],
-                           rule_id=candidate.rule_id)
-                relations.setdefault(re_key(row), row)
         for stage, items in (("slm_validation", rejected), ("ner_precision", log["removed"]),
                              ("re_veto", log["vetoed"])):
             audit.extend(dict(paper_id=paper["paper_id"], stage=stage, detail=item) for item in items)
@@ -96,21 +80,14 @@ def tables(original, papers, mentions, relations, extractor):
     provenance = {(r["paper_id"], r["field_name"]): r for r in original["field_provenance.csv"]}
     selected = {}
     for paper in papers:
-        pid = paper["paper_id"]
-        text = field_binding(by_id[pid], "abstract", texts, sources, provenance)
+        text = field_binding(by_id[paper["paper_id"]], "abstract", texts, sources, provenance)
         if any(text[k] != paper[k] for k in ("text_version_id", "normalized_text_sha256", "normalized_text")):
             raise ValueError("Cache abstract differs from selected H5 text")
-        selected[text["text_version_id"]] = text
-        if by_id[pid].get("title_text_version_id"):
-            title_text = field_binding(by_id[pid], "title", texts, sources, provenance)
-            selected[title_text["text_version_id"]] = title_text
+        selected[paper["paper_id"]] = text
     nodes, edges, evidence, reviews = {}, {}, {}, {}
 
     def make_evidence(row, rule_id):
-        paper = by_id[row["paper_id"]]
-        text = selected.get(row["text_version_id"])
-        if text is None:
-            raise ValueError("Prediction text_version_id not bound for paper")
+        paper, text = by_id[row["paper_id"]], selected[row["paper_id"]]
         a, b = int(row["start_char"]), int(row["end_char"])
         if (row["text_version_id"] != text["text_version_id"] or not 0 <= a < b <= len(text["normalized_text"])
                 or text["normalized_text"][a:b] != row["evidence_text"]):
@@ -179,18 +156,11 @@ def build(root, folder):
     inputs, original = load_inputs(root, paths)
     extractor = Extractor(shards.read(root / shards.DICTIONARY), "blank")
 
-    by_id = {p["paper_id"]: p for p in original["papers.jsonl"]}
-    texts = {t["text_version_id"]: t for t in original["text_versions.jsonl"]}
-    sources = {s["source_record_id"]: s for s in original["source_records.jsonl"]}
-    provenance = {(r["paper_id"], r["field_name"]): r for r in original["field_provenance.csv"]}
-    title_by_id = {p["paper_id"]: field_binding(by_id[p["paper_id"]], "title", texts, sources, provenance)
-                   for p in papers if by_id[p["paper_id"]].get("title_text_version_id")}
-
     def response(paper):
         row = receipts[paper["paper_id"]]
         return shards.validate_entry(folder, row, spec, protocol_hash, paper)
 
-    mentions, relations, audit = replay(papers, extractor, response, spec["schema"], title_by_id=title_by_id)
+    mentions, relations, audit = replay(papers, extractor, response, spec["schema"])
     data = tables(original, papers, mentions, relations, extractor)
     provenance = []
     for paper in papers:
@@ -202,7 +172,7 @@ def build(root, folder):
              "relation_predictions.jsonl": sorted(relations.values(), key=canonical_json),
              "inference_provenance.jsonl": provenance, "postprocess_audit.jsonl": sorted(audit, key=canonical_json)}
     editions = {p["paper_id"]: p["venue_edition"] for p in papers}
-    summary = dict(configuration=CONFIGURATION, abstract_only=False, papers=len(papers), network_requests=0,
+    summary = dict(configuration=CONFIGURATION, abstract_only=True, papers=len(papers), network_requests=0,
         nodes=len(data["nodes.csv"]), edges=len(data["edges.csv"]), ner_mentions=len(mentions),
         unresolved_mentions=len(data["needs_review.csv"]), counts_by_label=dict(Counter(n["label"] for n in data["nodes.csv"])),
         counts_by_type=dict(Counter(e["type"] for e in data["edges.csv"])),
@@ -226,11 +196,10 @@ def build(root, folder):
     body = json_bytes(summary)
     contents[out / "summary.json"] = body
     files.append(dict(path=output + "/summary.json", sha256=sha256(body), record_count=1, role="provenance"))
-    dict_ver = extractor.dictionary.get("version", "v4")
     manifest = dict(project_id=TREND_PROJECT, schema_version=contract()["schema_version"], code_version=VERSION,
         normalization_version="nfc-ws-1", parser_versions=sorted({v for m in inputs for v in m["parser_versions"]} | {extractor.runtime}),
         rule_versions={e["rule_id"]: e["rule_version"] for e in data["evidence.jsonl"]},
-        dictionary_versions={dict_ver: dict_ver + ":" + sha256((root / shards.DICTIONARY).read_bytes().replace(b"\r\n", b"\n"))},
+        dictionary_versions={"v3": "v3:" + sha256((root / shards.DICTIONARY).read_bytes().replace(b"\r\n", b"\n"))},
         applied_decision_ids=[], graph_ready=True, node_count=summary["nodes"], edge_count=summary["edges"], files=files,
         source_snapshot_id=identifier("snapshot:v2", *[m["snapshot_id"] for m in inputs]),
         created_at=max(r["recorded_at"] for r in receipts.values()),

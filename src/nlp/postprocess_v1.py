@@ -55,13 +55,6 @@ def normalize(rows, papers, extractor, *, technical=False):
                 doc=extractor.nlp(text);span=doc.char_span(a,b)
                 if span is not None and not extractor.meaning_error(span,mapped,text):
                     row["entity_id"]=mapped["id"]
-            if not row["entity_id"]:
-                exact=[e for m,e in extractor.mentions(value)
-                       if m.start_char==0 and m.end_char==len(value) and e["label"]==row["entity_type"]]
-                if len(exact)==1:
-                    doc=extractor.nlp(text);span=doc.char_span(a,b)
-                    if span is not None and not extractor.meaning_error(span,exact[0],text):
-                        row["entity_id"]=exact[0]["id"]
             if row["entity_id"] and extractor.entities[row["entity_id"]]["label"]!=row["entity_type"]:
                 row["entity_id"]=""
             result[ner_key(row)]=row
