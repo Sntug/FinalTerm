@@ -1,38 +1,62 @@
+"""An analysis-first landing page using published, snapshot-bound results."""
 import json
 import sys
 from pathlib import Path
 
 import streamlit as st
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from lib import THEME, apply_theme, run_cypher
-from lib.data import ROOT
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from app.a.ui import load_page
+from app.lib.data import ROOT
+from app.lib.theme import apply_theme, page_intro
 
 apply_theme()
-st.title(f"{THEME['icon']} {THEME['title']}")
-st.write("Xu hướng nghiên cứu Computer Vision từ đồ thị CVPR/ICCV: chủ đề nào tăng, giảm, mới nổi; nhóm nào đang làm gì; ai nghiên cứu chủ đề nào.")
+page_intro("Khám phá nghiên cứu Computer Vision",
+           "Tìm chủ đề được quan tâm, khám phá nhóm tác giả và xem bài nghiên cứu gốc.")
+bundle, _, _ = load_page()
+summary = bundle["summary"]
+editions = summary["editions"]
+total = sum(row["selected_count"] for row in editions.values())
+sna = None
+try:
+    candidate = json.loads((ROOT / "outputs/trend/sna/summary.json").read_text("utf-8"))
+    snap = candidate["snapshot"]
+    if (snap["snapshot_id"], snap["content_hash"], snap["project_id"]) == (
+            bundle["config"]["snapshot_id"], bundle["config"]["content_sha256"], bundle["config"]["project_id"]):
+        sna = candidate
+except (OSError, ValueError, KeyError):
+    pass
 
-st.subheader("Snapshot")
-check = ROOT / "outputs/trend/snapshot_check.json"
-info = json.loads(check.read_text(encoding="utf-8")) if check.exists() else {}
-if info:
-    st.write({k: info[k] for k in ("project_id", "snapshot_id", "content_sha256") if k in info} or "snapshot_check.json không có snapshot_id")
-else:
-    st.info("Chưa có outputs/trend/snapshot_check.json (H8 chưa khóa).")
-if info.get("project_id"):
-    try:
-        rows = run_cypher("trend_count_by_type", project_id=info["project_id"])
-        st.success("Neo4j: kết nối được")
-        totals = {kind: sum(r["count"] for r in rows if r["kind"] == kind) for kind in ("node", "edge")}
-        nodes, edges = (f"{totals[k]:_}".replace("_", ".") for k in ("node", "edge"))
-        st.caption(f"Project {info['project_id']}: {nodes} node, {edges} cạnh")
-        st.dataframe(rows, hide_index=True)
-    except Exception as exc:
-        st.warning(f"Neo4j không khả dụng: {exc}")
+st.subheader("Bạn muốn khám phá điều gì?")
+for column, key, title, description, path, link, icon in zip(
+        st.columns(3), ["trend", "network", "chat"],
+        ["📈 Chủ đề nào đang được quan tâm?", "👥 Ai đang nghiên cứu cùng nhau?", "💬 Bạn muốn hỏi điều gì?"],
+        ["Xem chủ đề phổ biến và thay đổi qua các kỳ.", "Tìm tác giả nổi bật và các nhóm hợp tác.", "Hỏi về chủ đề, nhóm hoặc tổ chức nghiên cứu."],
+        ["pages/1_Xu_huong.py", "pages/3_Mang_luoi.py", "pages/4_Hoi_dap.py"],
+        ["Khám phá xu hướng", "Khám phá kết nối", "Đặt câu hỏi"],
+        [":material/trending_up:", ":material/hub:", ":material/forum:"]):
+    with column, st.container(key="start-" + key):
+        st.markdown("#### " + title)
+        st.write(description)
+        st.page_link(path, label=link, icon=icon)
 
-st.subheader("Trang")
-pages = sorted((Path(__file__).parent / "pages").glob("*.py"))
-for p in pages:
-    st.page_link(f"pages/{p.name}", label=p.stem.split("_", 1)[-1].replace("_", " "))
-if not pages:
-    st.caption("Chưa có trang nào.")
+st.subheader("Dữ liệu bạn đang khám phá")
+st.caption("350 bài mỗi kỳ · " + " · ".join(editions))
+a, b, c, d = st.columns(4)
+a.metric("Bài nghiên cứu trong mẫu", f"{total:,}", help="Số bài được chọn, không phải toàn bộ bài của các hội nghị.")
+b.metric("Kỳ hội nghị", len(editions))
+c.metric("Tác giả trong mạng", f"{sna['coauthor']['nodes']:,}" if sna else "Chưa có")
+d.metric("Kết nối đồng tác giả", f"{sna['coauthor']['edges']:,}" if sna else "Chưa có",
+         help="Số cặp tác giả duy nhất có bài chung; không phải tổng số bài hay tổng trọng số.")
+
+if sna:
+    network, distances = sna["coauthor"], sna["distances"]
+    st.info(f"Trong mẫu này, {distances['reachable_share']:.1%} cặp tác giả có đường kết nối. "
+            "Các nhóm hợp tác còn tách biệt; chưa đủ bằng chứng để kết luận mạng có tính chất thế giới nhỏ.")
+
+with st.expander("Cách đọc số liệu và phạm vi kết luận"):
+    st.write("**Tỷ trọng chủ đề = số bài có chủ đề / số bài đủ điều kiện của kỳ.** Một bài có thể có nhiều chủ đề; tổng tỷ trọng không nhất thiết bằng 100%.")
+    st.write("**PageRank** đo vị trí trong mạng hợp tác của mẫu này; không phải chất lượng công trình hoặc mức nổi tiếng toàn ngành.")
+    st.write("Chủ đề được trích từ tiêu đề và abstract. Thiếu thông tin tác giả, tổ chức hoặc chủ đề có thể làm giảm độ phủ phân tích.")
+    st.caption("Nguồn: bảng xu hướng đã kiểm hash và kết quả SNA đã lưu có cùng snapshot. Trang tổng quan không cần kết nối Neo4j.")
+    st.code(bundle["config"]["snapshot_id"], language=None)

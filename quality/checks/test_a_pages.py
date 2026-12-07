@@ -248,10 +248,10 @@ class PageTests(unittest.TestCase):
         app.selectbox(key="a_kind").select("Method").run()
         app.text_input(key="a_search").input("diffusion").run()
         self.assertEqual([e.message for e in app.exception], [])
-        frame = next(d.value for d in app.dataframe if "q" in d.value.columns)
+        frame = next(d.value for d in app.dataframe if "Kiểm định đã hiệu chỉnh (q)" in d.value.columns)
         row = frame.loc[frame["Chủ đề"] == "Diffusion Model"]
         self.assertEqual(len(row), 1)
-        self.assertAlmostEqual(row.iloc[0]["q"], 0.006193908674823426)
+        self.assertAlmostEqual(row.iloc[0]["Kiểm định đã hiệu chỉnh (q)"], 0.006193908674823426)
 
     def test_search_empty_and_emerging_empty_are_honest(self):
         app = self.app("1_Xu_huong.py")

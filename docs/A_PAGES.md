@@ -1,5 +1,7 @@
 # Trang 1 Xu hướng và trang 2a Chủ đề
 
+Giao diện và điều hướng chung hiện hành: [UI_GUIDE.md](UI_GUIDE.md). Các ghi chú không sửa Home/app/lib ở mốc PR32 bên dưới là phạm vi lịch sử của lần bàn giao đó.
+
 Hai trang của A dùng H10a/H11 trên H8 thật `7a183262…`, content SHA256 `95073a7c…`. PR32 đã tự kiểm lại 80/80 test, 1.462/1.462 ca Cypher và replay H10a/H11; merge commit `0f07dde06ebbabdefef611194acdcd870714fc25` giữ nguyên các mốc lịch sử. Không thay NLP, schema, snapshot, mẫu audit trắng, `app/lib` hoặc Home của B.
 
 ## Chạy
@@ -13,7 +15,7 @@ $env:PYTHONPATH='.;quality/checks;handoff/mxh_contract_v2;src/graph'
 .venv-a4/pages-env/Scripts/python.exe -m streamlit run app/Home.py --server.address 127.0.0.1 --server.port 18501 --browser.gatherUsageStats false
 ```
 
-Mở trực tiếp `http://127.0.0.1:18501/Xu_huong`; trang Chủ đề ở `/a_Chu_de`. Tên sidebar do cơ chế `pages/` sẵn có tạo từ tên file; không sửa shell của B. Trên M1 dùng Python 3.12/venv tương ứng và dấu `:` cho PYTHONPATH. Môi trường UI đã kiểm: Streamlit 1.67.0, pandas 3.1.1, Plotly 7.1.0, pyvis 0.3.2, neo4j driver 5.28.1.
+Mở trực tiếp `http://127.0.0.1:18501/Xu_huong`; trang Chủ đề ở `/a_Chu_de`. Menu hiện hành dùng tên tiếng Việt thống nhất; URL và tham số liên kết giữ nguyên. Trên M1 dùng Python 3.12/venv tương ứng và dấu `:` cho PYTHONPATH. Môi trường UI đã kiểm: Streamlit 1.67.0, pandas 3.1.1, Plotly 7.1.0, pyvis 0.3.2, neo4j driver 5.28.1.
 
 Trang 1 cần các file H10a, manifest H8/H7 và receipt R1 đúng hash. Trang 2a cần đủ bảng H8; checkout sạch phải khôi phục từ ZIP đã khóa theo [H10A_TREND.md](H10A_TREND.md#chạy). Không có fallback sang snapshot thử. Cấu hình UI mới [a_pages_v1.json](../config/a_pages_v1.json) chỉ ghim nguồn và giới hạn hiển thị, không đổi ngưỡng thống kê.
 
