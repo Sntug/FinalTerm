@@ -6,7 +6,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from app.lib.theme import THEME, apply_theme
+from app.lib.theme import THEME, apply_theme, finding
 from .graph_view import render_subgraph
 from src.collect.common import record_bytes
 from src.trend.query_reference import TOPIC_TYPES
@@ -38,14 +38,7 @@ def get_evidence(root, signature, pid, ids):
 
 def setup(title):
     apply_theme(title + " · " + THEME["title"])
-    st.markdown("""<style>
-    .block-container {padding-top:3.2rem;max-width:1480px;}
-    h1 {letter-spacing:-.035em;}
-    [data-testid="stMetric"] {background:#f6f8fc;border:1px solid #e1e7ef;border-radius:12px;padding:16px;}
-    [data-testid="stMetricLabel"] {color:#526176;}
-    [data-testid="stMetricValue"] {font-variant-numeric:tabular-nums;}
-    </style>""", unsafe_allow_html=True)
-    st.caption("CV TREND RADAR  /  CVPR · ICCV")
+    st.caption("KHÁM PHÁ NGHIÊN CỨU · CVPR / ICCV")
     st.title(title)
 
 
@@ -89,8 +82,10 @@ def table_view(rows, columns, key, download_name=None):
     if not rows:
         st.info("Không có kết quả trong phạm vi lọc này.")
         return None
-    frame = pd.DataFrame([{label: row.get(name) for name, label in columns.items()} for row in rows])
-    selection = st.dataframe(frame, hide_index=True, width="stretch", on_select="rerun", selection_mode="single-row", key=key)
+    frame = pd.DataFrame([{label: KINDS.get(row.get(name), row.get(name)) if name == "topic_type" else row.get(name) for name, label in columns.items()} for row in rows])
+    with st.expander("Xem bảng và chọn kết quả khác"):
+        st.caption("Chọn một dòng. Mặc định xem kết quả đầu tiên.")
+        selection = st.dataframe(frame, hide_index=True, width="stretch", on_select="rerun", selection_mode="single-row", key=key)
     if download_name:
         st.download_button("Tải toàn bộ kết quả lọc", record_bytes("filtered.csv", list(rows[0]), rows),
                            file_name=download_name, mime="text/csv", key=key + "-download")
@@ -130,7 +125,7 @@ def delta_chart(rows, title, cross_venue=False):
               (THEME["up"] if r.get("label") == "tăng có bằng chứng" else THEME["down"] if r.get("label") == "giảm có bằng chứng" else THEME["neutral"])
               for r in rows]
     figure = go.Figure(go.Bar(x=[r["delta_pp"] for r in rows], y=[r["topic_name"] for r in rows], orientation="h", marker_color=colors,
-                             customdata=[[r.get("label", "chỉ mô tả")] for r in rows],
+                             text=["↑" if r.get("label") == "tăng có bằng chứng" else "↓" if r.get("label") == "giảm có bằng chứng" else "" for r in rows], textposition="outside", customdata=[[r.get("label", "chỉ mô tả")] for r in rows],
                              hovertemplate="%{y}<br>%{x:+.2f} điểm phần trăm<br>%{customdata[0]}<extra></extra>"))
     figure.add_vline(x=0, line_color="#6B7280", line_width=1)
     figure.update_layout(title=title, xaxis_title="Chênh lệch (điểm phần trăm)", yaxis_title=None,
@@ -142,7 +137,8 @@ def trends_page():
     setup("Xu hướng nghiên cứu")
     bundle, _, _ = load_page()
     tables, summary = bundle["tables"], bundle["summary"]
-    st.write("Khám phá mức phổ biến và biến động chủ đề trong mẫu nghiên cứu CVPR/ICCV.")
+    st.write("Chủ đề nào phổ biến? Điều gì đang thay đổi qua các kỳ?")
+    st.caption("Chọn một chủ đề bên dưới để khám phá nhóm nghiên cứu và bài nguồn.")
     st.sidebar.header("Bộ lọc xu hướng")
     link_edition = st.query_params.get("venue_edition")
     if link_edition in summary["editions"] and st.session_state.get("a_trend_last_link") != link_edition:
@@ -162,8 +158,13 @@ def trends_page():
         st.session_state["a_edition"] = pair["after"]
     edition = st.sidebar.selectbox("Kỳ xem mức phổ biến", editions, key="a_edition")
     kind = st.sidebar.selectbox("Loại chủ đề", list(KINDS), format_func=KINDS.get, key="a_kind")
-    search = st.sidebar.text_input("Tìm chủ đề", placeholder="Tên hoặc ID chủ đề", key="a_search")
-    top = st.sidebar.slider("Số chủ đề trên biểu đồ", 5, 30, 10, 5, key="a_top")
+    search = st.sidebar.text_input("Tìm chủ đề", placeholder="Ví dụ: Diffusion, 3D…", key="a_search")
+    def clear_topic_filters():
+        st.session_state["a_search"] = ""
+        st.session_state["a_kind"] = "all"
+    st.sidebar.button("Xóa bộ lọc chủ đề", on_click=clear_topic_filters)
+    with st.sidebar.expander("Tùy chọn nâng cao"):
+        top = st.slider("Số chủ đề trên biểu đồ", 5, 30, 10, 5, key="a_top")
     info = summary["editions"][edition]
     share_rows = data.filter_topics([r for r in tables["topic_share"] if r["edition"] == edition], kind, search,
                                     sort_key=lambda r: (-r["x"], r["topic_id"]))
@@ -172,30 +173,43 @@ def trends_page():
     cards = st.columns(4)
     cards[0].metric("Bài đủ điều kiện · " + edition, f"{info['n']}/{info['selected_count']}")
     cards[1].metric("Chủ đề trong bộ lọc", len(share_rows))
-    cards[2].metric("Bài chưa có cạnh chủ đề", f"{info['papers_without_topic']}/{info['n']}", help="Tính trên mọi loại chủ đề trong kỳ, kể cả khi đang lọc một loại.")
+    cards[2].metric("Bài chưa nhận diện chủ đề", f"{info['papers_without_topic']}/{info['n']}", help="Tính trên mọi loại chủ đề trong kỳ, kể cả khi đang lọc một loại.")
     cards[3].metric("Biến động có bằng chứng", sum(r["label"] in ("tăng có bằng chứng", "giảm có bằng chứng") for r in change_rows), help="Trong cặp kỳ và bộ lọc đang chọn; q giữ hiệu chỉnh trên toàn bộ chủ đề.")
     if not pair["gate_passed"]:
         st.warning("Chỉ mô tả cho cặp " + pair["before"] + " → " + pair["after"] + ": " + "; ".join(gate_reason(reason) for reason in pair["reasons"]))
     else:
-        st.caption(pair["before"] + " → " + pair["after"] + " · Đủ điều kiện so sánh · q đã hiệu chỉnh trên toàn bộ " + str(pair["bh_family_size"]) + " chủ đề trước bộ lọc.")
+        st.caption(pair["before"] + " → " + pair["after"] + " · Đủ điều kiện so sánh")
     popular, changes, emerging, gap = st.tabs(["Phổ biến", "Tăng / giảm", "Mới nổi", "CVPR và ICCV 2025"])
     with popular:
         st.subheader("Chủ đề phổ biến · " + edition)
-        st.caption("Mỗi chủ đề đếm một lần mỗi bài. Thanh sai số: khoảng Wilson 95%.")
+        if share_rows:
+            lead = share_rows[0]
+            finding(lead["topic_name"] + " có nhiều bài nhất trong bộ lọc",
+                    f"{lead['x']}/{lead['n']} bài · {percent(lead['share'])} trong {edition}. Chọn Xem chủ đề bên dưới để tìm hiểu tiếp.")
+        st.caption("Tỷ trọng = số bài có chủ đề / số bài đủ điều kiện. Một bài có thể có nhiều chủ đề.")
+        with st.expander("Cách tính và độ chắc chắn"):
+            st.write("Thanh sai số là khoảng Wilson 95%. Khoảng này phản ánh độ bất định của tỷ trọng trong mẫu; chưa bao gồm sai số nhận diện chủ đề.")
         popular_chart(share_rows[:top], edition)
         display = [dict(r, fraction=f"{r['x']}/{r['n']}", percentage=percent(r["share"]),
                         ci="N/A" if r["wilson95_low"] is None else f"{100*r['wilson95_low']:.2f}%–{100*r['wilson95_high']:.2f}%") for r in share_rows]
-        selected = table_view(display, {"topic_name": "Chủ đề", "topic_type": "Loại", "fraction": "Bài x/n", "percentage": "Tỷ trọng", "ci": "Wilson 95%"}, "a-popular")
+        selected = table_view(display, {"topic_name": "Chủ đề", "topic_type": "Loại", "fraction": "Bài có chủ đề / tổng bài", "percentage": "Tỷ trọng", "ci": "Khoảng ước lượng 95%"}, "a-popular")
         topic_link(selected, edition, "Xem chủ đề phổ biến: " + selected["topic_name"] if selected else None)
         if share_rows:
             st.download_button("Tải bảng phổ biến đã lọc", record_bytes("share.csv", list(share_rows[0]), share_rows), file_name=f"topic_share_{edition}.csv", mime="text/csv")
     with changes:
         st.subheader(pair["before"] + " → " + pair["after"])
-        st.caption("Màu xanh/đỏ: tăng/giảm có bằng chứng. Màu xám: chưa đủ bằng chứng hoặc chỉ mô tả. Δ dùng điểm phần trăm.")
+        if change_rows:
+            lead = change_rows[0]
+            finding(lead["topic_name"] + " · " + lead["label"],
+                    f"{lead['x_before']}/{lead['n_before']} → {lead['x_after']}/{lead['n_after']} bài. "
+                    + (f"Chênh {lead['delta_pp']:+.2f} điểm phần trăm." if lead['delta_pp'] is not None else "Chưa đủ dữ liệu tính chênh lệch."))
+        st.caption("↑ Xanh: tăng có bằng chứng · ↓ Đỏ: giảm có bằng chứng · Xám: chưa đủ bằng chứng / chỉ mô tả.")
+        with st.expander("Đọc kết quả tăng / giảm như thế nào?"):
+            st.write("Từ 5% lên 8% là tăng 3 điểm phần trăm. q là giá trị kiểm định đã hiệu chỉnh khi so sánh nhiều chủ đề. Dùng cột Kết luận để phân biệt biến động có bằng chứng với chênh lệch chỉ mang tính mô tả.")
         delta_chart(change_rows[:top], "Biến động tỷ trọng")
         display = [dict(r, before_ratio=f"{r['x_before']}/{r['n_before']}", after_ratio=f"{r['x_after']}/{r['n_after']}") for r in change_rows]
         selected = table_view(display, {"topic_name": "Chủ đề", "before_ratio": pair["before"], "after_ratio": pair["after"],
-                                       "delta_pp": "Δ (điểm phần trăm)", "q_value": "q", "label": "Kết luận"}, "a-changes")
+                                       "delta_pp": "Δ (điểm phần trăm)", "q_value": "Kiểm định đã hiệu chỉnh (q)", "label": "Kết luận"}, "a-changes")
         topic_link(selected, pair["after"], "Xem chủ đề biến động: " + selected["topic_name"] if selected else None)
         if change_rows:
             st.download_button("Tải bảng biến động đã lọc", record_bytes("change.csv", list(change_rows[0]), change_rows), file_name=f"topic_change_{pair_id}.csv", mime="text/csv")
@@ -231,6 +245,7 @@ def paper_table(papers, key):
 
 def topic_page():
     setup("Khám phá chủ đề")
+    st.write("Từ một chủ đề, tìm tổ chức nghiên cứu, hợp tác quốc gia và bài báo làm bằng chứng.")
     bundle, graph, sig = load_page(True)
     topic_nodes = {tid: p for tid, p in graph.nodes.items() if p["label"] in TOPIC_TYPES}
     editions = list(bundle["summary"]["editions"])
@@ -256,21 +271,31 @@ def topic_page():
     tid = st.sidebar.selectbox("Chủ đề", ids, index=None, key="a_topic_id", placeholder="Tìm và chọn chủ đề…",
                               format_func=lambda value: topic_nodes[value]["name"] + " · " + KINDS[topic_nodes[value]["label"]])
     edition = st.sidebar.selectbox("Kỳ nghiên cứu", [None, *editions], key="a_topic_edition", format_func=lambda value: value or "Tất cả 5 kỳ")
-    mode = st.sidebar.radio("Nguồn truy vấn", ["snapshot", "neo4j"], format_func=lambda value: "Bản lưu H8 đã khóa" if value == "snapshot" else "Neo4j", key="a_query_mode")
-    limit = st.sidebar.slider("Số kết quả xếp hạng", 5, 30, 10, 5, key="a_query_limit")
+    with st.sidebar.expander("Tùy chọn nâng cao"):
+        mode = st.radio("Nguồn truy vấn", ["snapshot", "neo4j"], format_func=lambda value: "Dữ liệu đã kiểm tra" if value == "snapshot" else "Neo4j", key="a_query_mode")
+        limit = st.slider("Số kết quả xếp hạng", 5, 30, 10, 5, key="a_query_limit")
     st.page_link("pages/1_Xu_huong.py", label="Về bảng xu hướng", icon=":material/arrow_back:", query_params={"venue_edition": edition or "all"})
     if tid is None:
         if st.session_state.get("a_invalid_topic_link"):
             st.warning("Chủ đề trong liên kết không có trong bản dữ liệu này. Chọn một chủ đề hợp lệ ở thanh bên.")
         else:
             st.info("Chọn một chủ đề ở thanh bên để xem tổ chức, hợp tác quốc gia và bài nguồn.")
+            st.subheader("Bắt đầu từ một chủ đề có dữ liệu")
+            popular = sorted(bundle["tables"]["topic_share"], key=lambda row: (-row["x"], row["topic_id"]))
+            seen = set()
+            for row in popular:
+                if row["topic_id"] not in seen and row["x"]:
+                    topic_link(row, row["edition"], row["topic_name"] + " · " + row["edition"])
+                    seen.add(row["topic_id"])
+                if len(seen) == 4:
+                    break
         return
     st.session_state["a_invalid_topic_link"] = False
     st.query_params["topic_id"] = tid
     st.query_params["venue_edition"] = edition or "all"
     st.session_state["a_topic_link"] = (tid, edition or "all")
     st.subheader(topic_nodes[tid]["name"])
-    st.caption(KINDS[topic_nodes[tid]["label"]] + " · " + (edition or "Toàn mẫu 5 kỳ") + " · " + ("Bản lưu H8 đã khóa" if mode == "snapshot" else "Neo4j đối chiếu H8"))
+    st.caption(KINDS[topic_nodes[tid]["label"]] + " · " + (edition or "Toàn mẫu 5 kỳ") + " · " + ("Dữ liệu đã kiểm tra" if mode == "snapshot" else "Truy vấn trực tiếp (Neo4j)"))
     try:
         with st.spinner("Đang lấy đường đi và số bài…"):
             answers = query_results(str(ROOT), sig, tid, edition, limit, mode, graph)
@@ -282,12 +307,12 @@ def topic_page():
     cards = st.columns(4)
     cards[0].metric("Bài có chủ đề / đủ điều kiện", f"{share['x']}/{share['n']}")
     cards[1].metric("Tỷ trọng trong mẫu", percent(share["share"]))
-    cards[2].metric("Bài có affiliation", f"{q1[0]['n_topic_papers_with_affiliation']}/{q1[0]['n_topic_papers']}")
-    cards[3].metric("Bài tạo cặp quốc gia", f"{q3[0]['n_topic_papers_with_international_pair']}/{q3[0]['n_topic_papers']}")
+    cards[2].metric("Bài biết tổ chức tác giả", f"{q1[0]['n_topic_papers_with_affiliation']}/{q1[0]['n_topic_papers']}")
+    cards[3].metric("Bài hợp tác quốc tế", f"{q3[0]['n_topic_papers_with_international_pair']}/{q3[0]['n_topic_papers']}")
     organizations, countries, proofs, related = st.tabs(["Tổ chức", "Hợp tác quốc gia", "Bài & bằng chứng", "Liên quan"])
     with organizations:
         st.subheader("Tổ chức có bài về chủ đề")
-        st.caption(f"Độ phủ affiliation theo bài: {percent(q1[0]['affiliation_coverage'])}; theo cặp bài–tác giả: {percent(q1[0]['authorship_affiliation_coverage'])}. Số đếm giữ nguyên khi cắt bảng xếp hạng.")
+        st.caption(f"Bài xác định được tổ chức: {percent(q1[0]['affiliation_coverage'])}; theo cặp bài–tác giả: {percent(q1[0]['authorship_affiliation_coverage'])}. Số đếm giữ nguyên khi cắt bảng xếp hạng.")
         rows = [r for r in q1 if r["institution_id"] is not None]
         if rows:
             selected = table_view(rows, {"institution_name": "Tổ chức", "n_papers": "Số bài riêng biệt"}, "a-institutions")
@@ -297,7 +322,7 @@ def topic_page():
             st.info("Chưa có tổ chức với affiliation hợp lệ theo đúng bài trong phạm vi này.")
     with countries:
         st.subheader("Cặp quốc gia hợp tác")
-        st.caption(f"Độ phủ quốc gia theo bài: {percent(q3[0]['country_coverage'])}; theo cặp bài–tác giả: {percent(q3[0]['authorship_country_coverage'])}. Quốc gia là nơi đặt tổ chức.")
+        st.caption(f"Bài xác định được quốc gia: {percent(q3[0]['country_coverage'])}; theo cặp bài–tác giả: {percent(q3[0]['authorship_country_coverage'])}. Quốc gia là nơi đặt tổ chức.")
         rows = [r for r in q3 if r["country_a_id"] is not None]
         if rows:
             selected = table_view(rows, {"country_a_name": "Quốc gia A", "country_b_name": "Quốc gia B", "n_papers": "Số bài riêng biệt"}, "a-countries")

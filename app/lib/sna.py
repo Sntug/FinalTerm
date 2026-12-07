@@ -62,23 +62,25 @@ def evidence_texts(snapshot_path):
 def graph_problem(snapshot):
     try:
         loaded = run_cypher("trend_snapshot_ids", project_id=snapshot["project_id"])[0]["ids"]
-    except Exception as exc:
-        return f"Neo4j không khả dụng, các phần truy vấn đồ thị bị tắt: {exc}"
+    except Exception:
+        return "Chưa kết nối được Neo4j. Bảng phân tích đã lưu vẫn xem được; truy vấn trực tiếp cần kết nối đúng bản dữ liệu."
     if loaded != [snapshot["snapshot_id"]]:
         return "Neo4j đang giữ snapshot khác với bảng SNA, các phần truy vấn đồ thị bị tắt để không trộn số liệu."
     return None
 
 
-def snapshot_header():
+def snapshot_header(check_graph=True):
     if not SUMMARY.exists():
         st.error("Chưa có outputs/trend/sna/summary.json (H9). Chạy src.analysis.sna trước.")
         st.stop()
     summary = json.loads(SUMMARY.read_text(encoding="utf-8"))
     snapshot = summary["snapshot"]
-    st.caption(f"Project {snapshot['project_id']} · {snapshot['snapshot_id'][:28]}…")
+    with st.expander("Nguồn dữ liệu phân tích mạng"):
+        st.caption("Số liệu từ kết quả SNA đã lưu; bộ lọc chỉ đổi phạm vi hiển thị, không chạy lại thuật toán.")
+        st.code(snapshot['snapshot_id'], language=None)
     if snapshot["path"] != OFFICIAL:
         st.warning(f"Số liệu tạm: bảng mạng xã hội tính trên {snapshot['path']}, chưa phải snapshot chính thức.")
-    problem = graph_problem(snapshot)
+    problem = graph_problem(snapshot) if check_graph else None
     if problem:
         st.warning(problem)
-    return summary, problem is None
+    return summary, check_graph and problem is None
