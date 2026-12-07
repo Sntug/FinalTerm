@@ -8,6 +8,7 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.a.ui import load_page
 from app.lib.data import ROOT
+from app.lib.release import active_release
 from app.lib.theme import apply_theme, page_intro
 
 apply_theme()
@@ -19,7 +20,7 @@ editions = summary["editions"]
 total = sum(row["selected_count"] for row in editions.values())
 sna = None
 try:
-    candidate = json.loads((ROOT / "outputs/trend/sna/summary.json").read_text("utf-8"))
+    candidate = json.loads((ROOT / active_release(ROOT)["sna_summary"]).read_text("utf-8"))
     snap = candidate["snapshot"]
     if (snap["snapshot_id"], snap["content_hash"], snap["project_id"]) == (
             bundle["config"]["snapshot_id"], bundle["config"]["content_sha256"], bundle["config"]["project_id"]):

@@ -178,3 +178,17 @@
 /outputs/trend/v4_experimental/** -text
 /config/a_h7_v4_experimental.json text eol=lf
 /config/a_trend_dictionary_v4.json text eol=lf
+
+# Synchronized v4 release artifacts preserve exact bytes and SHA256 hashes across platforms.
+/data/processed/mxh_cv_trend_v4/** -text
+/outputs/trend/v4/** -text
+/config/a_h7_v4_release.json text eol=lf
+/config/trend_graph_v4.json text eol=lf
+/config/trend_sna_v4.json text eol=lf
+/config/trend_metrics_v4.json text eol=lf
+/config/a_trend_queries_v4.json text eol=lf
+/config/a_topic_leaders_v4.json text eol=lf
+/config/b_embed_v4.json text eol=lf
+/config/a_pages_v4.json text eol=lf
+/config/b_rag_v4.json text eol=lf
+/config/active_release.json text eol=lf

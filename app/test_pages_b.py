@@ -104,7 +104,7 @@ class PageTest(unittest.TestCase):
         self.assert_clean(at)
         frame = next(d.value for d in at.dataframe if "Bài có chủ đề" in d.value.columns)
         self.assertEqual(list(frame.columns), ["Hạng", "Nhóm", "Bài có chủ đề", "Tổng bài của nhóm", "Tỷ trọng trong nhóm"])
-        self.assertEqual(list(frame["Nhóm"])[:3], ["C065", "C213", "C516"])
+        self.assertEqual(list(frame["Nhóm"])[:3], ["C065", "C158", "C213"])
         self.assertTrue(all(frame["Bài có chủ đề"].iloc[:3] == 1))
         self.assertTrue(all(frame["Tổng bài của nhóm"].iloc[:3] == 1))
         original = load_table("topic_leaders")

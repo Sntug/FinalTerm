@@ -7,6 +7,7 @@ import os
 from collections import defaultdict
 from pathlib import Path
 
+from app.lib.release import active_release
 from src.clean.text import sha256
 from src.collect.common import within
 from src.graph.load_neo4j import content_hash, read_snapshot
@@ -14,7 +15,7 @@ from src.trend.inputs import validate_receipt
 from src.trend.query_reference import QueryGraph, TOPIC_TYPES, normalized_rows
 
 ROOT = Path(__file__).resolve().parents[2]
-CONFIG = "config/a_pages_v1.json"
+CONFIG = active_release(ROOT)["a_pages"]
 INTS = {"x", "n", "selected_count", "text_count", "nlp_success_count", "x_before", "n_before", "x_after", "n_after",
         "bh_family_size", "x_left", "n_left", "x_right", "n_right"}
 FLOATS = {"share", "wilson95_low", "wilson95_high", "analyzable_fraction", "share_before", "share_after", "delta_pp",
@@ -33,14 +34,18 @@ def checked(root, path, expected, lf=False):
     return body
 
 
+def config_path(root=ROOT):
+    return active_release(root)["a_pages"]
+
+
 def config(root=ROOT):
-    return json.loads(within(root, CONFIG).read_text("utf-8"))
+    return json.loads(within(root, config_path(root)).read_text("utf-8"))
 
 
 def signature(root=ROOT, graph=False):
     """Invalidate UI caches when any bound source size/mtime or manifest changes."""
     cfg = config(root)
-    paths = {CONFIG, cfg["metrics_manifest"], cfg["query_manifest"], cfg["graph_manifest"]}
+    paths = {config_path(root), "config/active_release.json", cfg["metrics_manifest"], cfg["query_manifest"], cfg["graph_manifest"]}
     for key in ("metrics_manifest", "query_manifest"):
         path = within(root, cfg[key])
         if path.is_file():
@@ -136,7 +141,7 @@ def topic_share(bundle, tid, edition):
 def bound_queries(root, graph, topic_id, edition, limit, source="snapshot"):
     cfg = config(root)
     query_cfg = json.loads(within(root, cfg["query_config"]).read_text("utf-8"))
-    metric_cfg = json.loads((root / "config/trend_metrics.json").read_text("utf-8"))
+    metric_cfg = json.loads(within(root, query_cfg["metrics_config"]).read_text("utf-8"))
     params = graph.parameters(topic_id, edition, limit, metric_cfg["selection_locks"])
     expected = {kind: graph.expected(kind, params) for kind in ("Q1", "Q3")}
     if source == "snapshot":

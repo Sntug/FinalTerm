@@ -4,30 +4,25 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from .release import active_release
+
 ROOT = Path(__file__).resolve().parents[2]
 QUERIES = ROOT / "queries"
 
-TABLES = {
-    "communities": "outputs/trend/sna/communities.csv",
-    "pagerank_author": "outputs/trend/sna/pagerank_author.csv",
-    "pagerank_institution": "outputs/trend/sna/pagerank_institution.csv",
-    "kcore": "outputs/trend/sna/kcore.csv",
-    "group_ranking": "outputs/trend/sna/group_ranking.csv",
-    "topic_share": "outputs/trend/metrics/topic_share.csv",
-    "topic_change": "outputs/trend/metrics/topic_change.csv",
-    "emerging": "outputs/trend/metrics/emerging.csv",
-    "venue_gap_2025": "outputs/trend/metrics/venue_gap_2025.csv",
-    "comparability": "outputs/trend/metrics/comparability.csv",
-    "topic_leaders": "outputs/trend/metrics/topic_leaders.csv",
-    "similar_topics": "outputs/trend/embed/similar_topics.csv",
-    "topic_umap": "outputs/trend/embed/topic_umap.csv",
-}
+_DEFAULT_TABLES = dict(active_release(ROOT)["tables"])
+TABLES = dict(_DEFAULT_TABLES)
+
+
+def table_rel(name, root=ROOT):
+    if name not in TABLES:
+        raise KeyError(f"Unknown table '{name}'. Known: {', '.join(sorted(TABLES))}")
+    if TABLES[name] != _DEFAULT_TABLES.get(name):
+        return TABLES[name]
+    return active_release(root)["tables"][name]
 
 
 def table_path(name):
-    if name not in TABLES:
-        raise KeyError(f"Unknown table '{name}'. Known: {', '.join(sorted(TABLES))}")
-    return ROOT / TABLES[name]
+    return ROOT / table_rel(name, ROOT)
 
 
 def query_path(name):

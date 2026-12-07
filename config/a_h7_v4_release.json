@@ -1,0 +1,12 @@
+{
+  "status": "release",
+  "replaces_official_snapshot": false,
+  "official_v3_snapshot_preserved": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+  "configuration": "T1_v4_T2_precision_round3_release",
+  "dictionary_path": "config/a_trend_dictionary_v4.json",
+  "output_dir": "data/processed/mxh_cv_trend_v4/nlp",
+  "abstract_only": false,
+  "technical_terms_enabled": false,
+  "reuses_frozen_slm_bundle": "outputs/trend/h7_for_B_2026-12-01.zip",
+  "notes": "Promoted NLP v4 release pipeline (dictionary v4 + tightened title rules + clause-scoped negation/baseline vetoes). Preserves all locked v3 H7/H8 and R5 artifacts intact."
+}

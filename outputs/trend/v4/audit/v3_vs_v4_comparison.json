@@ -1,0 +1,181 @@
+{
+  "scope": "same_scope_25_dev_abstracts_and_1750_corpus",
+  "note": "data/gold/adjudicated.csv annotates abstracts only; title/new edges are evaluated separately in the 60-edge stratified audit.",
+  "dev_25_papers": {
+    "v3_abstract_vs_abstract_gold": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 26,
+      "gold": 37,
+      "predicted": 11,
+      "precision": 1.0,
+      "recall": 0.2972972972972973,
+      "f1": 0.4583333333333333
+    },
+    "v4_abstract_vs_abstract_gold": {
+      "tp": 13,
+      "fp": 0,
+      "fn": 24,
+      "gold": 37,
+      "predicted": 13,
+      "precision": 1.0,
+      "recall": 0.35135135135135137,
+      "f1": 0.52
+    },
+    "v3_all_vs_abstract_gold": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 26,
+      "gold": 37,
+      "predicted": 11,
+      "precision": 1.0,
+      "recall": 0.2972972972972973,
+      "f1": 0.4583333333333333
+    },
+    "v4_all_vs_abstract_gold": {
+      "tp": 18,
+      "fp": 1,
+      "fn": 19,
+      "gold": 37,
+      "predicted": 19,
+      "precision": 0.9473684210526315,
+      "recall": 0.4864864864864865,
+      "f1": 0.6428571428571429
+    },
+    "v4_abstract_false_positives": [],
+    "v3_abstract_false_positives": []
+  },
+  "corpus_1750": {
+    "v3": {
+      "edges": 906,
+      "matched_papers": 681,
+      "unmatched_papers": 1069,
+      "edges_by_edition": {
+        "CVPR2024": 187,
+        "CVPR2025": 193,
+        "CVPR2026": 137,
+        "ICCV2023": 218,
+        "ICCV2025": 171
+      },
+      "matched_by_edition": {
+        "CVPR2024": 138,
+        "CVPR2025": 143,
+        "CVPR2026": 116,
+        "ICCV2023": 153,
+        "ICCV2025": 131
+      }
+    },
+    "v4": {
+      "edges": 1689,
+      "matched_papers": 1104,
+      "unmatched_papers": 646,
+      "edges_by_edition": {
+        "CVPR2024": 321,
+        "CVPR2025": 349,
+        "CVPR2026": 305,
+        "ICCV2023": 381,
+        "ICCV2025": 333
+      },
+      "matched_by_edition": {
+        "CVPR2024": 215,
+        "CVPR2025": 222,
+        "CVPR2026": 209,
+        "ICCV2023": 236,
+        "ICCV2025": 222
+      }
+    },
+    "shared_edges": 898,
+    "new_in_v4": 791,
+    "dropped_from_v3": 8,
+    "dropped_from_v3_list": [
+      {
+        "key": [
+          "cvf:CVPR2024:Feng_ChatPose_Chatting_about_3D_Human_Pose_CVPR_2024",
+          "STUDIES_TASK",
+          "task:human-pose-estimation"
+        ],
+        "rule_ids": [
+          "slm-task-frozen-hybrid"
+        ],
+        "evidence_text": "Traditional human pose estimation"
+      },
+      {
+        "key": [
+          "cvf:CVPR2024:Nam_Contrastive_Denoising_Score_for_Text-guided_Latent_Diffusion_Image_Editing_CVPR_2024",
+          "USES_METHOD",
+          "method:attention-mechanism"
+        ],
+        "rule_ids": [
+          "b5-method-use"
+        ],
+        "evidence_text": "Rather than employing auxiliary networks as in the original CUT approach we leverage the intermediate features of LDM specifically those from the self-attention layers which possesses rich spatial information."
+      },
+      {
+        "key": [
+          "cvf:CVPR2024:Wu_PanoRecon_Real-Time_Panoptic_3D_Reconstruction_from_Monocular_Video_CVPR_2024",
+          "STUDIES_TASK",
+          "task:panoptic-segmentation"
+        ],
+        "rule_ids": [
+          "slm-task-frozen-hybrid"
+        ],
+        "evidence_text": "3D panoptic segmentation"
+      },
+      {
+        "key": [
+          "cvf:CVPR2024:Yao_PromptCoT_Align_Prompt_Distribution_via_Adapted_Chain-of-Thought_CVPR_2024",
+          "USES_METHOD",
+          "method:adapter"
+        ],
+        "rule_ids": [
+          "v3-method-adapter-insertion"
+        ],
+        "evidence_text": "Considering computational efficiency instead of allocating a dedicated LLM for prompt enhancement to each individual model or dataset we integrate adapters that facilitate dataset-specific adaptation leveraging a shared pre-trained LLM as the foundation for this process."
+      },
+      {
+        "key": [
+          "cvf:CVPR2026:Han_Emergent_Outlier_View_Rejection_in_Visual_Geometry_Grounded_Transformers_CVPR_2026",
+          "STUDIES_TASK",
+          "task:3d-reconstruction"
+        ],
+        "rule_ids": [
+          "slm-task-frozen-hybrid"
+        ],
+        "evidence_text": "3D reconstruction"
+      },
+      {
+        "key": [
+          "cvf:ICCV2023:WU_Source-free_Depth_for_Object_Pop-out_ICCV_2023",
+          "STUDIES_TASK",
+          "task:object-detection"
+        ],
+        "rule_ids": [
+          "slm-task-frozen-hybrid"
+        ],
+        "evidence_text": "camouflaged object detection"
+      },
+      {
+        "key": [
+          "cvf:ICCV2025:Song_Progressive_Artwork_Outpainting_via_Latent_Diffusion_Models_ICCV_2025",
+          "STUDIES_TASK",
+          "task:image-generation"
+        ],
+        "rule_ids": [
+          "slm-task-frozen-hybrid"
+        ],
+        "evidence_text": "image generation"
+      },
+      {
+        "key": [
+          "cvf:ICCV2025:Zheng_DNF-Intrinsic_Deterministic_Noise-Free_Diffusion_for_Indoor_Inverse_Rendering_ICCV_2025",
+          "USES_METHOD",
+          "method:flow-matching"
+        ],
+        "rule_ids": [
+          "slm-method-frozen-hybrid"
+        ],
+        "evidence_text": "flow matching"
+      }
+    ]
+  }
+}
