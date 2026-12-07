@@ -8,6 +8,7 @@ import csv
 import io
 import json
 from pathlib import Path
+import random
 import re
 import shutil
 import tempfile
@@ -25,7 +26,8 @@ from .v3_terms import imagenet_resolution, term_reason
 from .validation import TABLES, TREND_PROJECT, field_binding, load_inputs, validate_nlp
 
 CONFIG_PATH = "config/a_h7_v4_experimental.json"
-VERSION = "h7-v4-experimental-2.0.0"
+RELEASE_CONFIG_PATH = "config/a_h7_v4_release.json"
+VERSION = "h7-v4-release-1.0.0"
 
 _CLAUSE_STARTERS = (
     r"while|whereas|although|though|however|but|we|our|(?:the\s+)?proposed|"
@@ -37,7 +39,7 @@ _CONTRAST_MARKERS = (
     r"compared\s+(?:to|with)|similar\s+to|in\s+contrast\s+to|as\s+opposed\s+to"
 )
 _CLAUSE_SPLIT_RE = re.compile(
-    rf"[;:]|,(?=\s*\b(?:{_CLAUSE_STARTERS})\b)|\b(?:{_CONTRAST_MARKERS})\b",
+    rf"[;:]|--|—|,(?=\s*\b(?:{_CLAUSE_STARTERS})\b)|\b(?:{_CONTRAST_MARKERS})\b",
     re.I,
 )
 _PRE_NEG_RE = re.compile(
@@ -57,6 +59,55 @@ _BASELINE_RE = re.compile(
     r"similar\s+to|in\s+contrast\s+to|as\s+opposed\s+to|conventional|traditional|vanilla)\b",
     re.I,
 )
+_DATASET_DIRECT_BASELINE_RE = re.compile(
+    r"\b(?:unlike|instead\s+of|rather\s+than|similar\s+to|in\s+contrast\s+to|as\s+opposed\s+to|"
+    r"related\s+work|surveys?|reviews?|et\s+al|their|they|others)\b|"
+    r"\b(?:previous|prior|earlier|existing|traditional|vanilla)\s+(?:datasets?|benchmarks?)\b",
+    re.I,
+)
+_TITLE_INSTRUMENT_RE = re.compile(
+    r"\b(?:via|with|using|by|through|based\s+on|powered\s+by|built\s+on|guided\s+by|driven\s+by|leveraging|employing)\b",
+    re.I,
+)
+_TITLE_BOUNDARY_PREP_RE = re.compile(
+    r"\b(?:for|against|to|into|toward|towards|on|in|about|over|under)\b",
+    re.I,
+)
+_TITLE_PREFIX_TARGET_RE = re.compile(
+    r"\b(?:defend\w*|attack\w*|backdoor\w*|poison\w*|jailbreak\w*|unlearn\w*|watermark\w*|"
+    r"copyright|privacy|trojan\w*|fingerprinting|membership\s+inference|extraction\s+attack\w*|"
+    r"red[- ]?team\w*|disrupt\w*|vulnerab\w*|adversarial\s+(?:attack\w*|robustness)|"
+    r"robustness\s+of|safety\s+of|protect\w*|guard\w*|"
+    r"benchmark(?:ing)?(?:\s+[\w-]+){0,5}\s+(?:for|of|in|on)|"
+    r"evaluat(?:e|ing|ion\s+of)|probing|measuring|empirical\s+study\s+of|"
+    r"analy(?:z|s)(?:e|ing|is\s+of)|dissecting|demystifying|rethinking|revisiting|"
+    r"towards\s+understanding|understanding\s+(?:[\w-]+\s+){0,3}(?:behavior|dynamics|limitations?|failures?|properties|mechanisms?|internals?|role|effects?)\s+(?:in|of)|understanding\s+of|"
+    r"intriguing\s+properties\s+of|debiasing(?:\s+in)?|"
+    r"hallucinations?\s+(?:mitigation\s+)?(?:in|of)|mitigating\s+(?:[\w-]+\s+){0,4}(?:in|of)|"
+    r"assessment\s+of|diagnosing|inspecting|alternative\s+to)\b|"
+    r"^\s*from\s+.*\bto\s+(?:the\s+)?$",
+    re.I,
+)
+_TITLE_SUFFIX_TARGET_RE = re.compile(
+    r"^\s*(?:extraction\s+attack\w*|attack\w*|vulnerabilit\w*|hallucinations?|biases?|"
+    r"memorization|watermarking|unlearning|backdoors?|poisoning|benchmarks?|evaluation\s+benchmarks?)\b",
+    re.I,
+)
+_NON_AUTHOR_CAPABILITY_CLAUSE_RE = re.compile(
+    r"^\s*(?:which|that)\s+(?:reveals?|shows?|exhibits?|demonstrates?|has|offers?|provides?|achieves?)\b.*\b(?:capacity|capabilit\w*|abilit\w*|performance)\b",
+    re.I,
+)
+
+
+def _is_locally_introduced_by_instrument(clause_prefix: str) -> bool:
+    """Return True only when an instrumental preposition directly governs the mention without a later boundary preposition."""
+    matches = list(_TITLE_INSTRUMENT_RE.finditer(clause_prefix))
+    if not matches:
+        return False
+    tail = clause_prefix[matches[-1].end():]
+    if _TITLE_BOUNDARY_PREP_RE.search(tail):
+        return False
+    return len(tail.split()) <= 8
 _SLM_AUTHOR_CUE_RE = re.compile(
     r"\b(?:we|our|proposed)\b|\bthis\s+(?:paper|work|study)\b",
     re.I,
@@ -98,7 +149,7 @@ class V4Extractor(Extractor):
         for match in _CLAUSE_SPLIT_RE.finditer(text):
             if match.end() <= rel_start or match.start() >= rel_end:
                 splits.append(match.start())
-                if match.group(0)[0] in ";:,":
+                if match.group(0) in (";", ":", "--", "—") or match.group(0).startswith(","):
                     splits.append(match.end())
         left = max(s for s in splits if s <= rel_start)
         right = min(s for s in splits if s >= rel_end)
@@ -120,15 +171,30 @@ class V4Extractor(Extractor):
             return None, "negated_or_mixed_claim"
         if tokens & {"may", "might", "could", "would", "will", "plan", "future", "potential", "whether"} or "?" in low:
             return None, "hypothetical_or_question"
-        if _BASELINE_RE.search(clause_low) or (field == "title" and re.search(r"\bbeyond\b", clause_prefix, re.I)):
+        if entity["label"] == "Dataset":
+            compared_dataset = re.search(
+                r"\bcompared\s+(?:to|with)\s+(?:the\s+)?$",
+                clause_prefix,
+                re.I,
+            )
+            if _DATASET_DIRECT_BASELINE_RE.search(clause_low) or compared_dataset:
+                return None, "prior_work_or_baseline"
+        elif _BASELINE_RE.search(clause_low) or (field == "title" and re.search(r"\bbeyond\b", clause_prefix, re.I)):
             return None, "prior_work_or_baseline"
         if entity["label"] != "Method" and re.search(r"\b(?:pre[- ]?train\w*|training|train|trained|fine[- ]?tun\w*)\b", clause_low):
             return None, "training_or_mixed_roles"
         if re.search(r"\b(?:for example|such as|e\.g\.|applications? (?:include|including|in|like)|can be (?:used|applied))\b", clause_low):
             return None, "application_example"
 
+        if entity["label"] == "Task" and _NON_AUTHOR_CAPABILITY_CLAUSE_RE.search(clause_low) and not _SLM_AUTHOR_CUE_RE.search(clause_low):
+            return None, "non_author_capability_clause"
+
         if field == "title":
             if entity["label"] == "Method":
+                if not _is_locally_introduced_by_instrument(clause_prefix) and (
+                    _TITLE_PREFIX_TARGET_RE.search(clause_prefix) or _TITLE_SUFFIX_TARGET_RE.search(clause_suffix)
+                ):
+                    return None, "title_method_as_target_or_subject"
                 return "b5-method-title", None
             if entity["label"] == "Task":
                 return "a4-task-title", None
@@ -184,10 +250,12 @@ class V4Extractor(Extractor):
         return None, "no_current_evaluation_claim"
 
 
-def load_v4_config(root):
-    cfg = json.loads((Path(root) / CONFIG_PATH).read_text("utf-8"))
-    if cfg.get("status") != "experimental" or cfg.get("replaces_official_snapshot") is not False:
+def load_v4_config(root, cfg_path=CONFIG_PATH):
+    cfg = json.loads((Path(root) / cfg_path).read_text("utf-8"))
+    if cfg_path == CONFIG_PATH and (cfg.get("status") != "experimental" or cfg.get("replaces_official_snapshot") is not False):
         raise ValueError("Invalid experimental v4 config")
+    if cfg_path == RELEASE_CONFIG_PATH and (cfg.get("status") != "release" or cfg.get("replaces_official_snapshot") is not False):
+        raise ValueError("Invalid release v4 config")
     return cfg
 
 
@@ -228,6 +296,7 @@ def v4_veto_relations(extractor, papers, t1_relations, t1_mentions, t2_mentions)
         "application_example",
         "training_or_mixed_roles",
         "mixed_clause_roles",
+        "non_author_capability_clause",
     }
     candidates = {
         p["paper_id"]: list(extractor.candidates(p["normalized_text"], "abstract", p["normalized_text"]))
@@ -264,6 +333,11 @@ def v4_veto_relations(extractor, papers, t1_relations, t1_mentions, t2_mentions)
             ]
             if not any(_SLM_AUTHOR_CUE_RE.search(s) for s in sentences):
                 reasons.add("no_author_cue_for_slm_method")
+            if row["entity_id"] == "method:3d-gaussian-splatting" and row["evidence_text"].casefold() in ("3d gaussians", "3d gaussian"):
+                start = int(row["start_char"])
+                pre_ctx = texts[row["paper_id"]][max(0, start - 35):start]
+                if re.search(r"\b(?:for\s+generating|generat(?:e|ing)|representation\s+of|fittings?\s+of|predict(?:ing)?|reconstruct(?:ing)?)\s+$", pre_ctx, re.I):
+                    reasons.add("output_representation_not_method")
         if reasons:
             removed.append(dict(**row, filter_reason="|".join(sorted(reasons))))
         else:
@@ -337,13 +411,11 @@ def title_bindings_for(original, papers):
     }
 
 
-def export_v4(root, bundle_dir, output_rel):
-    """Export experimental v4 NLP artifacts strictly into output_rel without touching official H7/H8."""
+def _build_v4_artifacts(root, bundle_dir, output_rel, cfg_path):
+    """Replay bundle + v4 rules and build validated NLP tables + metadata."""
     root = Path(root).resolve()
     bundle_dir = Path(bundle_dir).resolve()
-    cfg = load_v4_config(root)
-    if Path(output_rel).is_absolute() or str(output_rel).startswith("data/processed/"):
-        raise ValueError("Experimental export must not overwrite official data/processed paths")
+    cfg = load_v4_config(root, cfg_path)
     out = within(root, output_rel)
     spec, protocol_hash, papers, receipts = h7_export.complete_bundle(root, bundle_dir)
     graph = shards.read(root / "config/trend_graph.json")
@@ -358,7 +430,6 @@ def export_v4(root, bundle_dir, output_rel):
 
     mentions, relations, audit = replay_v4(papers, extractor, response, spec["schema"], title_by_id)
 
-    # Build provenance-validated tables including both title and abstract bindings.
     by_id = {p["paper_id"]: p for p in original["papers.jsonl"]}
     texts = {t["text_version_id"]: t for t in original["text_versions.jsonl"]}
     sources = {s["source_record_id"]: s for s in original["source_records.jsonl"]}
@@ -374,6 +445,8 @@ def export_v4(root, bundle_dir, output_rel):
 
     nodes, edges, evidence, reviews = {}, {}, {}, {}
     rel_map = dict(zip(LABELS, RELATIONS))
+    is_release = cfg.get("status") == "release"
+    slm_rule_suffix = "-release-v4" if is_release else "-experimental-v4"
 
     def make_ev(row, rule_id):
         paper = by_id[row["paper_id"]]
@@ -410,7 +483,7 @@ def export_v4(root, bundle_dir, output_rel):
             raise ValueError("Invalid accepted relation")
         rule = row.get("rule_id") or ""
         if rule.startswith("slm-"):
-            rule = "slm-" + entity["label"].lower() + "-experimental-v4"
+            rule = "slm-" + entity["label"].lower() + slm_rule_suffix
         paper, source, ev = make_ev(row, rule)
         eid = identifier("edge", *key)
         edges[eid] = dict(
@@ -466,12 +539,11 @@ def export_v4(root, bundle_dir, output_rel):
 
     data = dict(zip(TABLES, [sorted(v.values(), key=canonical_json) for v in (nodes, edges, evidence, reviews)]))
     validate_nlp(data, original, TREND_PROJECT)
-
     editions = {p["paper_id"]: p["venue_edition"] for p in papers}
     papers_with_edges = {e["src"] for e in data["edges.csv"]}
     matched_by_edition = dict(Counter(editions[pid] for pid in papers_with_edges))
     summary = dict(
-        status="experimental",
+        status=cfg["status"],
         replaces_official_snapshot=False,
         configuration=cfg["configuration"],
         abstract_only=False,
@@ -489,15 +561,253 @@ def export_v4(root, bundle_dir, output_rel):
         papers_by_edition=dict(Counter(p["venue_edition"] for p in papers)),
         edges_by_edition=dict(Counter(editions[e["src"]] for e in data["edges.csv"])),
         dictionary_sha256=sha256((root / dict_path).read_bytes().replace(b"\r\n", b"\n")),
-        config_sha256=sha256((root / CONFIG_PATH).read_bytes().replace(b"\r\n", b"\n")),
+        config_sha256=sha256((root / cfg_path).read_bytes().replace(b"\r\n", b"\n")),
     )
+    return dict(
+        cfg=cfg, out=out, spec=spec, protocol_hash=protocol_hash, papers=papers, receipts=receipts,
+        paths=paths, inputs=inputs, original=original, extractor=extractor, mentions=mentions,
+        relations=relations, audit=audit, data=data, summary=summary,
+    )
+
+
+def export_v4(root, bundle_dir, output_rel):
+    """Export experimental v4 NLP artifacts strictly into output_rel without touching official H7/H8."""
+    if Path(output_rel).is_absolute() or str(output_rel).startswith("data/processed/"):
+        raise ValueError("Experimental export must not overwrite official data/processed paths")
+    res = _build_v4_artifacts(root, bundle_dir, output_rel, CONFIG_PATH)
+    out, data, summary = res["out"], res["data"], res["summary"]
     contents = {}
     for name in TABLES:
         contents[out / name] = record_bytes(name, contract()["files"][name]["fields"], data[name])
-    contents[out / "postprocess_audit.jsonl"] = record_bytes("postprocess_audit.jsonl", [], sorted(audit, key=canonical_json))
+    contents[out / "postprocess_audit.jsonl"] = record_bytes("postprocess_audit.jsonl", [], sorted(res["audit"], key=canonical_json))
     contents[out / "summary.json"] = json_bytes(summary)
     publish(contents)
     return summary
+
+
+def export_h7_v4(root, bundle_dir, output_rel="data/processed/mxh_cv_trend_v4/nlp", cfg_path=RELEASE_CONFIG_PATH):
+    """Export contract-valid v4 H7 snapshot + manifest without touching v3 data/processed/mxh_cv_trend."""
+    root = Path(root).resolve()
+    bundle_dir = Path(bundle_dir).resolve()
+    rel = Path(output_rel).as_posix().rstrip("/")
+    if Path(output_rel).is_absolute() or rel == "data/processed/mxh_cv_trend/nlp" or rel.startswith("data/processed/mxh_cv_trend/"):
+        raise ValueError("Refusing to overwrite locked v3 snapshot directory")
+    res = _build_v4_artifacts(root, bundle_dir, rel, cfg_path)
+    out, data, summary = res["out"], res["data"], res["summary"]
+    papers, receipts, inputs = res["papers"], res["receipts"], res["inputs"]
+    extractor, spec, protocol_hash, cfg = res["extractor"], res["spec"], res["protocol_hash"], res["cfg"]
+
+    provenance = []
+    for paper in papers:
+        row = receipts[paper["paper_id"]]
+        provenance.append({
+            **shards.bindings([paper])[0],
+            **{k: row[k] for k in ("machine", "attempts", "request_sha256", "protocol_sha256", "source_commit", "recorded_at")},
+            "receipt_sha256": sha256((bundle_dir / "papers" / shards.entry_name(paper["paper_id"])).read_bytes()),
+        })
+    extra = {
+        "ner_predictions.jsonl": sorted(res["mentions"].values(), key=canonical_json),
+        "relation_predictions.jsonl": sorted(res["relations"].values(), key=canonical_json),
+        "inference_provenance.jsonl": provenance,
+        "postprocess_audit.jsonl": sorted(res["audit"], key=canonical_json),
+    }
+    summary = dict(
+        **summary,
+        network_requests=0,
+        machines=dict(Counter(r["machine"]["machine_id"] for r in receipts.values())),
+        inference_sha256=protocol_hash,
+        freeze_sha256=sha256((root / shards.FREEZE).read_bytes()),
+        runtime_patch_sha256=sha256((root / shards.RUNTIME_PATCH).read_bytes()),
+        bundle_sha256=sha256((bundle_dir / "bundle.json").read_bytes()),
+        exporter_sha256=sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n")),
+        input_manifests=[dict(path=p, snapshot_id=m["snapshot_id"], sha256=sha256((root / p).read_bytes())) for p, m in zip(res["paths"], inputs)],
+    )
+    files, contents = [], {}
+    for name in TABLES:
+        body = record_bytes(name, contract()["files"][name]["fields"], data[name])
+        contents[out / name] = body
+        files.append(dict(path=rel + "/" + name, sha256=sha256(body), record_count=len(data[name]), role=contract()["files"][name]["stage"]))
+    for name, rows in extra.items():
+        body = record_bytes(name, [], rows)
+        contents[out / name] = body
+        files.append(dict(path=rel + "/" + name, sha256=sha256(body), record_count=len(rows), role="provenance"))
+    body = json_bytes(summary)
+    contents[out / "summary.json"] = body
+    files.append(dict(path=rel + "/summary.json", sha256=sha256(body), record_count=1, role="provenance"))
+
+    manifest = dict(
+        project_id=TREND_PROJECT,
+        schema_version=contract()["schema_version"],
+        code_version=VERSION,
+        normalization_version="nfc-ws-1",
+        parser_versions=sorted({v for m in inputs for v in m["parser_versions"]} | {extractor.runtime}),
+        rule_versions={e["rule_id"]: e["rule_version"] for e in data["evidence.jsonl"]},
+        dictionary_versions={"v4": "v4:" + summary["dictionary_sha256"]},
+        applied_decision_ids=[],
+        graph_ready=True,
+        node_count=summary["nodes"],
+        edge_count=summary["edges"],
+        files=files,
+        source_snapshot_id=identifier("snapshot:v2", *[m["snapshot_id"] for m in inputs]),
+        created_at=max(r["recorded_at"] for r in receipts.values()),
+        input_manifests=res["paths"],
+        model=spec["model"] + ":" + spec["model_digest"] + "+" + extractor.runtime,
+        configuration=cfg["configuration"],
+        fixture=False,
+    )
+    manifest["snapshot_id"] = "snapshot:v2:" + sha256(canonical_json(snapshot_payload(manifest)).encode())
+    contents[out / "snapshot_manifest.json"] = json_bytes(manifest)
+    publish(contents)
+
+    from src.graph.snapshot import read_h7
+    read_h7(root, rel + "/snapshot_manifest.json", res["original"], TREND_PROJECT)
+    return dict(passed=True, snapshot_id=manifest["snapshot_id"], **summary)
+
+
+def _load_exported_edges(nlp_dir):
+    ev_by_id = {}
+    with (nlp_dir / "evidence.jsonl").open(encoding="utf-8") as stream:
+        for line in stream:
+            if line.strip():
+                rec = json.loads(line)
+                ev_by_id[rec["evidence_id"]] = rec
+    all_edges = {}
+    with (nlp_dir / "edges.csv").open(encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            key = (row["src"], row["type"], row["dst"])
+            all_edges[key] = [ev_by_id[eid] for eid in json.loads(row["evidence_ids"])]
+    return all_edges, ev_by_id
+
+
+def compare_v3_v4(root, v3_nlp_dir, v4_nlp_dir, output_path):
+    """Compare exported v3 and v4 NLP snapshots on the exact same 25 dev papers and 1,750-paper corpus."""
+    root = Path(root).resolve()
+    v3_dir, v4_dir = within(root, v3_nlp_dir), within(root, v4_nlp_dir)
+    out = within(root, output_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+
+    gold, papers = load_dev(root)
+    dev_ids = {p["paper_id"] for p in papers}
+    gold_re = {re_key(r) for r in gold if r["entity_id"] and r["relation_type"]}
+
+    v3_all, _ = _load_exported_edges(v3_dir)
+    v4_all, _ = _load_exported_edges(v4_dir)
+
+    def dev_split(edge_map):
+        dev_all = {k: v for k, v in edge_map.items() if k[0] in dev_ids}
+        dev_abs = {k: v for k, v in dev_all.items() if any(ev["field_path"] == "html:div#abstract.text" for ev in v)}
+        return dev_abs, dev_all
+
+    v3_abs, v3_dev_all = dev_split(v3_all)
+    v4_abs, v4_dev_all = dev_split(v4_all)
+
+    graph = shards.read(root / "config/trend_graph.json")
+    _, original = load_inputs(root, [e["h5_dir"] + "/snapshot_manifest.json" for e in graph["editions"]])
+    reg_edition = {r["paper_id"]: r["venue_id"].split(":")[1] + r["venue_id"].split(":")[2] for r in original["paper_registry.csv"] if r["status"] == "cvf_verified"}
+
+    def corpus_stats(edge_map):
+        by_ed = Counter()
+        papers_by_ed = {ed: set() for ed in set(reg_edition.values())}
+        for pid, _, _ in edge_map:
+            ed = reg_edition[pid]
+            by_ed[ed] += 1
+            papers_by_ed[ed].add(pid)
+        return dict(
+            edges=len(edge_map),
+            matched_papers=len({k[0] for k in edge_map}),
+            unmatched_papers=len(reg_edition) - len({k[0] for k in edge_map}),
+            edges_by_edition=dict(sorted(by_ed.items())),
+            matched_by_edition={ed: len(pids) for ed, pids in sorted(papers_by_ed.items())},
+        )
+
+    v3_keys, v4_keys = set(v3_all), set(v4_all)
+    report = dict(
+        scope="same_scope_25_dev_abstracts_and_1750_corpus",
+        note="data/gold/adjudicated.csv annotates abstracts only; title/new edges are evaluated separately in the 60-edge stratified audit.",
+        dev_25_papers={
+            "v3_abstract_vs_abstract_gold": score(gold_re, set(v3_abs)),
+            "v4_abstract_vs_abstract_gold": score(gold_re, set(v4_abs)),
+            "v3_all_vs_abstract_gold": score(gold_re, set(v3_dev_all)),
+            "v4_all_vs_abstract_gold": score(gold_re, set(v4_dev_all)),
+            "v4_abstract_false_positives": [
+                dict(key=list(k), rule_ids=[ev["rule_id"] for ev in v4_abs[k]], evidence_texts=[ev["evidence_text"] for ev in v4_abs[k]])
+                for k in sorted(set(v4_abs) - gold_re)
+            ],
+            "v3_abstract_false_positives": [
+                dict(key=list(k), rule_ids=[ev["rule_id"] for ev in v3_abs[k]], evidence_texts=[ev["evidence_text"] for ev in v3_abs[k]])
+                for k in sorted(set(v3_abs) - gold_re)
+            ],
+        },
+        corpus_1750={
+            "v3": corpus_stats(v3_all),
+            "v4": corpus_stats(v4_all),
+            "shared_edges": len(v3_keys & v4_keys),
+            "new_in_v4": len(v4_keys - v3_keys),
+            "dropped_from_v3": len(v3_keys - v4_keys),
+            "dropped_from_v3_list": [
+                dict(key=list(k), rule_ids=[ev["rule_id"] for ev in v3_all[k]], evidence_text=v3_all[k][0]["evidence_text"])
+                for k in sorted(v3_keys - v4_keys)
+            ],
+        },
+    )
+    out.write_bytes(json_bytes(report))
+    return report
+
+
+def sample_audit_v4(root, v3_nlp_dir, v4_nlp_dir, output_csv, seed=42):
+    """Deterministically sample 60 new v4 edges (30 b5-method-title, 15 a4-task-title, 15 abstract/SLM)."""
+    root = Path(root).resolve()
+    v3_all, _ = _load_exported_edges(within(root, v3_nlp_dir))
+    v4_all, _ = _load_exported_edges(within(root, v4_nlp_dir))
+    graph = shards.read(root / "config/trend_graph.json")
+    _, original = load_inputs(root, [e["h5_dir"] + "/snapshot_manifest.json" for e in graph["editions"]])
+    papers = {p["paper_id"]: p for p in original["papers.jsonl"]}
+    texts = {t["text_version_id"]: t["normalized_text"] for t in original["text_versions.jsonl"]}
+    editions = {r["paper_id"]: r["venue_id"].split(":")[1] + r["venue_id"].split(":")[2] for r in original["paper_registry.csv"] if r["status"] == "cvf_verified"}
+
+    buckets = {"b5-method-title": [], "a4-task-title": [], "abstract_or_slm": []}
+    for k in sorted(set(v4_all) - set(v3_all)):
+        ev = v4_all[k][0]
+        rule = ev["rule_id"]
+        bucket = rule if rule in ("b5-method-title", "a4-task-title") else "abstract_or_slm"
+        p = papers[k[0]]
+        buckets[bucket].append(
+            dict(
+                sample_bucket=bucket,
+                paper_id=k[0],
+                venue_edition=editions[k[0]],
+                relation_type=k[1],
+                entity_id=k[2],
+                rule_id=rule,
+                evidence_text=ev["evidence_text"],
+                title=texts[p["title_text_version_id"]],
+                abstract=texts[p["abstract_text_version_id"]],
+            )
+        )
+
+    rng = random.Random(seed)
+    targets = [("b5-method-title", 30), ("a4-task-title", 15), ("abstract_or_slm", 15)]
+    sampled = []
+    for bucket, n in targets:
+        pool = buckets[bucket]
+        by_ed = {}
+        for row in pool:
+            by_ed.setdefault(row["venue_edition"], []).append(row)
+        chosen = []
+        ed_names = sorted(by_ed)
+        for ed in ed_names:
+            rng.shuffle(by_ed[ed])
+        while len(chosen) < n and any(by_ed.values()):
+            for ed in ed_names:
+                if by_ed[ed] and len(chosen) < n:
+                    chosen.append(by_ed[ed].pop())
+        sampled.extend(sorted(chosen, key=lambda r: (r["venue_edition"], r["paper_id"], r["entity_id"])))
+
+    out = within(root, output_csv)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fields = ["sample_bucket", "paper_id", "venue_edition", "relation_type", "entity_id", "rule_id", "evidence_text", "title", "abstract"]
+    out.write_bytes(record_bytes(out.name, fields, sampled))
+    return dict(total_sampled=len(sampled), by_bucket=dict(Counter(r["sample_bucket"] for r in sampled)), by_edition=dict(Counter(r["venue_edition"] for r in sampled)))
 
 
 def _file_sha256(path):
@@ -790,9 +1100,25 @@ def main():
     p_exp.add_argument("--bundle", type=Path, default=Path("outputs/trend/slm_runs/merged"))
     p_exp.add_argument("--output", default="outputs/trend/v4_experimental/nlp")
 
+    p_h7 = sub.add_parser("export-h7")
+    p_h7.add_argument("--bundle", type=Path, default=Path("outputs/trend/slm_runs/merged"))
+    p_h7.add_argument("--output", default="data/processed/mxh_cv_trend_v4/nlp")
+    p_h7.add_argument("--config", default=RELEASE_CONFIG_PATH)
+
     p_dev = sub.add_parser("evaluate-dev")
     p_dev.add_argument("--output", type=Path, default=Path("outputs/trend/v4_experimental"))
     p_dev.add_argument("--nlp-dir", type=Path, default=Path("outputs/trend/v4_experimental/nlp"))
+
+    p_cmp = sub.add_parser("compare-v3-v4")
+    p_cmp.add_argument("--v3-nlp", default="data/processed/mxh_cv_trend/nlp")
+    p_cmp.add_argument("--v4-nlp", default="data/processed/mxh_cv_trend_v4/nlp")
+    p_cmp.add_argument("--output", default="outputs/trend/v4/audit/v3_vs_v4_comparison.json")
+
+    p_aud = sub.add_parser("sample-audit")
+    p_aud.add_argument("--v3-nlp", default="data/processed/mxh_cv_trend/nlp")
+    p_aud.add_argument("--v4-nlp", default="data/processed/mxh_cv_trend_v4/nlp")
+    p_aud.add_argument("--output", default="outputs/trend/v4/audit/new_edges_sample_60.csv")
+    p_aud.add_argument("--seed", type=int, default=42)
 
     p_un = sub.add_parser("analyze-unmatched")
     p_un.add_argument("--nlp-dir", type=Path, default=Path("outputs/trend/v4_experimental/nlp"))
@@ -802,8 +1128,14 @@ def main():
     args = parser.parse_args()
     if args.command == "export":
         res = export_v4(REPO_ROOT, args.bundle, args.output)
+    elif args.command == "export-h7":
+        res = export_h7_v4(REPO_ROOT, args.bundle, args.output, args.config)
     elif args.command == "evaluate-dev":
         res = evaluate_dev_v4(REPO_ROOT, args.output, args.nlp_dir)
+    elif args.command == "compare-v3-v4":
+        res = compare_v3_v4(REPO_ROOT, args.v3_nlp, args.v4_nlp, args.output)
+    elif args.command == "sample-audit":
+        res = sample_audit_v4(REPO_ROOT, args.v3_nlp, args.v4_nlp, args.output, args.seed)
     else:
         res = analyze_unmatched_v4(REPO_ROOT, args.nlp_dir, args.bundle, args.output)
     print(json.dumps(res, ensure_ascii=False, indent=2))

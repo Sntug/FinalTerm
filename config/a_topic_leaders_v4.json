@@ -1,0 +1,14 @@
+{
+  "version": "h10b-1.0.0",
+  "query_config": "config/a_trend_queries_v4.json",
+  "query_config_sha256": "f83d106817c4f7f2315760f81b8250d427f9544dd7ad9d6c6d80bcff08949dd3",
+  "h9_manifest": "outputs/trend/v4/sna/manifest.json",
+  "h9_manifest_sha256": "9ff4cb26d91f895eb136807433692d08cc27f0390bff6281de66fe52505c7158",
+  "leader_types": ["Group", "Institution", "Author"],
+  "ranking": ["n_papers descending", "leader_id ascending"],
+  "rows": "All positive topic/leader/edition counts; consumers apply their own display limit after ranking.",
+  "denominator": "Distinct H10a-eligible papers attributed to the leader in the same edition, including papers without any NLP edge.",
+  "institution_attribution": "AUTHORED and AFFILIATED_WITH must refer to the same paper; missing affiliation is not inferred.",
+  "first_observed": "Authors only: earliest calendar year with an accepted topic edge in the five-edition sample; report all tied editions, without claiming discovery or priority.",
+  "output_dir": "outputs/trend/v4/metrics"
+}

@@ -85,6 +85,9 @@ __pycache__/
 /data/raw/iccv2025/http/cvf_rate_limit.json
 /data/raw/iccv2025/openalex/rate_limit.json
 /data/processed/mxh_cv_trend/graph_dryrun/
+/data/processed/mxh_cv_trend_v4/graph_dryrun/
+/data/processed/mxh_cv_trend_v4/graph/*
+!/data/processed/mxh_cv_trend_v4/graph/snapshot_manifest.json
 
 .neo4j-pilot/
 .streamlit_app.pid

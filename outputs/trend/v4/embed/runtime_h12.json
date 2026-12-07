@@ -1,0 +1,54 @@
+{
+ "embed": {
+  "code": {
+   "src/embed/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "src/embed/embed.py": "4b214d71d57643e795eeb54b0424716ea7a75f0756373ed756cd64ce0f726fe2",
+   "src/trend/v4_release.py": "d249f8f0eb06c73f2337d2da92ad82d082e7b8ae3f35b014def94f4bf31b703e"
+  },
+  "config": {
+   "path": "config/b_embed_v4.json",
+   "sha256": "682510d2c0dc89f466bcf2f71029c74a7da7121a0467a5aff7985d0c57eb22cd"
+  },
+  "files": {
+   "similar_topics.csv": "94870850b409cb6d00ee39065d2db412da195ebdef21e11182d3d4233ddd2388",
+   "topic_umap.csv": "de2a11c84eecad4fe0702ce40e6407f015b3d512021803de6746b783c632246c"
+  },
+  "other_s": 0.0,
+  "steps": {
+   "fastrp": {
+    "calls": 8,
+    "seconds": 8.167
+   },
+   "nearest": {
+    "calls": 1,
+    "seconds": 0.058
+   },
+   "project_2d": {
+    "calls": 1,
+    "seconds": 7.373
+   },
+   "read_graph": {
+    "calls": 1,
+    "seconds": 0.518
+   },
+   "write_csv": {
+    "calls": 2,
+    "seconds": 0.002
+   }
+  },
+  "total_s": 16.118
+ },
+ "environment": {
+  "content_hash": "2040dc910b536c1d0832a8b4807e6dc5697d2d2d253625db6b13c3e093252c71",
+  "machine": "arm64",
+  "measured_at": "2026-12-07T18:58:15Z",
+  "project_id": "mxh_cv_trend",
+  "python": "3.12.7",
+  "snapshot_id": "snapshot:v2:882dea0cef379bf13b38f83d4867aff9e98b5ae8715ac23bce49652ddbc2cdc0"
+ },
+ "input_sizes": {
+  "edges": 9276,
+  "nodes": 8449,
+  "topics": 144
+ }
+}

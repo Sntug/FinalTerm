@@ -1,0 +1,33 @@
+{
+  "version": "h10a-1.0.0",
+  "project_id": "mxh_cv_trend",
+  "threshold_source": "docs/SPEC_trend_app.md §6.3; docs/PLAN_trend_app.md C0",
+  "materialization_note": "Materialized with identical SPEC/PLAN thresholds for the synchronized v4 H8/H7 snapshot.",
+  "snapshot_manifest": "data/processed/mxh_cv_trend_v4/graph/snapshot_manifest.json",
+  "snapshot_manifest_sha256": "ad9d27515c04b24f8911a8f1be3b39dc99223b896d1eef55872bc1c6193404e6",
+  "snapshot_id": "snapshot:v2:882dea0cef379bf13b38f83d4867aff9e98b5ae8715ac23bce49652ddbc2cdc0",
+  "content_sha256": "2040dc910b536c1d0832a8b4807e6dc5697d2d2d253625db6b13c3e093252c71",
+  "lock_report": "outputs/trend/v4/snapshot_check.json",
+  "lock_report_sha256": "619184e2477d6f0215d0476a309f777e543bf1ee75f3e0a0523943d596138922",
+  "h7_manifest": "data/processed/mxh_cv_trend_v4/nlp/snapshot_manifest.json",
+  "h7_manifest_sha256": "c409e29d8a672aae6a34b4c90203ea6bec53aff35b543030a6c823f9dd2cc370",
+  "selection_policy": "config/a_trend_project.json",
+  "selection_locks": {
+    "CVPR2024": "config/a_cvpr2024_350_selection.json",
+    "CVPR2025": "config/a_cvpr2025_350_selection.json",
+    "CVPR2026": "config/a_cvpr2026_350_selection.json",
+    "ICCV2023": "config/b_iccv2023_trend_350_selection.json",
+    "ICCV2025": "config/b_iccv2025_350_selection.json"
+  },
+  "comparisons": [
+    {"pair_id": "CVPR2025_2026", "before": "CVPR2025", "after": "CVPR2026", "priority": "primary"},
+    {"pair_id": "CVPR2024_2025", "before": "CVPR2024", "after": "CVPR2025", "priority": "secondary"},
+    {"pair_id": "ICCV2023_2025", "before": "ICCV2023", "after": "ICCV2025", "priority": "secondary"}
+  ],
+  "venue_gap": {"left": "CVPR2025", "right": "ICCV2025"},
+  "gate": {"min_text_coverage": 0.95, "max_text_coverage_gap_pp": 5.0, "min_nlp_success": 0.95},
+  "alpha": 0.05,
+  "emerging": {"before_share_lt": 0.01, "after_share_ge": 0.03, "after_count_ge": 15},
+  "topic_universe": "all accepted Task/Method/Dataset nodes in the locked H8, including zero counts per edition",
+  "output_dir": "outputs/trend/v4/metrics"
+}

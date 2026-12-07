@@ -1,0 +1,104 @@
+{
+  "project_id": "mxh_cv_trend",
+  "schema_version": "2.0.0",
+  "code_version": "h7-v4-release-1.0.0",
+  "normalization_version": "nfc-ws-1",
+  "parser_versions": [
+    "a3-metadata-1.0.0",
+    "a5-source-metadata-1.0.0",
+    "cvf-html-1.0.0",
+    "openalex-json-1.0.0",
+    "spacy-3.8.18:blank-0.0.0:sentencizer-1"
+  ],
+  "rule_versions": {
+    "slm-method-unmapped-ner": "1.0.0",
+    "b5-method-title": "1.0.0",
+    "a4-task-title": "1.0.0",
+    "slm-method-release-v4": "1.0.0",
+    "slm-task-release-v4": "1.0.0",
+    "slm-dataset-unmapped-ner": "1.0.0",
+    "slm-task-unmapped-ner": "1.0.0",
+    "a4-task-current": "1.0.0",
+    "slm-dataset-release-v4": "1.0.0",
+    "b5-method-use": "1.0.0",
+    "a4-dataset-experiments": "1.0.0",
+    "b5-method-based": "1.0.0",
+    "a4-dataset-evaluate": "1.0.0"
+  },
+  "dictionary_versions": {
+    "v4": "v4:7efccdecdd2e415f566fc7176415882693966c2d5228f107f9360a2d6520dede"
+  },
+  "applied_decision_ids": [],
+  "graph_ready": true,
+  "node_count": 144,
+  "edge_count": 1693,
+  "files": [
+    {
+      "path": "data/processed/mxh_cv_trend_v4/nlp/nodes.csv",
+      "sha256": "2af1ee593ba2706f7322300536a0ccdf225089cfef9068f0246af88d8bf304b1",
+      "record_count": 144,
+      "role": "graph"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v4/nlp/edges.csv",
+      "sha256": "d52e9cb7bff4e1e15e909b946f071bc32181908c67488b61ddcd80fad94fcd26",
+      "record_count": 1693,
+      "role": "graph"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v4/nlp/evidence.jsonl",
+      "sha256": "ffb96d2fdfda30a816612864b575a6938b0009981e55d747d80459f92fbf9320",
+      "record_count": 9933,
+      "role": "graph"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v4/nlp/needs_review.csv",
+      "sha256": "abac51587b2e8d0cec234a2868c555dfc16a722dfe809936b9699f1ab79cf48c",
+      "record_count": 8299,
+      "role": "review"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v4/nlp/ner_predictions.jsonl",
+      "sha256": "46a5b0b5fb241fbbf858340f6e16f1e7d1c8d94a92b0a537e0bcce3920036d63",
+      "record_count": 14942,
+      "role": "provenance"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v4/nlp/relation_predictions.jsonl",
+      "sha256": "ab4e09d2a0409aaeb273deeb056e04e3bf677c0e96e7c0fe1460a4365bdf46c1",
+      "record_count": 1693,
+      "role": "provenance"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v4/nlp/inference_provenance.jsonl",
+      "sha256": "32ec349cb9faa5a423d87e57b97dd6c4fbd7ebe9f9eaa7074c0f1e144be63b8f",
+      "record_count": 1750,
+      "role": "provenance"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v4/nlp/postprocess_audit.jsonl",
+      "sha256": "f7317779cb8b6649a411e6b01bfb9f29fa562c439e22852585905cbc2dabbba0",
+      "record_count": 34017,
+      "role": "provenance"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v4/nlp/summary.json",
+      "sha256": "5d20218e2efd4a6f3cba0390263767178ca576355524c1dfe6199e87ef0b6948",
+      "record_count": 1,
+      "role": "provenance"
+    }
+  ],
+  "source_snapshot_id": "snapshot:v2:27efd37a9ceeb8d56c5f80c5c7fa8157564e94e0dde01f714e76351712afa913",
+  "created_at": "2026-11-30T22:48:50.295563+00:00",
+  "input_manifests": [
+    "data/processed/cvpr2024/a5_350/snapshot_manifest.json",
+    "data/processed/cvpr2025/h5/snapshot_manifest.json",
+    "data/processed/cvpr2026/h5/snapshot_manifest.json",
+    "data/processed/iccv2023/trend/h5/snapshot_manifest.json",
+    "data/processed/iccv2025/h5/snapshot_manifest.json"
+  ],
+  "model": "qwen3:4b:359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7+spacy-3.8.18:blank-0.0.0:sentencizer-1",
+  "configuration": "T1_v4_T2_precision_round3_release",
+  "fixture": false,
+  "snapshot_id": "snapshot:v2:986a1b270af8d784bcaec55ea2f332a1e79d25e1fc4fd8cd9ca1dec32eca2317"
+}

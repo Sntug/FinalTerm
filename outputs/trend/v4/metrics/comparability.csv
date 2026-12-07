@@ -1,0 +1,4 @@
+﻿pair_id,priority,before,after,gate_passed,reasons,text_coverage_gap_pp,bh_family_size,before_selected,before_n,before_text_count,before_nlp_success_count,before_text_coverage,before_nlp_success,before_selection_verified,after_selected,after_n,after_text_count,after_nlp_success_count,after_text_coverage,after_nlp_success,after_selection_verified,snapshot_id
+CVPR2025_2026,primary,CVPR2025,CVPR2026,True,[],0.0,144,350,350,350,350,1.0,1.0,True,350,350,350,350,1.0,1.0,True,snapshot:v2:882dea0cef379bf13b38f83d4867aff9e98b5ae8715ac23bce49652ddbc2cdc0
+CVPR2024_2025,secondary,CVPR2024,CVPR2025,True,[],0.0,144,350,350,350,350,1.0,1.0,True,350,350,350,350,1.0,1.0,True,snapshot:v2:882dea0cef379bf13b38f83d4867aff9e98b5ae8715ac23bce49652ddbc2cdc0
+ICCV2023_2025,secondary,ICCV2023,ICCV2025,True,[],0.0,144,350,350,350,350,1.0,1.0,True,350,350,350,350,1.0,1.0,True,snapshot:v2:882dea0cef379bf13b38f83d4867aff9e98b5ae8715ac23bce49652ddbc2cdc0

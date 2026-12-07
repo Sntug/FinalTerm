@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from app.lib import apply_theme, render_subgraph
-from app.lib.data import TABLES
+from app.lib.data import TABLES, table_path
+from app.lib.release import active_release
 from app.lib.theme import page_intro
 from src import slm
 from src.rag import data, engine
@@ -62,7 +63,7 @@ def show(answer):
                     if source["path"].endswith(".cypher"):
                         st.code((ROOT / source["path"]).read_text("utf-8"), language="cypher")
         found = answer["context"]
-        if answer["intent"] == "groups_for_topic" and answer["answered"] and (ROOT / TABLES["topic_leaders"]).exists():
+        if answer["intent"] == "groups_for_topic" and answer["answered"] and table_path("topic_leaders").exists():
             st.page_link("pages/2b_Nhom.py", label="Đối chiếu trên trang Nhóm",
                          query_params={"topic": found["topic_id"], "edition": found["venue_edition"],
                                        "community": found["community_id"]})
@@ -73,15 +74,16 @@ def show(answer):
 
 apply_theme("Hỏi đáp")
 page_intro("Hỏi đáp trên đồ thị", "Chọn câu hỏi mẫu hoặc nhập điều bạn muốn tìm hiểu. Mở bài nguồn để kiểm tra câu trả lời.")
+rel = active_release(ROOT)
 config = data.load_config()
-if config["use_fixtures"] and any(not (ROOT / TABLES[name]).exists() for name in H10):
+if config["use_fixtures"] and any(not table_path(name).exists() for name in H10):
     st.warning("Chưa có đủ bảng xu hướng và bảng nhóm chính thức: phần thiếu đang lấy từ **dữ liệu mẫu**, "
                "không dùng làm kết quả.")
-check = ROOT / "outputs/trend/snapshot_check.json"
+check = ROOT / rel["snapshot_check"]
 if not check.exists() or not json.loads(check.read_text("utf-8")).get("locked"):
     st.caption("Đồ thị Neo4j đang là bản thử, snapshot chưa khóa.")
 
-summary = ROOT / "outputs/trend/sna/summary.json"
+summary = ROOT / rel["sna_summary"]
 if summary.exists():
     measured = json.loads(summary.read_text("utf-8"))["snapshot"]["project_id"]
     if measured != config["project_id"]:

@@ -17,6 +17,25 @@ from src.collect.common import json_bytes, record_bytes, within
 from quality.checks.test_trend_queries import fixture
 
 ROOT = data.ROOT
+_ORIG_RELEASE = None
+_ORIG_CONFIG = None
+
+
+def setUpModule():
+    global _ORIG_RELEASE, _ORIG_CONFIG
+    _ORIG_RELEASE = os.environ.get("MXH_RELEASE")
+    _ORIG_CONFIG = data.CONFIG
+    os.environ["MXH_RELEASE"] = "v3"
+    data.CONFIG = "config/a_pages_v1.json"
+
+
+def tearDownModule():
+    if _ORIG_RELEASE is None:
+        os.environ.pop("MXH_RELEASE", None)
+    else:
+        os.environ["MXH_RELEASE"] = _ORIG_RELEASE
+    if _ORIG_CONFIG is not None:
+        data.CONFIG = _ORIG_CONFIG
 
 
 class DataTests(unittest.TestCase):

@@ -1,0 +1,22 @@
+{
+  "version": "a-pages-1.0.0",
+  "project_id": "mxh_cv_trend",
+  "snapshot_id": "snapshot:v2:882dea0cef379bf13b38f83d4867aff9e98b5ae8715ac23bce49652ddbc2cdc0",
+  "content_sha256": "2040dc910b536c1d0832a8b4807e6dc5697d2d2d253625db6b13c3e093252c71",
+  "metrics_manifest": "outputs/trend/v4/metrics/metrics_manifest.json",
+  "metrics_manifest_sha256": "6afa5167bfba330586204db1c5be9618ba6731a5837e646834ba1d1ca30ba0c1",
+  "query_manifest": "outputs/trend/v4/h11_a/manifest.json",
+  "query_manifest_sha256": "5dbd08a57b5d9d351ea52283d1a5ab43b0141cd8a9c758f47ef2c3f378212782",
+  "graph_manifest": "data/processed/mxh_cv_trend_v4/graph/snapshot_manifest.json",
+  "query_config": "config/a_trend_queries_v4.json",
+  "h9_summary": "outputs/trend/v4/sna/summary.json",
+  "h9_members": "outputs/trend/v4/sna/communities.csv",
+  "h12_manifest": "outputs/trend/v4/embed/manifest.json",
+  "h12_similar": "outputs/trend/v4/embed/similar_topics.csv",
+  "display_defaults": {
+    "top_n": 10,
+    "max_graph_authors": 20,
+    "max_graph_nodes": 80
+  },
+  "display_note": "Display limits only; applied after published metrics and BH. Synchronized v4 release."
+}

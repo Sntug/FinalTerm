@@ -4,9 +4,10 @@ from pathlib import Path
 
 import pandas as pd
 
-from app.lib.data import ROOT, TABLES, run_cypher
+from app.lib.data import ROOT, table_rel, run_cypher
+from app.lib.release import active_release
 
-CONFIG_PATH = ROOT / "config/b_rag.json"
+CONFIG_PATH = ROOT / active_release(ROOT)["b_rag"]
 TOPIC = {"topic_id", "topic_name", "topic_type"}
 PAIR = {"conference", "edition_from", "edition_to"}
 COUNTS = {"x_from", "n_from", "x_to", "n_to"}
@@ -52,14 +53,15 @@ def join_reason(value):
     return "; ".join(map(str, items)) if isinstance(items, list) else value
 
 
-def load_config(path=CONFIG_PATH):
-    return json.loads(Path(path).read_text("utf-8"))
+def load_config(path=None, root=ROOT):
+    target = Path(path) if path is not None else (Path(root) / active_release(root)["b_rag"])
+    return json.loads(target.read_text("utf-8"))
 
 
 class Store:
     def __init__(self, config=None, root=ROOT, runner=run_cypher):
-        self.config = config or load_config()
         self.root, self.runner, self.used, self.names = Path(root), runner, [], None
+        self.config = config or load_config(root=self.root)
 
     def fixture(self, filename):
         path = self.root / self.config["fixture_dir"] / filename
@@ -71,13 +73,14 @@ class Store:
             self.used.append(entry)
 
     def table(self, name):
-        path = self.root / TABLES[name]
+        rel = table_rel(name, self.root)
+        path = self.root / rel
         fixture = False
         if not path.exists():
             path, fixture = self.fixture(path.name), True
             if path is None:
                 source = SOURCES.get(name) or ("H10a" if name in H10A else name)
-                raise NoTable(f"chưa có dữ liệu: thiếu bảng {TABLES[name]}"
+                raise NoTable(f"chưa có dữ liệu: thiếu bảng {rel}"
                               + (f" ({SOURCES[name]})" if name in SOURCES else ""), source)
         frame = pd.read_csv(path, encoding="utf-8-sig").rename(columns=self.config["columns"].get(name, {}))
         if PAIR <= REQUIRED[name] and "conference" not in frame and {"edition_from", "edition_to"} <= set(frame):
@@ -99,13 +102,14 @@ class Store:
         return frame
 
     def snapshot_id(self):
+        sna_rel = active_release(self.root)["sna_summary"]
         try:
-            snapshot = json.loads((self.root / "outputs/trend/sna/summary.json").read_text("utf-8"))["snapshot"]
+            snapshot = json.loads((self.root / sna_rel).read_text("utf-8"))["snapshot"]
             snapshot_id = snapshot["snapshot_id"]
         except (OSError, ValueError, KeyError, TypeError) as error:
-            raise Missing("không đọc được snapshot_id từ outputs/trend/sna/summary.json") from error
+            raise Missing(f"không đọc được snapshot_id từ {sna_rel}") from error
         if snapshot.get("project_id") != self.config["project_id"]:
-            raise Missing("snapshot trong outputs/trend/sna/summary.json thuộc dự án khác")
+            raise Missing(f"snapshot trong {sna_rel} thuộc dự án khác")
         return snapshot_id
 
     def query(self, name, **params):
