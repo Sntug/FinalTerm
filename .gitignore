@@ -87,3 +87,4 @@ __pycache__/
 /data/processed/mxh_cv_trend/graph_dryrun/
 
 .neo4j-pilot/
+.streamlit_app.pid

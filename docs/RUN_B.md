@@ -90,6 +90,20 @@ Lệnh dừng với "LỖI: …" và không ghi gì nếu code hoặc cấu hìn
 
 ## App
 
+Một lệnh bật Neo4j (nếu chưa chạy, qua symlink `/tmp/finalterm-neo4j-pilot`) rồi mở app ở http://localhost:8501. Ctrl+C chỉ tắt app; Neo4j vẫn chạy.
+
+```bash
+./run_app.sh
+```
+
+Tắt cả app và Neo4j (chỉ tắt đúng tiến trình app theo `.streamlit_app.pid` và Neo4j nếu `/tmp/finalterm-neo4j-pilot` trỏ đúng `.neo4j-pilot` của checkout này):
+
+```bash
+./stop.sh
+```
+
+Chạy riêng app khi Neo4j đã bật:
+
 ```bash
 streamlit run app/Home.py
 ```
