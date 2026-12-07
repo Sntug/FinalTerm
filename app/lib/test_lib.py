@@ -1,4 +1,8 @@
+import os
+import shutil
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -52,6 +56,43 @@ class LibTest(unittest.TestCase):
         html = subgraph_html(NODES + EDGES + EDGES, height=600)
         self.assertEqual(html.count('"label": "AUTHORED"'), 1)
         self.assertIn("height: 580px", html)
+
+    def test_stop_sh_uses_pid_and_path_checks_without_pkill(self):
+        root = Path(__file__).resolve().parents[2]
+        stop_text = (root / "stop.sh").read_text(encoding="utf-8")
+        self.assertNotIn("pkill", stop_text)
+        self.assertIn(".streamlit_app.pid", stop_text)
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            other = Path(tmp) / "other_neo4j"
+            (repo / ".neo4j-pilot/bin").mkdir(parents=True)
+            (other / "bin").mkdir(parents=True)
+            shutil.copy2(root / "stop.sh", repo / "stop.sh")
+            marker_other = Path(tmp) / "other_stopped"
+            marker_repo = Path(tmp) / "repo_stopped"
+            for d, marker in ((other, marker_other), (repo / ".neo4j-pilot", marker_repo)):
+                script = d / "bin/neo4j"
+                script.write_text(f"#!/usr/bin/env bash\n[ \"$1\" = stop ] && touch '{marker}'\n", encoding="utf-8")
+                script.chmod(0o755)
+            link = Path(tmp) / "neo4j_link"
+            link.symlink_to(other)
+            sleeper = subprocess.Popen(["sleep", "30"])
+            try:
+                (repo / ".streamlit_app.pid").write_text(f"{sleeper.pid}\n", encoding="utf-8")
+                env = {**os.environ, "NEO4J_LINK": str(link)}
+                res = subprocess.run(["bash", str(repo / "stop.sh")], capture_output=True, text=True, env=env, check=True)
+                self.assertIsNone(sleeper.poll())
+                self.assertFalse(marker_other.exists())
+                self.assertFalse(marker_repo.exists())
+                self.assertIn("không phải app của checkout này", res.stdout)
+                link.unlink()
+                link.symlink_to(repo / ".neo4j-pilot")
+                subprocess.run(["bash", str(repo / "stop.sh")], capture_output=True, text=True, env=env, check=True)
+                self.assertTrue(marker_repo.exists())
+                self.assertFalse(marker_other.exists())
+            finally:
+                sleeper.terminate()
+                sleeper.wait()
 
 
 if __name__ == "__main__":

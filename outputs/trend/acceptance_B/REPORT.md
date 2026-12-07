@@ -1,6 +1,8 @@
 # Nghiệm thu chạy thật phần B (CV Trend Radar)
 
-Ngày chạy: 2026-12-06 (giờ máy), máy demo Apple M1, nhánh `Tung`. Chạy trên dữ liệu thật, không dùng fixture.
+Ngày chạy lịch sử: 2026-12-06 (giờ máy), máy demo Apple M1, nhánh `Tung`, **commit đã nghiệm thu `c3f138d`** (trước khi hợp nhất PR #44 `c7930b3d`). Chạy trên dữ liệu thật, không dùng fixture.
+
+> Ghi chú hậu PR #44: Các ảnh chụp (`00`–`18`), bảng kết quả (`h8_db_check*.json`, `c3_crosscheck.json`, `d4_identity_B.csv`) và các receipt RAG lịch sử (`outputs/trend/rag_20_check/receipt.json`, `outputs/trend/quality/r6_rag_h8_check_v1/source_hashes.json`) được giữ nguyên làm **bằng chứng lịch sử tại commit `c3f138d`**. Thay đổi hiện hành sau khi hợp nhất PR #44 (`c7930b3d`) và chỉnh sửa review PR #45 xem ở **Mục 7**.
 
 Môi trường:
 
@@ -47,7 +49,7 @@ Ghi chú:
 
 | Trang / mục | Kỳ vọng | Thực tế | Ảnh | Đã cài đặt | Đã nghiệm thu |
 |---|---|---|---|---|---|
-| Home | Hiện snapshot H8 và trạng thái Neo4j | Lượt đầu: bảng đếm là của **mxh_cv_700** (Paper 700, Author 2950), không hiện content hash (B-1). Sau khi sửa: hiện project_id `mxh_cv_trend`, snapshot_id H8, content_sha256 `95073a7c…761af6`, "Neo4j: kết nối được", "Project mxh_cv_trend: 9.141 node, 39.359 cạnh", bảng có Author 6555, Paper 1750 | `00_home.png` (trước), `15_home_fixed_B1.jpg` (sau) | có | PASS sau khi sửa B-1 |
+| Home *(bản trước PR #44, commit `c3f138d`)* | Hiện snapshot H8 và trạng thái Neo4j | Lượt đầu: bảng đếm là của **mxh_cv_700** (Paper 700, Author 2950), không hiện content hash (B-1). Sau khi sửa tại `c3f138d`: hiện project_id `mxh_cv_trend`, snapshot_id H8, content_sha256 `95073a7c…761af6`, "Neo4j: kết nối được", "Project mxh_cv_trend: 9.141 node, 39.359 cạnh", bảng có Author 6555, Paper 1750 *(bằng chứng lịch sử trước PR #44; hiện hành sau PR #44 xem Mục 7)* | `00_home.png` (trước), `15_home_fixed_B1.jpg` (sau, `c3f138d`) | có | PASS lịch sử tại `c3f138d` (sau sửa B-1) |
 | Nhóm (2b): H10b nhóm theo chủ đề | Bảng nhóm khớp `topic_leaders.csv` | 5 nhóm C065, C213, C516, L020, L035, đúng số | `01`, `01b` | có | PASS |
 | Nhóm (2b): thành viên, hạng, Q1b, bằng chứng, đồ thị con | Số khớp tệp và Cypher | C065: hạng 77/145, 1 bài, 5 tác giả hoạt động, 12 thành viên. Q1b: 1/1/350. Bằng chứng và đường đi thật 5 tác giả → 1 bài → chủ đề | `01b` | có | PASS |
 | Mạng lưới (3): toàn snapshot | Số liệu khớp `summary.json` | 37 cộng đồng Louvain, modularity 0,93, 733 nhóm C, k_max 20, main core 21; 6.555 tác giả, 18.798 cạnh | `04` | có | PASS |
@@ -161,8 +163,8 @@ Thay đổi:
 
 | Mã | Sửa | Tệp |
 |---|---|---|
-| B-1 | Home đếm bằng truy vấn mới `trend_count_by_type.cypher` với `$project_id` lấy từ `snapshot_check.json` (`mxh_cv_trend`), hiện tổng node/cạnh và khóa `content_sha256`. Giữ nguyên `count_by_type.cypher` của Đề tài 30 (không còn chỗ nào khác gọi nó ngoài kiểm thử tồn tại tệp) | `app/Home.py`, `queries/trend_count_by_type.cypher` (mới) |
-| B-2 | Driver dùng chung đặt `connection_timeout=3`, `connection_acquisition_timeout=3`, `max_transaction_retry_time=1` (giây). Nguyên nhân chậm: driver đã cache từ lúc Neo4j còn chạy, mỗi `execute_read` thử lại khoảng 30 s. `src/rag` dùng cùng `_driver` này nên chỉ sửa một chỗ | `app/lib/data.py` |
+| B-1 | Home tại `c3f138d` đếm bằng truy vấn mới `trend_count_by_type.cypher` với `$project_id` lấy từ `snapshot_check.json` (`mxh_cv_trend`), hiện tổng node/cạnh và khóa `content_sha256`. Sau PR #44 (`c7930b3d`), `app/Home.py` chuyển sang trang tổng quan phân tích offline (không gọi Neo4j; xem Mục 7). Giữ nguyên `count_by_type.cypher` của Đề tài 30 (không còn chỗ nào khác gọi nó ngoài kiểm thử tồn tại tệp) | `app/Home.py`, `queries/trend_count_by_type.cypher` (mới) |
+| B-2 | Tại `c3f138d`, driver dùng chung đặt `connection_timeout=3`, `connection_acquisition_timeout=3`, `max_transaction_retry_time=1` (giây). Sau PR #44 (`c7930b3d`), `app/lib/data.py` hiện đặt `connection_timeout=3`, `connection_acquisition_timeout=5`, `max_transaction_retry_time=5` (giây). `src/rag` dùng cùng `_driver` này | `app/lib/data.py` |
 | B-3 | Câu "nhóm làm chủ đề" thêm dòng "(+N nhóm khác, tổng M nhóm)" khi bảng H10b có nhiều hơn `top_k` nhóm; số N, M được đăng ký vào kiểm số liệu nên dòng không bị lọc | `src/rag/engine.py` |
 
 Kiểm thử thêm: `app/test_pages_b.py` (Home gọi `trend_count_by_type` với `mxh_cv_trend`, hiện tổng và hash), `app/lib/test_lib.py` (driver có timeout ≤ 5 s, tệp truy vấn mới tồn tại), `src/rag/test_rag.py` (5 nhóm, top 3 → "(+2 nhóm khác, tổng 5 nhóm)"; 1 nhóm thì không có dòng này).
@@ -195,12 +197,23 @@ Chạy lại trên UI (app mới ở cổng 8532, Neo4j thật):
 | Trang Hỏi đáp (4), phần dữ liệu | có | PASS |
 | Trang Hỏi đáp (4), diễn giải SLM | có | chưa (Ollama tắt) |
 | Đường Cypher live | có | PASS |
-| Home | có | PASS (sau khi sửa B-1) |
-| C3 phía B | có | PASS 21/21 |
-| D4 phía B | có | PASS 48/48 |
+| Home *(lịch sử `c3f138d`)* | có | PASS tại `c3f138d` (sau sửa B-1; bản hiện hành xem Mục 7) |
+| C3 phía B | có | PASS 21/21 (tại `c3f138d`) |
+| D4 phía B | có | PASS 48/48 (tại `c3f138d`; checker đã bổ sung WARN/FAIL ở Mục 7) |
 
 Chưa kiểm trong lượt này:
 
 - Trang 1 Xu hướng và 2a Chủ đề (phần A kiểm).
 - Link "Mở trang Chủ đề cho chủ đề này".
 - Phần C3/D4 phía A.
+
+## 7. Trạng thái hiện hành sau khi hợp nhất PR #44 (`c7930b3d` → PR #45)
+
+| Mục | Thay đổi hiện hành sau `c7930b3d` và review PR #45 | Tệp | Trạng thái nghiệm thu |
+|---|---|---|---|
+| Home | Chuyển sang trang tổng quan hướng phân tích: đọc bảng H10a đã kiểm hash và `outputs/trend/sna/summary.json` cùng `snapshot_id`, không cần kết nối Neo4j (hiển thị 1.750 bài, 5 kỳ, 6.555 tác giả, 18.798 kết nối đồng tác giả, 3 thẻ điều hướng). Ảnh `00_home.png` và `15_home_fixed_B1.jpg` giữ nguyên làm bằng chứng lịch sử của bản trước PR #44 (`c3f138d`) | `app/Home.py` | Đã kiểm tự động (`app/test_ui_experience.py`, `app/test_pages_b.py`); nghiệm thu trực quan bản sau PR #44 giữ phạm vi theo `ui_experience_browser_check.py` |
+| Neo4j timeout (`B-2`) | Driver dùng chung đặt `connection_timeout=3`, `connection_acquisition_timeout=5`, `max_transaction_retry_time=5` giây (thay cho `3/3/1` ở `c3f138d`) | `app/lib/data.py`, `app/lib/test_lib.py` | Đạt kiểm thử đơn vị (timeout ≤ 5 s) |
+| Tắt app an toàn | `stop.sh` bỏ `pkill -f`, chuyển sang kiểm tra PID trong `.streamlit_app.pid` kèm đường dẫn checkout của `app/Home.py` và kiểm tra symlink Neo4j trỏ đúng `.neo4j-pilot` trước khi dừng | `run_app.sh`, `stop.sh`, `.gitignore`, `docs/RUN_B.md` | Đạt kiểm thử đơn vị (`app/lib/test_lib.py`) |
+| Checker D4 (`crosscheck_c3_d4.py`) | Tách hàm `evaluate_author` và `evaluate_institution`: thiếu affiliation ở tác giả hoặc thiếu `BASED_IN` ở tổ chức (khi raw OpenAlex có `country_code`) trả `WARN` thay vì `PASS`; affiliation/country bịa hoặc mâu thuẫn trả `FAIL`. Không làm thay đổi 48 dòng `d4_identity_B.csv` đã ghi tại `c3f138d` | `outputs/trend/acceptance_B/crosscheck_c3_d4.py`, `test_crosscheck_d4.py` | Đạt 10 kiểm thử đơn vị (offline) |
+| Receipt RAG lịch sử | Giữ nguyên `outputs/trend/rag_20_check/receipt.json` và `outputs/trend/quality/r6_rag_h8_check_v1/source_hashes.json` theo code tại thời điểm chạy; nếu kiểm lại sau merge sẽ xuất vào thư mục/lượt mới kèm hash commit tương ứng | `outputs/trend/rag_20_check/`, `outputs/trend/quality/r6_rag_h8_check_v1/` | Giữ nguyên lịch sử |
+| SLM live & phiếu chấm tay | Giữ nguyên trạng thái **chưa nghiệm thu** đối với diễn giải SLM live (B-5) và các phiếu chấm tay chưa ký | `app/pages/4_Hoi_dap.py`, `outputs/trend/rag_manual_B/` | **Chưa nghiệm thu** |

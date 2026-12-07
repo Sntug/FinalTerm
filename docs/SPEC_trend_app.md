@@ -3,7 +3,7 @@
 | Mục | Giá trị |
 |---|---|
 | Phiên bản | 0.4.4 (chờ A duyệt) |
-| Ngày | 06/12/2026 (v0.3: 20/11, v0.3.2: 23/11, v0.4: 30/11, v0.4.1: 30/11, v0.4.2: 02/12, v0.4.3: 04/12) |
+| Ngày | 07/12/2026 (v0.3: 20/11, v0.3.2: 23/11, v0.4: 30/11, v0.4.1: 30/11, v0.4.2: 02/12, v0.4.3: 04/12, v0.4.4: 06/12) |
 | Tác giả | B (Sntug), có tiếp nhận các đề xuất góp ý cho v0.2 |
 | Người duyệt | A (TienHung229), giảng viên |
 | Mô hình | Agile/Scrum rút gọn cho nhóm 2 người; kế hoạch triển khai ở `docs/PLAN_trend_app.md` |
@@ -336,7 +336,7 @@ PageRank có trọng số (số bài chung) trên mạng đồng tác giả và 
 | Hạng mục | Đã triển khai | Nghiệm thu đạt (chạy thật 06/12) | Bằng chứng |
 |---|---|---|---|
 | Trang Hỏi đáp, phần dữ liệu (xu hướng, nhóm, tổ chức, ngoài phạm vi) | Có | Đạt (không có SLM). B-3 đã sửa: câu "nhóm làm chủ đề" nêu 3 nhóm đầu và báo "(+2 nhóm khác, tổng 5 nhóm)" | `outputs/trend/acceptance_B/REPORT.md` mục 2, 3, 5 |
-| Đường truy vấn Cypher live | Có | Đạt: tắt Neo4j thì mất phần đồ thị, bật lại có số như cũ. B-2 đã sửa: báo mất kết nối sau khoảng 2 s (trang 2b) và 5,4 s (một câu Hỏi đáp), trước đó 37 s và 88,5 s | `outputs/trend/acceptance_B/REPORT.md` mục 2, 5 |
+| Đường truy vấn Cypher live | Có | Đạt tại `c3f138d` (06/12): tắt Neo4j thì mất phần đồ thị, bật lại có số như cũ. B-2 tại `c3f138d` (`3/3/1` s) báo mất kết nối sau 1,6–2 s (trang 2b) và 5,4 s (Hỏi đáp); sau PR #44 (`c7930b3d`), `app/lib/data.py` dùng `connection_timeout=3`, `connection_acquisition_timeout=5`, `max_transaction_retry_time=5` s | `outputs/trend/acceptance_B/REPORT.md` mục 2, 5, 7 |
 | SLM diễn giải trên UI | Có | Chưa nghiệm thu: Ollama không chạy | `outputs/trend/acceptance_B/REPORT.md` mục 2 (B-5) |
 | Bộ 20 câu, chấm tay | Phiếu đã có giá trị: câu trả lời 17/20, bài nguồn 9/15 (5 câu `n/a`), đoạn diễn giải SLM 11/15 | Chưa nghiệm thu: phiếu chưa ký; A06, B07, B08 khác nhau giữa `manual_review.csv` và `manual_review_filled.csv`; chờ B xác nhận và A đối chiếu | `outputs/trend/rag_manual_B/manual_review_filled.csv`, `slm_explanation_review.csv` |
 
@@ -398,11 +398,11 @@ Màn hình riêng cho Mới nổi, Bản đồ chủ đề, Tiến hóa mạng l
 
 **Kiểm thử giao diện [Lõi]:** đối chiếu một chủ đề và một nhóm giữa UI, Cypher và danh sách paper ID; các ca mẫu số 0, không có bằng chứng, tác giả nhiều affiliation, một bài do nhiều thành viên của nhóm cùng viết, nhóm ít bài.
 
-**Trạng thái màn hình (06/12).** Bằng chứng: `outputs/trend/acceptance_B/REPORT.md`, ảnh trong `outputs/trend/acceptance_B/screenshots/`.
+**Trạng thái màn hình (cập nhật sau PR #44 `c7930b3d`).** Bằng chứng lịch sử tại commit `c3f138d` (06/12): `outputs/trend/acceptance_B/REPORT.md`, ảnh trong `outputs/trend/acceptance_B/screenshots/`.
 
-| Màn hình | Đã triển khai | Nghiệm thu đạt (chạy thật 06/12) |
+| Màn hình | Đã triển khai | Nghiệm thu đạt |
 |---|---|---|
-| Home | Có | Đạt sau khi sửa B-1: đếm theo `mxh_cv_trend` (9.141 node, 39.359 cạnh; Paper 1.750, Author 6.555) và hiện content_sha256 |
+| Home | Có | Lịch sử tại `c3f138d` (trước PR #44): đạt sau B-1 (`15_home_fixed_B1.jpg`, đếm `mxh_cv_trend` + hiện `content_sha256`). Hiện hành sau PR #44 (`c7930b3d`): trang tổng quan phân tích dùng H10a + SNA cùng snapshot (không cần Neo4j), đã qua `app/test_ui_experience.py` và `app/test_pages_b.py` |
 | 1, 2a | Chờ A | Chờ A |
 | 2b. Nhóm | Có | Đạt. Chưa kiểm link "Mở trang Chủ đề cho chủ đề này" |
 | 3. Mạng lưới | Có | Đạt |
@@ -428,7 +428,7 @@ Các mốc dưới đây lấy theo đề bài đầy đủ do nhóm cung cấp 
 
 **Kịch bản demo 5 phút:** 0:00–1:00 chọn cặp kỳ CVPR và một chủ đề có thật trong kết quả; 1:00–2:00 đọc x/n và Δ; 2:00–3:15 mở nhóm và các chủ đề nhóm đang làm; 3:15–4:15 lần đường đi đến bài và câu bằng chứng; 4:15–5:00 hỏi lại qua GraphRAG và đối chiếu. Có video dự phòng. Nếu không có chủ đề nào tăng có ý nghĩa, demo một thay đổi quan sát được và giải thích nhãn.
 
-**Trạng thái đường demo C3/D4 (06/12).** C3 phía B: đã triển khai; nghiệm thu đạt 21/21 (chạy thật, `outputs/trend/acceptance_B/c3_crosscheck.json`; chủ đề `task:3d-reconstruction`, CVPR 2025 → 2026; diễn giải SLM không nằm trong kết quả đạt). D4 phía B: đã kiểm 48/48 đạt (35 tác giả, 13 tổ chức, `outputs/trend/acceptance_B/d4_identity_B.csv`); 8/37 authorship của 7 bài không có ID định danh nên nằm ngoài D4. C3, D4 phía A: chờ A. Kịch bản 5 phút trọn vẹn và video dự phòng chưa được nghiệm thu trong lượt này.
+**Trạng thái đường demo C3/D4.** C3 phía B: đã triển khai; nghiệm thu đạt 21/21 tại commit `c3f138d` (`outputs/trend/acceptance_B/c3_crosscheck.json`; chủ đề `task:3d-reconstruction`, CVPR 2025 → 2026; diễn giải SLM không nằm trong kết quả đạt). D4 phía B: đã kiểm 48/48 đạt tại `c3f138d` (`outputs/trend/acceptance_B/d4_identity_B.csv`); 8/37 authorship của 7 bài không có ID định danh nên nằm ngoài D4. Checker `crosscheck_c3_d4.py` đã bổ sung phân loại rõ `WARN`/`FAIL` cho thiếu affiliation hoặc thiếu `BASED_IN` kèm 10 kiểm thử đơn vị (`test_crosscheck_d4.py`), không thay đổi 48 dòng kết quả đã ghi. C3, D4 phía A: chờ A. Kịch bản 5 phút trọn vẹn và video dự phòng chưa được nghiệm thu.
 
 **Slide** 15–20 trang. **Báo cáo:** quy trình, công thức, kết quả thực đo, lỗi, giới hạn, phân công, nguồn. **Câu hỏi dự kiến:** chọn mẫu, lẫn yếu tố hội nghị, phạm vi LCC, cách xác định nhóm nổi bật, cách kiểm SLM dẫn nguồn, vì sao Qwen3-8B, GraphRAG khác vector RAG ở đâu.
 
@@ -444,19 +444,19 @@ Các mốc dưới đây lấy theo đề bài đầy đủ do nhóm cung cấp 
 6. Bảng nghiệm thu ghi kết quả thực đạt và phần còn thiếu, tách chỉ tiêu nội bộ khỏi điểm giảng viên chấm.
 7. Bảng §0.1 đã điền số thật trên H8 khóa; P_graph, P_NLP, NER/RE trên tập con 25/75 bài test và chất lượng nút có trong báo cáo kèm cỡ mẫu và Wilson 95% theo từng loại; có bảng thời gian chạy thuật toán §4.5.
 
-**Bảng nghiệm thu theo mục 6, phần B (chạy thật 06/12/2026).** Đây là chỉ tiêu nghiệm thu nội bộ, không phải điểm giảng viên chấm. "Đã triển khai" không đồng nghĩa "nghiệm thu đạt". Đường dẫn tính từ `outputs/trend/`.
+**Bảng nghiệm thu theo mục 6, phần B (lịch sử `c3f138d` 06/12/2026 và hiện hành sau PR #44 `c7930b3d`).** Đây là chỉ tiêu nghiệm thu nội bộ, không phải điểm giảng viên chấm. "Đã triển khai" không đồng nghĩa "nghiệm thu đạt". Đường dẫn tính từ `outputs/trend/`.
 
 | Hạng mục | Đã triển khai | Nghiệm thu đạt | Bằng chứng | Còn thiếu |
 |---|---|---|---|---|
-| Neo4j = H8 | Có | Đạt, cả sau khi khởi động lại | `acceptance_B/h8_db_check.json`, `h8_db_check_after_restart.json` | — |
-| Home | Có | Đạt (sau khi sửa B-1) | `acceptance_B/REPORT.md` mục 2, 5; ảnh `15_home_fixed_B1.jpg` | — |
-| Trang 2b Nhóm | Có | Đạt | `acceptance_B/REPORT.md` mục 2, 3 | Kiểm link sang trang Chủ đề |
-| Trang 3 Mạng lưới | Có | Đạt | `acceptance_B/REPORT.md` mục 2, 3 | — |
-| Trang 4 Hỏi đáp, phần dữ liệu | Có | Đạt (B-2, B-3 đã sửa) | `acceptance_B/REPORT.md` mục 2, 3, 5 | — |
-| Trang 4, diễn giải SLM | Có | Chưa nghiệm thu | `acceptance_B/REPORT.md` (B-5) | Chạy với Ollama |
-| Đường Cypher live | Có | Đạt | `acceptance_B/REPORT.md` mục 2 | — |
-| C3 phía B | Có | Đạt 21/21 | `acceptance_B/c3_crosscheck.json` | — |
-| D4 phía B | Có | Đạt 48/48 | `acceptance_B/d4_identity_B.csv` | — |
+| Neo4j = H8 | Có | Đạt, cả sau khi khởi động lại (`c3f138d`) | `acceptance_B/h8_db_check.json`, `h8_db_check_after_restart.json` | — |
+| Home | Có | Đạt lịch sử bản trước PR #44 (`c3f138d`, sau B-1); bản hiện hành sau PR #44 (`c7930b3d`) qua kiểm thử UI | `acceptance_B/REPORT.md` mục 2, 5, 7; ảnh lịch sử `15_home_fixed_B1.jpg` (`c3f138d`) | — |
+| Trang 2b Nhóm | Có | Đạt (`c3f138d`) | `acceptance_B/REPORT.md` mục 2, 3 | Kiểm link sang trang Chủ đề |
+| Trang 3 Mạng lưới | Có | Đạt (`c3f138d`) | `acceptance_B/REPORT.md` mục 2, 3 | — |
+| Trang 4 Hỏi đáp, phần dữ liệu | Có | Đạt (`c3f138d`, B-2, B-3 đã sửa; sau PR #44 timeout `3/5/5` s) | `acceptance_B/REPORT.md` mục 2, 3, 5, 7 | Xuất lượt receipt RAG mới nếu kiểm lại sau merge |
+| Trang 4, diễn giải SLM | Có | Chưa nghiệm thu | `acceptance_B/REPORT.md` (B-5, mục 7) | Chạy với Ollama |
+| Đường Cypher live | Có | Đạt (`c3f138d`) | `acceptance_B/REPORT.md` mục 2 | — |
+| C3 phía B | Có | Đạt 21/21 (`c3f138d`) | `acceptance_B/c3_crosscheck.json` | — |
+| D4 phía B | Có | Đạt 48/48 (`c3f138d`); checker đã tách `WARN`/`FAIL` rõ | `acceptance_B/d4_identity_B.csv`, `test_crosscheck_d4.py` | — |
 | Phiếu chấm tay RAG/SLM | Có giá trị (17/20, 9/15, SLM 11/15) | Chưa nghiệm thu | `rag_manual_B/manual_review_filled.csv`, `slm_explanation_review.csv` | B xác nhận và ký; A đối chiếu; chốt A06, B07, B08 |
 | Trang 1, 2a; C3, D4 phía A | Chờ A | Chờ A | — | Chờ A |
 
@@ -500,3 +500,4 @@ Các mốc dưới đây lấy theo đề bài đầy đủ do nhóm cung cấp 
 | 0.4.2 (02/12) | §0.1: thay các ô dựa trên bản thử H8 (hàng 1b, 2a, 2b, 2c, 5a) bằng kết quả trên H8 khóa: 9.141 nút, 39.359 cạnh, 10 loại cạnh, `snapshot_check.json` có `locked: true` (snapshot `7a183262…03926f`, content_sha256 `95073a7c…761af6`); điền cột "H8 khóa" của bảng kiểm; cập nhật câu mở đầu bảng đối chiếu. Không đổi NLP đã khóa hay mục H nào |
 | 0.4.3 (04/12) | Cập nhật §0.1 theo nguồn hiện hành: sửa câu "Nguồn ngưỡng" (`final_term_requirements.md` có các ngưỡng từ commit `3768d33c` của A); hàng 3 (R5 chấm 25/75 bài theo phạm vi ủy quyền, NER/RE/P_graph/P_NLP, giới hạn); hàng 4a (audit nút H8 29/30); hàng 5b (đã đo thời gian, `runtime_h8.json`); §4.5 thêm đường dẫn kết quả R6. Không đổi số H8 đã khóa, không đổi NLP đã khóa, không sửa §4.4. Chờ A duyệt |
 | 0.4.4 (06/12) | Cập nhật trạng thái phần B theo lượt chạy thật 06/12, tách "đã triển khai" khỏi "nghiệm thu đạt": §0.1 (hàng 2a, 2b, 2c, 5a), §5, §6.2, §6.4 (Q1b), §7, §8 (C3/D4), §9 (bảng nghiệm thu mục 6). Sửa và chạy lại B-1 (Home đếm theo `mxh_cv_trend`, hiện content_sha256), B-2 (timeout kết nối Neo4j ngắn), B-3 (báo số nhóm còn lại); Home đạt. Diễn giải SLM trên UI và phiếu chấm tay RAG/SLM chưa nghiệm thu; phần A chờ A. Không đổi số H8 đã khóa, không đổi NLP đã khóa. Chờ A duyệt |
+| 0.4.5 (07/12) | Xử lý 3 điểm review PR #45: (1) `stop.sh`/`run_app.sh` quản lý theo `.streamlit_app.pid` và kiểm tra đúng đường dẫn checkout cho app/Neo4j; (2) `crosscheck_c3_d4.py` phân loại rõ `WARN`/`FAIL` khi thiếu affiliation hoặc thiếu `BASED_IN` kèm kiểm thử `test_crosscheck_d4.py` (giữ nguyên 48 dòng `d4_identity_B.csv` cũ); (3) ghi rõ commit nghiệm thu lịch sử `c3f138d` (trước PR #44), giữ nguyên ảnh cũ và receipt RAG lịch sử, cập nhật mô tả hiện hành sau PR #44 (`c7930b3d`: Home phân tích offline, timeout `3/5/5` s), tiếp tục để SLM live và phiếu chưa ký là chưa nghiệm thu |
