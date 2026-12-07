@@ -96,7 +96,7 @@ Một lệnh bật Neo4j (nếu chưa chạy, qua symlink `/tmp/finalterm-neo4j-
 ./run_app.sh
 ```
 
-Tắt cả app và Neo4j:
+Tắt cả app và Neo4j (chỉ tắt đúng tiến trình app theo `.streamlit_app.pid` và Neo4j nếu `/tmp/finalterm-neo4j-pilot` trỏ đúng `.neo4j-pilot` của checkout này):
 
 ```bash
 ./stop.sh
