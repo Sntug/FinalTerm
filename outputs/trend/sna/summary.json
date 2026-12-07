@@ -1084,9 +1084,9 @@
   "sigma": 61.015998
  },
  "snapshot": {
-  "content_hash": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+  "content_hash": "8a04493549435bc7d6c5ad8720614feff05dc4502326ec1fa0a4dfd402cc62b4",
   "path": "data/processed/mxh_cv_trend/graph",
   "project_id": "mxh_cv_trend",
-  "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f"
+  "snapshot_id": "snapshot:v2:db95b425fdc28c203c6620649762453dbd6a60880edbb8782d5edede5ee138ac"
  }
 }

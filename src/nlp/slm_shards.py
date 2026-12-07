@@ -19,7 +19,7 @@ from .rules import Extractor
 SPEC = "config/a_slm_inference_v1.json"
 FREEZE = "config/a_h7_freeze_v1.json"
 RUNTIME_PATCH = "config/a_h7_runtime_patch_v1.json"
-DICTIONARY = "outputs/trend/pre_h7_review/v3/a_trend_dictionary_v3.draft.json"
+DICTIONARY = "config/a_trend_dictionary_v4.json"
 
 
 def read(path):

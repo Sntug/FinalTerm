@@ -12,10 +12,12 @@
   ],
   "rule_versions": {
     "slm-method-unmapped-ner": "1.0.0",
+    "b5-method-title": "1.0.0",
+    "a4-task-title": "1.0.0",
     "slm-method-frozen-hybrid": "1.0.0",
     "slm-task-frozen-hybrid": "1.0.0",
-    "slm-task-unmapped-ner": "1.0.0",
     "slm-dataset-unmapped-ner": "1.0.0",
+    "slm-task-unmapped-ner": "1.0.0",
     "a4-task-current": "1.0.0",
     "b5-method-use": "1.0.0",
     "a4-dataset-experiments": "1.0.0",
@@ -25,47 +27,47 @@
     "v3-method-adapter-insertion": "1.0.0"
   },
   "dictionary_versions": {
-    "v3": "v3:80048b6cc603551dc37c3713e46a88a06eb6ce288f1f0d15f6cc1f79229dce78"
+    "v4": "v4:7efccdecdd2e415f566fc7176415882693966c2d5228f107f9360a2d6520dede"
   },
   "applied_decision_ids": [],
   "graph_ready": true,
-  "node_count": 121,
-  "edge_count": 906,
+  "node_count": 143,
+  "edge_count": 1845,
   "files": [
     {
       "path": "data/processed/mxh_cv_trend/nlp/nodes.csv",
-      "sha256": "d5b1d73f99e61b2e053b0168b4735fda3936621dabf3531bfb0381a79a31ca2c",
-      "record_count": 121,
+      "sha256": "514fa4b8d657dacb07ff2894d4780c49bbc70902cacf7be25a74e73025ee139f",
+      "record_count": 143,
       "role": "graph"
     },
     {
       "path": "data/processed/mxh_cv_trend/nlp/edges.csv",
-      "sha256": "67f63ed7c120bb8eeaa976ec918a2ce3f02b6ccb79e945afa2c6ab7b615df11b",
-      "record_count": 906,
+      "sha256": "a3a847d7d679671b51ad68c24b17157e731a0b0a744873c144cf190edf4b7069",
+      "record_count": 1845,
       "role": "graph"
     },
     {
       "path": "data/processed/mxh_cv_trend/nlp/evidence.jsonl",
-      "sha256": "40fb0937bd4fc3e182f46596889de2c633c9d46d55157afb08617c9be11b9451",
-      "record_count": 9631,
+      "sha256": "ca47bcd6a0baf495f592b81ca90cf3e41f1d4398515f2487c43acfeebbc06189",
+      "record_count": 10002,
       "role": "graph"
     },
     {
       "path": "data/processed/mxh_cv_trend/nlp/needs_review.csv",
-      "sha256": "1c4dcb6c22e3681f3d2abe1b3da6636ed3687a63b906685b04cb77b08640d8f7",
-      "record_count": 8749,
+      "sha256": "78e69baa7c2944754376825069fa7927dd8d21e68353a5c203ff3bc2f6b9bcd1",
+      "record_count": 8216,
       "role": "review"
     },
     {
       "path": "data/processed/mxh_cv_trend/nlp/ner_predictions.jsonl",
-      "sha256": "e7fec22bcd39a91df2c3d274ce262568680480a9dd9d7b7bf8193194376543a6",
-      "record_count": 14487,
+      "sha256": "26c63dc2658170c2ba800826c36eef46cca00b481f88ca7f2ede0a47d3f665f6",
+      "record_count": 14942,
       "role": "provenance"
     },
     {
       "path": "data/processed/mxh_cv_trend/nlp/relation_predictions.jsonl",
-      "sha256": "7e036d03500fc49f9e8a08b85389ddc5402d00ab249d97f4047895359b285b56",
-      "record_count": 906,
+      "sha256": "e83e4d959c99f381fe62815034dfbd67d1034e470b375e76b7e249a95ad7b8c7",
+      "record_count": 1845,
       "role": "provenance"
     },
     {
@@ -76,13 +78,13 @@
     },
     {
       "path": "data/processed/mxh_cv_trend/nlp/postprocess_audit.jsonl",
-      "sha256": "11f97c2480e91fab6b39f4ef20394032d0104e6f8cf6f0a534a3304ac7e0265a",
-      "record_count": 34342,
+      "sha256": "fd9b3f601d6fc278a4e944443d9e3ec06b4186b67ec98d85174c76a1bcb42c36",
+      "record_count": 33857,
       "role": "provenance"
     },
     {
       "path": "data/processed/mxh_cv_trend/nlp/summary.json",
-      "sha256": "f808d694f82eae6b532e81d66154a7b86fbe963709ea5a89b980efb96e41cacb",
+      "sha256": "6944391bfc11cc2857cd335a8a033f69733c34ff1e6ad554a48330d2d090a61c",
       "record_count": 1,
       "role": "provenance"
     }
@@ -97,7 +99,7 @@
     "data/processed/iccv2025/h5/snapshot_manifest.json"
   ],
   "model": "qwen3:4b:359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7+spacy-3.8.18:blank-0.0.0:sentencizer-1",
-  "configuration": "T1_v3_T2_precision_round1_no_technical",
+  "configuration": "T1_v4_T2_precision_round2_title_clause",
   "fixture": false,
-  "snapshot_id": "snapshot:v2:397db620100c5d8dae0ecb9e12868b8aea55ce17b15c09c0963c59cab4641531"
+  "snapshot_id": "snapshot:v2:0fafc17cd12df61af3c34b8e16df7af0353fa96f12215d9cb2af265f8febb00d"
 }

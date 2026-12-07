@@ -87,7 +87,7 @@ class Extractor:
             yield mention, entity
 
     def unsupported_dataset_suffix(self, entity, suffix):
-        if self.dictionary.get("version") == "v3" and entity["id"] == "dataset:imagenet" and imagenet_resolution(suffix):
+        if self.dictionary.get("version") in ("v3", "v4") and entity["id"] == "dataset:imagenet" and imagenet_resolution(suffix):
             return False
         return bool(re.match(r"\s*(?:[-–]\s*)?(?:v\d|\d|val\d|test\d|mini\b)", suffix, re.I))
 
@@ -103,7 +103,7 @@ class Extractor:
             after = source[mention.end_char:mention.end_char + 1]
             if before in ("-", "–", "_") or after in ("-", "–", "_"):
                 return "unmapped_dataset_version_or_subset"
-        if self.dictionary.get("version") == "v3":
+        if self.dictionary.get("version") in ("v3", "v4"):
             if entity["label"] == "Dataset" and self.unsupported_dataset_suffix(entity, mention.doc.text[mention.end_char:mention.sent.end_char]):
                 return "unmapped_dataset_version_or_subset"
             return term_reason(mention, entity["id"], paper_context)
@@ -115,6 +115,20 @@ class Extractor:
             rule, reason = self.decide(sent, mention, entity, field, paper_context)
             yield Candidate(entity["id"], sent.start_char, sent.end_char, rule, reason)
 
+    def _local_clause(self, sent, mention):
+        """Return the local clause containing mention and the prefix before mention inside that clause."""
+        text = sent.text
+        rel_start = max(0, mention.start_char - sent.start_char)
+        rel_end = max(rel_start, mention.end_char - sent.start_char)
+        splits = [0]
+        for m in re.finditer(r"[;:]|,(?!\s*(?:and|or)\b)|\b(?:unlike|whereas|while|although|though|however|but|instead of|rather than|compared (?:to|with))\b", text, re.I):
+            if m.end() <= rel_start or m.start() >= rel_end:
+                splits.extend((m.start(), m.end()))
+        splits.append(len(text))
+        left = max(s for s in splits if s <= rel_start)
+        right = min(s for s in splits if s >= rel_end)
+        return text[left:right], text[left:rel_start]
+
     def decide(self, sent, mention, entity, field, paper_context=None):
         if field not in ("title", "abstract"):
             return None, "unsupported_section"
@@ -123,18 +137,22 @@ class Extractor:
         reason = self.meaning_error(mention, entity, paper_context)
         if reason:
             return None, reason
-        # Deliberately abstain for mixed claims too: do not transfer a baseline/pretrain role.
-        if tokens & {"not", "n't", "never", "neither", "without", "cannot", "unable", "no"}:
+        clause, clause_prefix = self._local_clause(sent, mention)
+        clause_low = clause.lower()
+        prefix_window = clause_prefix[-50:].lower()
+        # Apply negation only in the local clause prefix before the mention so
+        # phrases like "3D reconstruction without camera poses" are preserved.
+        if re.search(r"\b(?:not|never|neither|without|cannot|unable|no)\b|n't\b", prefix_window):
             return None, "negated_or_mixed_claim"
         if tokens & {"may", "might", "could", "would", "will", "plan", "future", "potential", "whether"} or "?" in low:
             return None, "hypothetical_or_question"
-        if re.search(r"\b(previous|prior|earlier|existing|related work|baseline|baselines|survey|surveys|review|reviews|et al|their|they|others)\b", low):
+        if re.search(r"\b(previous|prior|earlier|existing|related work|baseline|baselines|survey|surveys|review|reviews|et al|their|they|others)\b", clause_low):
             return None, "prior_work_or_baseline"
-        if entity["label"] != "Method" and re.search(r"\b(pre[- ]?train\w*|training|train|trained|fine[- ]?tun\w*)\b", low):
+        if entity["label"] != "Method" and re.search(r"\b(pre[- ]?train\w*|training|train|trained|fine[- ]?tun\w*)\b", clause_low):
             return None, "training_or_mixed_roles"
-        if re.search(r"\b(for example|such as|e\.g\.|applications? (?:include|including|in|like)|can be (?:used|applied))\b", low):
+        if re.search(r"\b(for example|such as|e\.g\.|applications? (?:include|including|in|like)|can be (?:used|applied))\b", clause_low):
             return None, "application_example"
-        if self.dictionary.get("version") == "v3" and field == "abstract":
+        if self.dictionary.get("version") in ("v3", "v4") and field == "abstract":
             prefix = sent.doc.text[sent.start_char:mention.start_char].lower()
             if entity["id"] == "method:adapter" and re.search(r"\bwe (?:insert|attach|integrate|incorporate) (?:[\w-]+ ){0,4}$", prefix):
                 return "v3-method-adapter-insertion", None

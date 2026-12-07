@@ -1,15 +1,15 @@
 {
   "version": "h10b-1.0.0",
   "project_id": "mxh_cv_trend",
-  "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
-  "content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+  "snapshot_id": "snapshot:v2:db95b425fdc28c203c6620649762453dbd6a60880edbb8782d5edede5ee138ac",
+  "content_sha256": "8a04493549435bc7d6c5ad8720614feff05dc4502326ec1fa0a4dfd402cc62b4",
   "authors": 6555,
   "groups": 787,
-  "row_count": 6574,
+  "row_count": 13090,
   "rows_by_type": {
-    "Group": 831,
-    "Institution": 1717,
-    "Author": 4026
+    "Group": 1631,
+    "Institution": 3292,
+    "Author": 8167
   },
   "editions": {
     "CVPR2024": 350,
@@ -28,6 +28,13 @@
     },
     {
       "venue_edition": "CVPR2024",
+      "topic_id": "dataset:celeba-hq",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
       "topic_id": "dataset:cifar-10",
       "n_topic_papers": 2,
       "n_topic_papers_with_affiliation": 2,
@@ -50,8 +57,8 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "dataset:coco",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -78,8 +85,15 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "dataset:ego4d",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
+      "topic_id": "dataset:ffhq",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -106,8 +120,8 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "dataset:kitti",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -140,9 +154,16 @@
     },
     {
       "venue_edition": "CVPR2024",
-      "topic_id": "dataset:scannet",
+      "topic_id": "dataset:s3dis",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
+      "topic_id": "dataset:scannet",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -168,6 +189,13 @@
     },
     {
       "venue_edition": "CVPR2024",
+      "topic_id": "dataset:thumos14",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
       "topic_id": "dataset:tiny-imagenet",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
@@ -176,16 +204,16 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "dataset:waymo-open-dataset",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:3d-gaussian-splatting",
-      "n_topic_papers": 4,
-      "n_topic_papers_with_affiliation": 4,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 11,
+      "n_topic_papers_with_affiliation": 10,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2024",
@@ -204,15 +232,15 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:attention-mechanism",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers": 7,
+      "n_topic_papers_with_affiliation": 7,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:chain-of-thought",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -225,16 +253,23 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:clip",
-      "n_topic_papers": 6,
-      "n_topic_papers_with_affiliation": 4,
-      "n_topic_papers_without_affiliation": 2
+      "n_topic_papers": 10,
+      "n_topic_papers_with_affiliation": 7,
+      "n_topic_papers_without_affiliation": 3
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:contrastive-learning",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 5,
       "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
+      "topic_id": "method:controlnet",
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2024",
@@ -253,16 +288,16 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:differentiable-rendering",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:diffusion-model",
-      "n_topic_papers": 21,
-      "n_topic_papers_with_affiliation": 20,
-      "n_topic_papers_without_affiliation": 1
+      "n_topic_papers": 42,
+      "n_topic_papers_with_affiliation": 40,
+      "n_topic_papers_without_affiliation": 2
     },
     {
       "venue_edition": "CVPR2024",
@@ -301,9 +336,16 @@
     },
     {
       "venue_edition": "CVPR2024",
+      "topic_id": "method:generative-adversarial-network",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
       "topic_id": "method:graph-neural-network",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -316,9 +358,9 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:implicit-neural-representation",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 6,
+      "n_topic_papers_with_affiliation": 5,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2024",
@@ -337,30 +379,30 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:knowledge-distillation",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 4,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:large-language-model",
-      "n_topic_papers": 7,
-      "n_topic_papers_with_affiliation": 7,
+      "n_topic_papers": 12,
+      "n_topic_papers_with_affiliation": 12,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:latent-diffusion",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 9,
+      "n_topic_papers_with_affiliation": 8,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:low-rank-adaptation",
-      "n_topic_papers": 1,
+      "n_topic_papers": 2,
       "n_topic_papers_with_affiliation": 1,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2024",
@@ -386,43 +428,50 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:model-quantization",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
-    },
-    {
-      "venue_edition": "CVPR2024",
-      "topic_id": "method:multi-task-learning",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2024",
+      "topic_id": "method:multi-task-learning",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
       "topic_id": "method:multiple-instance-learning",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
+      "topic_id": "method:network-pruning",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:neural-radiance-field",
-      "n_topic_papers": 5,
-      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers": 10,
+      "n_topic_papers_with_affiliation": 9,
       "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:neural-rendering",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:optimal-transport",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -434,24 +483,38 @@
     },
     {
       "venue_edition": "CVPR2024",
+      "topic_id": "method:prompt-tuning",
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
       "topic_id": "method:reinforcement-learning",
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
+      "topic_id": "method:resnet",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
+      "topic_id": "method:score-distillation-sampling",
       "n_topic_papers": 2,
       "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2024",
-      "topic_id": "method:score-distillation-sampling",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
-      "n_topic_papers_without_affiliation": 0
-    },
-    {
-      "venue_edition": "CVPR2024",
       "topic_id": "method:segment-anything-model",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2024",
@@ -463,15 +526,22 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:self-supervised-learning",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:signed-distance-function",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
+      "topic_id": "method:smpl",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -484,20 +554,27 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:transformer",
-      "n_topic_papers": 8,
-      "n_topic_papers_with_affiliation": 6,
+      "n_topic_papers": 15,
+      "n_topic_papers_with_affiliation": 13,
       "n_topic_papers_without_affiliation": 2
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:u-net",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:variational-autoencoder",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
+      "topic_id": "method:vision-language-action",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
@@ -505,15 +582,15 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:vision-language-model",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "method:vision-transformer",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 6,
+      "n_topic_papers_with_affiliation": 6,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -526,29 +603,36 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:3d-generation",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 6,
+      "n_topic_papers_with_affiliation": 5,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:3d-object-detection",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 4,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:3d-reconstruction",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers": 6,
+      "n_topic_papers_with_affiliation": 6,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
+      "topic_id": "task:4d-generation",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:action-recognition",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -561,9 +645,16 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:anomaly-detection",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 1
+    },
+    {
+      "venue_edition": "CVPR2024",
+      "topic_id": "task:autonomous-driving",
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2024",
@@ -582,8 +673,8 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:continual-learning",
-      "n_topic_papers": 6,
-      "n_topic_papers_with_affiliation": 6,
+      "n_topic_papers": 7,
+      "n_topic_papers_with_affiliation": 7,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -603,13 +694,27 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:domain-generalization",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
+      "topic_id": "task:embodied-ai",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:federated-learning",
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
+      "topic_id": "task:few-shot-learning",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
@@ -645,22 +750,22 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:image-classification",
-      "n_topic_papers": 5,
-      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers": 6,
+      "n_topic_papers_with_affiliation": 4,
       "n_topic_papers_without_affiliation": 2
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:image-compression",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:image-editing",
-      "n_topic_papers": 5,
-      "n_topic_papers_with_affiliation": 5,
+      "n_topic_papers": 6,
+      "n_topic_papers_with_affiliation": 6,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -673,9 +778,16 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:image-generation",
-      "n_topic_papers": 7,
-      "n_topic_papers_with_affiliation": 6,
+      "n_topic_papers": 11,
+      "n_topic_papers_with_affiliation": 10,
       "n_topic_papers_without_affiliation": 1
+    },
+    {
+      "venue_edition": "CVPR2024",
+      "topic_id": "task:image-relighting",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2024",
@@ -701,8 +813,8 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:instance-segmentation",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -714,9 +826,16 @@
     },
     {
       "venue_edition": "CVPR2024",
-      "topic_id": "task:motion-generation",
+      "topic_id": "task:medical-image-segmentation",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
+      "topic_id": "task:motion-generation",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -729,8 +848,8 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:object-detection",
-      "n_topic_papers": 5,
-      "n_topic_papers_with_affiliation": 5,
+      "n_topic_papers": 6,
+      "n_topic_papers_with_affiliation": 6,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -750,8 +869,8 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:out-of-distribution-detection",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 4,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -770,6 +889,13 @@
     },
     {
       "venue_edition": "CVPR2024",
+      "topic_id": "task:point-cloud-registration",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
       "topic_id": "task:salient-object-detection",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
@@ -778,16 +904,23 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:scene-graph-generation",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:semantic-segmentation",
-      "n_topic_papers": 4,
-      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers": 7,
+      "n_topic_papers_with_affiliation": 7,
       "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
+      "topic_id": "task:slam",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2024",
@@ -799,8 +932,8 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:test-time-adaptation",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 4,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -812,9 +945,16 @@
     },
     {
       "venue_edition": "CVPR2024",
-      "topic_id": "task:video-generation",
-      "n_topic_papers": 2,
+      "topic_id": "task:video-editing",
+      "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
+      "topic_id": "task:video-generation",
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 1
     },
     {
@@ -834,8 +974,8 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:video-understanding",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -867,10 +1007,31 @@
       "n_topic_papers_without_affiliation": 0
     },
     {
+      "venue_edition": "CVPR2024",
+      "topic_id": "task:visual-reasoning",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2024",
+      "topic_id": "task:zero-shot-learning",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
       "venue_edition": "CVPR2025",
       "topic_id": "dataset:ade20k",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
+      "topic_id": "dataset:celeba-hq",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -897,8 +1058,8 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "dataset:coco",
-      "n_topic_papers": 4,
-      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 5,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -925,6 +1086,13 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "dataset:ego4d",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
+      "topic_id": "dataset:ffhq",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
@@ -953,15 +1121,15 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "dataset:kitti",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2025",
       "topic_id": "dataset:nuscenes",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 5,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -974,13 +1142,20 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "dataset:pascal-voc",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
+      "topic_id": "dataset:pascal-voc-2007",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2025",
-      "topic_id": "dataset:pascal-voc-2007",
+      "topic_id": "dataset:s3dis",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
@@ -995,8 +1170,8 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "dataset:scannet-v2",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1009,6 +1184,13 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "dataset:shapenet",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
+      "topic_id": "dataset:thumos14",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
@@ -1030,9 +1212,9 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:3d-gaussian-splatting",
-      "n_topic_papers": 4,
-      "n_topic_papers_with_affiliation": 4,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 17,
+      "n_topic_papers_with_affiliation": 15,
+      "n_topic_papers_without_affiliation": 2
     },
     {
       "venue_edition": "CVPR2025",
@@ -1051,8 +1233,8 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:attention-mechanism",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 4,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1072,15 +1254,22 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:clip",
-      "n_topic_papers": 6,
-      "n_topic_papers_with_affiliation": 6,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 12,
+      "n_topic_papers_with_affiliation": 11,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:contrastive-learning",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
+      "topic_id": "method:controlnet",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1107,29 +1296,29 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:diffusion-model",
-      "n_topic_papers": 21,
-      "n_topic_papers_with_affiliation": 19,
-      "n_topic_papers_without_affiliation": 2
+      "n_topic_papers": 38,
+      "n_topic_papers_with_affiliation": 34,
+      "n_topic_papers_without_affiliation": 4
     },
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:diffusion-transformer",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 7,
+      "n_topic_papers_with_affiliation": 7,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:dino",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:direct-preference-optimization",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1142,6 +1331,13 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:flux",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
+      "topic_id": "method:generative-adversarial-network",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
@@ -1163,15 +1359,15 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:implicit-neural-representation",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:in-context-learning",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1184,36 +1380,36 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:knowledge-distillation",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:large-language-model",
-      "n_topic_papers": 5,
-      "n_topic_papers_with_affiliation": 5,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 12,
+      "n_topic_papers_with_affiliation": 11,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:latent-diffusion",
+      "n_topic_papers": 11,
+      "n_topic_papers_with_affiliation": 10,
+      "n_topic_papers_without_affiliation": 1
+    },
+    {
+      "venue_edition": "CVPR2025",
+      "topic_id": "method:low-rank-adaptation",
       "n_topic_papers": 2,
       "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2025",
-      "topic_id": "method:low-rank-adaptation",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
-    },
-    {
-      "venue_edition": "CVPR2025",
       "topic_id": "method:masked-autoencoder",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1233,15 +1429,15 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:model-quantization",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:multi-task-learning",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1253,9 +1449,16 @@
     },
     {
       "venue_edition": "CVPR2025",
+      "topic_id": "method:network-pruning",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
       "topic_id": "method:neural-radiance-field",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1268,15 +1471,22 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:optimal-transport",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:parameter-efficient-fine-tuning",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
+      "topic_id": "method:prompt-tuning",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1284,6 +1494,13 @@
       "topic_id": "method:reinforcement-learning",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
+      "topic_id": "method:resnet",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1296,8 +1513,8 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:segment-anything-model",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1317,6 +1534,13 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:signed-distance-function",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
+      "topic_id": "method:smpl",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
@@ -1324,22 +1548,22 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:state-space-model",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers": 10,
+      "n_topic_papers_with_affiliation": 10,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:transformer",
-      "n_topic_papers": 4,
-      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers": 12,
+      "n_topic_papers_with_affiliation": 12,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:u-net",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1351,23 +1575,30 @@
     },
     {
       "venue_edition": "CVPR2025",
+      "topic_id": "method:vision-language-action",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
       "topic_id": "method:vision-language-model",
-      "n_topic_papers": 5,
-      "n_topic_papers_with_affiliation": 4,
-      "n_topic_papers_without_affiliation": 1
+      "n_topic_papers": 24,
+      "n_topic_papers_with_affiliation": 22,
+      "n_topic_papers_without_affiliation": 2
     },
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:vision-transformer",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2025",
       "topic_id": "method:world-model",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1380,15 +1611,22 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "task:3d-object-detection",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2025",
       "topic_id": "task:3d-reconstruction",
-      "n_topic_papers": 4,
-      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 5,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
+      "topic_id": "task:4d-generation",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1408,8 +1646,15 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "task:anomaly-detection",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
+      "topic_id": "task:autonomous-driving",
+      "n_topic_papers": 7,
+      "n_topic_papers_with_affiliation": 7,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1429,15 +1674,15 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "task:continual-learning",
-      "n_topic_papers": 6,
-      "n_topic_papers_with_affiliation": 6,
+      "n_topic_papers": 8,
+      "n_topic_papers_with_affiliation": 8,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2025",
       "topic_id": "task:depth-estimation",
-      "n_topic_papers": 4,
-      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers": 7,
+      "n_topic_papers_with_affiliation": 7,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1456,9 +1701,23 @@
     },
     {
       "venue_edition": "CVPR2025",
+      "topic_id": "task:embodied-ai",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
       "topic_id": "task:federated-learning",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
+      "topic_id": "task:few-shot-learning",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1478,8 +1737,8 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "task:human-pose-estimation",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1492,8 +1751,8 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "task:image-classification",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 1
     },
     {
@@ -1506,8 +1765,8 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "task:image-editing",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1520,22 +1779,29 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "task:image-generation",
-      "n_topic_papers": 9,
-      "n_topic_papers_with_affiliation": 8,
+      "n_topic_papers": 15,
+      "n_topic_papers_with_affiliation": 14,
       "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2025",
+      "topic_id": "task:image-relighting",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
       "topic_id": "task:image-restoration",
-      "n_topic_papers": 4,
-      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 5,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2025",
       "topic_id": "task:image-super-resolution",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 4,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1557,6 +1823,13 @@
       "topic_id": "task:learning-with-noisy-labels",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
+      "topic_id": "task:medical-image-segmentation",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1576,8 +1849,8 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "task:object-detection",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 6,
+      "n_topic_papers_with_affiliation": 6,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1617,6 +1890,13 @@
     },
     {
       "venue_edition": "CVPR2025",
+      "topic_id": "task:point-cloud-registration",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
       "topic_id": "task:salient-object-detection",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
@@ -1625,16 +1905,23 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "task:scene-graph-generation",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2025",
       "topic_id": "task:semantic-segmentation",
-      "n_topic_papers": 6,
-      "n_topic_papers_with_affiliation": 5,
+      "n_topic_papers": 8,
+      "n_topic_papers_with_affiliation": 7,
       "n_topic_papers_without_affiliation": 1
+    },
+    {
+      "venue_edition": "CVPR2025",
+      "topic_id": "task:slam",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2025",
@@ -1646,13 +1933,20 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "task:test-time-adaptation",
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
+      "topic_id": "task:text-video-retrieval",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2025",
-      "topic_id": "task:text-video-retrieval",
+      "topic_id": "task:video-editing",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
@@ -1660,8 +1954,8 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "task:video-generation",
-      "n_topic_papers": 7,
-      "n_topic_papers_with_affiliation": 7,
+      "n_topic_papers": 10,
+      "n_topic_papers_with_affiliation": 10,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1695,8 +1989,8 @@
     {
       "venue_edition": "CVPR2025",
       "topic_id": "task:visual-grounding",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 1
     },
     {
@@ -1714,8 +2008,29 @@
       "n_topic_papers_without_affiliation": 0
     },
     {
+      "venue_edition": "CVPR2025",
+      "topic_id": "task:visual-reasoning",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2025",
+      "topic_id": "task:zero-shot-learning",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
       "venue_edition": "CVPR2026",
       "topic_id": "dataset:ade20k",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2026",
+      "topic_id": "dataset:celeba-hq",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
@@ -1730,9 +2045,9 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "dataset:cifar-100",
-      "n_topic_papers": 1,
+      "n_topic_papers": 2,
       "n_topic_papers_with_affiliation": 1,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2026",
@@ -1778,6 +2093,13 @@
     },
     {
       "venue_edition": "CVPR2026",
+      "topic_id": "dataset:ffhq",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2026",
       "topic_id": "dataset:geneval",
       "n_topic_papers": 2,
       "n_topic_papers_with_affiliation": 2,
@@ -1786,9 +2108,9 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "dataset:imagenet",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 2,
-      "n_topic_papers_without_affiliation": 1
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 2
     },
     {
       "venue_edition": "CVPR2026",
@@ -1834,6 +2156,13 @@
     },
     {
       "venue_edition": "CVPR2026",
+      "topic_id": "dataset:s3dis",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 1
+    },
+    {
+      "venue_edition": "CVPR2026",
       "topic_id": "dataset:scannet",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 0,
@@ -1849,13 +2178,20 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "dataset:semantickitti",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 1
+    },
+    {
+      "venue_edition": "CVPR2026",
+      "topic_id": "dataset:shapenet",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2026",
-      "topic_id": "dataset:shapenet",
+      "topic_id": "dataset:thumos14",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
@@ -1877,9 +2213,9 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:3d-gaussian-splatting",
-      "n_topic_papers": 4,
-      "n_topic_papers_with_affiliation": 2,
-      "n_topic_papers_without_affiliation": 2
+      "n_topic_papers": 14,
+      "n_topic_papers_with_affiliation": 5,
+      "n_topic_papers_without_affiliation": 9
     },
     {
       "venue_edition": "CVPR2026",
@@ -1898,16 +2234,16 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:attention-mechanism",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 1
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 3
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:chain-of-thought",
-      "n_topic_papers": 2,
+      "n_topic_papers": 5,
       "n_topic_papers_with_affiliation": 1,
-      "n_topic_papers_without_affiliation": 1
+      "n_topic_papers_without_affiliation": 4
     },
     {
       "venue_edition": "CVPR2026",
@@ -1926,6 +2262,13 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:contrastive-learning",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 1
+    },
+    {
+      "venue_edition": "CVPR2026",
+      "topic_id": "method:controlnet",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
@@ -1933,8 +2276,8 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:convolutional-neural-network",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -1954,43 +2297,50 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:diffusion-model",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 2
+      "n_topic_papers": 15,
+      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers_without_affiliation": 11
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:diffusion-transformer",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 1,
-      "n_topic_papers_without_affiliation": 1
+      "n_topic_papers": 6,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 3
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:dino",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:direct-preference-optimization",
-      "n_topic_papers": 0,
+      "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:flow-matching",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 3
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:flux",
       "n_topic_papers": 2,
       "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2026",
+      "topic_id": "method:generative-adversarial-network",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -2003,23 +2353,23 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:group-relative-policy-optimization",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:implicit-neural-representation",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:in-context-learning",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2026",
@@ -2038,9 +2388,9 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:large-language-model",
-      "n_topic_papers": 4,
-      "n_topic_papers_with_affiliation": 2,
-      "n_topic_papers_without_affiliation": 2
+      "n_topic_papers": 14,
+      "n_topic_papers_with_affiliation": 9,
+      "n_topic_papers_without_affiliation": 5
     },
     {
       "venue_edition": "CVPR2026",
@@ -2059,9 +2409,9 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:masked-autoencoder",
-      "n_topic_papers": 0,
+      "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2026",
@@ -2073,8 +2423,8 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:mixture-of-experts",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 4,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -2094,6 +2444,13 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:multiple-instance-learning",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2026",
+      "topic_id": "method:network-pruning",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
@@ -2128,9 +2485,23 @@
     },
     {
       "venue_edition": "CVPR2026",
+      "topic_id": "method:prompt-tuning",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2026",
       "topic_id": "method:reinforcement-learning",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 8,
+      "n_topic_papers_with_affiliation": 6,
+      "n_topic_papers_without_affiliation": 2
+    },
+    {
+      "venue_edition": "CVPR2026",
+      "topic_id": "method:resnet",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -2143,15 +2514,15 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:segment-anything-model",
-      "n_topic_papers": 2,
+      "n_topic_papers": 3,
       "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 2
+      "n_topic_papers_without_affiliation": 3
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:self-distillation",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -2170,17 +2541,24 @@
     },
     {
       "venue_edition": "CVPR2026",
-      "topic_id": "method:state-space-model",
+      "topic_id": "method:smpl",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2026",
+      "topic_id": "method:state-space-model",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 1
+    },
+    {
+      "venue_edition": "CVPR2026",
       "topic_id": "method:transformer",
-      "n_topic_papers": 4,
-      "n_topic_papers_with_affiliation": 2,
-      "n_topic_papers_without_affiliation": 2
+      "n_topic_papers": 9,
+      "n_topic_papers_with_affiliation": 6,
+      "n_topic_papers_without_affiliation": 3
     },
     {
       "venue_edition": "CVPR2026",
@@ -2198,24 +2576,31 @@
     },
     {
       "venue_edition": "CVPR2026",
+      "topic_id": "method:vision-language-action",
+      "n_topic_papers": 6,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 3
+    },
+    {
+      "venue_edition": "CVPR2026",
       "topic_id": "method:vision-language-model",
-      "n_topic_papers": 7,
-      "n_topic_papers_with_affiliation": 6,
-      "n_topic_papers_without_affiliation": 1
+      "n_topic_papers": 38,
+      "n_topic_papers_with_affiliation": 18,
+      "n_topic_papers_without_affiliation": 20
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:vision-transformer",
-      "n_topic_papers": 0,
+      "n_topic_papers": 2,
       "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers_without_affiliation": 2
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "method:world-model",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 1
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 2
     },
     {
       "venue_edition": "CVPR2026",
@@ -2227,23 +2612,30 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:3d-object-detection",
-      "n_topic_papers": 1,
+      "n_topic_papers": 3,
       "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 1
+      "n_topic_papers_without_affiliation": 3
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:3d-reconstruction",
-      "n_topic_papers": 7,
-      "n_topic_papers_with_affiliation": 5,
+      "n_topic_papers": 11,
+      "n_topic_papers_with_affiliation": 8,
+      "n_topic_papers_without_affiliation": 3
+    },
+    {
+      "venue_edition": "CVPR2026",
+      "topic_id": "task:4d-generation",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 2
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:action-recognition",
-      "n_topic_papers": 3,
+      "n_topic_papers": 5,
       "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 3
+      "n_topic_papers_without_affiliation": 5
     },
     {
       "venue_edition": "CVPR2026",
@@ -2255,9 +2647,16 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:anomaly-detection",
+      "n_topic_papers": 6,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 4
+    },
+    {
+      "venue_edition": "CVPR2026",
+      "topic_id": "task:autonomous-driving",
       "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 1,
-      "n_topic_papers_without_affiliation": 2
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2026",
@@ -2276,8 +2675,8 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:continual-learning",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 4,
       "n_topic_papers_without_affiliation": 1
     },
     {
@@ -2290,9 +2689,9 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:domain-adaptation",
-      "n_topic_papers": 3,
+      "n_topic_papers": 6,
       "n_topic_papers_with_affiliation": 2,
-      "n_topic_papers_without_affiliation": 1
+      "n_topic_papers_without_affiliation": 4
     },
     {
       "venue_edition": "CVPR2026",
@@ -2303,7 +2702,21 @@
     },
     {
       "venue_edition": "CVPR2026",
+      "topic_id": "task:embodied-ai",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 1
+    },
+    {
+      "venue_edition": "CVPR2026",
       "topic_id": "task:federated-learning",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "CVPR2026",
+      "topic_id": "task:few-shot-learning",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
@@ -2318,9 +2731,9 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:human-mesh-recovery",
-      "n_topic_papers": 0,
+      "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2026",
@@ -2339,9 +2752,9 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:image-classification",
-      "n_topic_papers": 1,
+      "n_topic_papers": 3,
       "n_topic_papers_with_affiliation": 1,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers_without_affiliation": 2
     },
     {
       "venue_edition": "CVPR2026",
@@ -2353,9 +2766,9 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:image-editing",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 6,
+      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers_without_affiliation": 2
     },
     {
       "venue_edition": "CVPR2026",
@@ -2367,23 +2780,30 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:image-generation",
-      "n_topic_papers": 11,
-      "n_topic_papers_with_affiliation": 5,
-      "n_topic_papers_without_affiliation": 6
+      "n_topic_papers": 18,
+      "n_topic_papers_with_affiliation": 8,
+      "n_topic_papers_without_affiliation": 10
+    },
+    {
+      "venue_edition": "CVPR2026",
+      "topic_id": "task:image-relighting",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:image-restoration",
-      "n_topic_papers": 4,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 3
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:image-super-resolution",
-      "n_topic_papers": 0,
+      "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2026",
@@ -2395,37 +2815,44 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:instance-segmentation",
-      "n_topic_papers": 0,
+      "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:learning-with-noisy-labels",
-      "n_topic_papers": 2,
+      "n_topic_papers": 3,
       "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 2
+      "n_topic_papers_without_affiliation": 3
+    },
+    {
+      "venue_edition": "CVPR2026",
+      "topic_id": "task:medical-image-segmentation",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:motion-generation",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:novel-view-synthesis",
-      "n_topic_papers": 8,
-      "n_topic_papers_with_affiliation": 5,
+      "n_topic_papers": 9,
+      "n_topic_papers_with_affiliation": 6,
       "n_topic_papers_without_affiliation": 3
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:object-detection",
-      "n_topic_papers": 4,
-      "n_topic_papers_with_affiliation": 3,
-      "n_topic_papers_without_affiliation": 1
+      "n_topic_papers": 7,
+      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers_without_affiliation": 3
     },
     {
       "venue_edition": "CVPR2026",
@@ -2464,6 +2891,13 @@
     },
     {
       "venue_edition": "CVPR2026",
+      "topic_id": "task:point-cloud-registration",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 1
+    },
+    {
+      "venue_edition": "CVPR2026",
       "topic_id": "task:salient-object-detection",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
@@ -2479,9 +2913,16 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:semantic-segmentation",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 2
+    },
+    {
+      "venue_edition": "CVPR2026",
+      "topic_id": "task:slam",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2026",
@@ -2493,9 +2934,9 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:test-time-adaptation",
-      "n_topic_papers": 0,
+      "n_topic_papers": 2,
       "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers_without_affiliation": 2
     },
     {
       "venue_edition": "CVPR2026",
@@ -2506,16 +2947,23 @@
     },
     {
       "venue_edition": "CVPR2026",
+      "topic_id": "task:video-editing",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 1
+    },
+    {
+      "venue_edition": "CVPR2026",
       "topic_id": "task:video-generation",
-      "n_topic_papers": 4,
+      "n_topic_papers": 8,
       "n_topic_papers_with_affiliation": 2,
-      "n_topic_papers_without_affiliation": 2
+      "n_topic_papers_without_affiliation": 6
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:video-question-answering",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -2528,15 +2976,15 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:video-understanding",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 1,
-      "n_topic_papers_without_affiliation": 1
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 3
     },
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:virtual-try-on",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -2549,9 +2997,9 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:visual-localization",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "CVPR2026",
@@ -2561,8 +3009,29 @@
       "n_topic_papers_without_affiliation": 1
     },
     {
+      "venue_edition": "CVPR2026",
+      "topic_id": "task:visual-reasoning",
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 1
+    },
+    {
+      "venue_edition": "CVPR2026",
+      "topic_id": "task:zero-shot-learning",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 1
+    },
+    {
       "venue_edition": "ICCV2023",
       "topic_id": "dataset:ade20k",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "topic_id": "dataset:celeba-hq",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
@@ -2577,8 +3046,8 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "dataset:cifar-100",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -2591,8 +3060,8 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "dataset:coco",
-      "n_topic_papers": 5,
-      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers": 8,
+      "n_topic_papers_with_affiliation": 7,
       "n_topic_papers_without_affiliation": 1
     },
     {
@@ -2612,8 +3081,8 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "dataset:cub-200",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -2621,6 +3090,13 @@
       "topic_id": "dataset:ego4d",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "topic_id": "dataset:ffhq",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -2633,22 +3109,22 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "dataset:imagenet",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 7,
+      "n_topic_papers_with_affiliation": 6,
       "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "dataset:imagenet-1k",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 5,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "dataset:kitti",
-      "n_topic_papers": 5,
-      "n_topic_papers_with_affiliation": 5,
+      "n_topic_papers": 7,
+      "n_topic_papers_with_affiliation": 7,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -2681,10 +3157,17 @@
     },
     {
       "venue_edition": "ICCV2023",
-      "topic_id": "dataset:scannet",
+      "topic_id": "dataset:s3dis",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "topic_id": "dataset:scannet",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "ICCV2023",
@@ -2709,9 +3192,16 @@
     },
     {
       "venue_edition": "ICCV2023",
+      "topic_id": "dataset:thumos14",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
       "topic_id": "dataset:tiny-imagenet",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -2738,15 +3228,15 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "method:adversarial-training",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "method:attention-mechanism",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 5,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -2766,15 +3256,22 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "method:clip",
-      "n_topic_papers": 4,
-      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers": 7,
+      "n_topic_papers_with_affiliation": 7,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "method:contrastive-learning",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers": 8,
+      "n_topic_papers_with_affiliation": 7,
+      "n_topic_papers_without_affiliation": 1
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "topic_id": "method:controlnet",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -2794,16 +3291,16 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "method:differentiable-rendering",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "method:diffusion-model",
-      "n_topic_papers": 6,
-      "n_topic_papers_with_affiliation": 6,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 16,
+      "n_topic_papers_with_affiliation": 15,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "ICCV2023",
@@ -2842,10 +3339,17 @@
     },
     {
       "venue_edition": "ICCV2023",
-      "topic_id": "method:graph-neural-network",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "topic_id": "method:generative-adversarial-network",
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "topic_id": "method:graph-neural-network",
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "ICCV2023",
@@ -2857,8 +3361,8 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "method:implicit-neural-representation",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -2878,22 +3382,22 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "method:knowledge-distillation",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 4,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "method:large-language-model",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "method:latent-diffusion",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 7,
+      "n_topic_papers_with_affiliation": 7,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -2906,8 +3410,8 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "method:masked-autoencoder",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 2
     },
     {
@@ -2927,8 +3431,8 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "method:model-quantization",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -2947,9 +3451,16 @@
     },
     {
       "venue_edition": "ICCV2023",
+      "topic_id": "method:network-pruning",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
       "topic_id": "method:neural-radiance-field",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 10,
+      "n_topic_papers_with_affiliation": 10,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -2969,6 +3480,13 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "method:parameter-efficient-fine-tuning",
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "topic_id": "method:prompt-tuning",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
@@ -2976,8 +3494,15 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "method:reinforcement-learning",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "topic_id": "method:resnet",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -2990,22 +3515,22 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "method:segment-anything-model",
-      "n_topic_papers": 0,
+      "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "method:self-distillation",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "method:self-supervised-learning",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 5,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3013,6 +3538,13 @@
       "topic_id": "method:signed-distance-function",
       "n_topic_papers": 2,
       "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "topic_id": "method:smpl",
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3025,9 +3557,9 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "method:transformer",
-      "n_topic_papers": 11,
-      "n_topic_papers_with_affiliation": 11,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 27,
+      "n_topic_papers_with_affiliation": 26,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "ICCV2023",
@@ -3045,17 +3577,24 @@
     },
     {
       "venue_edition": "ICCV2023",
-      "topic_id": "method:vision-language-model",
+      "topic_id": "method:vision-language-action",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2023",
+      "topic_id": "method:vision-language-model",
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
       "topic_id": "method:vision-transformer",
-      "n_topic_papers": 6,
-      "n_topic_papers_with_affiliation": 5,
-      "n_topic_papers_without_affiliation": 1
+      "n_topic_papers": 12,
+      "n_topic_papers_with_affiliation": 10,
+      "n_topic_papers_without_affiliation": 2
     },
     {
       "venue_edition": "ICCV2023",
@@ -3067,29 +3606,36 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:3d-generation",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
-      "n_topic_papers_without_affiliation": 0
-    },
-    {
-      "venue_edition": "ICCV2023",
-      "topic_id": "task:3d-object-detection",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 3,
-      "n_topic_papers_without_affiliation": 0
-    },
-    {
-      "venue_edition": "ICCV2023",
-      "topic_id": "task:3d-reconstruction",
       "n_topic_papers": 2,
       "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2023",
+      "topic_id": "task:3d-object-detection",
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 5,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "topic_id": "task:3d-reconstruction",
+      "n_topic_papers": 6,
+      "n_topic_papers_with_affiliation": 6,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "topic_id": "task:4d-generation",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
       "topic_id": "task:action-recognition",
-      "n_topic_papers": 4,
-      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers": 6,
+      "n_topic_papers_with_affiliation": 5,
       "n_topic_papers_without_affiliation": 1
     },
     {
@@ -3108,6 +3654,13 @@
     },
     {
       "venue_edition": "ICCV2023",
+      "topic_id": "task:autonomous-driving",
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 2
+    },
+    {
+      "venue_edition": "ICCV2023",
       "topic_id": "task:camera-pose-estimation",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
@@ -3123,22 +3676,22 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:continual-learning",
-      "n_topic_papers": 6,
-      "n_topic_papers_with_affiliation": 5,
+      "n_topic_papers": 8,
+      "n_topic_papers_with_affiliation": 7,
       "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:depth-estimation",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 4,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:domain-adaptation",
-      "n_topic_papers": 9,
-      "n_topic_papers_with_affiliation": 8,
+      "n_topic_papers": 10,
+      "n_topic_papers_with_affiliation": 9,
       "n_topic_papers_without_affiliation": 1
     },
     {
@@ -3150,7 +3703,21 @@
     },
     {
       "venue_edition": "ICCV2023",
+      "topic_id": "task:embodied-ai",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
       "topic_id": "task:federated-learning",
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "topic_id": "task:few-shot-learning",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
@@ -3172,22 +3739,22 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:human-pose-estimation",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 6,
+      "n_topic_papers_with_affiliation": 5,
       "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:image-captioning",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:image-classification",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3200,8 +3767,8 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:image-editing",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3214,36 +3781,43 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:image-generation",
-      "n_topic_papers": 7,
-      "n_topic_papers_with_affiliation": 7,
+      "n_topic_papers": 12,
+      "n_topic_papers_with_affiliation": 12,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "topic_id": "task:image-relighting",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:image-restoration",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:image-super-resolution",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:inpainting",
-      "n_topic_papers": 4,
+      "n_topic_papers": 5,
       "n_topic_papers_with_affiliation": 4,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:instance-segmentation",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 1
     },
     {
@@ -3255,9 +3829,16 @@
     },
     {
       "venue_edition": "ICCV2023",
+      "topic_id": "task:medical-image-segmentation",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
       "topic_id": "task:motion-generation",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3270,29 +3851,29 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:object-detection",
-      "n_topic_papers": 12,
-      "n_topic_papers_with_affiliation": 10,
+      "n_topic_papers": 23,
+      "n_topic_papers_with_affiliation": 21,
       "n_topic_papers_without_affiliation": 2
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:object-tracking",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers": 6,
+      "n_topic_papers_with_affiliation": 6,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:optical-flow-estimation",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:out-of-distribution-detection",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3305,8 +3886,15 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:person-re-identification",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "topic_id": "task:point-cloud-registration",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3319,22 +3907,29 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:scene-graph-generation",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "topic_id": "task:semantic-segmentation",
+      "n_topic_papers": 13,
+      "n_topic_papers_with_affiliation": 12,
+      "n_topic_papers_without_affiliation": 1
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "topic_id": "task:slam",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2023",
-      "topic_id": "task:semantic-segmentation",
-      "n_topic_papers": 9,
-      "n_topic_papers_with_affiliation": 8,
-      "n_topic_papers_without_affiliation": 1
-    },
-    {
-      "venue_edition": "ICCV2023",
       "topic_id": "task:stereo-matching",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3347,8 +3942,15 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:text-video-retrieval",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "topic_id": "task:video-editing",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3375,8 +3977,8 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:video-understanding",
-      "n_topic_papers": 4,
-      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 5,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3396,16 +3998,30 @@
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:visual-localization",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2023",
       "topic_id": "task:visual-question-answering",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 1
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "topic_id": "task:visual-reasoning",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 1
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "topic_id": "task:zero-shot-learning",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
@@ -3416,16 +4032,23 @@
     },
     {
       "venue_edition": "ICCV2025",
+      "topic_id": "dataset:celeba-hq",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
       "topic_id": "dataset:cifar-10",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
       "topic_id": "dataset:cifar-100",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3459,8 +4082,8 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "dataset:cub-200",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3472,16 +4095,23 @@
     },
     {
       "venue_edition": "ICCV2025",
-      "topic_id": "dataset:geneval",
+      "topic_id": "dataset:ffhq",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
+      "topic_id": "dataset:geneval",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
       "topic_id": "dataset:imagenet",
-      "n_topic_papers": 4,
-      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 4,
       "n_topic_papers_without_affiliation": 1
     },
     {
@@ -3501,8 +4131,8 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "dataset:nuscenes",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3522,6 +4152,13 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "dataset:pascal-voc-2007",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "dataset:s3dis",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
@@ -3556,6 +4193,13 @@
     },
     {
       "venue_edition": "ICCV2025",
+      "topic_id": "dataset:thumos14",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
       "topic_id": "dataset:tiny-imagenet",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
@@ -3571,9 +4215,9 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "method:3d-gaussian-splatting",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 2,
-      "n_topic_papers_without_affiliation": 1
+      "n_topic_papers": 13,
+      "n_topic_papers_with_affiliation": 11,
+      "n_topic_papers_without_affiliation": 2
     },
     {
       "venue_edition": "ICCV2025",
@@ -3592,15 +4236,15 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "method:attention-mechanism",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 4,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
       "topic_id": "method:chain-of-thought",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3613,15 +4257,22 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "method:clip",
-      "n_topic_papers": 6,
-      "n_topic_papers_with_affiliation": 6,
+      "n_topic_papers": 7,
+      "n_topic_papers_with_affiliation": 7,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
       "topic_id": "method:contrastive-learning",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "method:controlnet",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3634,8 +4285,8 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "method:detr",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3648,15 +4299,15 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "method:diffusion-model",
-      "n_topic_papers": 7,
-      "n_topic_papers_with_affiliation": 6,
+      "n_topic_papers": 18,
+      "n_topic_papers_with_affiliation": 17,
       "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "ICCV2025",
       "topic_id": "method:diffusion-transformer",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 7,
+      "n_topic_papers_with_affiliation": 7,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3669,16 +4320,16 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "method:direct-preference-optimization",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
       "topic_id": "method:flow-matching",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "ICCV2025",
@@ -3689,9 +4340,16 @@
     },
     {
       "venue_edition": "ICCV2025",
-      "topic_id": "method:graph-neural-network",
+      "topic_id": "method:generative-adversarial-network",
       "n_topic_papers": 0,
       "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "method:graph-neural-network",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3704,78 +4362,78 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "method:implicit-neural-representation",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
-    },
-    {
-      "venue_edition": "ICCV2025",
-      "topic_id": "method:in-context-learning",
-      "n_topic_papers": 1,
+      "n_topic_papers": 2,
       "n_topic_papers_with_affiliation": 1,
-      "n_topic_papers_without_affiliation": 0
-    },
-    {
-      "venue_edition": "ICCV2025",
-      "topic_id": "method:instruction-tuning",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
-    },
-    {
-      "venue_edition": "ICCV2025",
-      "topic_id": "method:knowledge-distillation",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
-      "n_topic_papers_without_affiliation": 0
-    },
-    {
-      "venue_edition": "ICCV2025",
-      "topic_id": "method:large-language-model",
-      "n_topic_papers": 8,
-      "n_topic_papers_with_affiliation": 7,
       "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "ICCV2025",
-      "topic_id": "method:latent-diffusion",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
-    },
-    {
-      "venue_edition": "ICCV2025",
-      "topic_id": "method:low-rank-adaptation",
+      "topic_id": "method:in-context-learning",
       "n_topic_papers": 2,
       "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
-      "topic_id": "method:masked-autoencoder",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
-    },
-    {
-      "venue_edition": "ICCV2025",
-      "topic_id": "method:meta-learning",
+      "topic_id": "method:instruction-tuning",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
+      "topic_id": "method:knowledge-distillation",
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "method:large-language-model",
+      "n_topic_papers": 17,
+      "n_topic_papers_with_affiliation": 16,
+      "n_topic_papers_without_affiliation": 1
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "method:latent-diffusion",
+      "n_topic_papers": 7,
+      "n_topic_papers_with_affiliation": 7,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "method:low-rank-adaptation",
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 5,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "method:masked-autoencoder",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "method:meta-learning",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
       "topic_id": "method:mixture-of-experts",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
       "topic_id": "method:model-quantization",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3788,8 +4446,15 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "method:multiple-instance-learning",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "method:network-pruning",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3809,8 +4474,8 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "method:optimal-transport",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3822,38 +4487,52 @@
     },
     {
       "venue_edition": "ICCV2025",
-      "topic_id": "method:reinforcement-learning",
+      "topic_id": "method:prompt-tuning",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "method:reinforcement-learning",
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "method:resnet",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
       "topic_id": "method:score-distillation-sampling",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
-    },
-    {
-      "venue_edition": "ICCV2025",
-      "topic_id": "method:segment-anything-model",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
+      "topic_id": "method:segment-anything-model",
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
       "topic_id": "method:self-distillation",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
       "topic_id": "method:self-supervised-learning",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 7,
+      "n_topic_papers_with_affiliation": 6,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "ICCV2025",
@@ -3864,16 +4543,23 @@
     },
     {
       "venue_edition": "ICCV2025",
-      "topic_id": "method:state-space-model",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "topic_id": "method:smpl",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
+      "topic_id": "method:state-space-model",
+      "n_topic_papers": 7,
+      "n_topic_papers_with_affiliation": 6,
+      "n_topic_papers_without_affiliation": 1
+    },
+    {
+      "venue_edition": "ICCV2025",
       "topic_id": "method:transformer",
-      "n_topic_papers": 5,
-      "n_topic_papers_with_affiliation": 5,
+      "n_topic_papers": 9,
+      "n_topic_papers_with_affiliation": 9,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3892,9 +4578,16 @@
     },
     {
       "venue_edition": "ICCV2025",
-      "topic_id": "method:vision-language-model",
+      "topic_id": "method:vision-language-action",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "method:vision-language-model",
+      "n_topic_papers": 27,
+      "n_topic_papers_with_affiliation": 27,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3914,9 +4607,9 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "task:3d-generation",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "ICCV2025",
@@ -3928,8 +4621,15 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "task:3d-reconstruction",
-      "n_topic_papers": 5,
-      "n_topic_papers_with_affiliation": 5,
+      "n_topic_papers": 9,
+      "n_topic_papers_with_affiliation": 9,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "task:4d-generation",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -3949,9 +4649,16 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "task:anomaly-detection",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "task:autonomous-driving",
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "ICCV2025",
@@ -3970,9 +4677,9 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "task:continual-learning",
-      "n_topic_papers": 0,
+      "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "ICCV2025",
@@ -3991,15 +4698,29 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "task:domain-generalization",
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "task:embodied-ai",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "task:federated-learning",
       "n_topic_papers": 2,
       "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
-      "topic_id": "task:federated-learning",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "topic_id": "task:few-shot-learning",
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -4019,23 +4740,23 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "task:human-pose-estimation",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
       "topic_id": "task:image-captioning",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
       "topic_id": "task:image-classification",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 0,
-      "n_topic_papers_without_affiliation": 1
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers_without_affiliation": 2
     },
     {
       "venue_edition": "ICCV2025",
@@ -4054,22 +4775,29 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "task:image-fusion",
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "task:image-generation",
+      "n_topic_papers": 18,
+      "n_topic_papers_with_affiliation": 15,
+      "n_topic_papers_without_affiliation": 3
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "task:image-relighting",
       "n_topic_papers": 2,
       "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
-      "topic_id": "task:image-generation",
-      "n_topic_papers": 10,
-      "n_topic_papers_with_affiliation": 7,
-      "n_topic_papers_without_affiliation": 3
-    },
-    {
-      "venue_edition": "ICCV2025",
       "topic_id": "task:image-restoration",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers": 6,
+      "n_topic_papers_with_affiliation": 6,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -4082,8 +4810,8 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "task:inpainting",
-      "n_topic_papers": 0,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -4102,23 +4830,30 @@
     },
     {
       "venue_edition": "ICCV2025",
-      "topic_id": "task:motion-generation",
+      "topic_id": "task:medical-image-segmentation",
       "n_topic_papers": 2,
       "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
+      "topic_id": "task:motion-generation",
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
       "topic_id": "task:novel-view-synthesis",
-      "n_topic_papers": 8,
-      "n_topic_papers_with_affiliation": 7,
+      "n_topic_papers": 10,
+      "n_topic_papers_with_affiliation": 9,
       "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "ICCV2025",
       "topic_id": "task:object-detection",
-      "n_topic_papers": 4,
-      "n_topic_papers_with_affiliation": 4,
+      "n_topic_papers": 6,
+      "n_topic_papers_with_affiliation": 6,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -4152,9 +4887,16 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "task:person-re-identification",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 1
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "task:point-cloud-registration",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
@@ -4173,15 +4915,22 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "task:semantic-segmentation",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 5,
+      "n_topic_papers_with_affiliation": 5,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "task:slam",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
       "topic_id": "task:stereo-matching",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -4200,9 +4949,16 @@
     },
     {
       "venue_edition": "ICCV2025",
+      "topic_id": "task:video-editing",
+      "n_topic_papers": 0,
+      "n_topic_papers_with_affiliation": 0,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
       "topic_id": "task:video-generation",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers": 8,
+      "n_topic_papers_with_affiliation": 8,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -4222,8 +4978,8 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "task:video-understanding",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -4243,13 +4999,27 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "task:visual-localization",
-      "n_topic_papers": 3,
+      "n_topic_papers": 4,
       "n_topic_papers_with_affiliation": 3,
-      "n_topic_papers_without_affiliation": 0
+      "n_topic_papers_without_affiliation": 1
     },
     {
       "venue_edition": "ICCV2025",
       "topic_id": "task:visual-question-answering",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "task:visual-reasoning",
+      "n_topic_papers": 1,
+      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers_without_affiliation": 0
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "topic_id": "task:zero-shot-learning",
       "n_topic_papers": 1,
       "n_topic_papers_with_affiliation": 1,
       "n_topic_papers_without_affiliation": 0

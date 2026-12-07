@@ -5,14 +5,14 @@
   "blockers": [],
   "project_id": "mxh_cv_trend",
   "snapshot_dir": "data/processed/mxh_cv_trend/graph",
-  "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
-  "content_sha256": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
+  "snapshot_id": "snapshot:v2:db95b425fdc28c203c6620649762453dbd6a60880edbb8782d5edede5ee138ac",
+  "content_sha256": "8a04493549435bc7d6c5ad8720614feff05dc4502326ec1fa0a4dfd402cc62b4",
   "h7": {
-    "snapshot_id": "snapshot:v2:397db620100c5d8dae0ecb9e12868b8aea55ce17b15c09c0963c59cab4641531",
+    "snapshot_id": "snapshot:v2:0fafc17cd12df61af3c34b8e16df7af0353fa96f12215d9cb2af265f8febb00d",
     "model": "qwen3:4b:359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7+spacy-3.8.18:blank-0.0.0:sentencizer-1",
     "code_version": "h7-cache-export-1.0.0",
     "dictionary_versions": {
-      "v3": "v3:80048b6cc603551dc37c3713e46a88a06eb6ce288f1f0d15f6cc1f79229dce78"
+      "v4": "v4:7efccdecdd2e415f566fc7176415882693966c2d5228f107f9360a2d6520dede"
     },
     "fixture": false,
     "path": "data/processed/mxh_cv_trend/nlp/snapshot_manifest.json"
@@ -25,7 +25,7 @@
       "h5_snapshot_id": "snapshot:v2:00c0b44564ba32e43b1c8b3c6b229a827ae84089fdb41654a7020a32a84dc8d5",
       "papers_registered": 350,
       "papers_accepted": 350,
-      "nlp_edges": 187
+      "nlp_edges": 353
     },
     {
       "name": "CVPR2025",
@@ -33,7 +33,7 @@
       "h5_snapshot_id": "snapshot:v2:b3b9a2a616cbfb57c6ce9836469bba3f62e7065ec6dc597ebf67d8e2178a92c5",
       "papers_registered": 350,
       "papers_accepted": 350,
-      "nlp_edges": 193
+      "nlp_edges": 373
     },
     {
       "name": "CVPR2026",
@@ -41,7 +41,7 @@
       "h5_snapshot_id": "snapshot:v2:43ba5a5e4faebb3d4c21527749fa6a43d2439a4adb98ff16d186c8be9b5ca848",
       "papers_registered": 350,
       "papers_accepted": 350,
-      "nlp_edges": 137
+      "nlp_edges": 342
     },
     {
       "name": "ICCV2023",
@@ -49,7 +49,7 @@
       "h5_snapshot_id": "snapshot:v2:18901e507ca40b1b20bb8426008eb854aa1fb2a93aa6b50891bfe0283b540d1f",
       "papers_registered": 350,
       "papers_accepted": 350,
-      "nlp_edges": 218
+      "nlp_edges": 406
     },
     {
       "name": "ICCV2025",
@@ -57,13 +57,13 @@
       "h5_snapshot_id": "snapshot:v2:14f0dc76734e3132751de5e179747c10e321f285bef12d82ed0bc73464b81141",
       "papers_registered": 350,
       "papers_accepted": 350,
-      "nlp_edges": 171
+      "nlp_edges": 371
     }
   ],
   "conditions": {
     "contract": {
       "passed": true,
-      "records_checked": 204499,
+      "records_checked": 205298,
       "tables_checked": 12,
       "raw_sources_checked": 5159,
       "text_versions_checked": 3500
@@ -71,24 +71,24 @@
     "double_load": {
       "passed": true,
       "load_hashes": [
-        "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
-        "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6"
+        "8a04493549435bc7d6c5ad8720614feff05dc4502326ec1fa0a4dfd402cc62b4",
+        "8a04493549435bc7d6c5ad8720614feff05dc4502326ec1fa0a4dfd402cc62b4"
       ],
-      "csv_hash": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6"
+      "csv_hash": "8a04493549435bc7d6c5ad8720614feff05dc4502326ec1fa0a4dfd402cc62b4"
     },
     "recount": {
       "passed": true,
       "neo4j": {
-        "node_count": 9141,
-        "edge_count": 39359,
+        "node_count": 9163,
+        "edge_count": 40298,
         "counts_by_label": {
           "Author": 6555,
           "Paper": 1750,
           "Institution": 660,
           "VenueEdition": 5,
-          "Task": 49,
-          "Method": 49,
-          "Dataset": 23,
+          "Task": 60,
+          "Method": 56,
+          "Dataset": 27,
           "Country": 50
         },
         "counts_by_type": {
@@ -96,38 +96,38 @@
           "AFFILIATED_WITH": 6831,
           "AUTHORED": 7583,
           "PUBLISHED_IN": 1750,
-          "STUDIES_TASK": 464,
-          "USES_METHOD": 318,
+          "STUDIES_TASK": 779,
+          "USES_METHOD": 894,
           "CITES": 693,
-          "EVALUATED_ON": 124,
-          "BASED_IN": 660,
-          "COLLABORATED_WITH": 2138
+          "EVALUATED_ON": 172,
+          "COLLABORATED_WITH": 2138,
+          "BASED_IN": 660
         },
-        "total_weight": 40201,
+        "total_weight": 41140,
         "weight_by_type": {
           "COAUTHORED_WITH": 19154,
           "AFFILIATED_WITH": 6831,
           "AUTHORED": 7583,
           "PUBLISHED_IN": 1750,
-          "STUDIES_TASK": 464,
-          "USES_METHOD": 318,
+          "STUDIES_TASK": 779,
+          "USES_METHOD": 894,
           "CITES": 693,
-          "EVALUATED_ON": 124,
-          "BASED_IN": 660,
-          "COLLABORATED_WITH": 2624
+          "EVALUATED_ON": 172,
+          "COLLABORATED_WITH": 2624,
+          "BASED_IN": 660
         }
       },
       "manifest": {
-        "node_count": 9141,
-        "edge_count": 39359,
+        "node_count": 9163,
+        "edge_count": 40298,
         "counts_by_label": {
           "Author": 6555,
           "Country": 50,
-          "Dataset": 23,
+          "Dataset": 27,
           "Institution": 660,
-          "Method": 49,
+          "Method": 56,
           "Paper": 1750,
-          "Task": 49,
+          "Task": 60,
           "VenueEdition": 5
         },
         "counts_by_type": {
@@ -137,12 +137,12 @@
           "CITES": 693,
           "COAUTHORED_WITH": 18798,
           "COLLABORATED_WITH": 2138,
-          "EVALUATED_ON": 124,
+          "EVALUATED_ON": 172,
           "PUBLISHED_IN": 1750,
-          "STUDIES_TASK": 464,
-          "USES_METHOD": 318
+          "STUDIES_TASK": 779,
+          "USES_METHOD": 894
         },
-        "total_weight": 40201,
+        "total_weight": 41140,
         "weight_by_type": {
           "AFFILIATED_WITH": 6831,
           "AUTHORED": 7583,
@@ -150,13 +150,13 @@
           "CITES": 693,
           "COAUTHORED_WITH": 19154,
           "COLLABORATED_WITH": 2624,
-          "EVALUATED_ON": 124,
+          "EVALUATED_ON": 172,
           "PUBLISHED_IN": 1750,
-          "STUDIES_TASK": 464,
-          "USES_METHOD": 318
+          "STUDIES_TASK": 779,
+          "USES_METHOD": 894
         }
       }
     }
   },
-  "checked_at": "2026-12-01T11:11:01Z"
+  "checked_at": "2026-12-07T09:35:08Z"
 }
