@@ -1,0 +1,67 @@
+{
+  "total_papers": 1750,
+  "matched_papers": 1116,
+  "unmatched_papers": 634,
+  "grouping_rules": {
+    "G1_no_dictionary_mention": "0 dictionary candidates from V4Extractor.candidates in BOTH title and abstract (may have unmapped SLM entities in needs_review.csv).",
+    "G2_explicit_veto_only": ">=1 dictionary candidate in title or abstract, and EVERY candidate was vetoed by explicit contextual/semantic vetoes (prior_work_or_baseline, negated_or_mixed_claim, hypothetical_or_question, training_or_mixed_roles, application_example, mixed_clause_roles, ambiguous_alias_case, unmapped_dataset_version_or_subset) with 0 missing-cue rejections.",
+    "G3_missing_author_or_eval_cue": ">=1 dictionary candidate rejected only for missing explicit author/evaluation cue (no_current_method_claim, no_current_task_claim, no_current_evaluation_claim, dataset_requires_evaluation_sentence) and not recovered by strict SLM author-cue."
+  },
+  "counts_by_group": {
+    "G1_no_dictionary_mention": 244,
+    "G2_explicit_veto_only": 94,
+    "G3_missing_author_or_eval_cue": 296
+  },
+  "counts_by_edition_and_group": {
+    "CVPR2024": {
+      "G1_no_dictionary_mention": 61,
+      "G2_explicit_veto_only": 16,
+      "G3_missing_author_or_eval_cue": 56
+    },
+    "CVPR2025": {
+      "G3_missing_author_or_eval_cue": 61,
+      "G1_no_dictionary_mention": 45,
+      "G2_explicit_veto_only": 23
+    },
+    "CVPR2026": {
+      "G3_missing_author_or_eval_cue": 78,
+      "G2_explicit_veto_only": 21,
+      "G1_no_dictionary_mention": 37
+    },
+    "ICCV2023": {
+      "G2_explicit_veto_only": 12,
+      "G1_no_dictionary_mention": 57,
+      "G3_missing_author_or_eval_cue": 46
+    },
+    "ICCV2025": {
+      "G1_no_dictionary_mention": 44,
+      "G2_explicit_veto_only": 22,
+      "G3_missing_author_or_eval_cue": 55
+    }
+  },
+  "primary_reason_counts": {
+    "no_dictionary_mention": 244,
+    "no_current_method_claim": 208,
+    "no_current_task_claim": 86,
+    "prior_work_or_baseline": 45,
+    "training_or_mixed_roles": 9,
+    "application_example": 8,
+    "ambiguous_alias_case": 5,
+    "hypothetical_or_question": 5,
+    "no_inpainting_task_context": 3,
+    "flow_as_input_feature_or_background": 3,
+    "negated_or_mixed_claim": 3,
+    "unmapped_dataset_version_or_subset": 3,
+    "no_adapter_insertion_into_pretrained_model": 2,
+    "no_current_evaluation_claim": 2,
+    "token_or_data_pruning": 1,
+    "inpainting_as_component_or_prior": 1,
+    "diverse_parameters_optimization": 1,
+    "other_sam_expansion": 1,
+    "error_metric": 1,
+    "no_model_quantization_context": 1,
+    "unresolved_flux": 1,
+    "token_or_vector_quantization": 1
+  },
+  "unmatched_with_slm_unmapped": 556
+}

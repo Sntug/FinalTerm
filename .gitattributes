@@ -173,3 +173,8 @@
 # Preserve published A cross-review evidence and unified-diff context bytes.
 /outputs/trend/quality/cross_review_B_v1/** -text whitespace=cr-at-eol
 /outputs/trend/quality/cross_review_B_v1/*.patch whitespace=-blank-at-eol,cr-at-eol
+
+# Experimental NLP v4 artifacts preserve exact bytes and SHA256 hashes across platforms.
+/outputs/trend/v4_experimental/** -text
+/config/a_h7_v4_experimental.json text eol=lf
+/config/a_trend_dictionary_v4.json text eol=lf

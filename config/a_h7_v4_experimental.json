@@ -1,0 +1,12 @@
+{
+  "status": "experimental",
+  "replaces_official_snapshot": false,
+  "official_snapshot_preserved": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
+  "configuration": "T1_v4_T2_precision_round2_experimental_clause",
+  "dictionary_path": "config/a_trend_dictionary_v4.json",
+  "output_dir": "outputs/trend/v4_experimental",
+  "abstract_only": false,
+  "technical_terms_enabled": false,
+  "reuses_frozen_slm_bundle": "outputs/trend/h7_for_B_2026-12-01.zip",
+  "notes": "Isolated experimental NLP v4 pipeline (dictionary v4 + title rules + clause-scoped negation/baseline vetoes). Official freeze/H7/H8 and R5 bindings remain untouched."
+}
