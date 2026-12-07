@@ -1,9 +1,9 @@
 {
   "version": "h10b-1.0.0",
   "query_config": "config/a_trend_queries_v4.json",
-  "query_config_sha256": "8871eaad291d9cdd9356b6f9d6642a81c2575e8656cf5735eab8ccc19b31322b",
+  "query_config_sha256": "f83d106817c4f7f2315760f81b8250d427f9544dd7ad9d6c6d80bcff08949dd3",
   "h9_manifest": "outputs/trend/v4/sna/manifest.json",
-  "h9_manifest_sha256": "62cd9b07e93f292cae17c475b3cc8d67b97eb8d20d93691d91d5fe4dfa12f3b3",
+  "h9_manifest_sha256": "9ff4cb26d91f895eb136807433692d08cc27f0390bff6281de66fe52505c7158",
   "leader_types": ["Group", "Institution", "Author"],
   "ranking": ["n_papers descending", "leader_id ascending"],
   "rows": "All positive topic/leader/edition counts; consumers apply their own display limit after ranking.",

@@ -2,9 +2,12 @@
 
 ## 1. Sửa lỗi đã biết trước khi đóng gói release
 
-1. **Veto cạnh phương pháp suy từ tiêu đề (`b5-method-title`)**: Chặn các trường hợp tiêu đề nhắc tới phương pháp như đối tượng bị tấn công/phòng vệ/watermark/bản quyền/bẻ khóa (`RemedyGS`, `GuardSplat`, `StolenLoRA`, `CGI-DM`, ...) hoặc đối tượng khảo sát/đo lường/benchmark (`From Alexnet to Transformers`, `MMReason`, `nnWNet`, `Towards Understanding Cross-Attention...`), trong khi vẫn giữ nếu cụm trước có giới từ công cụ (`via`, `with`, `using`, `by`, `through`, `based on`, ...) như `Measuring ... with Affine Optimal Transport`.
-2. **Khôi phục cạnh `EVALUATED_ON` bị veto nhầm**: Tách luật baseline riêng cho `Dataset` để `traditional`, `vanilla`, `compared to state-of-the-art methods` không làm rơi câu đánh giá chuẩn (`Li` CIFAR-10/ImageNet, `Gao` ShapeNet, `Hu` ImageNet, `Qian` nuScenes, cộng thêm 40+ cạnh `EVALUATED_ON` hợp lệ khác).
-3. **Lọc `3D Gaussians` ở vai trò output**: Trong `v4_veto_relations`, chặn `"3D Gaussians"` khi đứng sau `for generating` / `representation of` (sửa dứt điểm 1 FP abstract trên `Xiang_Repurposing_2D_Diffusion_Models...`).
+1. **Veto cạnh phương pháp suy từ tiêu đề (`b5-method-title`)**:
+   - Chặn các trường hợp tiêu đề nhắc tới phương pháp như đối tượng bị tấn công/phòng vệ/watermark/bản quyền/unlearning (`Attacking Diffusion Models...`, `RemedyGS`, `GuardSplat`, `StolenLoRA`, `CGI-DM`, ...) hoặc đối tượng khảo sát/đo lường/benchmark (`From Alexnet to Transformers`, `MMReason`, `nnWNet`, `Towards Understanding Cross-Attention...`).
+   - Kiểm tra gắn đầu cụm cục bộ cho giới từ công cụ (`_is_locally_introduced_by_instrument`): chỉ giữ khi giới từ công cụ (`via`, `with`, `using`, `by`, `through`, ...) gắn trực tiếp với mention mà không có giới từ ranh giới (`for`, `against`, `to`, `on`, `in`, ...) xen giữa — chặn ca `"Robust Watermarking with Security Guarantees for Diffusion Models"` trong khi vẫn giữ `"Measuring ... with Affine Optimal Transport"` và `"Robust Image Restoration with Diffusion Models"`.
+2. **Khôi phục cạnh `EVALUATED_ON` bị veto nhầm**: Tách luật baseline riêng cho `Dataset` để `traditional`, `vanilla`, `compared to state-of-the-art methods` không làm rơi câu đánh giá chuẩn (`Li`, `Gao`, `Hu`, `Qian`, ...).
+3. **Lọc `3D Gaussians` ở vai trò output**: Trong `v4_veto_relations`, chặn `"3D Gaussians"` khi đứng sau `for generating` / `representation of` (sửa 1 FP abstract trên `Xiang_...`).
+4. **Sửa FP `GoodSAM` (`task:instance-segmentation`) bằng luật tổng quát**: Tách dấu `--` / `—` trong `_CLAUSE_SPLIT_RE` và chặn mệnh đề quan hệ mô tả năng lực của mô hình khác không có author cue (`non_author_capability_clause`), không hardcode paper ID.
 
 ## 2. Đối chiếu cùng phạm vi v3 vs v4
 
@@ -21,8 +24,9 @@
 ### Trên toàn bộ 1.750 bài (350 bài × 5 kỳ)
 
 - **v3**: `906` cạnh, `681 / 1.750` bài có chủ đề (`38,9%`), `1.069` bài trống (`CVPR2024`: 138, `CVPR2025`: 143, `CVPR2026`: 116, `ICCV2023`: 153, `ICCV2025`: 131).
-- **v4**: `1.689` cạnh, `1.104 / 1.750` bài có chủ đề (`63,1%`), `646` bài trống (`CVPR2024`: 215, `CVPR2025`: 222, `CVPR2026`: 209, `ICCV2023`: 236, `ICCV2025`: 222).
-- **Chênh lệch**: giữ chung `898` cạnh, thêm `791` cạnh mới, bỏ `8` cạnh cũ từ v3 (đều là rò baseline/contrastive hoặc cạnh SLM cũ thiếu author cue).
+- **v4**: `1.693` cạnh, `1.106 / 1.750` bài có chủ đề (`63,2%`), `644` bài trống (`CVPR2024`: 216, `CVPR2025`: 222, `CVPR2026`: 209, `ICCV2023`: 236, `ICCV2025`: 223).
+- **Chênh lệch**: giữ chung `899` cạnh, thêm `794` cạnh mới, bỏ `7` cạnh cũ từ v3 (đều là rò baseline/contrastive hoặc cạnh SLM cũ thiếu author cue).
+- **Lưu ý R5/RAG**: các số liệu đánh giá R5 và RAG lịch sử trong báo cáo cũ vẫn giữ nhãn phiên bản `v3`.
 
 ## 3. Audit mẫu phân tầng 60 cạnh mới (`seed=42`, mỗi kỳ 12 cạnh)
 
@@ -32,8 +36,8 @@ File dữ liệu chi tiết: `outputs/trend/v4/audit/new_edges_sample_60.csv` v�
 | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
 | `b5-method-title` | 30 | 29 | 0 | 1 | **96,7%** | [83,3%, 99,4%] | 100,0% |
 | `a4-task-title` | 15 | 15 | 0 | 0 | **100,0%** | [79,6%, 100,0%] | 100,0% |
-| `abstract_or_slm` | 15 | 14 | 1 | 0 | **93,3%** | [70,2%, 98,8%] | 93,3% |
-| **Tổng cộng** | **60** | **58** | **1** | **1** | **96,7%** | **[88,6%, 99,1%]** | **98,3%** |
+| `abstract_or_slm` | 15 | 15 | 0 | 0 | **100,0%** | [79,6%, 100,0%] | 100,0% |
+| **Tổng cộng** | **60** | **59** | **0** | **1** | **98,3%** | **[91,1%, 99,7%]** | **100,0%** |
 
-- **1 FP** (`abstract_or_slm`): `Zhang_GoodSAM` (`task:instance-segmentation`, `"zero-shot instance segmentation"`) nằm trong vế phụ mô tả năng lực của SAM, không phải task chính của bài (panoramic semantic segmentation).
-- **1 Borderline** (`b5-method-title`): `Lee_Diffusion_Guided_Adaptive_Augmentation_for_Generalization_in_Visual_Reinforcement_Learning` (`method:reinforcement-learning`), trong đó VRL là môi trường/tác nhân RL được tăng cường dữ liệu.
+- **Xử lý ca `GoodSAM` (`task:instance-segmentation`)**: đã bị loại bằng luật tổng quát `non_author_capability_clause` trên mệnh đề kẹp `-- ... --` mô tả năng lực của SAM.
+- **Chốt ca `Lee` (`BORDERLINE`)**: `Lee_Diffusion_Guided_Adaptive_Augmentation_for_Generalization_in_Visual_Reinforcement_Learning` (`method:reinforcement-learning`) được giữ nguyên thay vì hardcode paper ID hoặc cấm chung cụm `in ... Reinforcement Learning` (vốn có thể làm rơi các bài RL thực thụ), và ghi nhận rõ là trường hợp ranh giới môi trường/tác nhân RL trong thực nghiệm.

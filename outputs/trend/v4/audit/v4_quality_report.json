@@ -3,15 +3,15 @@
   "sample_size": 60,
   "overall": {
     "n": 60,
-    "tp": 58,
-    "fp": 1,
+    "tp": 59,
+    "fp": 0,
     "borderline": 1,
-    "strict_precision": 0.9667,
+    "strict_precision": 0.9833,
     "strict_wilson95": [
-      0.8864,
-      0.9908
+      0.9114,
+      0.9971
     ],
-    "non_fp_rate": 0.9833
+    "non_fp_rate": 1.0
   },
   "by_bucket": {
     "b5-method-title": {
@@ -40,29 +40,29 @@
     },
     "abstract_or_slm": {
       "n": 15,
-      "tp": 14,
-      "fp": 1,
+      "tp": 15,
+      "fp": 0,
       "borderline": 0,
-      "strict_precision": 0.9333,
+      "strict_precision": 1.0,
       "strict_wilson95": [
-        0.7018,
-        0.9881
+        0.7961,
+        1.0
       ],
-      "non_fp_rate": 0.9333
+      "non_fp_rate": 1.0
     }
   },
   "by_edition": {
     "CVPR2024": {
       "n": 12,
-      "tp": 11,
-      "fp": 1,
+      "tp": 12,
+      "fp": 0,
       "borderline": 0,
-      "strict_precision": 0.9167,
+      "strict_precision": 1.0,
       "strict_wilson95": [
-        0.6461,
-        0.9851
+        0.7575,
+        1.0
       ],
-      "non_fp_rate": 0.9167
+      "non_fp_rate": 1.0
     },
     "CVPR2025": {
       "n": 12,
@@ -181,27 +181,27 @@
         }
       },
       "v4": {
-        "edges": 1689,
-        "matched_papers": 1104,
-        "unmatched_papers": 646,
+        "edges": 1693,
+        "matched_papers": 1106,
+        "unmatched_papers": 644,
         "edges_by_edition": {
           "CVPR2024": 321,
           "CVPR2025": 349,
-          "CVPR2026": 305,
+          "CVPR2026": 306,
           "ICCV2023": 381,
-          "ICCV2025": 333
+          "ICCV2025": 336
         },
         "matched_by_edition": {
-          "CVPR2024": 215,
+          "CVPR2024": 216,
           "CVPR2025": 222,
           "CVPR2026": 209,
           "ICCV2023": 236,
-          "ICCV2025": 222
+          "ICCV2025": 223
         }
       },
-      "shared_edges": 898,
-      "new_in_v4": 791,
-      "dropped_from_v3": 8,
+      "shared_edges": 899,
+      "new_in_v4": 794,
+      "dropped_from_v3": 7,
       "dropped_from_v3_list": [
         {
           "key": [
@@ -246,17 +246,6 @@
             "v3-method-adapter-insertion"
           ],
           "evidence_text": "Considering computational efficiency instead of allocating a dedicated LLM for prompt enhancement to each individual model or dataset we integrate adapters that facilitate dataset-specific adaptation leveraging a shared pre-trained LLM as the foundation for this process."
-        },
-        {
-          "key": [
-            "cvf:CVPR2026:Han_Emergent_Outlier_View_Rejection_in_Visual_Geometry_Grounded_Transformers_CVPR_2026",
-            "STUDIES_TASK",
-            "task:3d-reconstruction"
-          ],
-          "rule_ids": [
-            "slm-task-frozen-hybrid"
-          ],
-          "evidence_text": "3D reconstruction"
         },
         {
           "key": [

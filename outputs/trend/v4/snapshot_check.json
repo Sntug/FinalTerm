@@ -5,10 +5,10 @@
   "blockers": [],
   "project_id": "mxh_cv_trend",
   "snapshot_dir": "data/processed/mxh_cv_trend_v4/graph",
-  "snapshot_id": "snapshot:v2:b1f206d9e78eba140d016cf8ea5f9e1c3f3afe27d1ae441b5e25f97e9fb50a76",
-  "content_sha256": "0bac00b852a153bbae40a58dabaf0dd7bd21b7fb81387a3a099f8fef76d8a7c7",
+  "snapshot_id": "snapshot:v2:882dea0cef379bf13b38f83d4867aff9e98b5ae8715ac23bce49652ddbc2cdc0",
+  "content_sha256": "2040dc910b536c1d0832a8b4807e6dc5697d2d2d253625db6b13c3e093252c71",
   "h7": {
-    "snapshot_id": "snapshot:v2:7c622527879ac468932f1519626b6a10320d0a8d8e6ad15a81b729ad6d8d2f10",
+    "snapshot_id": "snapshot:v2:986a1b270af8d784bcaec55ea2f332a1e79d25e1fc4fd8cd9ca1dec32eca2317",
     "model": "qwen3:4b:359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7+spacy-3.8.18:blank-0.0.0:sentencizer-1",
     "code_version": "h7-v4-release-1.0.0",
     "dictionary_versions": {
@@ -41,7 +41,7 @@
       "h5_snapshot_id": "snapshot:v2:43ba5a5e4faebb3d4c21527749fa6a43d2439a4adb98ff16d186c8be9b5ca848",
       "papers_registered": 350,
       "papers_accepted": 350,
-      "nlp_edges": 305
+      "nlp_edges": 306
     },
     {
       "name": "ICCV2023",
@@ -57,13 +57,13 @@
       "h5_snapshot_id": "snapshot:v2:14f0dc76734e3132751de5e179747c10e321f285bef12d82ed0bc73464b81141",
       "papers_registered": 350,
       "papers_accepted": 350,
-      "nlp_edges": 333
+      "nlp_edges": 336
     }
   ],
   "conditions": {
     "contract": {
       "passed": true,
-      "records_checked": 205153,
+      "records_checked": 205161,
       "tables_checked": 12,
       "raw_sources_checked": 5159,
       "text_versions_checked": 3500
@@ -71,16 +71,16 @@
     "double_load": {
       "passed": true,
       "load_hashes": [
-        "0bac00b852a153bbae40a58dabaf0dd7bd21b7fb81387a3a099f8fef76d8a7c7",
-        "0bac00b852a153bbae40a58dabaf0dd7bd21b7fb81387a3a099f8fef76d8a7c7"
+        "2040dc910b536c1d0832a8b4807e6dc5697d2d2d253625db6b13c3e093252c71",
+        "2040dc910b536c1d0832a8b4807e6dc5697d2d2d253625db6b13c3e093252c71"
       ],
-      "csv_hash": "0bac00b852a153bbae40a58dabaf0dd7bd21b7fb81387a3a099f8fef76d8a7c7"
+      "csv_hash": "2040dc910b536c1d0832a8b4807e6dc5697d2d2d253625db6b13c3e093252c71"
     },
     "recount": {
       "passed": true,
       "neo4j": {
         "node_count": 9164,
-        "edge_count": 40142,
+        "edge_count": 40146,
         "counts_by_label": {
           "Author": 6555,
           "Paper": 1750,
@@ -95,31 +95,31 @@
           "COAUTHORED_WITH": 18798,
           "AUTHORED": 7583,
           "AFFILIATED_WITH": 6831,
-          "STUDIES_TASK": 746,
+          "STUDIES_TASK": 747,
           "PUBLISHED_IN": 1750,
           "USES_METHOD": 768,
           "CITES": 693,
-          "EVALUATED_ON": 175,
+          "EVALUATED_ON": 178,
           "COLLABORATED_WITH": 2138,
           "BASED_IN": 660
         },
-        "total_weight": 40984,
+        "total_weight": 40988,
         "weight_by_type": {
           "COAUTHORED_WITH": 19154,
           "AUTHORED": 7583,
           "AFFILIATED_WITH": 6831,
-          "STUDIES_TASK": 746,
+          "STUDIES_TASK": 747,
           "PUBLISHED_IN": 1750,
           "USES_METHOD": 768,
           "CITES": 693,
-          "EVALUATED_ON": 175,
+          "EVALUATED_ON": 178,
           "COLLABORATED_WITH": 2624,
           "BASED_IN": 660
         }
       },
       "manifest": {
         "node_count": 9164,
-        "edge_count": 40142,
+        "edge_count": 40146,
         "counts_by_label": {
           "Author": 6555,
           "Country": 50,
@@ -137,12 +137,12 @@
           "CITES": 693,
           "COAUTHORED_WITH": 18798,
           "COLLABORATED_WITH": 2138,
-          "EVALUATED_ON": 175,
+          "EVALUATED_ON": 178,
           "PUBLISHED_IN": 1750,
-          "STUDIES_TASK": 746,
+          "STUDIES_TASK": 747,
           "USES_METHOD": 768
         },
-        "total_weight": 40984,
+        "total_weight": 40988,
         "weight_by_type": {
           "AFFILIATED_WITH": 6831,
           "AUTHORED": 7583,
@@ -150,13 +150,13 @@
           "CITES": 693,
           "COAUTHORED_WITH": 19154,
           "COLLABORATED_WITH": 2624,
-          "EVALUATED_ON": 175,
+          "EVALUATED_ON": 178,
           "PUBLISHED_IN": 1750,
-          "STUDIES_TASK": 746,
+          "STUDIES_TASK": 747,
           "USES_METHOD": 768
         }
       }
     }
   },
-  "checked_at": "2026-12-07T18:00:08Z"
+  "checked_at": "2026-12-07T18:56:56Z"
 }

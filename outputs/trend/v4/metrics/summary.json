@@ -1,8 +1,8 @@
 {
   "version": "h10a-1.0.0",
-  "snapshot_id": "snapshot:v2:b1f206d9e78eba140d016cf8ea5f9e1c3f3afe27d1ae441b5e25f97e9fb50a76",
-  "content_sha256": "0bac00b852a153bbae40a58dabaf0dd7bd21b7fb81387a3a099f8fef76d8a7c7",
-  "config_sha256": "a4ed2e0e6a739d4e157cf6f6b4374e4b8588bbf0ecbc8b0ba1e5fae9d653e83c",
+  "snapshot_id": "snapshot:v2:882dea0cef379bf13b38f83d4867aff9e98b5ae8715ac23bce49652ddbc2cdc0",
+  "content_sha256": "2040dc910b536c1d0832a8b4807e6dc5697d2d2d253625db6b13c3e093252c71",
+  "config_sha256": "0542257a9cd25fcfe7b86dce3e6941927634d04da3b0196a0649a205ae4d9330",
   "network_requests": 0,
   "model_calls": 0,
   "topic_count": 144,
@@ -11,7 +11,7 @@
     "Method": 55,
     "Task": 60
   },
-  "nlp_edges": 1689,
+  "nlp_edges": 1693,
   "machines": {
     "a-cuda": 875,
     "b-m1": 875
@@ -24,8 +24,8 @@
       "selection_verified": true,
       "selection_snapshot_id": "selection:1982008fe5f2c0adfb2b68c87782fde3e513ba08df087388c25b442599bb5d63",
       "n": 350,
-      "papers_with_topic": 215,
-      "papers_without_topic": 135
+      "papers_with_topic": 216,
+      "papers_without_topic": 134
     },
     "CVPR2025": {
       "selected_count": 350,
@@ -64,8 +64,8 @@
       "selection_verified": true,
       "selection_snapshot_id": "selection:94da034486e6d9d6aca263edcc6c15dccb91d9f87183595734e53cac05df5048",
       "n": 350,
-      "papers_with_topic": 222,
-      "papers_without_topic": 128
+      "papers_with_topic": 223,
+      "papers_without_topic": 127
     }
   },
   "row_counts": {

@@ -1,15 +1,15 @@
 {
   "version": "h10b-1.0.0",
   "project_id": "mxh_cv_trend",
-  "snapshot_id": "snapshot:v2:b1f206d9e78eba140d016cf8ea5f9e1c3f3afe27d1ae441b5e25f97e9fb50a76",
-  "content_sha256": "0bac00b852a153bbae40a58dabaf0dd7bd21b7fb81387a3a099f8fef76d8a7c7",
+  "snapshot_id": "snapshot:v2:882dea0cef379bf13b38f83d4867aff9e98b5ae8715ac23bce49652ddbc2cdc0",
+  "content_sha256": "2040dc910b536c1d0832a8b4807e6dc5697d2d2d253625db6b13c3e093252c71",
   "authors": 6555,
   "groups": 787,
-  "row_count": 12001,
+  "row_count": 12037,
   "rows_by_type": {
-    "Group": 1494,
-    "Institution": 3035,
-    "Author": 7472
+    "Group": 1498,
+    "Institution": 3042,
+    "Author": 7497
   },
   "editions": {
     "CVPR2024": 350,
@@ -694,8 +694,8 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:domain-adaptation",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -820,8 +820,8 @@
     {
       "venue_edition": "CVPR2024",
       "topic_id": "task:instance-segmentation",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -2640,8 +2640,8 @@
     {
       "venue_edition": "CVPR2026",
       "topic_id": "task:3d-reconstruction",
-      "n_topic_papers": 10,
-      "n_topic_papers_with_affiliation": 7,
+      "n_topic_papers": 11,
+      "n_topic_papers_with_affiliation": 8,
       "n_topic_papers_without_affiliation": 3
     },
     {
@@ -4075,15 +4075,15 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "dataset:cifar-10",
-      "n_topic_papers": 3,
-      "n_topic_papers_with_affiliation": 3,
+      "n_topic_papers": 4,
+      "n_topic_papers_with_affiliation": 4,
       "n_topic_papers_without_affiliation": 0
     },
     {
       "venue_edition": "ICCV2025",
       "topic_id": "dataset:cifar-100",
-      "n_topic_papers": 2,
-      "n_topic_papers_with_affiliation": 2,
+      "n_topic_papers": 3,
+      "n_topic_papers_with_affiliation": 3,
       "n_topic_papers_without_affiliation": 0
     },
     {
@@ -4117,8 +4117,8 @@
     {
       "venue_edition": "ICCV2025",
       "topic_id": "dataset:cub-200",
-      "n_topic_papers": 1,
-      "n_topic_papers_with_affiliation": 1,
+      "n_topic_papers": 2,
+      "n_topic_papers_with_affiliation": 2,
       "n_topic_papers_without_affiliation": 0
     },
     {

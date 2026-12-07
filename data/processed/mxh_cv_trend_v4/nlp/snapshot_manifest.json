@@ -31,24 +31,24 @@
   "applied_decision_ids": [],
   "graph_ready": true,
   "node_count": 144,
-  "edge_count": 1689,
+  "edge_count": 1693,
   "files": [
     {
       "path": "data/processed/mxh_cv_trend_v4/nlp/nodes.csv",
-      "sha256": "0235dae273c8ca30f0afbc2e5dadf3b12a82434fbe26df5a2a76fc68e9aaf7c8",
+      "sha256": "2af1ee593ba2706f7322300536a0ccdf225089cfef9068f0246af88d8bf304b1",
       "record_count": 144,
       "role": "graph"
     },
     {
       "path": "data/processed/mxh_cv_trend_v4/nlp/edges.csv",
-      "sha256": "1f35825e2af038e8f271b1e8860cd36afe621c8fede3efb6c2c0cccfc0218ed4",
-      "record_count": 1689,
+      "sha256": "d52e9cb7bff4e1e15e909b946f071bc32181908c67488b61ddcd80fad94fcd26",
+      "record_count": 1693,
       "role": "graph"
     },
     {
       "path": "data/processed/mxh_cv_trend_v4/nlp/evidence.jsonl",
-      "sha256": "ad418739150611c7f62c7ee908c5a380be41ceb51dc093ff85205724223dd457",
-      "record_count": 9929,
+      "sha256": "ffb96d2fdfda30a816612864b575a6938b0009981e55d747d80459f92fbf9320",
+      "record_count": 9933,
       "role": "graph"
     },
     {
@@ -65,8 +65,8 @@
     },
     {
       "path": "data/processed/mxh_cv_trend_v4/nlp/relation_predictions.jsonl",
-      "sha256": "0c8aeab2e575856e6b90aeda5412fca502d43a7b3035a70672c06319a0738cb7",
-      "record_count": 1689,
+      "sha256": "ab4e09d2a0409aaeb273deeb056e04e3bf677c0e96e7c0fe1460a4365bdf46c1",
+      "record_count": 1693,
       "role": "provenance"
     },
     {
@@ -77,13 +77,13 @@
     },
     {
       "path": "data/processed/mxh_cv_trend_v4/nlp/postprocess_audit.jsonl",
-      "sha256": "42aae19214025e7c2adf52ad0e3c7e6e7b5f02839ee334c151902dfffe4166e8",
-      "record_count": 34021,
+      "sha256": "f7317779cb8b6649a411e6b01bfb9f29fa562c439e22852585905cbc2dabbba0",
+      "record_count": 34017,
       "role": "provenance"
     },
     {
       "path": "data/processed/mxh_cv_trend_v4/nlp/summary.json",
-      "sha256": "61ab588b0ccb84e88f68e46e421fb9689a089c3cf04f65e84f38054997ee7c59",
+      "sha256": "5d20218e2efd4a6f3cba0390263767178ca576355524c1dfe6199e87ef0b6948",
       "record_count": 1,
       "role": "provenance"
     }
@@ -100,5 +100,5 @@
   "model": "qwen3:4b:359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7+spacy-3.8.18:blank-0.0.0:sentencizer-1",
   "configuration": "T1_v4_T2_precision_round3_release",
   "fixture": false,
-  "snapshot_id": "snapshot:v2:7c622527879ac468932f1519626b6a10320d0a8d8e6ad15a81b729ad6d8d2f10"
+  "snapshot_id": "snapshot:v2:986a1b270af8d784bcaec55ea2f332a1e79d25e1fc4fd8cd9ca1dec32eca2317"
 }

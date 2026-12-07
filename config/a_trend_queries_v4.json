@@ -1,9 +1,9 @@
 {
   "version": "h11-a-1.0.0",
   "metrics_config": "config/trend_metrics_v4.json",
-  "metrics_config_sha256": "a4ed2e0e6a739d4e157cf6f6b4374e4b8588bbf0ecbc8b0ba1e5fae9d653e83c",
+  "metrics_config_sha256": "0542257a9cd25fcfe7b86dce3e6941927634d04da3b0196a0649a205ae4d9330",
   "metrics_manifest": "outputs/trend/v4/metrics/metrics_manifest.json",
-  "metrics_manifest_sha256": "94068890339c51ee016c77cc03075ea8c4e66edcf79e756710235da3319dd3cc",
+  "metrics_manifest_sha256": "6afa5167bfba330586204db1c5be9618ba6731a5837e646834ba1d1ca30ba0c1",
   "templates": {"Q1": "queries/trend_q1.cypher", "Q3": "queries/trend_q3.cypher"},
   "parameters": {
     "project_id": "nonempty string; must match the validated H8",

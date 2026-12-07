@@ -221,7 +221,7 @@
   "note": "Co-author, institution, country, and citation inputs and weights are 100% identical to v3 H8; SNA outputs reused and rebound to v4 H8.",
   "reused_from_content_hash": "95073a7c04488af7afaa906f135fe5d693a54a81990268d75f0ed7c787761af6",
   "reused_from_snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f",
-  "verified_identical_non_topic_edges": 37760,
+  "verified_identical_non_topic_edges": 38453,
   "verified_identical_non_topic_nodes": 9020
  },
  "small_components": {
@@ -1091,9 +1091,9 @@
   "sigma": 61.015998
  },
  "snapshot": {
-  "content_hash": "0bac00b852a153bbae40a58dabaf0dd7bd21b7fb81387a3a099f8fef76d8a7c7",
+  "content_hash": "2040dc910b536c1d0832a8b4807e6dc5697d2d2d253625db6b13c3e093252c71",
   "path": "data/processed/mxh_cv_trend_v4/graph",
   "project_id": "mxh_cv_trend",
-  "snapshot_id": "snapshot:v2:b1f206d9e78eba140d016cf8ea5f9e1c3f3afe27d1ae441b5e25f97e9fb50a76"
+  "snapshot_id": "snapshot:v2:882dea0cef379bf13b38f83d4867aff9e98b5ae8715ac23bce49652ddbc2cdc0"
  }
 }

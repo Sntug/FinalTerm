@@ -122,12 +122,12 @@ python3.12 -m venv .venv-a4
 
 ## 7. Khôi phục snapshot H8 (mặc định: v4)
 
-App và GraphRAG mặc định đọc bản **v4** qua `config/active_release.json` (`default: "v4"`). Git chứa `data/processed/mxh_cv_trend_v4/graph/snapshot_manifest.json` và `outputs/trend/v4/snapshot_check.json`. 12 bảng còn lại nằm trong gói [outputs/trend/v4/h8_lock_b1f206d9.zip](outputs/trend/v4/h8_lock_b1f206d9.zip) (SHA-256 trong [h8_lock_b1f206d9.zip.sha256](outputs/trend/v4/h8_lock_b1f206d9.zip.sha256): `4cfe73c37f970ba5b1e3a20e6eeee8ef612164f87f18cba8bedb8080467199e4`):
+App và GraphRAG mặc định đọc bản **v4** qua `config/active_release.json` (`default: "v4"`). Git chứa `data/processed/mxh_cv_trend_v4/graph/snapshot_manifest.json` và `outputs/trend/v4/snapshot_check.json`. 12 bảng còn lại nằm trong gói [outputs/trend/v4/h8_lock_882dea0c.zip](outputs/trend/v4/h8_lock_882dea0c.zip) (SHA-256 trong [h8_lock_882dea0c.zip.sha256](outputs/trend/v4/h8_lock_882dea0c.zip.sha256): `ae59dc23b303d5cdcae964e4b949dd6287f89891907c45afffd89da8d0ea5dc8`):
 
 ```bash
-(cd outputs/trend/v4 && shasum -a 256 -c h8_lock_b1f206d9.zip.sha256)
+(cd outputs/trend/v4 && shasum -a 256 -c h8_lock_882dea0c.zip.sha256)
 tmp=$(mktemp -d)
-unzip -q outputs/trend/v4/h8_lock_b1f206d9.zip 'data/processed/mxh_cv_trend_v4/graph/*' -d "$tmp"
+unzip -q outputs/trend/v4/h8_lock_882dea0c.zip 'data/processed/mxh_cv_trend_v4/graph/*' -d "$tmp"
 for f in "$tmp"/data/processed/mxh_cv_trend_v4/graph/*; do
   dest="data/processed/mxh_cv_trend_v4/graph/$(basename "$f")"
   if [ -e "$dest" ]; then cmp -s "$f" "$dest" || { echo "KHAC BYTE: $dest"; exit 1; }; else cp "$f" "$dest"; fi
@@ -135,7 +135,7 @@ done
 .venv-a4/bin/python -B -c "import json; from src.graph import snapshot as s; print(s.verify_graph_contract(s.ROOT, json.load(open('data/processed/mxh_cv_trend_v4/graph/snapshot_manifest.json')))['passed'])"
 ```
 
-Kết quả đúng là `h8_lock_b1f206d9.zip: OK` và `True`. Trên máy Linux không có `shasum`, thay bằng `sha256sum -c`.
+Kết quả đúng là `h8_lock_882dea0c.zip: OK` và `True`. Trên máy Linux không có `shasum`, thay bằng `sha256sum -c`.
 
 ## 8. Nạp Neo4j và chạy ứng dụng (mặc định: v4)
 

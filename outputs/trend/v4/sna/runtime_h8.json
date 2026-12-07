@@ -1,45 +1,6 @@
 {
- "embed": {
-  "code": {
-   "src/analysis/runtime.py": "a18e3d014cefcfba2a57d9eccffaee03177a84c604e6ca7fdfd501ea356685b0",
-   "src/embed/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-   "src/embed/embed.py": "4b214d71d57643e795eeb54b0424716ea7a75f0756373ed756cd64ce0f726fe2"
-  },
-  "config": {
-   "path": "config/b_embed.json",
-   "sha256": "65177dc13e4b9ccb6dadd13b314de6b570ae0726b91d8c98541c48af281efead"
-  },
-  "files": {
-   "similar_topics.csv": "35d4cfa144b7db39af9396f1ce50643a1877fcc69bbddccf096f1166357312b8",
-   "topic_umap.csv": "7dfe9e977d14e85b80e4fe45a1e7a9a2027975a8eafdaca33a5509a1ec832f20"
-  },
-  "other_s": 0.025,
-  "steps": {
-   "fastrp": {
-    "calls": 8,
-    "seconds": 7.87
-   },
-   "nearest": {
-    "calls": 1,
-    "seconds": 0.058
-   },
-   "project_2d": {
-    "calls": 1,
-    "seconds": 7.271
-   },
-   "read_graph": {
-    "calls": 1,
-    "seconds": 0.514
-   },
-   "write_csv": {
-    "calls": 2,
-    "seconds": 0.002
-   }
-  },
-  "total_s": 15.74
- },
  "environment": {
-  "content_hash": "0bac00b852a153bbae40a58dabaf0dd7bd21b7fb81387a3a099f8fef76d8a7c7",
+  "content_hash": "2040dc910b536c1d0832a8b4807e6dc5697d2d2d253625db6b13c3e093252c71",
   "cpu": "Apple M1",
   "libraries": {
    "neo4j": "5.28.8",
@@ -56,7 +17,7 @@
   "project_id": "mxh_cv_trend",
   "python": "3.12.7",
   "ram_bytes": 17179869184,
-  "snapshot_id": "snapshot:v2:b1f206d9e78eba140d016cf8ea5f9e1c3f3afe27d1ae441b5e25f97e9fb50a76"
+  "snapshot_id": "snapshot:v2:882dea0cef379bf13b38f83d4867aff9e98b5ae8715ac23bce49652ddbc2cdc0"
  },
  "input_sizes": {
   "coauthor": {
@@ -68,16 +29,16 @@
    "nodes": 8426,
    "topics": 121
   },
-  "h8_edges": 39359,
-  "h8_nodes": 9141,
+  "h8_edges": 40146,
+  "h8_nodes": 9164,
   "h8_nodes_by_label": {
    "Author": 6555,
    "Country": 50,
-   "Dataset": 23,
+   "Dataset": 29,
    "Institution": 660,
-   "Method": 49,
+   "Method": 55,
    "Paper": 1750,
-   "Task": 49,
+   "Task": 60,
    "VenueEdition": 5
   },
   "institution": {
@@ -89,209 +50,20 @@
    "nodes": 1959
   }
  },
- "notes": [
-  "Mỗi bước đo thời gian bao gồm cả các hàm con được gọi bên trong; chỉ tính lời gọi ngoài cùng nên không đếm trùng.",
-  "other_s là phần còn lại: ghi summary.json, tính các bảng nhỏ và phần chuẩn hoá không bọc.",
-  "Kết quả của lần chạy đo giờ được ghi vào thư mục tạm và đã kiểm tra giống từng byte với file chính thức.",
-  "Q1b: 1 lần chạy nóng trước, sau đó 5 lần đo; limit bằng giá trị mặc định của thanh trượt trong trang 2b_Nhom (8); nhóm là nhóm hạng 1 của từng kỳ.",
-  "Q1 và Q3: tham số là 10 ví dụ của H11 (limit 10), 1 lần chạy nóng rồi 5 lần đo; số dòng trả về bằng đáp án mẫu của H11 (rows_match_example)."
- ],
- "q1_q3": {
-  "Q1": {
-   "cases": {
-    "q1_dataset": {
-     "limit": 10,
-     "max_s": 0.002,
-     "median_s": 0.002,
-     "min_s": 0.002,
-     "repeats": 5,
-     "rows": 3,
-     "rows_match_example": true,
-     "topic_id": "dataset:nuscenes",
-     "venue_edition": "ICCV2025"
-    },
-    "q1_en": {
-     "limit": 10,
-     "max_s": 0.007,
-     "median_s": 0.006,
-     "min_s": 0.006,
-     "repeats": 5,
-     "rows": 10,
-     "rows_match_example": true,
-     "topic_id": "task:image-generation",
-     "venue_edition": null
-    },
-    "q1_method": {
-     "limit": 10,
-     "max_s": 0.001,
-     "median_s": 0.001,
-     "min_s": 0.001,
-     "repeats": 5,
-     "rows": 1,
-     "rows_match_example": true,
-     "topic_id": "method:diffusion-model",
-     "venue_edition": "CVPR2026"
-    },
-    "q1_unknown": {
-     "limit": 10,
-     "max_s": 0.001,
-     "median_s": 0.001,
-     "min_s": 0.001,
-     "repeats": 5,
-     "rows": 1,
-     "rows_match_example": true,
-     "topic_id": "task:h11-no-such-topic",
-     "venue_edition": null
-    },
-    "q1_vi": {
-     "limit": 10,
-     "max_s": 0.007,
-     "median_s": 0.007,
-     "min_s": 0.006,
-     "repeats": 5,
-     "rows": 10,
-     "rows_match_example": true,
-     "topic_id": "task:image-generation",
-     "venue_edition": null
-    }
-   },
-   "template": "queries/trend_q1.cypher",
-   "template_sha256": "09c461e56fe7a0f889d8379ca534448fc5fbf1e1cc72e8dfcc9fb37c9a6b32c2"
-  },
-  "Q3": {
-   "cases": {
-    "q3_dataset": {
-     "limit": 10,
-     "max_s": 0.005,
-     "median_s": 0.004,
-     "min_s": 0.004,
-     "repeats": 5,
-     "rows": 5,
-     "rows_match_example": true,
-     "topic_id": "dataset:nuscenes",
-     "venue_edition": "ICCV2023"
-    },
-    "q3_empty_edition": {
-     "limit": 10,
-     "max_s": 0.001,
-     "median_s": 0.001,
-     "min_s": 0.001,
-     "repeats": 5,
-     "rows": 1,
-     "rows_match_example": true,
-     "topic_id": "dataset:ade20k",
-     "venue_edition": "CVPR2024"
-    },
-    "q3_en": {
-     "limit": 10,
-     "max_s": 0.003,
-     "median_s": 0.003,
-     "min_s": 0.003,
-     "repeats": 5,
-     "rows": 2,
-     "rows_match_example": true,
-     "topic_id": "task:image-generation",
-     "venue_edition": "CVPR2025"
-    },
-    "q3_method": {
-     "limit": 10,
-     "max_s": 0.022,
-     "median_s": 0.013,
-     "min_s": 0.012,
-     "repeats": 5,
-     "rows": 10,
-     "rows_match_example": true,
-     "topic_id": "method:diffusion-model",
-     "venue_edition": null
-    },
-    "q3_vi": {
-     "limit": 10,
-     "max_s": 0.003,
-     "median_s": 0.003,
-     "min_s": 0.003,
-     "repeats": 5,
-     "rows": 2,
-     "rows_match_example": true,
-     "topic_id": "task:image-generation",
-     "venue_edition": "CVPR2025"
-    }
-   },
-   "template": "queries/trend_q3.cypher",
-   "template_sha256": "2e426c94e3224476927fb069997cb78d92b94ca40f6f01539f52f2071999dbbd"
-  },
-  "config": {
-   "path": "config/a_trend_queries_v1.json",
-   "sha256": "1a340a55afb10b7e889eec762ca4073e3fb81d9cb822fb9b79791de061092f7c"
-  },
-  "examples": {
-   "path": "outputs/trend/h11_a/examples.jsonl",
-   "sha256": "8dee8a7ca1bce90957788aed0dd778a03d2e0280ccbdca3ce04dd521c5032eaa"
-  }
+ "reused_from": {
+  "note": "SNA metrics were computed identically on v3 H8 and verified unchanged on v4 H8.",
+  "path": "outputs/trend/sna/runtime_h8.json",
+  "sha256": "40d36d8a6c5de94fb7718bab0eb51964f287b061556f3efe1ab8d938dd584119",
+  "snapshot_id": "snapshot:v2:7a1832626cf66eae52dfeeefc71efa108317366a6f46fe6bd2fb487b6803926f"
  },
- "q1b": {
-  "CVPR2024": {
-   "author_ids": 86,
-   "community_id": "L003",
-   "limit": 8,
-   "max_s": 0.007,
-   "median_s": 0.005,
-   "min_s": 0.004,
-   "repeats": 5,
-   "rows": 7
-  },
-  "CVPR2025": {
-   "author_ids": 79,
-   "community_id": "L007",
-   "limit": 8,
-   "max_s": 0.004,
-   "median_s": 0.004,
-   "min_s": 0.004,
-   "repeats": 5,
-   "rows": 2
-  },
-  "CVPR2026": {
-   "author_ids": 83,
-   "community_id": "L005",
-   "limit": 8,
-   "max_s": 0.004,
-   "median_s": 0.004,
-   "min_s": 0.004,
-   "repeats": 5,
-   "rows": 1
-  },
-  "ICCV2023": {
-   "author_ids": 72,
-   "community_id": "L009",
-   "limit": 8,
-   "max_s": 0.005,
-   "median_s": 0.004,
-   "min_s": 0.004,
-   "repeats": 5,
-   "rows": 9
-  },
-  "ICCV2025": {
-   "author_ids": 86,
-   "community_id": "L003",
-   "limit": 8,
-   "max_s": 0.005,
-   "median_s": 0.005,
-   "min_s": 0.004,
-   "repeats": 5,
-   "rows": 2
-  }
- },
- "reused_from": "outputs/trend/sna/runtime_h8.json",
  "sna": {
   "code": {
-   "handoff/mxh_contract_v2/contract_v2/__init__.py": "f9f6514995e6440a93a2699150aad25f9bd2c1476dd9344ea9a8ba076454da95",
-   "handoff/mxh_contract_v2/contract_v2/migrate.py": "d3f0955cae5f4f20b9e5eaf4c04d623d312cf50479a6aa2a2302bfd7de7f8f14",
-   "handoff/mxh_contract_v2/contract_v2/model.py": "5270ab59b9bfe6e4caf04c98472f2203b0ccefea9abc68d9091bbae256e28b78",
-   "handoff/mxh_contract_v2/contract_v2/text.py": "d8bf298061762e46d7b6b29d1ef6d884a20a5449b41b29912efdf1fdfd7064f9",
    "src/analysis/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "src/analysis/__main__.py": "367d43f97cc6be08aab29e4ddcaf67fd618f8bda3a7dfc8955f904dd718c7362",
    "src/analysis/analyze.py": "48426c6e77cd63cf370c7e49cae17fed6d9790c0763afa11ae6e83b6c5a9d3d3",
    "src/analysis/figures.py": "c3f5c8db66a64b038585017c6cf9136d51e581c4bd83148523e85d06489663d6",
    "src/analysis/load.py": "e84aee4e4559c9e26c56a81bd53cf53cd8bd17962986992c927806d42ed1df1d",
+   "src/analysis/reuse_sna.py": "608f5aedf13e4b882b25df320e7a5a109dfedae9bd16fe2875c240b79905b432",
    "src/analysis/runtime.py": "a18e3d014cefcfba2a57d9eccffaee03177a84c604e6ca7fdfd501ea356685b0",
    "src/analysis/sna.py": "280b0cf021dd1ccf840d22a5c6887159bbef4768da7f8cc8b62858fc30f3b55d",
    "src/graph/load_neo4j.py": "b3ae2a317fd9b6eb4f78f179dbac9fbadc9c5a9b9651a276395851f6591afc56"
@@ -306,7 +78,7 @@
    "kcore.csv": "5f55d5e26f1acf2582968945362f9b90c558971537007967dd3ddaba8ae9d6f4",
    "pagerank_author.csv": "a989bb023c2ac8e7d88117d58ecd2ca0feff1649b868cfcd4b7b54dece0adfa6",
    "pagerank_institution.csv": "b5fcc6321e0d12d60d17b5ced9315082c5faa63a8291efd0ce60b4865a95517e",
-   "summary.json": "de17c7f14f4c4de67713832142bbbc6742eb41bd4bab02661345491e7aa4a516"
+   "summary.json": "543bd752fcbbb3c0664255e829d7a9a0a33fd673ea680091262c04d76eda0054"
   },
   "other_s": 0.108,
   "steps": {

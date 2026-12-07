@@ -1668,10 +1668,17 @@ CVPR2024,task:depth-estimation,Depth Estimation,Task,Author,author:openalex:A510
 CVPR2024,task:depth-estimation,Depth Estimation,Task,Author,author:openalex:A5101875606,Shengyu Huang,,,author:openalex:A5101875606,1,1,,1.0,15,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
 CVPR2024,task:depth-estimation,Depth Estimation,Task,Author,author:openalex:A5103227553,Shuzhe Wang,,,author:openalex:A5103227553,1,1,,1.0,16,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
 CVPR2024,task:domain-adaptation,Domain Adaptation,Task,Group,C645,C645,C645,,,1,1,1,1.0,1,,,
+CVPR2024,task:domain-adaptation,Domain Adaptation,Task,Group,L009,L009,L009,,,1,5,5,0.2,2,,,
 CVPR2024,task:domain-adaptation,Domain Adaptation,Task,Institution,institution:openalex:I149594827,Xidian University,,institution:openalex:I149594827,,1,6,,0.16666666666666666,1,,,
-CVPR2024,task:domain-adaptation,Domain Adaptation,Task,Author,author:openalex:A5100729478,Xu Yang,,,author:openalex:A5100729478,1,1,,1.0,1,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
-CVPR2024,task:domain-adaptation,Domain Adaptation,Task,Author,author:openalex:A5101293979,Fuli Wan,,,author:openalex:A5101293979,1,1,,1.0,2,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
-CVPR2024,task:domain-adaptation,Domain Adaptation,Task,Author,author:openalex:A5101795037,Han Zhao,,,author:openalex:A5101795037,1,1,,1.0,3,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
+CVPR2024,task:domain-adaptation,Domain Adaptation,Task,Institution,institution:openalex:I200650556,University of Agder,,institution:openalex:I200650556,,1,1,,1.0,2,,,
+CVPR2024,task:domain-adaptation,Domain Adaptation,Task,Institution,institution:openalex:I204337017,Aarhus University,,institution:openalex:I204337017,,1,1,,1.0,3,,,
+CVPR2024,task:domain-adaptation,Domain Adaptation,Task,Institution,institution:openalex:I4405261251,The Hong Kong University of Science and Technology (Guangzhou),,institution:openalex:I4405261251,,1,3,,0.3333333333333333,4,,,
+CVPR2024,task:domain-adaptation,Domain Adaptation,Task,Author,author:openalex:A5004288865,Pengyuan Zhou,,,author:openalex:A5004288865,1,1,,1.0,1,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
+CVPR2024,task:domain-adaptation,Domain Adaptation,Task,Author,author:openalex:A5074022699,Athanasios V. Vasilakos,,,author:openalex:A5074022699,1,1,,1.0,2,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
+CVPR2024,task:domain-adaptation,Domain Adaptation,Task,Author,author:openalex:A5100403195,Lin Wang,,,author:openalex:A5100403195,1,2,,0.5,3,2023,"[""ICCV2023""]",đã xuất hiện ở kỳ ICCV2023 trong mẫu
+CVPR2024,task:domain-adaptation,Domain Adaptation,Task,Author,author:openalex:A5100729478,Xu Yang,,,author:openalex:A5100729478,1,1,,1.0,4,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
+CVPR2024,task:domain-adaptation,Domain Adaptation,Task,Author,author:openalex:A5101293979,Fuli Wan,,,author:openalex:A5101293979,1,1,,1.0,5,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
+CVPR2024,task:domain-adaptation,Domain Adaptation,Task,Author,author:openalex:A5101795037,Han Zhao,,,author:openalex:A5101795037,1,1,,1.0,6,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
 CVPR2024,task:domain-generalization,Domain Generalization,Task,Group,C058,C058,C058,,,1,1,1,1.0,1,,,
 CVPR2024,task:domain-generalization,Domain Generalization,Task,Group,C304,C304,C304,,,1,1,1,1.0,2,,,
 CVPR2024,task:domain-generalization,Domain Generalization,Task,Group,C395,C395,C395,,,1,1,1,1.0,3,,,
@@ -1960,13 +1967,10 @@ CVPR2024,task:image-super-resolution,Image Super-Resolution,Task,Author,author:o
 CVPR2024,task:image-super-resolution,Image Super-Resolution,Task,Author,author:openalex:A5071873981,Abhisek Ray,,,author:openalex:A5071873981,1,1,,1.0,3,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
 CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Group,C006,C006,C006,,,1,1,1,1.0,1,,,
 CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Group,C146,C146,C146,,,1,1,1,1.0,2,,,
-CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Group,L009,L009,L009,,,1,5,5,0.2,3,,,
 CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Institution,institution:openalex:I1344073410,Howard Hughes Medical Institute,,institution:openalex:I1344073410,,1,1,,1.0,1,,,
 CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Institution,institution:openalex:I195573530,Janelia Research Campus,,institution:openalex:I195573530,,1,1,,1.0,2,,,
-CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Institution,institution:openalex:I200769079,Hong Kong University of Science and Technology,,institution:openalex:I200769079,,1,8,,0.125,3,,,
-CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Institution,institution:openalex:I20231570,Peking University,,institution:openalex:I20231570,,1,10,,0.1,4,,,
-CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Institution,institution:openalex:I205582932,Max Delbrück Center,,institution:openalex:I205582932,,1,1,,1.0,5,,,
-CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Institution,institution:openalex:I4405261251,The Hong Kong University of Science and Technology (Guangzhou),,institution:openalex:I4405261251,,1,3,,0.3333333333333333,6,,,
+CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Institution,institution:openalex:I20231570,Peking University,,institution:openalex:I20231570,,1,10,,0.1,3,,,
+CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Institution,institution:openalex:I205582932,Max Delbrück Center,,institution:openalex:I205582932,,1,1,,1.0,4,,,
 CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Author,author:openalex:A5023493127,Lena Maier-Hein,,,author:openalex:A5023493127,1,1,,1.0,1,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
 CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Author,author:openalex:A5025773863,Gudrun Ihrke,,,author:openalex:A5025773863,1,1,,1.0,2,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
 CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Author,author:openalex:A5034850281,Jiazhao Zhang,,,author:openalex:A5034850281,1,1,,1.0,3,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
@@ -1978,10 +1982,7 @@ CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Author,author:ope
 CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Author,author:openalex:A5075629733,Claire Managan,,,author:openalex:A5075629733,1,1,,1.0,9,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
 CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Author,author:openalex:A5079787198,Annika Reinke,,,author:openalex:A5079787198,1,1,,1.0,10,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
 CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Author,author:openalex:A5094348425,Ramya Kandarpa,,,author:openalex:A5094348425,1,1,,1.0,11,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
-CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Author,author:openalex:A5100340737,Weiming Zhang,,,author:openalex:A5100340737,1,1,,1.0,12,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
-CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Author,author:openalex:A5100403195,Lin Wang,,,author:openalex:A5100403195,1,2,,0.5,13,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
-CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Author,author:openalex:A5106135075,Mi Yan,,,author:openalex:A5106135075,1,1,,1.0,14,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
-CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Author,author:openalex:A5115076616,Yexin Liu,,,author:openalex:A5115076616,1,1,,1.0,15,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
+CVPR2024,task:instance-segmentation,Instance Segmentation,Task,Author,author:openalex:A5106135075,Mi Yan,,,author:openalex:A5106135075,1,1,,1.0,12,2024,"[""CVPR2024""]",đã xuất hiện ở kỳ CVPR2024 trong mẫu
 CVPR2024,task:learning-with-noisy-labels,Learning with Noisy Labels,Task,Group,C530,C530,C530,,,1,1,1,1.0,1,,,
 CVPR2024,task:learning-with-noisy-labels,Learning with Noisy Labels,Task,Group,C536,C536,C536,,,1,1,1,1.0,2,,,
 CVPR2024,task:learning-with-noisy-labels,Learning with Noisy Labels,Task,Institution,institution:openalex:I848706,Sungkyunkwan University,,institution:openalex:I848706,,1,3,,0.3333333333333333,1,,,
@@ -5867,71 +5868,82 @@ CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Group,C158,C158,C158,,,1,
 CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Group,C213,C213,C213,,,1,1,1,1.0,3,,,
 CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Group,C516,C516,C516,,,1,1,1,1.0,4,,,
 CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Group,L012,L012,L012,,,1,4,4,0.25,5,,,
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Group,L023,L023,L023,,,1,3,3,0.3333333333333333,6,,,
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Group,L027,L027,L027,,,1,2,2,0.5,7,,,
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Group,L035,L035,L035,,,1,1,1,1.0,8,,,
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Group,L020,L020,L020,,,1,2,2,0.5,6,,,
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Group,L023,L023,L023,,,1,3,3,0.3333333333333333,7,,,
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Group,L027,L027,L027,,,1,2,2,0.5,8,,,
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Group,L035,L035,L035,,,1,1,1,1.0,9,,,
 CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I183067930,Shanghai Jiao Tong University,,institution:openalex:I183067930,,2,7,,0.2857142857142857,1,,,
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I1174212,University of Southern California,,institution:openalex:I1174212,,1,1,,1.0,2,,,
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I135428043,Cisco Systems (United States),,institution:openalex:I135428043,,1,1,,1.0,3,,,
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I193223587,University of Trento,,institution:openalex:I193223587,,1,1,,1.0,4,,,
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I196829312,La Trobe University,,institution:openalex:I196829312,,1,1,,1.0,5,,,
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I2277624104,Fondazione Bruno Kessler,,institution:openalex:I2277624104,,1,2,,0.5,6,,,
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I35440088,ETH Zurich,,institution:openalex:I35440088,,1,3,,0.3333333333333333,7,,,
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I36258959,University of California San Diego,,institution:openalex:I36258959,,1,3,,0.3333333333333333,8,,,
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I4210109712,Max Planck Institute for Informatics,,institution:openalex:I4210109712,,1,3,,0.3333333333333333,9,,,
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I4210116924,"Chinese University of Hong Kong, Shenzhen",,institution:openalex:I4210116924,,1,2,,0.5,10,,,
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I75421653,University of Missouri–Kansas City,,institution:openalex:I75421653,,1,1,,1.0,11,,,
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I87445476,Xi'an Jiaotong University,,institution:openalex:I87445476,,1,2,,0.5,12,,,
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I96852419,Capital Normal University,,institution:openalex:I96852419,,1,1,,1.0,13,,,
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I35440088,ETH Zurich,,institution:openalex:I35440088,,2,3,,0.6666666666666666,2,,,
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I1174212,University of Southern California,,institution:openalex:I1174212,,1,1,,1.0,3,,,
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I135428043,Cisco Systems (United States),,institution:openalex:I135428043,,1,1,,1.0,4,,,
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I157485424,Korea Advanced Institute of Science and Technology,,institution:openalex:I157485424,,1,4,,0.25,5,,,
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I193223587,University of Trento,,institution:openalex:I193223587,,1,1,,1.0,6,,,
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I196829312,La Trobe University,,institution:openalex:I196829312,,1,1,,1.0,7,,,
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I2277624104,Fondazione Bruno Kessler,,institution:openalex:I2277624104,,1,2,,0.5,8,,,
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I36258959,University of California San Diego,,institution:openalex:I36258959,,1,3,,0.3333333333333333,9,,,
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I4210109712,Max Planck Institute for Informatics,,institution:openalex:I4210109712,,1,3,,0.3333333333333333,10,,,
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I4210116924,"Chinese University of Hong Kong, Shenzhen",,institution:openalex:I4210116924,,1,2,,0.5,11,,,
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I57206974,New York University,,institution:openalex:I57206974,,1,2,,0.5,12,,,
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I75421653,University of Missouri–Kansas City,,institution:openalex:I75421653,,1,1,,1.0,13,,,
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I87445476,Xi'an Jiaotong University,,institution:openalex:I87445476,,1,2,,0.5,14,,,
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I95457486,"University of California, Berkeley",,institution:openalex:I95457486,,1,3,,0.3333333333333333,15,,,
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Institution,institution:openalex:I96852419,Capital Normal University,,institution:openalex:I96852419,,1,1,,1.0,16,,,
 CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5001760915,Zhuowen Tu,,,author:openalex:A5001760915,1,2,,0.5,1,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5010444077,Yuke Lou,,,author:openalex:A5010444077,1,1,,1.0,2,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5020664641,Christian Theobalt,,,author:openalex:A5020664641,1,2,,0.5,3,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5027171279,Nicu Sebe,,,author:openalex:A5027171279,1,1,,1.0,4,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5030835838,Huaijin Pi,,,author:openalex:A5030835838,1,1,,1.0,5,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5045663270,Wenjia Wang,,,author:openalex:A5045663270,1,1,,1.0,6,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5048877432,Bruno Lepri,,,author:openalex:A5048877432,1,1,,1.0,7,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5051534545,Bernt Schiele,,,author:openalex:A5051534545,1,1,,1.0,8,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5051867844,Songlong Xing,,,author:openalex:A5051867844,1,1,,1.0,9,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5053328232,Lukas Hoyer,,,author:openalex:A5053328232,1,1,,1.0,10,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5062569341,Zhouyingcheng Liao,,,author:openalex:A5062569341,1,1,,1.0,11,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5070006320,Xuqian Ren,,,author:openalex:A5070006320,1,1,,1.0,12,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5073462022,Jan Eric Lenssen,,,author:openalex:A5073462022,1,1,,1.0,13,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5089712643,Rishabh Dabral,,,author:openalex:A5089712643,1,2,,0.5,14,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5099137223,Ramana Rao Kompella,,,author:openalex:A5099137223,1,1,,1.0,15,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5100380625,Zhu Li,,,author:openalex:A5100380625,1,1,,1.0,16,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5100462338,Zhe Liu,,,author:openalex:A5100462338,1,2,,0.5,17,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5100741944,Junhua Liu,,,author:openalex:A5100741944,1,1,,1.0,18,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5101270011,Kaifa Yang,,,author:openalex:A5101270011,1,1,,1.0,19,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5102957707,Tianyi Gong,,,author:openalex:A5102957707,1,1,,1.0,20,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5110326521,Sohyun Yoo,,,author:openalex:A5110326521,1,1,,1.0,21,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5111568731,Taku Komura,,,author:openalex:A5111568731,1,1,,1.0,22,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5112967201,Wolfgang Boettcher,,,author:openalex:A5112967201,1,1,,1.0,23,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5121577651,Tianyu Chen,,,author:openalex:A5121577651,1,1,,1.0,24,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5124291918,Gaowen Liu,,,author:openalex:A5124291918,1,1,,1.0,25,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5124366026,Wenhua Wu,,,author:openalex:A5124366026,1,1,,1.0,26,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5125020225,Jianwen Xie,,,author:openalex:A5125020225,1,1,,1.0,27,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5125768991,Zhengyu Zhao,,,author:openalex:A5125768991,1,1,,1.0,28,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5126693178,Yiling Xu,,,author:openalex:A5126693178,1,1,,1.0,29,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5126731795,Qi Yang,,,author:openalex:A5126731795,1,1,,1.0,30,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5126901111,Hesheng Wang,,,author:openalex:A5126901111,1,1,,1.0,31,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5126913264,Huai Guan,,,author:openalex:A5126913264,1,1,,1.0,32,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5127003905,Wei Xiang,,,author:openalex:A5127003905,1,1,,1.0,33,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5127099231,Lei Yang,,,author:openalex:A5127099231,1,1,,1.0,34,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5127251475,Kang Han,,,author:openalex:A5127251475,1,1,,1.0,35,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5127301224,Yu Lu,,,author:openalex:A5127301224,1,1,,1.0,36,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5127394143,Yifan Wu,,,author:openalex:A5127394143,1,1,,1.0,37,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5127462650,Di Wu,,,author:openalex:A5127462650,1,1,,1.0,38,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5128495673,Chuan Li,,,author:openalex:A5128495673,1,1,,1.0,39,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5128517032,Hongrui Wu,,,author:openalex:A5128517032,1,1,,1.0,40,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5128619030,Xiang Zhang,,,author:openalex:A5128619030,1,1,,1.0,41,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5134800023,Weijie Wang,,,author:openalex:A5134800023,1,1,,1.0,42,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5135921803,Fangxin Wang,,,author:openalex:A5135921803,1,1,,1.0,43,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5135971138,Zijian Cao,,,author:openalex:A5135971138,1,1,,1.0,44,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5135972812,Boyan Li,,,author:openalex:A5135972812,1,1,,1.0,45,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5135985499,Haoyi Yu,,,author:openalex:A5135985499,1,1,,1.0,46,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5135987911,Zhicheng Liang,,,author:openalex:A5135987911,1,1,,1.0,47,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5135991734,Dayou Zhang,,,author:openalex:A5135991734,1,1,,1.0,48,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
-CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5159765758,Liang Pan,,,author:openalex:A5159765758,1,1,,1.0,49,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5001887551,Honggyu An,,,author:openalex:A5001887551,1,1,,1.0,2,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5010444077,Yuke Lou,,,author:openalex:A5010444077,1,1,,1.0,3,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5020664641,Christian Theobalt,,,author:openalex:A5020664641,1,2,,0.5,4,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5027171279,Nicu Sebe,,,author:openalex:A5027171279,1,1,,1.0,5,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5030835838,Huaijin Pi,,,author:openalex:A5030835838,1,1,,1.0,6,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5045663270,Wenjia Wang,,,author:openalex:A5045663270,1,1,,1.0,7,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5048877432,Bruno Lepri,,,author:openalex:A5048877432,1,1,,1.0,8,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5051534545,Bernt Schiele,,,author:openalex:A5051534545,1,1,,1.0,9,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5051867844,Songlong Xing,,,author:openalex:A5051867844,1,1,,1.0,10,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5053328232,Lukas Hoyer,,,author:openalex:A5053328232,1,1,,1.0,11,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5054331669,Jisang Han,,,author:openalex:A5054331669,1,1,,1.0,12,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5061636336,Sunghwan Hong,,,author:openalex:A5061636336,1,1,,1.0,13,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5062569341,Zhouyingcheng Liao,,,author:openalex:A5062569341,1,1,,1.0,14,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5070006320,Xuqian Ren,,,author:openalex:A5070006320,1,1,,1.0,15,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5073462022,Jan Eric Lenssen,,,author:openalex:A5073462022,1,1,,1.0,16,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5085363061,Seungryong Kim,,,author:openalex:A5085363061,1,1,,1.0,17,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5089712643,Rishabh Dabral,,,author:openalex:A5089712643,1,2,,0.5,18,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5099137223,Ramana Rao Kompella,,,author:openalex:A5099137223,1,1,,1.0,19,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5100380625,Zhu Li,,,author:openalex:A5100380625,1,1,,1.0,20,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5100417691,Qianqian Wang,,,author:openalex:A5100417691,1,1,,1.0,21,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5100462338,Zhe Liu,,,author:openalex:A5100462338,1,2,,0.5,22,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5100741944,Junhua Liu,,,author:openalex:A5100741944,1,1,,1.0,23,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5101270011,Kaifa Yang,,,author:openalex:A5101270011,1,1,,1.0,24,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5101707612,Jaewoo Jung,,,author:openalex:A5101707612,1,1,,1.0,25,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5102957707,Tianyi Gong,,,author:openalex:A5102957707,1,1,,1.0,26,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5110326521,Sohyun Yoo,,,author:openalex:A5110326521,1,1,,1.0,27,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5111568731,Taku Komura,,,author:openalex:A5111568731,1,1,,1.0,28,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5112967201,Wolfgang Boettcher,,,author:openalex:A5112967201,1,1,,1.0,29,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5121577651,Tianyu Chen,,,author:openalex:A5121577651,1,1,,1.0,30,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5123599856,Wooseok Jang,,,author:openalex:A5123599856,1,1,,1.0,31,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5124291918,Gaowen Liu,,,author:openalex:A5124291918,1,1,,1.0,32,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5124366026,Wenhua Wu,,,author:openalex:A5124366026,1,1,,1.0,33,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5125020225,Jianwen Xie,,,author:openalex:A5125020225,1,1,,1.0,34,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5125768991,Zhengyu Zhao,,,author:openalex:A5125768991,1,1,,1.0,35,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5126693178,Yiling Xu,,,author:openalex:A5126693178,1,1,,1.0,36,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5126731795,Qi Yang,,,author:openalex:A5126731795,1,1,,1.0,37,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5126901111,Hesheng Wang,,,author:openalex:A5126901111,1,1,,1.0,38,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5126913264,Huai Guan,,,author:openalex:A5126913264,1,1,,1.0,39,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5127003905,Wei Xiang,,,author:openalex:A5127003905,1,1,,1.0,40,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5127099231,Lei Yang,,,author:openalex:A5127099231,1,1,,1.0,41,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5127251475,Kang Han,,,author:openalex:A5127251475,1,1,,1.0,42,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5127301224,Yu Lu,,,author:openalex:A5127301224,1,1,,1.0,43,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5127394143,Yifan Wu,,,author:openalex:A5127394143,1,1,,1.0,44,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5127462650,Di Wu,,,author:openalex:A5127462650,1,1,,1.0,45,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5128495673,Chuan Li,,,author:openalex:A5128495673,1,1,,1.0,46,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5128517032,Hongrui Wu,,,author:openalex:A5128517032,1,1,,1.0,47,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5128619030,Xiang Zhang,,,author:openalex:A5128619030,1,1,,1.0,48,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5134800023,Weijie Wang,,,author:openalex:A5134800023,1,1,,1.0,49,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5135921803,Fangxin Wang,,,author:openalex:A5135921803,1,1,,1.0,50,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5135971138,Zijian Cao,,,author:openalex:A5135971138,1,1,,1.0,51,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5135972812,Boyan Li,,,author:openalex:A5135972812,1,1,,1.0,52,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5135985499,Haoyi Yu,,,author:openalex:A5135985499,1,1,,1.0,53,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5135987911,Zhicheng Liang,,,author:openalex:A5135987911,1,1,,1.0,54,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5135991734,Dayou Zhang,,,author:openalex:A5135991734,1,1,,1.0,55,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
+CVPR2026,task:3d-reconstruction,3D Reconstruction,Task,Author,author:openalex:A5159765758,Liang Pan,,,author:openalex:A5159765758,1,1,,1.0,56,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
 CVPR2026,task:4d-generation,4D Generation,Task,Group,L011,L011,L011,,,1,4,4,0.25,1,,,
 CVPR2026,task:4d-generation,4D Generation,Task,Author,author:openalex:A5003458289,Bowen Wen,,,author:openalex:A5003458289,1,1,,1.0,1,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
 CVPR2026,task:4d-generation,4D Generation,Task,Author,author:openalex:A5076908763,Gerard Pons-Moll,,,author:openalex:A5076908763,1,2,,0.5,2,2026,"[""CVPR2026""]",đã xuất hiện ở kỳ CVPR2026 trong mẫu
@@ -9592,30 +9604,46 @@ ICCV2023,task:zero-shot-learning,Zero-Shot Learning,Task,Author,author:openalex:
 ICCV2023,task:zero-shot-learning,Zero-Shot Learning,Task,Author,author:openalex:A5113767625,Paul Janson,,,author:openalex:A5113767625,1,1,,1.0,9,2023,"[""ICCV2023""]",đã xuất hiện ở kỳ ICCV2023 trong mẫu
 ICCV2023,task:zero-shot-learning,Zero-Shot Learning,Task,Author,author:openalex:A5115595118,Wenxuan Zhang,,,author:openalex:A5115595118,1,1,,1.0,10,2023,"[""ICCV2023""]",đã xuất hiện ở kỳ ICCV2023 trong mẫu
 ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Group,C003,C003,C003,,,1,3,3,0.3333333333333333,1,,,
-ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Group,C533,C533,C533,,,1,1,1,1.0,2,,,
-ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Group,C700,C700,C700,,,1,1,1,1.0,3,,,
-ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Institution,institution:openalex:I162714631,George Mason University,,institution:openalex:I162714631,,1,1,,1.0,1,,,
-ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Institution,institution:openalex:I181326427,Donghua University,,institution:openalex:I181326427,,1,1,,1.0,2,,,
-ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Institution,institution:openalex:I197347611,Korea University,,institution:openalex:I197347611,,1,3,,0.3333333333333333,3,,,
-ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Institution,institution:openalex:I76130692,Zhejiang University,,institution:openalex:I76130692,,1,23,,0.043478260869565216,4,,,
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Group,C230,C230,C230,,,1,1,1,1.0,2,,,
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Group,C533,C533,C533,,,1,1,1,1.0,3,,,
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Group,C700,C700,C700,,,1,1,1,1.0,4,,,
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Institution,institution:openalex:I135310074,University of Wisconsin–Madison,,institution:openalex:I135310074,,1,3,,0.3333333333333333,1,,,
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Institution,institution:openalex:I162714631,George Mason University,,institution:openalex:I162714631,,1,1,,1.0,2,,,
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Institution,institution:openalex:I181326427,Donghua University,,institution:openalex:I181326427,,1,1,,1.0,3,,,
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Institution,institution:openalex:I197347611,Korea University,,institution:openalex:I197347611,,1,3,,0.3333333333333333,4,,,
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Institution,institution:openalex:I76130692,Zhejiang University,,institution:openalex:I76130692,,1,23,,0.043478260869565216,5,,,
 ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5004051855,Junfeng Tang,,,author:openalex:A5004051855,1,1,,1.0,1,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
-ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5032773158,Yingchao Yu,,,author:openalex:A5032773158,1,1,,1.0,2,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
-ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5045914271,Jinsoo Bae,,,author:openalex:A5045914271,1,1,,1.0,3,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
-ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5058258354,Seoung Bum Kim,,,author:openalex:A5058258354,1,1,,1.0,4,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
-ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5062318269,Zeqi Zheng,,,author:openalex:A5062318269,1,1,,1.0,5,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
-ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5067262852,Lannan Luo,,,author:openalex:A5067262852,1,1,,1.0,6,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
-ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5100331094,Xiang Li,,,author:openalex:A5100331094,1,1,,1.0,7,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
-ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5140253547,Qiang Zeng,,,author:openalex:A5140253547,1,1,,1.0,8,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
-ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Group,C533,C533,C533,,,1,1,1,1.0,1,,,
-ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Group,C700,C700,C700,,,1,1,1,1.0,2,,,
-ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Institution,institution:openalex:I181326427,Donghua University,,institution:openalex:I181326427,,1,1,,1.0,1,,,
-ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Institution,institution:openalex:I197347611,Korea University,,institution:openalex:I197347611,,1,3,,0.3333333333333333,2,,,
-ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Institution,institution:openalex:I76130692,Zhejiang University,,institution:openalex:I76130692,,1,23,,0.043478260869565216,3,,,
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5007771274,Yohan Beugin,,,author:openalex:A5007771274,1,1,,1.0,2,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5023371126,Eric Pauley,,,author:openalex:A5023371126,1,1,,1.0,3,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5032773158,Yingchao Yu,,,author:openalex:A5032773158,1,1,,1.0,4,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5045914271,Jinsoo Bae,,,author:openalex:A5045914271,1,1,,1.0,5,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5056794879,Ryan Sheatsley,,,author:openalex:A5056794879,1,1,,1.0,6,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5058258354,Seoung Bum Kim,,,author:openalex:A5058258354,1,1,,1.0,7,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5062318269,Zeqi Zheng,,,author:openalex:A5062318269,1,1,,1.0,8,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5067262852,Lannan Luo,,,author:openalex:A5067262852,1,1,,1.0,9,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5088915686,Blaine Hoak,,,author:openalex:A5088915686,1,1,,1.0,10,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5100331094,Xiang Li,,,author:openalex:A5100331094,1,1,,1.0,11,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5107570217,Kunyang Li,,,author:openalex:A5107570217,1,1,,1.0,12,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5110190353,Jean-Charles Noirot Ferrand,,,author:openalex:A5110190353,1,1,,1.0,13,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-10,CIFAR-10,Dataset,Author,author:openalex:A5140253547,Qiang Zeng,,,author:openalex:A5140253547,1,1,,1.0,14,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Group,C230,C230,C230,,,1,1,1,1.0,1,,,
+ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Group,C533,C533,C533,,,1,1,1,1.0,2,,,
+ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Group,C700,C700,C700,,,1,1,1,1.0,3,,,
+ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Institution,institution:openalex:I135310074,University of Wisconsin–Madison,,institution:openalex:I135310074,,1,3,,0.3333333333333333,1,,,
+ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Institution,institution:openalex:I181326427,Donghua University,,institution:openalex:I181326427,,1,1,,1.0,2,,,
+ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Institution,institution:openalex:I197347611,Korea University,,institution:openalex:I197347611,,1,3,,0.3333333333333333,3,,,
+ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Institution,institution:openalex:I76130692,Zhejiang University,,institution:openalex:I76130692,,1,23,,0.043478260869565216,4,,,
 ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Author,author:openalex:A5004051855,Junfeng Tang,,,author:openalex:A5004051855,1,1,,1.0,1,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
-ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Author,author:openalex:A5032773158,Yingchao Yu,,,author:openalex:A5032773158,1,1,,1.0,2,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
-ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Author,author:openalex:A5045914271,Jinsoo Bae,,,author:openalex:A5045914271,1,1,,1.0,3,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
-ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Author,author:openalex:A5058258354,Seoung Bum Kim,,,author:openalex:A5058258354,1,1,,1.0,4,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
-ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Author,author:openalex:A5062318269,Zeqi Zheng,,,author:openalex:A5062318269,1,1,,1.0,5,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Author,author:openalex:A5007771274,Yohan Beugin,,,author:openalex:A5007771274,1,1,,1.0,2,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Author,author:openalex:A5023371126,Eric Pauley,,,author:openalex:A5023371126,1,1,,1.0,3,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Author,author:openalex:A5032773158,Yingchao Yu,,,author:openalex:A5032773158,1,1,,1.0,4,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Author,author:openalex:A5045914271,Jinsoo Bae,,,author:openalex:A5045914271,1,1,,1.0,5,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Author,author:openalex:A5056794879,Ryan Sheatsley,,,author:openalex:A5056794879,1,1,,1.0,6,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Author,author:openalex:A5058258354,Seoung Bum Kim,,,author:openalex:A5058258354,1,1,,1.0,7,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Author,author:openalex:A5062318269,Zeqi Zheng,,,author:openalex:A5062318269,1,1,,1.0,8,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Author,author:openalex:A5088915686,Blaine Hoak,,,author:openalex:A5088915686,1,1,,1.0,9,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Author,author:openalex:A5107570217,Kunyang Li,,,author:openalex:A5107570217,1,1,,1.0,10,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cifar-100,CIFAR-100,Dataset,Author,author:openalex:A5110190353,Jean-Charles Noirot Ferrand,,,author:openalex:A5110190353,1,1,,1.0,11,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
 ICCV2025,dataset:cityscapes,Cityscapes,Dataset,Group,C153,C153,C153,,,1,1,1,1.0,1,,,
 ICCV2025,dataset:cityscapes,Cityscapes,Dataset,Institution,institution:openalex:I24185976,Sichuan University,,institution:openalex:I24185976,,1,1,,1.0,1,,,
 ICCV2025,dataset:cityscapes,Cityscapes,Dataset,Author,author:openalex:A5044507429,Yifan Guan,,,author:openalex:A5044507429,1,1,,1.0,1,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
@@ -9648,17 +9676,25 @@ ICCV2025,dataset:coco,COCO,Dataset,Author,author:openalex:A5107700607,Lin Zhang,
 ICCV2025,dataset:coco,COCO,Dataset,Author,author:openalex:A5128279374,Shugong Xu,,,author:openalex:A5128279374,1,1,,1.0,12,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
 ICCV2025,dataset:coco,COCO,Dataset,Author,author:openalex:A5135100385,Kangyi Chen,,,author:openalex:A5135100385,1,1,,1.0,13,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
 ICCV2025,dataset:coco,COCO,Dataset,Author,author:openalex:A5135194895,Muhammad Zeshan Afzal,,,author:openalex:A5135194895,1,1,,1.0,14,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
-ICCV2025,dataset:cub-200,CUB-200,Dataset,Group,C434,C434,C434,,,1,1,1,1.0,1,,,
+ICCV2025,dataset:cub-200,CUB-200,Dataset,Group,C230,C230,C230,,,1,1,1,1.0,1,,,
+ICCV2025,dataset:cub-200,CUB-200,Dataset,Group,C434,C434,C434,,,1,1,1,1.0,2,,,
 ICCV2025,dataset:cub-200,CUB-200,Dataset,Institution,institution:openalex:I12356871,Télécom Paris,,institution:openalex:I12356871,,1,1,,1.0,1,,,
-ICCV2025,dataset:cub-200,CUB-200,Dataset,Institution,institution:openalex:I3018134672,Helmholtz Munich,,institution:openalex:I3018134672,,1,1,,1.0,2,,,
-ICCV2025,dataset:cub-200,CUB-200,Dataset,Institution,institution:openalex:I4210145102,Institut Polytechnique de Paris,,institution:openalex:I4210145102,,1,2,,0.5,3,,,
-ICCV2025,dataset:cub-200,CUB-200,Dataset,Institution,institution:openalex:I4210165912,Laboratoire Traitement et Communication de l’Information,,institution:openalex:I4210165912,,1,1,,1.0,4,,,
-ICCV2025,dataset:cub-200,CUB-200,Dataset,Institution,institution:openalex:I4403386549,Munich Center for Machine Learning,,institution:openalex:I4403386549,,1,1,,1.0,5,,,
-ICCV2025,dataset:cub-200,CUB-200,Dataset,Institution,institution:openalex:I62916508,Technical University of Munich,,institution:openalex:I62916508,,1,5,,0.2,6,,,
-ICCV2025,dataset:cub-200,CUB-200,Dataset,Author,author:openalex:A5015190855,Leander Girrbach,,,author:openalex:A5015190855,1,1,,1.0,1,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
-ICCV2025,dataset:cub-200,CUB-200,Dataset,Author,author:openalex:A5040372929,Zeynep Akata,,,author:openalex:A5040372929,1,1,,1.0,2,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
-ICCV2025,dataset:cub-200,CUB-200,Dataset,Author,author:openalex:A5061973250,Stephan Alaniz,,,author:openalex:A5061973250,1,1,,1.0,3,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
-ICCV2025,dataset:cub-200,CUB-200,Dataset,Author,author:openalex:A5069414497,Jessica Bader,,,author:openalex:A5069414497,1,1,,1.0,4,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cub-200,CUB-200,Dataset,Institution,institution:openalex:I135310074,University of Wisconsin–Madison,,institution:openalex:I135310074,,1,3,,0.3333333333333333,2,,,
+ICCV2025,dataset:cub-200,CUB-200,Dataset,Institution,institution:openalex:I3018134672,Helmholtz Munich,,institution:openalex:I3018134672,,1,1,,1.0,3,,,
+ICCV2025,dataset:cub-200,CUB-200,Dataset,Institution,institution:openalex:I4210145102,Institut Polytechnique de Paris,,institution:openalex:I4210145102,,1,2,,0.5,4,,,
+ICCV2025,dataset:cub-200,CUB-200,Dataset,Institution,institution:openalex:I4210165912,Laboratoire Traitement et Communication de l’Information,,institution:openalex:I4210165912,,1,1,,1.0,5,,,
+ICCV2025,dataset:cub-200,CUB-200,Dataset,Institution,institution:openalex:I4403386549,Munich Center for Machine Learning,,institution:openalex:I4403386549,,1,1,,1.0,6,,,
+ICCV2025,dataset:cub-200,CUB-200,Dataset,Institution,institution:openalex:I62916508,Technical University of Munich,,institution:openalex:I62916508,,1,5,,0.2,7,,,
+ICCV2025,dataset:cub-200,CUB-200,Dataset,Author,author:openalex:A5007771274,Yohan Beugin,,,author:openalex:A5007771274,1,1,,1.0,1,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cub-200,CUB-200,Dataset,Author,author:openalex:A5015190855,Leander Girrbach,,,author:openalex:A5015190855,1,1,,1.0,2,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cub-200,CUB-200,Dataset,Author,author:openalex:A5023371126,Eric Pauley,,,author:openalex:A5023371126,1,1,,1.0,3,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cub-200,CUB-200,Dataset,Author,author:openalex:A5040372929,Zeynep Akata,,,author:openalex:A5040372929,1,1,,1.0,4,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cub-200,CUB-200,Dataset,Author,author:openalex:A5056794879,Ryan Sheatsley,,,author:openalex:A5056794879,1,1,,1.0,5,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cub-200,CUB-200,Dataset,Author,author:openalex:A5061973250,Stephan Alaniz,,,author:openalex:A5061973250,1,1,,1.0,6,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cub-200,CUB-200,Dataset,Author,author:openalex:A5069414497,Jessica Bader,,,author:openalex:A5069414497,1,1,,1.0,7,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cub-200,CUB-200,Dataset,Author,author:openalex:A5088915686,Blaine Hoak,,,author:openalex:A5088915686,1,1,,1.0,8,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cub-200,CUB-200,Dataset,Author,author:openalex:A5107570217,Kunyang Li,,,author:openalex:A5107570217,1,1,,1.0,9,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
+ICCV2025,dataset:cub-200,CUB-200,Dataset,Author,author:openalex:A5110190353,Jean-Charles Noirot Ferrand,,,author:openalex:A5110190353,1,1,,1.0,10,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu
 ICCV2025,dataset:div2k,DIV2K,Dataset,Group,C518,C518,C518,,,1,1,1,1.0,1,,,
 ICCV2025,dataset:div2k,DIV2K,Dataset,Institution,institution:openalex:I126520041,University of Science and Technology of China,,institution:openalex:I126520041,,1,13,,0.07692307692307693,1,,,
 ICCV2025,dataset:div2k,DIV2K,Dataset,Author,author:openalex:A5100425871,Tianyu Zhang,,,author:openalex:A5100425871,1,1,,1.0,1,2025,"[""ICCV2025""]",đã xuất hiện ở kỳ ICCV2025 trong mẫu

@@ -26324,7 +26324,7 @@
   ],
   "graph_ready": true,
   "node_count": 9164,
-  "edge_count": 40142,
+  "edge_count": 40146,
   "files": [
     {
       "path": "data/processed/mxh_cv_trend_v4/graph/alias_map.csv",
@@ -26340,14 +26340,14 @@
     },
     {
       "path": "data/processed/mxh_cv_trend_v4/graph/edges.csv",
-      "sha256": "8a63699303fbd21058e8429700ab619f3a82899b21266f9cce6e93ad3bb911e6",
-      "record_count": 40142,
+      "sha256": "f08c4c1852c4c3b6d92b22a02b9bc1c4dced17d884cb5f14e9798362004a83e1",
+      "record_count": 40146,
       "role": "graph"
     },
     {
       "path": "data/processed/mxh_cv_trend_v4/graph/evidence.jsonl",
-      "sha256": "f1f4da05aaa7231f0a5f072db30369139be514f024955de70b9340f68df244f5",
-      "record_count": 50941,
+      "sha256": "f4ce47014410bf5aba314df471f9911263671099a692999f4dba2dc60e847ba7",
+      "record_count": 50945,
       "role": "graph"
     },
     {
@@ -26370,7 +26370,7 @@
     },
     {
       "path": "data/processed/mxh_cv_trend_v4/graph/nodes.csv",
-      "sha256": "412fbe358430bfc420c60f63d2763fb5e61c4f34299afca2e6c5edfc9077a099",
+      "sha256": "87b02dff9de3338014856bcc16d8b854da607a9a657bb04f1212d381f48bd505",
       "record_count": 9164,
       "role": "graph"
     },
@@ -26399,9 +26399,9 @@
       "role": "metadata"
     }
   ],
-  "snapshot_id": "snapshot:v2:b1f206d9e78eba140d016cf8ea5f9e1c3f3afe27d1ae441b5e25f97e9fb50a76",
+  "snapshot_id": "snapshot:v2:882dea0cef379bf13b38f83d4867aff9e98b5ae8715ac23bce49652ddbc2cdc0",
   "created_at": "2026-11-30T22:48:50.295563+00:00",
-  "source_snapshot_id": "snapshot:v2:a6c6b056f85b0d81314f738b93b0d8b33260954b54f4c04f200a3bb113f4c55b",
+  "source_snapshot_id": "snapshot:v2:489f9f21a587d6a79c122447327f1269debacd1257d24c54fcb966387d6305d7",
   "input_snapshots": [
     {
       "name": "CVPR2024",
@@ -26430,7 +26430,7 @@
     }
   ],
   "h7": {
-    "snapshot_id": "snapshot:v2:7c622527879ac468932f1519626b6a10320d0a8d8e6ad15a81b729ad6d8d2f10",
+    "snapshot_id": "snapshot:v2:986a1b270af8d784bcaec55ea2f332a1e79d25e1fc4fd8cd9ca1dec32eca2317",
     "model": "qwen3:4b:359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7+spacy-3.8.18:blank-0.0.0:sentencizer-1",
     "code_version": "h7-v4-release-1.0.0",
     "dictionary_versions": {
@@ -26455,12 +26455,12 @@
     "CITES": 693,
     "COAUTHORED_WITH": 18798,
     "COLLABORATED_WITH": 2138,
-    "EVALUATED_ON": 175,
+    "EVALUATED_ON": 178,
     "PUBLISHED_IN": 1750,
-    "STUDIES_TASK": 746,
+    "STUDIES_TASK": 747,
     "USES_METHOD": 768
   },
-  "total_weight": 40984,
+  "total_weight": 40988,
   "weight_by_type": {
     "AFFILIATED_WITH": 6831,
     "AUTHORED": 7583,
@@ -26468,9 +26468,9 @@
     "CITES": 693,
     "COAUTHORED_WITH": 19154,
     "COLLABORATED_WITH": 2624,
-    "EVALUATED_ON": 175,
+    "EVALUATED_ON": 178,
     "PUBLISHED_IN": 1750,
-    "STUDIES_TASK": 746,
+    "STUDIES_TASK": 747,
     "USES_METHOD": 768
   },
   "editions": [
@@ -26496,7 +26496,7 @@
       "h5_snapshot_id": "snapshot:v2:43ba5a5e4faebb3d4c21527749fa6a43d2439a4adb98ff16d186c8be9b5ca848",
       "papers_registered": 350,
       "papers_accepted": 350,
-      "nlp_edges": 305
+      "nlp_edges": 306
     },
     {
       "name": "ICCV2023",
@@ -26512,7 +26512,7 @@
       "h5_snapshot_id": "snapshot:v2:14f0dc76734e3132751de5e179747c10e321f285bef12d82ed0bc73464b81141",
       "papers_registered": 350,
       "papers_accepted": 350,
-      "nlp_edges": 333
+      "nlp_edges": 336
     }
   ]
 }
