@@ -240,18 +240,16 @@ class V4ExperimentalTests(unittest.TestCase):
             raw = (REPO_ROOT / item["path"]).read_bytes().replace(b"\r\n", b"\n")
             self.assertEqual(hashlib.sha256(raw).hexdigest(), item["sha256"], f"Baseline file changed: {item['path']}")
 
-    def test_dev_evaluation_tracks_exported_and_cache_sources(self):
-        dev_eval = json.loads((REPO_ROOT / "outputs/trend/v4_experimental/dev_evaluation.json").read_text("utf-8"))
-        edges_sha = hashlib.sha256((REPO_ROOT / "outputs/trend/v4_experimental/nlp/edges.csv").read_bytes()).hexdigest()
-        progress_sha = hashlib.sha256(
-            (REPO_ROOT / "outputs/trend/dev_round1/slm_v4_qwen3_4b/progress.json").read_bytes()
-        ).hexdigest()
-        self.assertEqual(dev_eval["sources"]["exported_nlp"]["edges_csv_sha256"], edges_sha)
-        self.assertEqual(dev_eval["sources"]["dev_round1_cache"]["progress_json_sha256"], progress_sha)
-        exp_abs = dev_eval["exported_nlp_metrics"]["exported_abstract_only_RE_all_gold"]
-        self.assertEqual((exp_abs["tp"], exp_abs["fp"]), (13, 1))
-        cache_abs = dev_eval["dev_round1_cache_metrics"]["T1_v4_T2_prec_abstract_RE_all_gold"]
-        self.assertEqual((cache_abs["tp"], cache_abs["fp"]), (14, 0))
+    def test_release_evaluation_tracks_exported_v4_sources(self):
+        comp = json.loads((REPO_ROOT / "outputs/trend/v4/audit/v3_vs_v4_comparison.json").read_text("utf-8"))
+        manifest = json.loads((REPO_ROOT / "data/processed/mxh_cv_trend_v4/nlp/snapshot_manifest.json").read_text("utf-8"))
+        edges_entry = next(f for f in manifest["files"] if f["path"].endswith("/edges.csv"))
+        edges_sha = hashlib.sha256((REPO_ROOT / edges_entry["path"]).read_bytes()).hexdigest()
+        self.assertEqual(edges_entry["sha256"], edges_sha)
+        v4_abs = comp["dev_25_papers"]["v4_abstract_vs_abstract_gold"]
+        v3_abs = comp["dev_25_papers"]["v3_abstract_vs_abstract_gold"]
+        self.assertEqual((v4_abs["tp"], v4_abs["fp"]), (13, 0))
+        self.assertEqual((v3_abs["tp"], v3_abs["fp"]), (11, 0))
 
 
 if __name__ == "__main__":
