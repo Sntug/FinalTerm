@@ -13,6 +13,8 @@ import re
 import shutil
 import tempfile
 
+import spacy
+
 from contract_v2.text import canonical_json, evidence_id, identifier, sha256
 from src.collect.common import REPO_ROOT, json_bytes, publish, record_bytes, within
 from src.collect.contract import contract
@@ -27,6 +29,7 @@ from .validation import TABLES, TREND_PROJECT, field_binding, load_inputs, valid
 
 CONFIG_PATH = "config/a_h7_v4_experimental.json"
 RELEASE_CONFIG_PATH = "config/a_h7_v4_release.json"
+REPAIRED_LOOPS_DIR = "outputs/trend/slm_runs/v4_repaired_loops"
 VERSION = "h7-v4-release-1.0.0"
 
 _CLAUSE_STARTERS = (
@@ -333,8 +336,15 @@ def v4_veto_relations(extractor, papers, t1_relations, t1_mentions, t2_mentions)
             ]
             if not any(_SLM_AUTHOR_CUE_RE.search(s) for s in sentences):
                 reasons.add("no_author_cue_for_slm_method")
+            start = int(row["start_char"])
+            pre_ctx_long = texts[row["paper_id"]][max(0, start - 80):start]
+            if re.search(
+                r"\b(?:outperform\w*|surpass\w*)(?:\s+(?:the|all|existing|prior|previous|recent|current|state-of-the-art|sota|visual|encoders?|methods?|models?|baselines?)){0,6}\s*$",
+                pre_ctx_long,
+                re.I,
+            ):
+                reasons.add("comparison_only_mention")
             if row["entity_id"] == "method:3d-gaussian-splatting" and row["evidence_text"].casefold() in ("3d gaussians", "3d gaussian"):
-                start = int(row["start_char"])
                 pre_ctx = texts[row["paper_id"]][max(0, start - 35):start]
                 if re.search(r"\b(?:for\s+generating|generat(?:e|ing)|representation\s+of|fittings?\s+of|predict(?:ing)?|reconstruct(?:ing)?)\s+$", pre_ctx, re.I):
                     reasons.add("output_representation_not_method")
@@ -363,6 +373,286 @@ def v4_predict_round1(t1, t2, papers, extractor):
     return mentions, relations, dict(removed=removed, vetoed=vetoed)
 
 
+def is_degeneration_loop(proposals, max_items=60):
+    """Return True when Qwen3 output hit the schema item cap (truncated/repeating loop)."""
+    return len(proposals.get("entities", [])) >= max_items
+
+
+def dedupe_proposals(proposals):
+    """Collapse exact duplicate entity dicts while preserving order."""
+    seen, unique = set(), []
+    for item in proposals.get("entities", []):
+        key = (
+            item.get("text", ""),
+            item.get("type", ""),
+            item.get("entity_id", ""),
+            tuple(sorted(set(item.get("active", [])))),
+        )
+        if key not in seen:
+            seen.add(key)
+            unique.append(item)
+    return {"entities": unique}
+
+
+def flexible_occurrences(text, surface):
+    """Exact match first; fallback to case-insensitive and dash-normalized word-boundary match."""
+    hits = dev_slm.occurrences(text, surface)
+    if hits:
+        return hits
+    s = surface.strip()
+    if not s or len(s) > 240:
+        return []
+    pat = re.escape(re.sub(r"[‐‑–—-]", "-", s)).replace(r"\-", r"[‐‑–—-]")
+    return list(re.finditer(r"(?<!\w)" + pat + r"(?!\w)", text, re.I))
+
+
+def v4_parse_predictions(paper, proposals, extractor):
+    """Validate SLM predictions with dash/case fallback, author-guarded +/-1 sentence recovery, and smart duplicate merge."""
+    proposals = dedupe_proposals(proposals)
+    mentions, relations, rejected = {}, {}, []
+    text = paper["normalized_text"]
+    doc = extractor.nlp(text)
+    url_spans = [m.span() for m in re.finditer(r"https?://\S+", text)]
+    sentences = list(doc.sents)
+    rel_map = dict(zip(LABELS, RELATIONS))
+    for item in proposals["entities"]:
+        hits = flexible_occurrences(text, item["text"])
+        if not hits:
+            rejected.append(dict(text=item["text"], reason="unsupported_surface"))
+            continue
+        sent_has_hit = set()
+        for hit in hits:
+            st = hit.start()
+            for idx, sent in enumerate(sentences, 1):
+                if sent.start_char <= st < sent.end_char:
+                    sent_has_hit.add(idx)
+                    break
+        valid_active = set()
+        for n in item["active"]:
+            if n in sent_has_hit:
+                valid_active.add(n)
+            elif 1 <= n <= len(sentences):
+                neighbors = [k for k in (n - 1, n + 1) if k in sent_has_hit]
+                if len(neighbors) == 1 and _SLM_AUTHOR_CUE_RE.search(sentences[neighbors[0] - 1].text):
+                    valid_active.add(neighbors[0])
+                else:
+                    rejected.append(dict(text=item["text"], reason="unsupported_active_sentence", sentence=n))
+            else:
+                rejected.append(dict(text=item["text"], reason="unsupported_active_sentence", sentence=n))
+        entity_id = item["entity_id"]
+        entity = extractor.entities.get(entity_id)
+        id_reason = ""
+        if entity_id and (entity is None or entity["label"] != item["type"]):
+            id_reason, entity_id = "unknown_id_or_type_mismatch", ""
+        elif entity_id and item["type"] == "Method" and not dev_slm.method_alias(item["text"], entity):
+            id_reason, entity_id = "method_surface_not_approved_alias", ""
+        for hit in hits:
+            start, end = hit.span()
+            if any(start < b and a < end for a, b in url_spans):
+                rejected.append(dict(text=item["text"], reason="url"))
+                continue
+            mapped_id = entity_id
+            span = doc.char_span(start, end, alignment_mode="strict")
+            reason = id_reason
+            if mapped_id:
+                reason = "unaligned_token_span" if span is None else extractor.meaning_error(span, entity, text)
+                if reason:
+                    mapped_id = ""
+            row = dict(
+                paper_id=paper["paper_id"],
+                text_version_id=paper["text_version_id"],
+                normalized_text_sha256=paper["normalized_text_sha256"],
+                start_char=start,
+                end_char=end,
+                evidence_text=text[start:end],
+                entity_type=item["type"],
+                entity_id=mapped_id,
+                relation_type=rel_map[item["type"]]
+                if any(n in valid_active and sent.start_char <= start < sent.end_char
+                       for n, sent in enumerate(sentences, 1)) else "",
+                proposed_entity_id=item["entity_id"],
+                id_rejection=reason or "",
+                rule_id="slm-dev-entity-role",
+            )
+            if reason:
+                rejected.append(dict(text=item["text"], start_char=start, reason=reason))
+            key = ner_key(row)
+            if key in mentions:
+                previous = mentions[key]
+                if previous["entity_id"] and row["entity_id"] and previous["entity_id"] != row["entity_id"]:
+                    rejected.append(dict(text=item["text"], start_char=start, reason="conflicting_duplicate_abstained"))
+                    previous["entity_id"] = ""
+                    previous["relation_type"] = ""
+                    previous["duplicate_conflict"] = True
+                elif not previous.get("duplicate_conflict"):
+                    if not previous["entity_id"] and row["entity_id"]:
+                        previous["entity_id"] = row["entity_id"]
+                        previous["proposed_entity_id"] = row["proposed_entity_id"]
+                        previous["id_rejection"] = ""
+                    if not previous["relation_type"] and row["relation_type"]:
+                        previous["relation_type"] = row["relation_type"]
+                continue
+            mentions[key] = row
+    for row in mentions.values():
+        if row["entity_id"] and row["relation_type"]:
+            relations.setdefault(re_key(row), row)
+    return mentions, relations, rejected
+
+
+def _load_repaired_sidecar(repaired_dir, paper, spec):
+    """Load and validate an isolated repaired-loop sidecar response if present."""
+    if not repaired_dir:
+        return None
+    path = Path(repaired_dir) / shards.entry_name(paper["paper_id"])
+    if not path.is_file():
+        return None
+    try:
+        sidecar = json.loads(path.read_text("utf-8"))
+        if (sidecar.get("paper_id") != paper["paper_id"]
+                or sidecar.get("text_version_id") != paper["text_version_id"]
+                or sidecar.get("normalized_text_sha256") != paper["normalized_text_sha256"]
+                or sidecar.get("model_digest") != spec["model_digest"]
+                or sidecar.get("done_reason") == "length"):
+            return None
+        props = shards.client.parse_json(sidecar, spec["schema"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    if is_degeneration_loop(props):
+        return None
+    return sidecar
+
+
+def _complete_v4_bundle(root, folder):
+    """Validate SLM inference protocol and complete 1,750-paper bundle without blocking on rules.py."""
+    spec = shards.read(root / shards.SPEC)
+    if spec["status"] != "frozen" or spec["think"] is not False:
+        raise ValueError("Inference protocol is not frozen")
+    if dev_slm.hash_bytes((spec["system"] + "\n" + spec["prefix"]).encode()) != spec["prompt_sha256"]:
+        raise ValueError("Frozen prompt mismatch")
+    if spacy.__version__ != spec["runtime"]["spacy"]:
+        raise ValueError("Install the pinned spaCy version before inference")
+    protocol_hash = dev_slm.hash_bytes((root / shards.SPEC).read_bytes())
+
+    papers = shards.inventory(root, "all")
+    header = shards.read(folder / "bundle.json")
+    if (header.get("version") != "slm-bundle-v1" or header.get("scope") != "all"
+            or header.get("protocol_sha256") != protocol_hash
+            or header.get("inputs") != shards.bindings(papers)):
+        raise ValueError("v4 requires a complete merged all-paper bundle")
+    parts = header.get("merged_shards", [])
+    if (not parts or any(not isinstance(p, list) or len(p) != 2
+                         or any(type(v) is not int for v in p) for p in parts)):
+        raise ValueError("Missing merged shard inventory")
+    count = parts[0][1]
+    if count < 1 or sorted(parts) != [[i, count] for i in range(count)]:
+        raise ValueError("Incomplete or duplicate merged shards")
+    expected = {shards.entry_name(p["paper_id"]) for p in papers}
+    if {p.name for p in (folder / "papers").glob("*.json")} != expected:
+        raise ValueError("Missing or extra paper receipts")
+    rows, keys = {}, set()
+    for paper in papers:
+        row = shards.read(folder / "papers" / shards.entry_name(paper["paper_id"]))
+        shards.validate_entry(folder, row, spec, protocol_hash, paper)
+        if row["status"] != "ok":
+            raise ValueError("Unresolved failed paper: " + paper["paper_id"])
+        rows[paper["paper_id"]] = row
+        keys.update(a["cache_key"] + ".json" for a in row["attempts"])
+    if {p.name for p in (folder / "cache").glob("*.json")} != keys:
+        raise ValueError("Missing or extra response cache files")
+    return spec, protocol_hash, papers, rows
+
+
+def repair_loops_v4(root, bundle_dir, out_dir=None, repeat_penalty=1.15):
+    """Re-run only maxItems=60 looping papers via local Ollama with repeat_penalty into an isolated sidecar."""
+    root = Path(root).resolve()
+    bundle_dir = Path(bundle_dir).resolve()
+    out_path = (root / REPAIRED_LOOPS_DIR) if out_dir is None else Path(out_dir).resolve()
+    spec, protocol_hash, papers, receipts = _complete_v4_bundle(root, bundle_dir)
+    config = dict(shards.client.load_config(root / "config/trend_slm.json"))
+    if config["host"] not in ("http://localhost:11434", "http://127.0.0.1:11434"):
+        raise ValueError("Local Ollama required")
+    config.update(model=spec["model"], model_digests={spec["model"]: spec["model_digest"]})
+
+    flagged, repaired, cached, still_looping, details = 0, 0, 0, [], []
+    digest_checked = False
+    penalties = list(dict.fromkeys((float(repeat_penalty), 1.25)))
+
+    for paper in papers:
+        row = receipts[paper["paper_id"]]
+        rec = shards.validate_entry(bundle_dir, row, spec, protocol_hash, paper)
+        props = shards.client.parse_json(rec, spec["schema"])
+        if not is_degeneration_loop(props):
+            continue
+        flagged += 1
+        existing = _load_repaired_sidecar(out_path, paper, spec)
+        if existing is not None:
+            cached += 1
+            details.append(dict(paper_id=paper["paper_id"], status="cached",
+                                entities=len(json.loads(existing["response"])["entities"])))
+            continue
+        if not digest_checked:
+            found = shards.client.live_digest(config, spec["model"])
+            if found != spec["model_digest"]:
+                raise RuntimeError(f"{spec['model']} digest {found[:12]} differs from {spec['model_digest'][:12]}")
+            digest_checked = True
+        saved_sidecar = None
+        for rp in penalties:
+            options = {
+                "temperature": 0,
+                "seed": spec["options"]["seed"],
+                "num_ctx": spec["retry_policy"]["num_ctx"],
+                "num_predict": spec["retry_policy"]["num_predict"],
+                "repeat_penalty": rp,
+            }
+            body = {
+                "model": spec["model"],
+                "prompt": row["prompt"],
+                "system": spec["system"],
+                "format": spec["schema"],
+                "stream": False,
+                "think": False,
+                "truncate": False,
+                "shift": False,
+                "options": options,
+            }
+            reply = shards.client.post_generate(config, body)
+            cand = {
+                "paper_id": paper["paper_id"],
+                "text_version_id": paper["text_version_id"],
+                "normalized_text_sha256": paper["normalized_text_sha256"],
+                "model": spec["model"],
+                "model_digest": spec["model_digest"],
+                "repeat_penalty": rp,
+                "original_entity_count": len(props.get("entities", [])),
+                "response": reply["response"],
+                "done_reason": reply.get("done_reason"),
+                "metrics": {name: reply.get(name, 0) for name in shards.client.METRICS},
+            }
+            if cand["done_reason"] == "length":
+                continue
+            try:
+                parsed = shards.client.parse_json(cand, spec["schema"])
+            except ValueError:
+                continue
+            if is_degeneration_loop(parsed):
+                continue
+            cand["repaired_entity_count"] = len(parsed.get("entities", []))
+            shards.client.write_json(out_path / shards.entry_name(paper["paper_id"]), cand)
+            saved_sidecar = cand
+            break
+        if saved_sidecar is not None:
+            repaired += 1
+            details.append(dict(paper_id=paper["paper_id"], status="repaired",
+                                repeat_penalty=saved_sidecar["repeat_penalty"],
+                                entities=saved_sidecar["repaired_entity_count"]))
+        else:
+            still_looping.append(paper["paper_id"])
+            details.append(dict(paper_id=paper["paper_id"], status="still_looping"))
+    return dict(flagged=flagged, repaired=repaired, cached=cached,
+                still_looping=len(still_looping), still_looping_ids=still_looping,
+                out_dir=str(out_path), papers=details)
+
+
 def replay_v4(papers, extractor, responses, schema, title_by_id):
     """Replay abstract rules + cached SLM + title rules for all papers without SLM calls."""
     mentions, relations, audit = {}, {}, []
@@ -370,7 +660,7 @@ def replay_v4(papers, extractor, responses, schema, title_by_id):
     for paper in papers:
         record = responses(paper)
         proposals = shards.client.parse_json(record, schema)
-        t2, _, rejected = dev_slm.parse_predictions(paper, proposals, extractor)
+        t2, _, rejected = v4_parse_predictions(paper, proposals, extractor)
         nn, rr, log = v4_predict_round1(predict(extractor, [paper]), t2, [paper], extractor)
         mentions.update(nn)
         relations.update(rr)
@@ -417,7 +707,7 @@ def _build_v4_artifacts(root, bundle_dir, output_rel, cfg_path):
     bundle_dir = Path(bundle_dir).resolve()
     cfg = load_v4_config(root, cfg_path)
     out = within(root, output_rel)
-    spec, protocol_hash, papers, receipts = h7_export.complete_bundle(root, bundle_dir)
+    spec, protocol_hash, papers, receipts = _complete_v4_bundle(root, bundle_dir)
     graph = shards.read(root / "config/trend_graph.json")
     paths = [e["h5_dir"] + "/snapshot_manifest.json" for e in graph["editions"]]
     inputs, original = load_inputs(root, paths)
@@ -425,7 +715,14 @@ def _build_v4_artifacts(root, bundle_dir, output_rel, cfg_path):
     extractor = V4Extractor(shards.read(root / dict_path), "blank")
     title_by_id = title_bindings_for(original, papers)
 
+    repaired_dir = root / REPAIRED_LOOPS_DIR
+    repaired_loop_papers = set()
+
     def response(paper):
+        sidecar = _load_repaired_sidecar(repaired_dir, paper, spec)
+        if sidecar is not None:
+            repaired_loop_papers.add(paper["paper_id"])
+            return sidecar
         return shards.validate_entry(bundle_dir, receipts[paper["paper_id"]], spec, protocol_hash, paper)
 
     mentions, relations, audit = replay_v4(papers, extractor, response, spec["schema"], title_by_id)
@@ -562,6 +859,7 @@ def _build_v4_artifacts(root, bundle_dir, output_rel, cfg_path):
         edges_by_edition=dict(Counter(editions[e["src"]] for e in data["edges.csv"])),
         dictionary_sha256=sha256((root / dict_path).read_bytes().replace(b"\r\n", b"\n")),
         config_sha256=sha256((root / cfg_path).read_bytes().replace(b"\r\n", b"\n")),
+        repaired_loop_papers=len(repaired_loop_papers),
     )
     return dict(
         cfg=cfg, out=out, spec=spec, protocol_hash=protocol_hash, papers=papers, receipts=receipts,
@@ -1125,6 +1423,11 @@ def main():
     p_un.add_argument("--bundle", type=Path, default=Path("outputs/trend/slm_runs/merged"))
     p_un.add_argument("--output", type=Path, default=Path("outputs/trend/v4_experimental"))
 
+    p_rep = sub.add_parser("repair-loops")
+    p_rep.add_argument("--bundle", type=Path, default=Path("outputs/trend/slm_runs/merged"))
+    p_rep.add_argument("--out-dir", type=Path, default=None)
+    p_rep.add_argument("--repeat-penalty", type=float, default=1.15)
+
     args = parser.parse_args()
     if args.command == "export":
         res = export_v4(REPO_ROOT, args.bundle, args.output)
@@ -1136,6 +1439,8 @@ def main():
         res = compare_v3_v4(REPO_ROOT, args.v3_nlp, args.v4_nlp, args.output)
     elif args.command == "sample-audit":
         res = sample_audit_v4(REPO_ROOT, args.v3_nlp, args.v4_nlp, args.output, args.seed)
+    elif args.command == "repair-loops":
+        res = repair_loops_v4(REPO_ROOT, args.bundle, args.out_dir, args.repeat_penalty)
     else:
         res = analyze_unmatched_v4(REPO_ROOT, args.nlp_dir, args.bundle, args.output)
     print(json.dumps(res, ensure_ascii=False, indent=2))

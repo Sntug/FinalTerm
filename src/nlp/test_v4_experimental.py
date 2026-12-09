@@ -2,12 +2,22 @@
 import hashlib
 import json
 from pathlib import Path
+import tempfile
 import unittest
 
 from src.collect.common import REPO_ROOT
 from . import dev_precision as dp
 from .rules import Extractor
-from .v4_experimental import V4Extractor, v4_veto_relations
+from .v4_experimental import (
+    V4Extractor,
+    _load_repaired_sidecar,
+    dedupe_proposals,
+    flexible_occurrences,
+    is_degeneration_loop,
+    replay_v4,
+    v4_parse_predictions,
+    v4_veto_relations,
+)
 
 
 def mini_dict():
@@ -250,6 +260,140 @@ class V4ExperimentalTests(unittest.TestCase):
         v3_abs = comp["dev_25_papers"]["v3_abstract_vs_abstract_gold"]
         self.assertEqual((v4_abs["tp"], v4_abs["fp"]), (13, 0))
         self.assertEqual((v3_abs["tp"], v3_abs["fp"]), (11, 0))
+
+    def test_loop_detection_and_dedupe_proposals(self):
+        loop = {"entities": [{"text": "SAM", "type": "Method", "entity_id": "", "active": []}] * 60}
+        self.assertTrue(is_degeneration_loop(loop))
+        self.assertFalse(is_degeneration_loop({"entities": loop["entities"][:59]}))
+        deduped = dedupe_proposals(loop)
+        self.assertEqual(len(deduped["entities"]), 1)
+
+    def test_flexible_occurrences_case_and_dash_fallback(self):
+        text = "We study text–to–image generation using 2d modalities and ViT."
+        self.assertEqual([m[0] for m in flexible_occurrences(text, "Text-to-Image")], ["text–to–image"])
+        self.assertEqual([m[0] for m in flexible_occurrences(text, " 2D Modalities ")], ["2d modalities"])
+        # Word boundaries must prevent partial substring matches
+        self.assertEqual(flexible_occurrences(text, "Vi"), [])
+
+    def test_v4_parse_predictions_active_recovery_and_duplicate_merge(self):
+        text = (
+            "3D reconstruction has attracted wide attention. "
+            "We propose a novel Diffusion Model for image generation."
+        )
+        paper = {
+            "paper_id": "cvf:CVPR2026:test_paper",
+            "text_version_id": "text:v2:test",
+            "normalized_text_sha256": "abc123",
+            "normalized_text": text,
+        }
+        proposals = {
+            "entities": [
+                # Case mismatch + off-by-one active=[1], unique neighbor [2] has author cue ("We propose") -> recovered
+                {"text": "diffusion model", "type": "Method", "entity_id": "method:diffusion-model", "active": [1]},
+                # Background sentence [1] has no author cue; off-by-one active=[2] with neighbor [1] must NOT recover
+                {"text": "3D reconstruction", "type": "Task", "entity_id": "task:3d-reconstruction", "active": [2]},
+                # Duplicate mention with empty active must NOT wipe relation_type of the active copy
+                {"text": "Diffusion Model", "type": "Method", "entity_id": "", "active": []},
+            ]
+        }
+        mentions, relations, rejected = v4_parse_predictions(paper, proposals, self.ext)
+        self.assertIn(("cvf:CVPR2026:test_paper", "USES_METHOD", "method:diffusion-model"), relations)
+        self.assertNotIn(("cvf:CVPR2026:test_paper", "STUDIES_TASK", "task:3d-reconstruction"), relations)
+        self.assertFalse(any(r["reason"] == "conflicting_duplicate_abstained" for r in rejected))
+
+        # Off-by-one to a background-only neighbor (no author cue) must be rejected
+        bg_paper = dict(paper, normalized_text="Prior work uses Diffusion Model. We propose something else.")
+        bg_props = {"entities": [{"text": "Diffusion Model", "type": "Method", "entity_id": "method:diffusion-model", "active": [2]}]}
+        _, bg_rel, bg_rej = v4_parse_predictions(bg_paper, bg_props, self.ext)
+        self.assertEqual(bg_rel, {})
+        self.assertTrue(any(r["reason"] == "unsupported_active_sentence" for r in bg_rej))
+
+        # Genuinely conflicting valid non-empty entity_ids at same span must still abstain
+        conflict_props = {
+            "entities": [
+                {"text": "image generation", "type": "Task", "entity_id": "task:image-generation", "active": [1]},
+                {"text": "image generation", "type": "Task", "entity_id": "task:novel-view-synthesis", "active": [1]},
+            ]
+        }
+        c_paper = dict(paper, normalized_text="We study image generation.")
+        _, c_rel, c_rej = v4_parse_predictions(c_paper, conflict_props, self.ext)
+        self.assertEqual(c_rel, {})
+        self.assertTrue(any(r["reason"] == "conflicting_duplicate_abstained" for r in c_rej))
+
+    def test_repaired_sidecar_validation_and_replay(self):
+        text = "We introduce Segment Anything for semantic segmentation."
+        paper = {
+            "paper_id": "cvf:ICCV2023:test_sam",
+            "text_version_id": "text:v2:sam",
+            "normalized_text_sha256": "deadbeef",
+            "normalized_text": text,
+        }
+        spec = {
+            "model_digest": "digest123",
+            "schema": {
+                "type": "object",
+                "required": ["entities"],
+                "additionalProperties": False,
+                "properties": {
+                    "entities": {
+                        "type": "array",
+                        "maxItems": 60,
+                        "items": {
+                            "type": "object",
+                            "required": ["text", "type", "entity_id", "active"],
+                            "additionalProperties": False,
+                            "properties": {
+                                "text": {"type": "string"},
+                                "type": {"type": "string", "enum": ["Task", "Method", "Dataset"]},
+                                "entity_id": {"type": "string"},
+                                "active": {"type": "array", "items": {"type": "integer"}, "maxItems": 40},
+                            },
+                        },
+                    }
+                },
+            },
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            from .slm_shards import entry_name
+            repaired_dir = Path(tmp)
+            valid_sidecar = {
+                "paper_id": paper["paper_id"],
+                "text_version_id": paper["text_version_id"],
+                "normalized_text_sha256": paper["normalized_text_sha256"],
+                "model_digest": "digest123",
+                "done_reason": "stop",
+                "response": json.dumps({
+                    "entities": [{"text": "semantic segmentation", "type": "Task",
+                                  "entity_id": "task:semantic-segmentation", "active": [1]}]
+                }),
+            }
+            (repaired_dir / entry_name(paper["paper_id"])).write_text(json.dumps(valid_sidecar), "utf-8")
+            loaded = _load_repaired_sidecar(repaired_dir, paper, spec)
+            self.assertIsNotNone(loaded)
+            _, relations, _ = replay_v4([paper], self.ext, lambda _: loaded, spec["schema"], {})
+            self.assertIn((paper["paper_id"], "STUDIES_TASK", "task:semantic-segmentation"), relations)
+
+            # Corrupt/mismatched digest sidecar must be ignored cleanly
+            bad_sidecar = dict(valid_sidecar, model_digest="wrong")
+            (repaired_dir / entry_name(paper["paper_id"])).write_text(json.dumps(bad_sidecar), "utf-8")
+            self.assertIsNone(_load_repaired_sidecar(repaired_dir, paper, spec))
+
+    def test_v4_veto_blocks_outperform_method_baseline(self):
+        from .evaluate_dev import predict
+        from .v4_experimental import v4_predict_round1
+        text = "We introduce GES, significantly outperforming 3D Gaussian Splatting in efficiency."
+        paper = {
+            "paper_id": "cvf:CVPR2024:test_outperform",
+            "text_version_id": "text:v2:outperform",
+            "normalized_text_sha256": "abc",
+            "normalized_text": text,
+        }
+        proposals = {"entities": [{"text": "3D Gaussian Splatting", "type": "Method",
+                                   "entity_id": "method:3d-gaussian-splatting", "active": [1]}]}
+        t2, _, _ = v4_parse_predictions(paper, proposals, self.ext)
+        _, relations, log = v4_predict_round1(predict(self.ext, [paper]), t2, [paper], self.ext)
+        self.assertEqual(relations, {})
+        self.assertTrue(any("comparison_only_mention" in v["filter_reason"] for v in log["vetoed"]))
 
 
 if __name__ == "__main__":
