@@ -23,7 +23,7 @@ EXAMPLES = ("Chủ đề nào tăng mạnh nhất ở CVPR?", "Nhóm nào đang 
 
 def marked(answer):
     text = answer["text"]
-    ids = re.findall(r"(?:cvf|author:openalex|institution:openalex|task|method|dataset):[\w:-]*\w", text)
+    ids = re.findall(r"(?:cvf|author:openalex|institution:openalex|task|method|dataset):[\w:.-]*\w", text)
     for found in sorted(set(ids), key=len, reverse=True):
         text = re.sub(rf"(?<![\w:`-]){re.escape(found)}(?![\w:`-])", f"`{found}`", text)
     return text.replace("\n", "  \n").replace("  \n- ", "\n- ")

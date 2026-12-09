@@ -82,6 +82,11 @@ class Turn:
     def edge(self, source, target, kind):
         self.graph[(source, target, kind)] = {"source": source, "target": target, "type": kind}
 
+    def note_tie(self, values, shown):
+        if shown > 0 and len(values) > shown and values[shown - 1] == values[shown]:
+            n_tied = sum(1 for value in values if value == values[shown - 1])
+            self.notes.append(f"Có {n_tied} mục hòa ở mức cuối top {shown} (xếp theo mã ID).")
+
     def cite(self, papers):
         shown = []
         for paper in papers[:self.config["paper_limit"]]:
@@ -208,6 +213,7 @@ class Turn:
                 self.answered = True
                 return
         rows = list(table.head(top_k).itertuples())
+        self.note_tie(table["x_to"].tolist() if kind == "emerging" else table["order"].tolist(), len(rows))
         for row in rows:
             self.facts.ratio(row.x_from, row.n_from)
             self.facts.ratio(row.x_to, row.n_to)
@@ -239,7 +245,9 @@ class Turn:
         self.facts.edition(edition)
         self.updates.update(edition_to=edition, venue_edition=edition)
         self.say(f"Chủ đề phổ biến ở {edition}:", f"Most common topics at {edition}:")
-        rows = list(table.sort_values(["share", "topic_id"], ascending=[False, True]).head(top_k).itertuples())
+        ordered = table.sort_values(["share", "topic_id"], ascending=[False, True])
+        rows = list(ordered.head(top_k).itertuples())
+        self.note_tie(ordered["share"].tolist(), len(rows))
         for row in rows:
             self.facts.ratio(row.x, row.n)
             self.facts.number(100 * row.share)
@@ -263,6 +271,7 @@ class Turn:
                  "CVPR2025 versus ICCV2025 (same-year observation, not a trend):")
         order = table.assign(order=table.gap_pp.abs()).sort_values(["order", "topic_id"], ascending=[False, True])
         rows = list(order.head(top_k).itertuples())
+        self.note_tie(order["order"].tolist(), len(rows))
         for row in rows:
             self.facts.ratio(row.x_cvpr, row.n_cvpr)
             self.facts.ratio(row.x_iccv, row.n_iccv)
@@ -305,7 +314,10 @@ class Turn:
                  f"Groups working on {name} ({topic_id}) at {edition}:")
         if "n_papers" in leaders.columns:
             leaders = leaders.sort_values("n_papers", ascending=False, kind="stable")
-        rows = leaders.head(self.config["top_k"]).to_dict("records")
+            rows = leaders.head(self.config["top_k"]).to_dict("records")
+            self.note_tie(leaders["n_papers"].tolist(), len(rows))
+        else:
+            rows = leaders.head(self.config["top_k"]).to_dict("records")
         for row in rows:
             group, count, total = row["community_id"], row.get("n_papers"), row.get("n_group_papers")
             authors = sorted(members[members.community_id == group].author_id)
@@ -378,7 +390,7 @@ class Turn:
             edition = None if named else self.context.get("venue_edition")
         core_id, core = self.core_of(group, edition)
         rows = self.store.query("trend_q1b", author_ids=authors, core_author_id=core_id, venue_edition=edition,
-                                limit=self.config["top_k"])
+                                limit=1000)
         total = rows[0]["n_group_papers"] if rows else 0
         self.facts.id(group)
         self.facts.number(total)
@@ -386,7 +398,14 @@ class Turn:
             self.facts.edition(edition)
         self.say(f"Nhóm {group} (hạt nhân: {core or 'chưa xác định'}) ở {edition or 'mọi kỳ'}: {total} bài.",
                  f"Group {group} (core: {core or 'unknown'}) at {edition or 'all editions'}: {total} papers.")
-        topics = [row for row in rows if row["topic_id"]]
+        all_topics = [row for row in rows if row["topic_id"]]
+        per_type, topics = {}, []
+        for row in all_topics:
+            kind = row["topic_type"]
+            if per_type.get(kind, 0) < self.config["top_k"]:
+                per_type[kind] = per_type.get(kind, 0) + 1
+                topics.append(row)
+        topics.sort(key=lambda row: (-row["n_topic_papers"], row["topic_type"], row["topic_id"]))
         if not topics:
             self.say("Chưa có chủ đề nào được trích từ các bài này.", "No topic was extracted from these papers.")
         for row in topics:
@@ -402,6 +421,11 @@ class Turn:
                           cvf_url=paper.get("cvf_url"))
                 self.node(row["topic_id"], row["topic_type"], row["topic_name"])
                 self.edge(paper["paper_id"], row["topic_id"], "STUDIES")
+        if len(all_topics) > len(topics):
+            hidden = len(all_topics) - len(topics)
+            self.facts.number(len(all_topics), hidden)
+            self.say(f"(+{hidden} chủ đề khác, tổng {len(all_topics)} chủ đề)",
+                     f"(+{hidden} more topics, {len(all_topics)} in total)")
         self.answered = True
         self.updates.update(community_id=group, venue_edition=edition)
 
@@ -436,7 +460,8 @@ class Turn:
         else:
             self.say(f"Tổ chức làm {name} ({topic_id}), {scope_vi}:",
                      f"Institutions working on {name} ({topic_id}), {scope_en}:")
-        for row in rows[:self.config["top_k"]]:
+        shown_rows = rows[:self.config["top_k"]]
+        for row in shown_rows:
             papers = row.get("paper_ids") or [{k: p.get(k) for k in ("paper_id", "title", "cvf_url")}
                                               for p in row.get("source_papers") or []]
             listed = self.cite(papers) if papers else ""
@@ -454,6 +479,18 @@ class Turn:
                 count = f"{row['n_papers']}/{row['n_topic_papers']}"
             self.say(f"- {head}: {count} bài" + (f"; bài: {listed}" if listed else ""),
                      f"- {head}: {count} papers" + (f"; papers: {listed}" if listed else ""))
+        if len(shown_rows) == self.config["top_k"] and (
+            shown_rows[-1]["n_papers"] == 1 or shown_rows[0]["n_papers"] == shown_rows[-1]["n_papers"]
+        ):
+            self.notes.append("Các mục cùng số bài được xếp theo mã ID; có thể còn mục khác hòa ở mức này.")
+        if country:
+            unique_paper_ids = {
+                (p["paper_id"] if isinstance(p, dict) else p)
+                for row in shown_rows
+                for p in (row.get("paper_ids") or row.get("source_papers") or [])
+            }
+            if unique_paper_ids and sum(row["n_papers"] for row in shown_rows) > len(unique_paper_ids):
+                self.notes.append("Một bài báo nhiều quốc gia có thể tạo ra nhiều cặp quốc gia trong danh sách trên.")
         if first.get("n_topic_papers_with_affiliation") is not None:
             self.facts.ratio(first["n_topic_papers_with_affiliation"], first["n_topic_papers"])
             covered = f"{first['n_topic_papers_with_affiliation']}/{first['n_topic_papers']}"

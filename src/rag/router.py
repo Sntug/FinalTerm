@@ -60,18 +60,18 @@ def slots(question, lexicon):
     names = [name for name in lexicon["authors"] if " " in name and re.search(rf"(?<!\w){re.escape(name)}(?!\w)", text)]
     venue = re.search(r"\b(cvpr|iccv)", text)
     group = re.search(r"\b([lcs]\d{3})\b", text)
-    return text, {
+    return rest, {
         "lang": "en" if not re.search(VIETNAMESE, text) and re.search(ENGLISH, text) else "vi",
         "conference": venue.group(1).upper() if venue else None,
         "years": sorted({int(year) for year in re.findall(r"(?<!\d)20[12]\d(?!\d)", rest)}),
         "topic_ids": topic_ids,
         "topic_id": topic_ids[0] if len(topic_ids) == 1 else None,
-        "refers": bool(re.search(REFERS, text)),
-        "topic_type": next((kind for kind, pattern in KINDS.items() if re.search(pattern, text)), None),
-        "direction": next((kind for kind, pattern in DIRECTIONS.items() if re.search(pattern, text)), None),
+        "refers": bool(re.search(REFERS, rest)),
+        "topic_type": next((kind for kind, pattern in KINDS.items() if re.search(pattern, rest)), None),
+        "direction": next((kind for kind, pattern in DIRECTIONS.items() if re.search(pattern, rest)), None),
         "author_names": names,
         "group_id": group.group(1).upper() if group else None,
-        "by": "country" if re.search(COUNTRY, text) else "institution",
+        "by": "country" if re.search(COUNTRY, rest) else "institution",
         "reason": None,
     }
 

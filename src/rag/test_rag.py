@@ -1,5 +1,7 @@
+import ast
 import csv
 import json
+import re
 import shutil
 import tempfile
 import unittest
@@ -124,6 +126,33 @@ class RouterTest(RagCase):
     def test_slm_down_means_out_of_scope(self):
         self.assertEqual(self.intent("Ai đứng sau NeRF vậy?", slm=FakeSlm())["intent"], "out_of_scope")
 
+    def test_topic_alias_words_do_not_trigger_wrong_intent(self):
+        lex = self.store().lexicon()
+        lex["topics"].update({
+            "task:human-pose-estimation": {"name": "Human Pose Estimation", "type": "Task",
+                                           "aliases": {"human pose prediction"}},
+            "task:optical-flow-estimation": {"name": "Optical Flow Estimation", "type": "Task",
+                                             "aliases": {"optical flow prediction"}},
+            "method:group-relative-policy-optimization": {
+                "name": "Group Relative Policy Optimization", "type": "Method",
+                "aliases": {"Group Relative Policy Optimization"},
+            },
+            "method:differentiable-rendering": {"name": "Differentiable Rendering", "type": "Method",
+                                                "aliases": {"Differentiable Rendering"}},
+        })
+        cases = [
+            ("Tổ chức nào làm human pose prediction?", "org", None, "task:human-pose-estimation"),
+            ("Tổ chức nào làm optical flow prediction?", "org", None, "task:optical-flow-estimation"),
+            ("Tổ chức nào làm Group Relative Policy Optimization?", "org", None,
+             "method:group-relative-policy-optimization"),
+            ("Differentiable Rendering thay đổi thế nào ở CVPR 2025?", "trend", "change",
+             "method:differentiable-rendering"),
+        ]
+        for question, intent, direction, topic_id in cases:
+            with self.subTest(question):
+                got = router.route(question, {}, lex)
+                self.assertEqual((got["intent"], got["direction"], got["topic_id"]), (intent, direction, topic_id))
+
 
 class EngineTest(RagCase):
     def test_demo_pair_and_context(self):
@@ -161,6 +190,7 @@ class EngineTest(RagCase):
         context = {"conference": "CVPR", "edition_to": "CVPR2026", "topic_id": VLM}
         answer = self.ask(DEMO_2, context)
         self.assertIn("(+2 nhóm khác, tổng 5 nhóm)", answer["text"])
+        self.assertIn("Có 5 mục hòa ở mức cuối top 3 (xếp theo mã ID).", answer["notes"])
         self.assertEqual(answer["violations"], [])
         write_csv(path, ["topic_id", "venue_edition", "community_id", "n_papers"], [[VLM, "CVPR2026", "C016", 1]])
         self.assertNotIn("nhóm khác", self.ask(DEMO_2, context)["text"])
@@ -211,6 +241,40 @@ class EngineTest(RagCase):
                 answer = self.ask(DEMO_1, slm=FakeSlm(text=text), explain=True)
                 self.assertEqual(answer["explanation"], "")
                 self.assertTrue(answer["violations"])
+
+    def test_group_topics_orders_by_count_and_reports_hidden(self):
+        def multi_q1b(name, **params):
+            if name != "trend_q1b":
+                return fake_runner(name, **params)
+            return [
+                {"topic_type": "Method", "topic_id": f"method:m{i}", "topic_name": f"Method {i}",
+                 "n_topic_papers": 1, "n_group_text_papers": 5, "n_group_papers": 5, "n_total_papers": 350,
+                 "core_author_id": AUTHOR, "core_author_name": "Ada Lovelace",
+                 "source_papers": [{"paper_id": f"cvf:CVPR2026:M{i}", "title": f"M{i}"}]}
+                for i in range(4)
+            ] + [
+                {"topic_type": "Task", "topic_id": "task:top", "topic_name": "Top Task",
+                 "n_topic_papers": 2, "n_group_text_papers": 5, "n_group_papers": 5, "n_total_papers": 350,
+                 "core_author_id": AUTHOR, "core_author_name": "Ada Lovelace",
+                 "source_papers": [{"paper_id": PAPER, "title": "Alpha Paper"},
+                                   {"paper_id": "cvf:CVPR2026:Beta_Paper", "title": "Beta Paper"}]}
+            ]
+
+        store = data.Store(self.config, root=self.root, runner=multi_q1b)
+        answer = engine.ask("Nhóm C016 đang nghiên cứu gì?", store=store, explain=False)
+        self.assertLess(answer["text"].index("task:top"), answer["text"].index("method:m0"))
+        self.assertIn("(+1 chủ đề khác, tổng 5 chủ đề)", answer["text"])
+        self.assertEqual(answer["violations"], [])
+
+    def test_ui_marked_preserves_dotted_paper_ids(self):
+        source = (ROOT / "app/pages/4_Hoi_dap.py").read_text("utf-8")
+        tree = ast.parse(source)
+        fn = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "marked")
+        namespace = {"re": re}
+        exec(compile(ast.Module(body=[fn], type_ignores=[]), "<marked>", "exec"), namespace)
+        pid = "cvf:ICCV2025:Chen_DC-AE_1.5_Accelerating_ICCV_2025"
+        rendered = namespace["marked"]({"text": f"Bài: {pid}."})
+        self.assertEqual(rendered, f"Bài: `{pid}`.")
 
 
 class VerifyTest(unittest.TestCase):
@@ -507,6 +571,33 @@ class PartnerTablesTest(unittest.TestCase):
         (self.root / "outputs/trend/sna/summary.json").unlink()
         with self.assertRaises(data.Missing):
             self.store().query("trend_q1", topic_id="x", venue_edition=None, limit=3)
+
+    def test_snapshot_guard_for_non_snapshot_query(self):
+        self.snapshot()
+        (self.root / "queries/trend_q1b.cypher").write_text("RETURN 1", "utf-8")
+        (self.root / "queries/trend_snapshot_ids.cypher").write_text("RETURN [1] AS ids", "utf-8")
+        self.rows = {"trend_snapshot_ids": [{"ids": ["snapshot:v2:other"]}], "trend_q1b": [{"ok": 1}]}
+        with self.assertRaises(data.Missing):
+            self.store().query("trend_q1b", author_ids=[AUTHOR], core_author_id=AUTHOR, venue_edition=None, limit=3)
+        self.rows["trend_snapshot_ids"] = [{"ids": [SNAPSHOT]}]
+        self.assertEqual(
+            self.store().query("trend_q1b", author_ids=[AUTHOR], core_author_id=AUTHOR, venue_edition=None, limit=3),
+            [{"ok": 1}],
+        )
+
+    def test_country_tie_and_shared_paper_notes(self):
+        self.snapshot()
+        shared = q1_row()["source_papers"][0]
+        self.rows = {"trend_q3": [
+            q3_row(country_a_name="AE", country_b_name="CN", n_papers=1, source_papers=[shared]),
+            q3_row(country_a_name="AE", country_b_name="SG", n_papers=1, source_papers=[shared]),
+            q3_row(country_a_name="CN", country_b_name="US", n_papers=1,
+                   source_papers=[{"paper_id": "cvf:CVPR2026:Gamma", "title": "Gamma", "cvf_url": "https://example.org/g"}]),
+        ]}
+        answer = self.ask("Quốc gia nào hợp tác về NeRF?")
+        self.assertIn("Các mục cùng số bài được xếp theo mã ID; có thể còn mục khác hòa ở mức này.", answer["notes"])
+        self.assertIn("Một bài báo nhiều quốc gia có thể tạo ra nhiều cặp quốc gia trong danh sách trên.", answer["notes"])
+        self.assertEqual(answer["violations"], [])
 
 
 if __name__ == "__main__":

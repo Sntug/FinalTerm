@@ -62,6 +62,7 @@ class Store:
     def __init__(self, config=None, root=ROOT, runner=run_cypher):
         self.root, self.runner, self.used, self.names = Path(root), runner, [], None
         self.config = config or load_config(root=self.root)
+        self._snapshot_verified = False
 
     def fixture(self, filename):
         path = self.root / self.config["fixture_dir"] / filename
@@ -116,8 +117,19 @@ class Store:
         path = self.root / "queries" / f"{name}.cypher"
         rename = self.config["columns"].get(name, {})
         if path.exists():
-            if "$snapshot_id" in path.read_text("utf-8"):
+            text = path.read_text("utf-8")
+            if "$snapshot_id" in text:
                 params["snapshot_id"] = self.snapshot_id()
+            elif not self._snapshot_verified and (self.root / "queries/trend_snapshot_ids.cypher").exists():
+                expected = self.snapshot_id()
+                try:
+                    loaded = self.runner("trend_snapshot_ids", project_id=self.config["project_id"])
+                except Exception as error:
+                    raise Missing(f"không kiểm được snapshot trên Neo4j ({type(error).__name__})") from error
+                ids = loaded[0].get("ids", []) if loaded else []
+                if ids != [expected]:
+                    raise Missing("Neo4j đang giữ snapshot khác với bảng dữ liệu hiện tại")
+                self._snapshot_verified = True
             try:
                 rows = self.runner(name, project_id=self.config["project_id"], **params)
             except Exception as error:
