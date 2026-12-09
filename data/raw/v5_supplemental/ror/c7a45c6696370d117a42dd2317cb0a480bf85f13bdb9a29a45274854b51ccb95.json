@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=MThreads%2C%20Inc",
+  "raw_string": "MThreads, Inc",
+  "fetched_at": "2026-12-08T18:52:00Z",
+  "http_status": 200,
+  "content_sha256": "7a387739920f9780b27203c4492205b0076c57236b6311230b23d87176e31c76",
+  "raw_path": "data/raw/v5_supplemental/ror/7a387739920f9780b27203c4492205b0076c57236b6311230b23d87176e31c76.json.gz"
+}

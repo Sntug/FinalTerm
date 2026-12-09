@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Color%20Reproduction%20and%20Synthesis%20Institute",
+  "raw_string": "Color Reproduction and Synthesis Institute",
+  "fetched_at": "2026-12-08T18:54:13Z",
+  "http_status": 200,
+  "content_sha256": "0cd26e342b165b78b1dc57fc97cef710758272334abbbbd845a9513968174bd2",
+  "raw_path": "data/raw/v5_supplemental/ror/0cd26e342b165b78b1dc57fc97cef710758272334abbbbd845a9513968174bd2.json.gz"
+}

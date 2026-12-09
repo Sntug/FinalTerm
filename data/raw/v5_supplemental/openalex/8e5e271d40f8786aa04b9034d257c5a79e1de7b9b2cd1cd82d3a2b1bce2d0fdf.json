@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22ODGS-SLAM%3A+Omnidirectional+Gaussian+Splatting+SLAM%22",
+  "fetched_at": "2026-12-08T18:46:45Z",
+  "http_status": 200,
+  "content_sha256": "46800a922982cb517ec9715d1b1ee6b9fe306b70ccbefeba03eff838d42e52d9",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/46800a922982cb517ec9715d1b1ee6b9fe306b70ccbefeba03eff838d42e52d9.json.gz"
+}

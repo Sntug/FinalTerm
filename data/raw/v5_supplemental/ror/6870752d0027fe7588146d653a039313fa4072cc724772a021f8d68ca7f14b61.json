@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Aviation%20University%20of%20Air%20Force",
+  "raw_string": "Aviation University of Air Force",
+  "fetched_at": "2026-12-08T18:50:50Z",
+  "http_status": 200,
+  "content_sha256": "60fbef47a4ac3318ec927ae1b2ee1c127cdd8c58f0183e706e4c794b4bc59c76",
+  "raw_path": "data/raw/v5_supplemental/ror/60fbef47a4ac3318ec927ae1b2ee1c127cdd8c58f0183e706e4c794b4bc59c76.json.gz"
+}

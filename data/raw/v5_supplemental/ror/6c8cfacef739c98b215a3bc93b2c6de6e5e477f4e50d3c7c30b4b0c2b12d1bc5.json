@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Shenyang%20University%20of%20Chemical%20Technology",
+  "raw_string": "Shenyang University of Chemical Technology",
+  "fetched_at": "2026-12-08T18:53:02Z",
+  "http_status": 200,
+  "content_sha256": "fdf9b75113e9056843add9d1f73b8cf3922c7e1f458d48aeafc52d4eabac2bce",
+  "raw_path": "data/raw/v5_supplemental/ror/fdf9b75113e9056843add9d1f73b8cf3922c7e1f458d48aeafc52d4eabac2bce.json.gz"
+}

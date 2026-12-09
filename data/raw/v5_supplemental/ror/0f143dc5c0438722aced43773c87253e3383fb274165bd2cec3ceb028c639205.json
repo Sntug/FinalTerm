@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=vivo%20BlueImage%20Lab%20%2C%20vivo%20Mobile%20Communication%20Co.%20%2C%20Ltd",
+  "raw_string": "vivo BlueImage Lab , vivo Mobile Communication Co. , Ltd",
+  "fetched_at": "2026-12-08T18:50:36Z",
+  "http_status": 200,
+  "content_sha256": "583c5e4cefd89b2a8b72fd636702f54a187fb7f7aea43d8fd9b92ee47bbac924",
+  "raw_path": "data/raw/v5_supplemental/ror/583c5e4cefd89b2a8b72fd636702f54a187fb7f7aea43d8fd9b92ee47bbac924.json.gz"
+}

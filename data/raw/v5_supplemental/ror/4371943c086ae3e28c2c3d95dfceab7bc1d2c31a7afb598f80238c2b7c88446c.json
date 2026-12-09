@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Reality%20Labs%20%2C%20Meta",
+  "raw_string": "Reality Labs , Meta",
+  "fetched_at": "2026-12-08T18:49:27Z",
+  "http_status": 200,
+  "content_sha256": "224a7b1a81a2e95a34e85e8d3698ef9873e2eeab0293572fe2e136ca89577c8c",
+  "raw_path": "data/raw/v5_supplemental/ror/224a7b1a81a2e95a34e85e8d3698ef9873e2eeab0293572fe2e136ca89577c8c.json.gz"
+}

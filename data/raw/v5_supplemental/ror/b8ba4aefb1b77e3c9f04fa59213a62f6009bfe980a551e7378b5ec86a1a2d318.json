@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Korea%20University",
+  "raw_string": "Korea University",
+  "fetched_at": "2026-12-08T18:52:42Z",
+  "http_status": 200,
+  "content_sha256": "f0045266b572c35c4531287d7ececa8685c887d24677b721480f20ff20a8838f",
+  "raw_path": "data/raw/v5_supplemental/ror/f0045266b572c35c4531287d7ececa8685c887d24677b721480f20ff20a8838f.json.gz"
+}

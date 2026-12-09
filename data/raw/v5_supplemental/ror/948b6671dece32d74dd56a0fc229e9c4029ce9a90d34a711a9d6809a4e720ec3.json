@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=The%20University%20of%20Hong%20Kong",
+  "raw_string": "The University of Hong Kong",
+  "fetched_at": "2026-12-08T18:54:10Z",
+  "http_status": 200,
+  "content_sha256": "980d25d40ffb17ac3a1d4cf80495112d8885da61b31454e21074a680ecba6625",
+  "raw_path": "data/raw/v5_supplemental/ror/980d25d40ffb17ac3a1d4cf80495112d8885da61b31454e21074a680ecba6625.json.gz"
+}

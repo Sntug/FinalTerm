@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Hyper-PCN%3A+Hypergraph-Based+Point+Cloud+Completion+via+High-Order+Correlation+Modeling%22",
+  "fetched_at": "2026-12-08T18:46:28Z",
+  "http_status": 200,
+  "content_sha256": "8baf93951cccc87d7b2a9589b1de37fdbcc869d30470dae602a315bc5a1a7dda",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/8baf93951cccc87d7b2a9589b1de37fdbcc869d30470dae602a315bc5a1a7dda.json.gz"
+}

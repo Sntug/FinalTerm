@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22AGiLe%3A+Learning+Robust+Long-Horizon+Manipulation+via+Affordance-Grounded+Bidirectional+Latent+Planning%22",
+  "fetched_at": "2026-12-08T18:45:31Z",
+  "http_status": 200,
+  "content_sha256": "f1dd86aff12010e9ab1aa8693e3b3f54eed647b4e8e95df66930007c56f3e201",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/f1dd86aff12010e9ab1aa8693e3b3f54eed647b4e8e95df66930007c56f3e201.json.gz"
+}

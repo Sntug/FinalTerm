@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Mashang%20Consumer%20Finance%20Co.%2C%20Ltd",
+  "raw_string": "Mashang Consumer Finance Co., Ltd",
+  "fetched_at": "2026-12-08T18:53:56Z",
+  "http_status": 200,
+  "content_sha256": "3118acf3f3f3bc3136c525dc0609ff0f8d480bbabb3dcc1d57e2e7366a6ffe53",
+  "raw_path": "data/raw/v5_supplemental/ror/3118acf3f3f3bc3136c525dc0609ff0f8d480bbabb3dcc1d57e2e7366a6ffe53.json.gz"
+}

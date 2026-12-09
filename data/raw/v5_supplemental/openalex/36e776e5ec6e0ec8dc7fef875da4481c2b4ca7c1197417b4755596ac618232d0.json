@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22BT%5E2%3A+Backward-compatible+Training+with+Basis+Transformation%22",
+  "fetched_at": "2026-12-08T18:47:56Z",
+  "http_status": 200,
+  "content_sha256": "31c6e788700f08631aaeca733835d4f5a686c9e0e209f451406dba8325883653",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/31c6e788700f08631aaeca733835d4f5a686c9e0e209f451406dba8325883653.json.gz"
+}

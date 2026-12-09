@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search=TAlignDiff%3A+Automatic+Tooth+Alignment+assisted+by+Diffusion-based+Transformation+Learning",
+  "fetched_at": "2026-12-08T18:44:29Z",
+  "http_status": 200,
+  "content_sha256": "e0ac51a6d77a61c428a88b2a10ac32a467a54a121e0ef5c16f3b00dd0c875ff7",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/e0ac51a6d77a61c428a88b2a10ac32a467a54a121e0ef5c16f3b00dd0c875ff7.json.gz"
+}

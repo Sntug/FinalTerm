@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Ningbo%20Institute%20of%20Digital%20Twin%2C%20Eastern%20Institute%20of%20Technology%2CNingbo%2CChina",
+  "raw_string": "Ningbo Institute of Digital Twin, Eastern Institute of Technology,Ningbo,China",
+  "fetched_at": "2026-12-08T18:51:41Z",
+  "http_status": 200,
+  "content_sha256": "5728393bfda1646a3012687a8a6a15c18fabfff1b32ad06b6b751628fa5a5488",
+  "raw_path": "data/raw/v5_supplemental/ror/5728393bfda1646a3012687a8a6a15c18fabfff1b32ad06b6b751628fa5a5488.json.gz"
+}

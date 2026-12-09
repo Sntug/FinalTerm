@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=University%20of%20Bonn",
+  "raw_string": "University of Bonn",
+  "fetched_at": "2026-12-08T18:54:58Z",
+  "http_status": 200,
+  "content_sha256": "23fa6d5585e8dc76ab021f05f355fc17daf42904ed281a794f73ed3c4d2a8bb1",
+  "raw_path": "data/raw/v5_supplemental/ror/23fa6d5585e8dc76ab021f05f355fc17daf42904ed281a794f73ed3c4d2a8bb1.json.gz"
+}

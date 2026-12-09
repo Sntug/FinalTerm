@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=PhiGent%20Robotics",
+  "raw_string": "PhiGent Robotics",
+  "fetched_at": "2026-12-08T18:49:33Z",
+  "http_status": 200,
+  "content_sha256": "3c22e9a85a23b4b802a0113e6617fa07519d349a868dd597d160afcd805ef723",
+  "raw_path": "data/raw/v5_supplemental/ror/3c22e9a85a23b4b802a0113e6617fa07519d349a868dd597d160afcd805ef723.json.gz"
+}

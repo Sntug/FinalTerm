@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Qualcomm%20AI%20Research",
+  "raw_string": "Qualcomm AI Research",
+  "fetched_at": "2026-12-08T18:49:38Z",
+  "http_status": 200,
+  "content_sha256": "4d41ca2829435e1f87302fd5a7151521ef4df6aeb9fbcc98caf967fa62753da2",
+  "raw_path": "data/raw/v5_supplemental/ror/4d41ca2829435e1f87302fd5a7151521ef4df6aeb9fbcc98caf967fa62753da2.json.gz"
+}

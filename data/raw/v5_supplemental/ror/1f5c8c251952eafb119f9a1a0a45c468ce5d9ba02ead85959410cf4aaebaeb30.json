@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Anhui%20Provincial%20Key%20Laboratory%20of%20Humanoid%20Robots",
+  "raw_string": "Anhui Provincial Key Laboratory of Humanoid Robots",
+  "fetched_at": "2026-12-08T18:52:54Z",
+  "http_status": 200,
+  "content_sha256": "ed0bd3a557af3afa197179edd2f105284822130bbd094ce197d1b14ece719ff9",
+  "raw_path": "data/raw/v5_supplemental/ror/ed0bd3a557af3afa197179edd2f105284822130bbd094ce197d1b14ece719ff9.json.gz"
+}

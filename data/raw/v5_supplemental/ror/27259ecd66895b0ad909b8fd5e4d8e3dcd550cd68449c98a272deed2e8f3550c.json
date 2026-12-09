@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=University%20of%20Utah",
+  "raw_string": "University of Utah",
+  "fetched_at": "2026-12-08T18:52:13Z",
+  "http_status": 200,
+  "content_sha256": "3eec98e14abc7899d6835d980adeaf8627c7dae8886f54208bd5e0849a4a144e",
+  "raw_path": "data/raw/v5_supplemental/ror/3eec98e14abc7899d6835d980adeaf8627c7dae8886f54208bd5e0849a4a144e.json.gz"
+}

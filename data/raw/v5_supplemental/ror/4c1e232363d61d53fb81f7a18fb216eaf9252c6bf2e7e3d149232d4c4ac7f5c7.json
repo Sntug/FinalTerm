@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Fudan%20University",
+  "raw_string": "Fudan University",
+  "fetched_at": "2026-12-08T18:52:26Z",
+  "http_status": 200,
+  "content_sha256": "963fc4c3625edc7c53aaf942d7073d3b9d00046eb8d9c1fc479c646ec849205e",
+  "raw_path": "data/raw/v5_supplemental/ror/963fc4c3625edc7c53aaf942d7073d3b9d00046eb8d9c1fc479c646ec849205e.json.gz"
+}

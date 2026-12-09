@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Luma%20AI",
+  "raw_string": "Luma AI",
+  "fetched_at": "2026-12-08T18:52:17Z",
+  "http_status": 200,
+  "content_sha256": "f2b82426e60a22089ce7898fb6884098f5334c94dc2a8a8bd7007803d05eac1d",
+  "raw_path": "data/raw/v5_supplemental/ror/f2b82426e60a22089ce7898fb6884098f5334c94dc2a8a8bd7007803d05eac1d.json.gz"
+}

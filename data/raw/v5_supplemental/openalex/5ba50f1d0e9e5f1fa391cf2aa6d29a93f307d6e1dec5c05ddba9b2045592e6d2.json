@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22MicroFM%3A+Physics-guided+Flow+Matching+for+Isotropic+Microscopy+Reconstruction%22",
+  "fetched_at": "2026-12-08T18:44:41Z",
+  "http_status": 200,
+  "content_sha256": "4c9ac87cc9ac48d1985e8d977daf86d9c0fa0b4247b554f95b6cffa7e92fd77a",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/4c9ac87cc9ac48d1985e8d977daf86d9c0fa0b4247b554f95b6cffa7e92fd77a.json.gz"
+}

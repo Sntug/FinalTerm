@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=School%20of%20Computer%20Science%20and%20Technology%20%2C%20Tongji%20University%20%2C%20China",
+  "raw_string": "School of Computer Science and Technology , Tongji University , China",
+  "fetched_at": "2026-12-08T18:53:12Z",
+  "http_status": 200,
+  "content_sha256": "d40eecf2d0dd1759c6cdc6cf236668fd3a7f85bfe96d73a912e7204d1731065b",
+  "raw_path": "data/raw/v5_supplemental/ror/d40eecf2d0dd1759c6cdc6cf236668fd3a7f85bfe96d73a912e7204d1731065b.json.gz"
+}

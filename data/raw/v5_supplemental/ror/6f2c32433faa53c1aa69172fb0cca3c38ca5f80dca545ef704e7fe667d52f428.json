@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Quantmetry%2C%20Paris",
+  "raw_string": "Quantmetry, Paris",
+  "fetched_at": "2026-12-08T18:53:42Z",
+  "http_status": 200,
+  "content_sha256": "205f21d42ef09a5e823e9e2192cbfcca3a03b2da9016ef71df4ed296da4aa13b",
+  "raw_path": "data/raw/v5_supplemental/ror/205f21d42ef09a5e823e9e2192cbfcca3a03b2da9016ef71df4ed296da4aa13b.json.gz"
+}

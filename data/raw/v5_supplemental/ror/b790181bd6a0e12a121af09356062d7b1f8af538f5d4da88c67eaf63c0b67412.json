@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=University%20of%20Chinese%20Academy%20of%20Sciences%20%2C",
+  "raw_string": "University of Chinese Academy of Sciences ,",
+  "fetched_at": "2026-12-08T18:53:17Z",
+  "http_status": 200,
+  "content_sha256": "f1525a70ea095ffb00d6188d6c761e930b2988970e188b5c252df812a0408489",
+  "raw_path": "data/raw/v5_supplemental/ror/f1525a70ea095ffb00d6188d6c761e930b2988970e188b5c252df812a0408489.json.gz"
+}

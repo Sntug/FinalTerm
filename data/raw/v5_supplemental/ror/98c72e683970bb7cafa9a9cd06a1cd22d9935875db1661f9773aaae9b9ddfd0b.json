@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Bilibili%20Inc",
+  "raw_string": "Bilibili Inc",
+  "fetched_at": "2026-12-08T18:52:58Z",
+  "http_status": 200,
+  "content_sha256": "2bd23ec382979d374c4017a698906d9a083f359e3d5a7c21c4d4166b371c3d76",
+  "raw_path": "data/raw/v5_supplemental/ror/2bd23ec382979d374c4017a698906d9a083f359e3d5a7c21c4d4166b371c3d76.json.gz"
+}

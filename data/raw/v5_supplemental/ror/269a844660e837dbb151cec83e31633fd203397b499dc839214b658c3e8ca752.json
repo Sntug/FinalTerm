@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=DexForce%20Technology%20Co.%20Ltd",
+  "raw_string": "DexForce Technology Co. Ltd",
+  "fetched_at": "2026-12-08T18:54:08Z",
+  "http_status": 200,
+  "content_sha256": "7243949b73b4fc1bcadbcd3ce90399edea278bb18268d36bd0fbb017b53cc568",
+  "raw_path": "data/raw/v5_supplemental/ror/7243949b73b4fc1bcadbcd3ce90399edea278bb18268d36bd0fbb017b53cc568.json.gz"
+}

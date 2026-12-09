@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Baidu%20Inc",
+  "raw_string": "Baidu Inc",
+  "fetched_at": "2026-12-08T18:51:28Z",
+  "http_status": 200,
+  "content_sha256": "805e7404979ec12a8f54bde31c0911359eff7e098560402dc3ae4fe51b809819",
+  "raw_path": "data/raw/v5_supplemental/ror/805e7404979ec12a8f54bde31c0911359eff7e098560402dc3ae4fe51b809819.json.gz"
+}

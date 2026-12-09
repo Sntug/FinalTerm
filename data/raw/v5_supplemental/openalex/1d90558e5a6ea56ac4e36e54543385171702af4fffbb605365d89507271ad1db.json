@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Exposing+and+Evaluating+Hallucinations+for+GUI+Grounding%22",
+  "fetched_at": "2026-12-08T18:45:40Z",
+  "http_status": 200,
+  "content_sha256": "6f29cfe21e645de49bea02c5e92d4ef906ccd66870153be6f4a88e3b9c185ecc",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/6f29cfe21e645de49bea02c5e92d4ef906ccd66870153be6f4a88e3b9c185ecc.json.gz"
+}

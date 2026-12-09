@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Nanjing%20Enbo%20Tech",
+  "raw_string": "Nanjing Enbo Tech",
+  "fetched_at": "2026-12-08T18:53:39Z",
+  "http_status": 200,
+  "content_sha256": "124e3f37c9cad75cabd334692c13474c94587a4ebdf764a7b2b7249175da2986",
+  "raw_path": "data/raw/v5_supplemental/ror/124e3f37c9cad75cabd334692c13474c94587a4ebdf764a7b2b7249175da2986.json.gz"
+}

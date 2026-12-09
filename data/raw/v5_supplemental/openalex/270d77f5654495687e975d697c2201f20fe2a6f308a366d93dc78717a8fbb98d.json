@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search=General+Process+Reward+Modeling+for+Robotic+Reinforcement+Learning",
+  "fetched_at": "2026-12-08T18:45:53Z",
+  "http_status": 200,
+  "content_sha256": "2cb9fb1d66cd802b496ad3c0b1bf98f4f1c3759744d120fccb2852dc453c920c",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/2cb9fb1d66cd802b496ad3c0b1bf98f4f1c3759744d120fccb2852dc453c920c.json.gz"
+}

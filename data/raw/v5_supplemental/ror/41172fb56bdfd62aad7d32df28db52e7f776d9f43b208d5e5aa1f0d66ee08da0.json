@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Agency%20for%20Science%2C%20Technology%20and%20Research%2CCFAR%20and%20IHPC%2CSingapore",
+  "raw_string": "Agency for Science, Technology and Research,CFAR and IHPC,Singapore",
+  "fetched_at": "2026-12-08T18:51:45Z",
+  "http_status": 200,
+  "content_sha256": "2e137bda34a605f9c6078a907efa117326d5286a1727ef32dbf2e225526da861",
+  "raw_path": "data/raw/v5_supplemental/ror/2e137bda34a605f9c6078a907efa117326d5286a1727ef32dbf2e225526da861.json.gz"
+}

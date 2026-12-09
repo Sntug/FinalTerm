@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Siemens%20AG%2C%20Germany",
+  "raw_string": "Siemens AG, Germany",
+  "fetched_at": "2026-12-08T18:53:55Z",
+  "http_status": 200,
+  "content_sha256": "526cd134216dfd32311ef27502c61dd234491b785b1b8b59eb7914bea322c23f",
+  "raw_path": "data/raw/v5_supplemental/ror/526cd134216dfd32311ef27502c61dd234491b785b1b8b59eb7914bea322c23f.json.gz"
+}

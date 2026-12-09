@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Lipschitz+Optimization+for+Formal+Verification+of+Homographies%22",
+  "fetched_at": "2026-12-08T18:47:40Z",
+  "http_status": 200,
+  "content_sha256": "b538c6082238516fe14817df85157db349ed00e0cb340898106fd098a36dc160",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/b538c6082238516fe14817df85157db349ed00e0cb340898106fd098a36dc160.json.gz"
+}

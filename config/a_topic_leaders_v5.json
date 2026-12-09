@@ -1,9 +1,9 @@
 {
   "version": "h10b-1.0.0",
   "query_config": "config/a_trend_queries_v5.json",
-  "query_config_sha256": "eed0ad7aac1e276778ff4d74a980d41302fb0be5994219e97f308a155fe9dfae",
+  "query_config_sha256": "73184b857a581fa3d4dd0b6727ad0ea0cf4736d268827892a7b21da42a33f06c",
   "h9_manifest": "outputs/trend/v5/sna/manifest.json",
-  "h9_manifest_sha256": "fc21f928c84bff7a0d8e86e0fe2f035f5d2cdb9810705ecd0ea1994bb2c397a0",
+  "h9_manifest_sha256": "00bd4fad314a80f48d1fceee1859acccf1fa98a98b2e52b3a5873d0e9c0eb84e",
   "leader_types": [
     "Group",
     "Institution",

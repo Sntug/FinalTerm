@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=SenseTime%20Research%20and%20Tetras.%20AI",
+  "raw_string": "SenseTime Research and Tetras. AI",
+  "fetched_at": "2026-12-08T18:51:27Z",
+  "http_status": 200,
+  "content_sha256": "54b9923a4df20cdd18c844af52c8a2db55e8834a95afb25dd515da130fee9258",
+  "raw_path": "data/raw/v5_supplemental/ror/54b9923a4df20cdd18c844af52c8a2db55e8834a95afb25dd515da130fee9258.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Jianghuai%20Advance%20Technology%20Center",
+  "raw_string": "Jianghuai Advance Technology Center",
+  "fetched_at": "2026-12-08T18:52:55Z",
+  "http_status": 200,
+  "content_sha256": "973dcbdc3fd128571c521055b94e7ca904b95926c838ba4d26dcbf699a4339da",
+  "raw_path": "data/raw/v5_supplemental/ror/973dcbdc3fd128571c521055b94e7ca904b95926c838ba4d26dcbf699a4339da.json.gz"
+}

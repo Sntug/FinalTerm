@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=MGTV%2C%20Shanhai%20Academy",
+  "raw_string": "MGTV, Shanhai Academy",
+  "fetched_at": "2026-12-08T18:54:31Z",
+  "http_status": 200,
+  "content_sha256": "f069f799c8aa35b92694b5bd653561ea0f3b183b41a7c028a9d409ea83ac96a1",
+  "raw_path": "data/raw/v5_supplemental/ror/f069f799c8aa35b92694b5bd653561ea0f3b183b41a7c028a9d409ea83ac96a1.json.gz"
+}

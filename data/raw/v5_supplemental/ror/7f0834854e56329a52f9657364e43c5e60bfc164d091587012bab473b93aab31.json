@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Equal%20contribution",
+  "raw_string": "Equal contribution",
+  "fetched_at": "2026-12-08T18:53:14Z",
+  "http_status": 200,
+  "content_sha256": "8650d1348820f3f59306ba1c413840e6e041aea4d677491ca982ca1f45fc674f",
+  "raw_path": "data/raw/v5_supplemental/ror/8650d1348820f3f59306ba1c413840e6e041aea4d677491ca982ca1f45fc674f.json.gz"
+}

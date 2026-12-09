@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Dongfeng%20USharing%20Technology%20Co",
+  "raw_string": "Dongfeng USharing Technology Co",
+  "fetched_at": "2026-12-08T18:52:36Z",
+  "http_status": 200,
+  "content_sha256": "d5810304b93e678cd9115a79f67a440b7e0253b0c2fb49df1e7e9efc4b38a108",
+  "raw_path": "data/raw/v5_supplemental/ror/d5810304b93e678cd9115a79f67a440b7e0253b0c2fb49df1e7e9efc4b38a108.json.gz"
+}

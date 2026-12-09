@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Dynamic+Label+Noise+Suppression+with+Optimal+Teacher+Pool+for+Facial+Expression+Recognition%22",
+  "fetched_at": "2026-12-08T18:45:35Z",
+  "http_status": 200,
+  "content_sha256": "26ff080438835a9ba1b3bb3e732440fa6d0558efa552a7a727d90b058f5fd071",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/26ff080438835a9ba1b3bb3e732440fa6d0558efa552a7a727d90b058f5fd071.json.gz"
+}

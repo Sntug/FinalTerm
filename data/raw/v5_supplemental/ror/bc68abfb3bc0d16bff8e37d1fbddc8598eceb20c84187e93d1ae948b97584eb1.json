@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=OPPO%20Research",
+  "raw_string": "OPPO Research",
+  "fetched_at": "2026-12-08T18:50:21Z",
+  "http_status": 200,
+  "content_sha256": "8180938ddee93335630bff59aa84e3f6bc1f6572843f1db68a995e4d926bd2a5",
+  "raw_path": "data/raw/v5_supplemental/ror/8180938ddee93335630bff59aa84e3f6bc1f6572843f1db68a995e4d926bd2a5.json.gz"
+}

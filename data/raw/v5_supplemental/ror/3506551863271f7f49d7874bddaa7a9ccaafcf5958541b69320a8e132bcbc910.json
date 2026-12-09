@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Sun%20Yat-sen%20University",
+  "raw_string": "Sun Yat-sen University",
+  "fetched_at": "2026-12-08T18:54:48Z",
+  "http_status": 200,
+  "content_sha256": "aebe66c34aa8283c99d3718a2ec7d7634329f98df5852b6359448cc3d48205a4",
+  "raw_path": "data/raw/v5_supplemental/ror/aebe66c34aa8283c99d3718a2ec7d7634329f98df5852b6359448cc3d48205a4.json.gz"
+}

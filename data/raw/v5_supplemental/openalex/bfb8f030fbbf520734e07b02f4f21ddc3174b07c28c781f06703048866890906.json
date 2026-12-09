@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Emotional+Listener+Portrait%3A+Neural+Listener+Head+Generation+with+Emotion%22",
+  "fetched_at": "2026-12-08T18:48:00Z",
+  "http_status": 200,
+  "content_sha256": "393d0eae9ed041b6378c7188a763952812612626f0bf8c3f5abe5b2a14b42d36",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/393d0eae9ed041b6378c7188a763952812612626f0bf8c3f5abe5b2a14b42d36.json.gz"
+}

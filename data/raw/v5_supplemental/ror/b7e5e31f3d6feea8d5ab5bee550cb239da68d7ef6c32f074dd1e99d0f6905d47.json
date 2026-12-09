@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Hanyang%20University",
+  "raw_string": "Hanyang University",
+  "fetched_at": "2026-12-08T18:54:32Z",
+  "http_status": 200,
+  "content_sha256": "8d0927baeb75619ada84fefbf81feca53426c353fb0a57f82ae4fd2ae082593d",
+  "raw_path": "data/raw/v5_supplemental/ror/8d0927baeb75619ada84fefbf81feca53426c353fb0a57f82ae4fd2ae082593d.json.gz"
+}

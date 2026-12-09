@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Shenzhen%20Institute%20of%20Future%20Media%20Technology",
+  "raw_string": "Shenzhen Institute of Future Media Technology",
+  "fetched_at": "2026-12-08T18:54:11Z",
+  "http_status": 200,
+  "content_sha256": "b8777556d919754c1aec6f76ecf53dd01ca759a353b2f8f96d01b52cdcaa7fd9",
+  "raw_path": "data/raw/v5_supplemental/ror/b8777556d919754c1aec6f76ecf53dd01ca759a353b2f8f96d01b52cdcaa7fd9.json.gz"
+}

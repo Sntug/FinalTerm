@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=DGIST%2CDaegu%2CRepublic%20of%20Korea",
+  "raw_string": "DGIST,Daegu,Republic of Korea",
+  "fetched_at": "2026-12-08T18:54:20Z",
+  "http_status": 200,
+  "content_sha256": "9c74d3cb1ad506190ad682f5eca5221ffa50a664d2bdcba527b0bca0e61dc3a6",
+  "raw_path": "data/raw/v5_supplemental/ror/9c74d3cb1ad506190ad682f5eca5221ffa50a664d2bdcba527b0bca0e61dc3a6.json.gz"
+}

@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Soft+Modality-Guided+Expert+Specialization+in+MoE-VLMs%22",
+  "fetched_at": "2026-12-08T18:46:15Z",
+  "http_status": 200,
+  "content_sha256": "c577359a17ab326cd3b1400e4ed4c5f22dd5e3bbb718c9a6dd89ad6c5fc5ac83",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/c577359a17ab326cd3b1400e4ed4c5f22dd5e3bbb718c9a6dd89ad6c5fc5ac83.json.gz"
+}

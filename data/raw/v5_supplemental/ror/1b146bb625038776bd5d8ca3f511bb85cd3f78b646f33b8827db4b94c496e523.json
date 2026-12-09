@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=School%20of%20Software",
+  "raw_string": "School of Software",
+  "fetched_at": "2026-12-08T18:49:39Z",
+  "http_status": 200,
+  "content_sha256": "4e947cf4b5e71de03458d74f4e1ce3a15979792ea301386429c66b3bf983e93e",
+  "raw_path": "data/raw/v5_supplemental/ror/4e947cf4b5e71de03458d74f4e1ce3a15979792ea301386429c66b3bf983e93e.json.gz"
+}

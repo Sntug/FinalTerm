@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Yinwang%20Intelligent%20Technology%20Co.%20Ltd.%20%2C",
+  "raw_string": "Yinwang Intelligent Technology Co. Ltd. ,",
+  "fetched_at": "2026-12-08T18:50:40Z",
+  "http_status": 200,
+  "content_sha256": "476eb05c6c57c209637c8cfa61318eb04db0e5d195fc1a07b09557f82c826741",
+  "raw_path": "data/raw/v5_supplemental/ror/476eb05c6c57c209637c8cfa61318eb04db0e5d195fc1a07b09557f82c826741.json.gz"
+}

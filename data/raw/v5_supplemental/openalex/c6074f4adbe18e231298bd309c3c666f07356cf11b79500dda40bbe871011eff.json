@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22SketchRevive%3A+Fine-Grained+Pixel-to-Vector+Sketch+Completion+with+Diffusion-Prior-Guided+Multimodal+LLMs%22",
+  "fetched_at": "2026-12-08T18:47:44Z",
+  "http_status": 200,
+  "content_sha256": "06d05950fe7a9c3b14cb68cd0e013d3a83e3250a5a61c035ca24e7cf76201299",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/06d05950fe7a9c3b14cb68cd0e013d3a83e3250a5a61c035ca24e7cf76201299.json.gz"
+}

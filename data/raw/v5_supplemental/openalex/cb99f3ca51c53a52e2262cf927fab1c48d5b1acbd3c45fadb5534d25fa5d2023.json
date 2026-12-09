@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search=Socratic-Geo%3A+Synthetic+Data+Generation+and+Cross-Modal+Geometric+Reasoning+via+Multi-Agent+Interaction",
+  "fetched_at": "2026-12-08T18:46:37Z",
+  "http_status": 200,
+  "content_sha256": "080bc55f0ba0acc96cb4f6393d898bb4e178d685bd4a3eb5d22d3f5f224752d9",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/080bc55f0ba0acc96cb4f6393d898bb4e178d685bd4a3eb5d22d3f5f224752d9.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Day%202%20Tampa%20%2C%20FL%20%2C%20USA%20Cordoba%20%2C%20Argentina%20Kona%20%2C%20HI%20%2C%20USA%20Simulated%20Region%20Champaign%20%2C%20IL%20%2C%20USA",
+  "raw_string": "Day 2 Tampa , FL , USA Cordoba , Argentina Kona , HI , USA Simulated Region Champaign , IL , USA",
+  "fetched_at": "2026-12-08T18:53:11Z",
+  "http_status": 200,
+  "content_sha256": "45e5a1ba4597dc79d288a2f4caf3611ac262d48cd108e35c026e9050324176fd",
+  "raw_path": "data/raw/v5_supplemental/ror/45e5a1ba4597dc79d288a2f4caf3611ac262d48cd108e35c026e9050324176fd.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Tencent%20Media%20Lab%2CUSA",
+  "raw_string": "Tencent Media Lab,USA",
+  "fetched_at": "2026-12-08T18:52:34Z",
+  "http_status": 200,
+  "content_sha256": "d27db3e2bfd71360cc7ee2b6da9500e45e5b9f57d25997d39d5ee88f2b7fed2c",
+  "raw_path": "data/raw/v5_supplemental/ror/d27db3e2bfd71360cc7ee2b6da9500e45e5b9f57d25997d39d5ee88f2b7fed2c.json.gz"
+}

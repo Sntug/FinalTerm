@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Stanford%20University%2CUSA",
+  "raw_string": "Stanford University,USA",
+  "fetched_at": "2026-12-08T18:54:51Z",
+  "http_status": 200,
+  "content_sha256": "0dd49ed2bede5ca7deddab496f545e75b84fd64ee169bb5b1ad3d29930188157",
+  "raw_path": "data/raw/v5_supplemental/ror/0dd49ed2bede5ca7deddab496f545e75b84fd64ee169bb5b1ad3d29930188157.json.gz"
+}

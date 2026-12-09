@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Li%20Auto",
+  "raw_string": "Li Auto",
+  "fetched_at": "2026-12-08T18:49:29Z",
+  "http_status": 200,
+  "content_sha256": "6186e7ce6b9ac6003e4818229eece5044aeb9542e92fedc7ec9392787524e2b0",
+  "raw_path": "data/raw/v5_supplemental/ror/6186e7ce6b9ac6003e4818229eece5044aeb9542e92fedc7ec9392787524e2b0.json.gz"
+}

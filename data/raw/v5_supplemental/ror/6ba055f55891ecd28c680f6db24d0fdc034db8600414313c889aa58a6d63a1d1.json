@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=GE%20HealthCare",
+  "raw_string": "GE HealthCare",
+  "fetched_at": "2026-12-08T18:51:54Z",
+  "http_status": 200,
+  "content_sha256": "b2924f39cd340c55ae2f0a137a29475d9cd9a14ee987ed44e38629cd71d71481",
+  "raw_path": "data/raw/v5_supplemental/ror/b2924f39cd340c55ae2f0a137a29475d9cd9a14ee987ed44e38629cd71d71481.json.gz"
+}

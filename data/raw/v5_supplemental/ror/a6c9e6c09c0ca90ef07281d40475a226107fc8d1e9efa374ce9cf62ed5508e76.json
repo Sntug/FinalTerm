@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Tongyi%20Lab%2C%20Alibaba%20Group",
+  "raw_string": "Tongyi Lab, Alibaba Group",
+  "fetched_at": "2026-12-08T18:51:43Z",
+  "http_status": 200,
+  "content_sha256": "3dd3b0c3aeb656d1e87f49b964a30c802520e4c18c09a678bd823deb6679bdf7",
+  "raw_path": "data/raw/v5_supplemental/ror/3dd3b0c3aeb656d1e87f49b964a30c802520e4c18c09a678bd823deb6679bdf7.json.gz"
+}

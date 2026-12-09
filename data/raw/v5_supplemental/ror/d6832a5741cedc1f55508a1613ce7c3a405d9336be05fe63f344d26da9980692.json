@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Li%20Auto%20Inc.%2CChina",
+  "raw_string": "Li Auto Inc.,China",
+  "fetched_at": "2026-12-08T18:51:04Z",
+  "http_status": 200,
+  "content_sha256": "e5b71a8d565cd0d5545d2776fc5eadbdf8859ad2198dc62dca08cb4790fd3b79",
+  "raw_path": "data/raw/v5_supplemental/ror/e5b71a8d565cd0d5545d2776fc5eadbdf8859ad2198dc62dca08cb4790fd3b79.json.gz"
+}

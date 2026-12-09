@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Graduate%20School%20of%20Data%20Science",
+  "raw_string": "Graduate School of Data Science",
+  "fetched_at": "2026-12-08T18:51:24Z",
+  "http_status": 200,
+  "content_sha256": "5411f1167ba2d63f1ffa5626279961c2532252f94a57aa5ef0e65995700d00b0",
+  "raw_path": "data/raw/v5_supplemental/ror/5411f1167ba2d63f1ffa5626279961c2532252f94a57aa5ef0e65995700d00b0.json.gz"
+}

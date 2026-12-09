@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=University%20of%20Maryland%2C%20College%20Park",
+  "raw_string": "University of Maryland, College Park",
+  "fetched_at": "2026-12-08T18:53:42Z",
+  "http_status": 200,
+  "content_sha256": "7eec8cecc8ebca3096bfd64cf9fecee5ceed30eea37dd10669227ce846bab999",
+  "raw_path": "data/raw/v5_supplemental/ror/7eec8cecc8ebca3096bfd64cf9fecee5ceed30eea37dd10669227ce846bab999.json.gz"
+}

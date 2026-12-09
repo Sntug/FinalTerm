@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Key%20Laboratory%20of%20Computing%20Power%20Network%20and%20Information%20Security%20%2C%20Ministry%20of%20Education%20%2C",
+  "raw_string": "Key Laboratory of Computing Power Network and Information Security , Ministry of Education ,",
+  "fetched_at": "2026-12-08T18:53:26Z",
+  "http_status": 200,
+  "content_sha256": "8c2e99f9de53a3b2d42ea0b456dd17036a618b0c0313050bccfc025b558cd4ab",
+  "raw_path": "data/raw/v5_supplemental/ror/8c2e99f9de53a3b2d42ea0b456dd17036a618b0c0313050bccfc025b558cd4ab.json.gz"
+}

@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22%24%5Coslash%24+Source+Models+Leak+What+They+Shouldn%27t+%24%5Cnrightarrow%24%3A+Unlearning+Zero-Shot+Transfer+in+Domain+Adaptation+Through+Adversarial+Optimization%22",
+  "fetched_at": "2026-12-08T18:44:30Z",
+  "http_status": 200,
+  "content_sha256": "46ffe76bb208fcc68bf4ed38c51c8bbf7895e093b32c5b7cc8436fa4b54bd39a",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/46ffe76bb208fcc68bf4ed38c51c8bbf7895e093b32c5b7cc8436fa4b54bd39a.json.gz"
+}

@@ -192,3 +192,16 @@
 /config/a_pages_v4.json text eol=lf
 /config/b_rag_v4.json text eol=lf
 /config/active_release.json text eol=lf
+
+# Synchronized v5 release artifacts and supplemental caches preserve exact bytes and SHA256 hashes across platforms.
+/data/raw/v5_supplemental/** -text
+/data/processed/mxh_cv_trend_v5/** -text
+/outputs/trend/v5/** -text
+/config/institution_aliases_v5.json text eol=lf
+/config/trend_sna_v5.json text eol=lf
+/config/trend_metrics_v5.json text eol=lf
+/config/a_trend_queries_v5.json text eol=lf
+/config/a_topic_leaders_v5.json text eol=lf
+/config/b_embed_v5.json text eol=lf
+/config/a_pages_v5.json text eol=lf
+/config/b_rag_v5.json text eol=lf

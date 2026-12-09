@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Huawei%20International",
+  "raw_string": "Huawei International",
+  "fetched_at": "2026-12-08T18:51:18Z",
+  "http_status": 200,
+  "content_sha256": "1f9b153223773445807cd638c97088b3309350fb966b5d2da0842fa6aacb633f",
+  "raw_path": "data/raw/v5_supplemental/ror/1f9b153223773445807cd638c97088b3309350fb966b5d2da0842fa6aacb633f.json.gz"
+}

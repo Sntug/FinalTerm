@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=AI%20Institute%2C%20Shanghai%20Jiao%20Tong%20University",
+  "raw_string": "AI Institute, Shanghai Jiao Tong University",
+  "fetched_at": "2026-12-08T18:55:02Z",
+  "http_status": 200,
+  "content_sha256": "72cd77e7359b84307118f4fa9c3636b39fbeafb215f785977ac952d687cc2b53",
+  "raw_path": "data/raw/v5_supplemental/ror/72cd77e7359b84307118f4fa9c3636b39fbeafb215f785977ac952d687cc2b53.json.gz"
+}

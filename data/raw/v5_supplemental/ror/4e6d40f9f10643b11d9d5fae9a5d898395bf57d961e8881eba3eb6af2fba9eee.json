@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=E-Byte.com%20%2C%20Beijing%20%2C%20China",
+  "raw_string": "E-Byte.com , Beijing , China",
+  "fetched_at": "2026-12-08T18:52:57Z",
+  "http_status": 200,
+  "content_sha256": "5ebeac86c962fe5d263a266bb4f92aedbc0b016a644bc0032077879b7535532e",
+  "raw_path": "data/raw/v5_supplemental/ror/5ebeac86c962fe5d263a266bb4f92aedbc0b016a644bc0032077879b7535532e.json.gz"
+}

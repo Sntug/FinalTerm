@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Shenzhen%20Loop%20Area%20Institute",
+  "raw_string": "Shenzhen Loop Area Institute",
+  "fetched_at": "2026-12-08T18:51:14Z",
+  "http_status": 200,
+  "content_sha256": "8740df4db28ada5be98d10a49a66b415502d1b07506d78610e62cb6bbb9ef060",
+  "raw_path": "data/raw/v5_supplemental/ror/8740df4db28ada5be98d10a49a66b415502d1b07506d78610e62cb6bbb9ef060.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=LLM%20Team%20%2C%20Shopee%20Pte.%20Ltd.%20%2C%20Shanghai%20%2C%20China",
+  "raw_string": "LLM Team , Shopee Pte. Ltd. , Shanghai , China",
+  "fetched_at": "2026-12-08T18:50:17Z",
+  "http_status": 200,
+  "content_sha256": "83fb56e32f3cc49e9f4dedc619535cd1f5dc39be4494f25ecaf07e07fcfe84ba",
+  "raw_path": "data/raw/v5_supplemental/ror/83fb56e32f3cc49e9f4dedc619535cd1f5dc39be4494f25ecaf07e07fcfe84ba.json.gz"
+}

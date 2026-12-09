@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Beijing%20University%20of%20Technology",
+  "raw_string": "Beijing University of Technology",
+  "fetched_at": "2026-12-08T18:51:40Z",
+  "http_status": 200,
+  "content_sha256": "dfc3f228769ea08d9936eb865a7c27023f94d1d1144bbb83b710b546e24b92f1",
+  "raw_path": "data/raw/v5_supplemental/ror/dfc3f228769ea08d9936eb865a7c27023f94d1d1144bbb83b710b546e24b92f1.json.gz"
+}

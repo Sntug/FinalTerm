@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Department%20of%20Psychological%20and%20Cognitive%20Sciences",
+  "raw_string": "Department of Psychological and Cognitive Sciences",
+  "fetched_at": "2026-12-08T18:53:01Z",
+  "http_status": 200,
+  "content_sha256": "ccd3911aa2d72ecdc0cdf432591533aaca24aa20535840e1e93efa1e8ac58813",
+  "raw_path": "data/raw/v5_supplemental/ror/ccd3911aa2d72ecdc0cdf432591533aaca24aa20535840e1e93efa1e8ac58813.json.gz"
+}

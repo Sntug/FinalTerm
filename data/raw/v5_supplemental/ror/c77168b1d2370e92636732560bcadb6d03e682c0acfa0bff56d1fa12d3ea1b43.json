@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=University%20of%20Science%20and%20Technology",
+  "raw_string": "University of Science and Technology",
+  "fetched_at": "2026-12-08T18:50:01Z",
+  "http_status": 200,
+  "content_sha256": "dfbad69f83f6f2ab608bb0cba1f11c89c5eaf8c5bdf10c039c2eaed3adbd9162",
+  "raw_path": "data/raw/v5_supplemental/ror/dfbad69f83f6f2ab608bb0cba1f11c89c5eaf8c5bdf10c039c2eaed3adbd9162.json.gz"
+}

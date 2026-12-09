@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Rapid+Network+Adaptation%3A+Learning+to+Adapt+Neural+Networks+Using+Test-Time+Feedback%22",
+  "fetched_at": "2026-12-08T18:47:54Z",
+  "http_status": 200,
+  "content_sha256": "fe8b570c5ff544b4d9d1c2275f1179bb1a5caa949fcf9e4b54023ac9b7881feb",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/fe8b570c5ff544b4d9d1c2275f1179bb1a5caa949fcf9e4b54023ac9b7881feb.json.gz"
+}

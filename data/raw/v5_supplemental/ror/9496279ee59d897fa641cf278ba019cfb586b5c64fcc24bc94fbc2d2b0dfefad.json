@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Adobe%20Research%20Image%20Generation",
+  "raw_string": "Adobe Research Image Generation",
+  "fetched_at": "2026-12-08T18:49:35Z",
+  "http_status": 200,
+  "content_sha256": "0610dc6ca320538197df9c80102d6bfde68d2ad8bac4c6c68d7bf20caafbd28b",
+  "raw_path": "data/raw/v5_supplemental/ror/0610dc6ca320538197df9c80102d6bfde68d2ad8bac4c6c68d7bf20caafbd28b.json.gz"
+}

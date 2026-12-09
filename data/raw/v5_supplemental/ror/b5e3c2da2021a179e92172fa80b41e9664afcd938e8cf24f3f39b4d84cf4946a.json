@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=The%20National%20Key%20Laboratory%20of%20Autonomous%20Intelligent%20Unmanned%20Systems%2CShanghai%2CChina",
+  "raw_string": "The National Key Laboratory of Autonomous Intelligent Unmanned Systems,Shanghai,China",
+  "fetched_at": "2026-12-08T18:52:19Z",
+  "http_status": 200,
+  "content_sha256": "4db3a6949acd3a1005c83b52d304eb676e04f1d28cb8b614c8c6fd23d97be523",
+  "raw_path": "data/raw/v5_supplemental/ror/4db3a6949acd3a1005c83b52d304eb676e04f1d28cb8b614c8c6fd23d97be523.json.gz"
+}

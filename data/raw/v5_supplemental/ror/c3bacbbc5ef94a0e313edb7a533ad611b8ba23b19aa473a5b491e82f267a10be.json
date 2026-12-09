@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=The%20Chinese%20University%20of%20Hong%20Kong",
+  "raw_string": "The Chinese University of Hong Kong",
+  "fetched_at": "2026-12-08T18:53:20Z",
+  "http_status": 200,
+  "content_sha256": "436ffa0e8299a70812a1c4125da94c624a697ae2085f4c7a29fdd6853e307c5c",
+  "raw_path": "data/raw/v5_supplemental/ror/436ffa0e8299a70812a1c4125da94c624a697ae2085f4c7a29fdd6853e307c5c.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Saab%20AB",
+  "raw_string": "Saab AB",
+  "fetched_at": "2026-12-08T18:52:05Z",
+  "http_status": 200,
+  "content_sha256": "91d552082fd7aa103a3b25afae5de9d60dd1a921d5b1215a7fd1bc05a596a130",
+  "raw_path": "data/raw/v5_supplemental/ror/91d552082fd7aa103a3b25afae5de9d60dd1a921d5b1215a7fd1bc05a596a130.json.gz"
+}

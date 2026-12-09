@@ -1,12 +1,12 @@
 {
   "version": "a-pages-1.0.0",
   "project_id": "mxh_cv_trend",
-  "snapshot_id": "snapshot:v2:c0f0fe0cbaecd76702b77a9cd6d2a77b900878d702e31bc0119b0a93de3217d5",
-  "content_sha256": "dce0d946c2ef900687bc2708a6a152d7ca345c1ee8d9edf4c38c95b13cb7ffcf",
+  "snapshot_id": "snapshot:v2:1d577e4fba12609cb19ce166b2258d4194b7d9e89a79cfa7bf520a8bdeb3b7c2",
+  "content_sha256": "26dde3f96167b148f606417a9afcb0346130d344be04bf05af16bb11117507ba",
   "metrics_manifest": "outputs/trend/v5/metrics/metrics_manifest.json",
-  "metrics_manifest_sha256": "89369472b93f28de185fa53475e1a1d86ec4c1e057cc74fd2875b3df5569bc95",
+  "metrics_manifest_sha256": "016c95e6fd766adcd270276b1e989c39c9b313871ab88964386dcf2c8ab417d8",
   "query_manifest": "outputs/trend/v5/h11_a/manifest.json",
-  "query_manifest_sha256": "8e19fe9bf9204ea335f72f09ce4fb3d29cee9dc2e0fc2c70e2c0684c3d1dfd13",
+  "query_manifest_sha256": "276e5fcc9b414e1a69b42c8621f183be1f4e8e81c413270f4c5cd1604bd2ad3a",
   "graph_manifest": "data/processed/mxh_cv_trend_v5/graph/snapshot_manifest.json",
   "query_config": "config/a_trend_queries_v5.json",
   "h9_summary": "outputs/trend/v5/sna/summary.json",
@@ -18,5 +18,6 @@
     "max_graph_authors": 20,
     "max_graph_nodes": 80
   },
-  "display_note": "Display limits only; synchronized v5 preview release."
+  "display_note": "Display limits only; synchronized v5 preview release.",
+  "allow_offline_preview": true
 }

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=University%20of%20Central%20Florida",
+  "raw_string": "University of Central Florida",
+  "fetched_at": "2026-12-08T18:54:42Z",
+  "http_status": 200,
+  "content_sha256": "1de3a0435fa6c97163fc7cc1c4183b8bdc3885d67e6284dbd4966c59ad926304",
+  "raw_path": "data/raw/v5_supplemental/ror/1de3a0435fa6c97163fc7cc1c4183b8bdc3885d67e6284dbd4966c59ad926304.json.gz"
+}

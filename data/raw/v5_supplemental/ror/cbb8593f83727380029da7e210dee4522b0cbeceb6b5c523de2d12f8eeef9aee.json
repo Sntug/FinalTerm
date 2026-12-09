@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Beijing%20Big%20Data%20Centre",
+  "raw_string": "Beijing Big Data Centre",
+  "fetched_at": "2026-12-08T18:53:48Z",
+  "http_status": 200,
+  "content_sha256": "e5ad3ab23b8ee3d88ade5d65f00f9d0085d551bb0956e9f08bb4fd1126cbb400",
+  "raw_path": "data/raw/v5_supplemental/ror/e5ad3ab23b8ee3d88ade5d65f00f9d0085d551bb0956e9f08bb4fd1126cbb400.json.gz"
+}

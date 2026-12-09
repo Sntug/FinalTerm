@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22MapRoute%3APrecise-Concept+Erasing+Mappers+via+Semantic+Routing%22",
+  "fetched_at": "2026-12-08T18:45:22Z",
+  "http_status": 200,
+  "content_sha256": "a7eb68bf2e6aed4a2d35187fa2dea644499c50873ee47c8f0ce4484153143fc7",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/a7eb68bf2e6aed4a2d35187fa2dea644499c50873ee47c8f0ce4484153143fc7.json.gz"
+}

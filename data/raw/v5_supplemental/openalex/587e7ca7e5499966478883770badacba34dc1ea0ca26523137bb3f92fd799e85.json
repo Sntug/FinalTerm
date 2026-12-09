@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search=Seam360GS%3A+Seamless+360deg+Gaussian+Splatting+from+Real-World+Omnidirectional+Images",
+  "fetched_at": "2026-12-08T18:48:12Z",
+  "http_status": 200,
+  "content_sha256": "d0ae3eaf109a889e34acb097ba6658165310524d6e21848b654f63a5e7600fa3",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/d0ae3eaf109a889e34acb097ba6658165310524d6e21848b654f63a5e7600fa3.json.gz"
+}

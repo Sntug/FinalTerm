@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22RoSAMDepth%3A+Robust+Self-supervised+Depth+Estimation+Leveraging+Segment+Anything+Model%22",
+  "fetched_at": "2026-12-08T18:44:21Z",
+  "http_status": 200,
+  "content_sha256": "8567dbaf7feaa93e5c6ad50606fee1c7d465eb9e4d152b380fd2de7ff43782ac",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/8567dbaf7feaa93e5c6ad50606fee1c7d465eb9e4d152b380fd2de7ff43782ac.json.gz"
+}

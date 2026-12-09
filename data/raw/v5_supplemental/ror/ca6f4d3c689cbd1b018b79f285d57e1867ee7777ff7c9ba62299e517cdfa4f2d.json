@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Independent%20Researcher",
+  "raw_string": "Independent Researcher",
+  "fetched_at": "2026-12-08T18:49:37Z",
+  "http_status": 200,
+  "content_sha256": "8c9a07cb5f77fe024d8d0dfc4bd179b0fd18a1d3ef50665864998824b428c6df",
+  "raw_path": "data/raw/v5_supplemental/ror/8c9a07cb5f77fe024d8d0dfc4bd179b0fd18a1d3ef50665864998824b428c6df.json.gz"
+}

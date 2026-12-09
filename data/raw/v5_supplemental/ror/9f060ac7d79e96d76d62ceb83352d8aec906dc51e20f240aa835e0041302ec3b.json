@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Wuhan%20University",
+  "raw_string": "Wuhan University",
+  "fetched_at": "2026-12-08T18:54:37Z",
+  "http_status": 200,
+  "content_sha256": "933c5cdb4bb6824e918c7702b09a682a72b7223699b701841d04480ac83f1542",
+  "raw_path": "data/raw/v5_supplemental/ror/933c5cdb4bb6824e918c7702b09a682a72b7223699b701841d04480ac83f1542.json.gz"
+}

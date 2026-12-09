@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Anhui%20Polytechnic%20University",
+  "raw_string": "Anhui Polytechnic University",
+  "fetched_at": "2026-12-08T18:53:32Z",
+  "http_status": 200,
+  "content_sha256": "a5cb58cc00ebce2874a19f2cda4f724587f8759c0c62195a7f7b2ed92e003d5d",
+  "raw_path": "data/raw/v5_supplemental/ror/a5cb58cc00ebce2874a19f2cda4f724587f8759c0c62195a7f7b2ed92e003d5d.json.gz"
+}

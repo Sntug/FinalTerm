@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Drake%20University%2CDepartment%20of%20Mathematics%20and%20Computer%20Science%2CDes%20Moines%2CIA%2CUSA",
+  "raw_string": "Drake University,Department of Mathematics and Computer Science,Des Moines,IA,USA",
+  "fetched_at": "2026-12-08T18:54:16Z",
+  "http_status": 200,
+  "content_sha256": "50b7ad893dc3ac13519d3d973ccdc3a4bcb4b42fe98f9e3491dc6a38013cde53",
+  "raw_path": "data/raw/v5_supplemental/ror/50b7ad893dc3ac13519d3d973ccdc3a4bcb4b42fe98f9e3491dc6a38013cde53.json.gz"
+}

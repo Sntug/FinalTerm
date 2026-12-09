@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Forecasting+3D+Scanpaths+in+Egocentric+Video%22",
+  "fetched_at": "2026-12-08T18:44:45Z",
+  "http_status": 200,
+  "content_sha256": "967576c7779627a910a669f8a0201e5724437617ebb2ab1d2cae7da0208fcfab",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/967576c7779627a910a669f8a0201e5724437617ebb2ab1d2cae7da0208fcfab.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Imperial%20College%20London",
+  "raw_string": "Imperial College London",
+  "fetched_at": "2026-12-08T18:52:24Z",
+  "http_status": 200,
+  "content_sha256": "9e110851b1c86521b37be7082c988bc6bb7ec6ef4a20c1cdbb7f25bb736a48b3",
+  "raw_path": "data/raw/v5_supplemental/ror/9e110851b1c86521b37be7082c988bc6bb7ec6ef4a20c1cdbb7f25bb736a48b3.json.gz"
+}

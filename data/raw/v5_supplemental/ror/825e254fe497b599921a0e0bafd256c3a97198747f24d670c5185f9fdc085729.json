@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=School%20of%20Computer%20Science%20and%20Technology%2C%20Harbin%20Institute%20of%20Technology",
+  "raw_string": "School of Computer Science and Technology, Harbin Institute of Technology",
+  "fetched_at": "2026-12-08T18:51:58Z",
+  "http_status": 200,
+  "content_sha256": "3c38da3272242c8db2964ee8232e2c9c105ec4428a96956714b8e5e2fd1a7779",
+  "raw_path": "data/raw/v5_supplemental/ror/3c38da3272242c8db2964ee8232e2c9c105ec4428a96956714b8e5e2fd1a7779.json.gz"
+}

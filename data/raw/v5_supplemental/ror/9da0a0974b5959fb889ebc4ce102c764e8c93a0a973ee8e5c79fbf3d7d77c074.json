@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Multi-Hazard%20Early%20Warning%20Key%20Laboratory%20of%20Sichuan%20Province",
+  "raw_string": "Multi-Hazard Early Warning Key Laboratory of Sichuan Province",
+  "fetched_at": "2026-12-08T18:52:47Z",
+  "http_status": 200,
+  "content_sha256": "005b644f3a6a6d5a9c14a9f2c3838cc0693d3b17dc98b80464116713cf12e377",
+  "raw_path": "data/raw/v5_supplemental/ror/005b644f3a6a6d5a9c14a9f2c3838cc0693d3b17dc98b80464116713cf12e377.json.gz"
+}

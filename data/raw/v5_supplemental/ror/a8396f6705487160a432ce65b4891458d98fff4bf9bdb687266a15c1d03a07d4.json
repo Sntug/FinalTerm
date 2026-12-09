@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Yangtze%20River%20Delta%20HIT%20Robot%20Technology%20Research%20Institute%20%2C%20China",
+  "raw_string": "Yangtze River Delta HIT Robot Technology Research Institute , China",
+  "fetched_at": "2026-12-08T18:50:42Z",
+  "http_status": 200,
+  "content_sha256": "f72eed49634dc81208457977fb7ebc5f1464e0594c741895e41419ba08b62b3f",
+  "raw_path": "data/raw/v5_supplemental/ror/f72eed49634dc81208457977fb7ebc5f1464e0594c741895e41419ba08b62b3f.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Axelera%20AI",
+  "raw_string": "Axelera AI",
+  "fetched_at": "2026-12-08T18:50:22Z",
+  "http_status": 200,
+  "content_sha256": "2f965fbcf954f0a2060893a561be068a3f88f9c4b6414c7eacda12c52b4346c4",
+  "raw_path": "data/raw/v5_supplemental/ror/2f965fbcf954f0a2060893a561be068a3f88f9c4b6414c7eacda12c52b4346c4.json.gz"
+}

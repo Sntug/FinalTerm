@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22SE%283%29-Equivariance+with+Geometric+and+Topological+Guidance+for+Category-Level+Object+Pose+Estimation%22",
+  "fetched_at": "2026-12-08T18:46:24Z",
+  "http_status": 200,
+  "content_sha256": "fa42ff22030ea397298aec6f5d9c18d8484079144f9a4f7dde46261d7fa427e1",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/fa42ff22030ea397298aec6f5d9c18d8484079144f9a4f7dde46261d7fa427e1.json.gz"
+}

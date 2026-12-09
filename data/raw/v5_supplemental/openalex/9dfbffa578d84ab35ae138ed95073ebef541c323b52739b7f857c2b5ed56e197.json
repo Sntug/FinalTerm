@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search=SL2A-INR%3A+Single-Layer+Learnable+Activation+for+Implicit+Neural+Representation",
+  "fetched_at": "2026-12-08T18:48:07Z",
+  "http_status": 200,
+  "content_sha256": "4820450650bef73335ec6c34359799210add87d823a322505287232d21bef9cf",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/4820450650bef73335ec6c34359799210add87d823a322505287232d21bef9cf.json.gz"
+}

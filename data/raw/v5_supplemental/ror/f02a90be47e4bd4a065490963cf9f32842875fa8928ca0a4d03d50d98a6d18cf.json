@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Institute%20of%20Artificial%20Intelligence%2C%20China%20Telecom",
+  "raw_string": "Institute of Artificial Intelligence, China Telecom",
+  "fetched_at": "2026-12-08T18:54:49Z",
+  "http_status": 200,
+  "content_sha256": "645adef4ef413cdc6269bad7d1782513ac0e2aa09a56b403ebf03dd91b8f86da",
+  "raw_path": "data/raw/v5_supplemental/ror/645adef4ef413cdc6269bad7d1782513ac0e2aa09a56b403ebf03dd91b8f86da.json.gz"
+}

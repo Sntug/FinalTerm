@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22ALLNet%3A+Multi-task+Dense+Prediction+for+Degraded+Images%22",
+  "fetched_at": "2026-12-08T18:45:50Z",
+  "http_status": 200,
+  "content_sha256": "39a97ee1250ae1f4b27c21cd4c974a84b781208a42fd9da364360f0e1d0dda76",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/39a97ee1250ae1f4b27c21cd4c974a84b781208a42fd9da364360f0e1d0dda76.json.gz"
+}

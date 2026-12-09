@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22UniPre3D%3A+Unified+Pre-training+of+3D+Point+Cloud+Models+with+Cross-Modal+Gaussian+Splatting%22",
+  "fetched_at": "2026-12-08T18:44:12Z",
+  "http_status": 200,
+  "content_sha256": "8f16a011a9358b58e09735f24a8377a0070b48eeb63bbab1496da5b81cd8f4c1",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/8f16a011a9358b58e09735f24a8377a0070b48eeb63bbab1496da5b81cd8f4c1.json.gz"
+}

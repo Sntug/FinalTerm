@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=%C3%89TS%20Montreal%2CCanada",
+  "raw_string": "ÉTS Montreal,Canada",
+  "fetched_at": "2026-12-08T18:52:45Z",
+  "http_status": 200,
+  "content_sha256": "f3bb4ff0009cfdfcbffb5568bf70fba6308c2c8007e224652e9ccc094807ec5d",
+  "raw_path": "data/raw/v5_supplemental/ror/f3bb4ff0009cfdfcbffb5568bf70fba6308c2c8007e224652e9ccc094807ec5d.json.gz"
+}

@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22RetFormer%3A+Multimodal+Retrieval+for+Enhancing+Image+Recognition%22",
+  "fetched_at": "2026-12-08T18:45:43Z",
+  "http_status": 200,
+  "content_sha256": "9b392bb06ad0a7e1bfe24140fa9cf3762bf55f71d9e8040b65dbc3a511f2dc00",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/9b392bb06ad0a7e1bfe24140fa9cf3762bf55f71d9e8040b65dbc3a511f2dc00.json.gz"
+}

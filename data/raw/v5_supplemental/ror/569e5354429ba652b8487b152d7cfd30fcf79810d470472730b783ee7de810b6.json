@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Shanghai%20Shizhuang%20Information%20Technology%20Co.%2C%20Ltd",
+  "raw_string": "Shanghai Shizhuang Information Technology Co., Ltd",
+  "fetched_at": "2026-12-08T18:52:27Z",
+  "http_status": 200,
+  "content_sha256": "8f0f54398bbe92052074c7929eb31397920dfdb06589d4cdf40a72f5f5080e8b",
+  "raw_path": "data/raw/v5_supplemental/ror/8f0f54398bbe92052074c7929eb31397920dfdb06589d4cdf40a72f5f5080e8b.json.gz"
+}

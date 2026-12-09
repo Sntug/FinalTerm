@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Shaanxi%20Yulan%20Jiuzhou%20Intelligent%20Optoelectronic%20Technology%20Co.%2C%20Ltd",
+  "raw_string": "Shaanxi Yulan Jiuzhou Intelligent Optoelectronic Technology Co., Ltd",
+  "fetched_at": "2026-12-08T18:53:49Z",
+  "http_status": 200,
+  "content_sha256": "1c50d50b87e6ee51c0c2cb135381eeee8478d14be94bac62439ae66fb330fe10",
+  "raw_path": "data/raw/v5_supplemental/ror/1c50d50b87e6ee51c0c2cb135381eeee8478d14be94bac62439ae66fb330fe10.json.gz"
+}

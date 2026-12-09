@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=University%20of%20California%20%2C%20San%20Diego",
+  "raw_string": "University of California , San Diego",
+  "fetched_at": "2026-12-08T18:53:07Z",
+  "http_status": 200,
+  "content_sha256": "4a606c13a259b5e5b2edec0e301a179d691a9f9f4c7047c0e4121f5401e512a7",
+  "raw_path": "data/raw/v5_supplemental/ror/4a606c13a259b5e5b2edec0e301a179d691a9f9f4c7047c0e4121f5401e512a7.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=The%20Ohio%20State%20University",
+  "raw_string": "The Ohio State University",
+  "fetched_at": "2026-12-08T18:50:55Z",
+  "http_status": 200,
+  "content_sha256": "67952e3d7a59a093a6f783f4544773ddbaeb5046a9ac4f5679acfd409126f125",
+  "raw_path": "data/raw/v5_supplemental/ror/67952e3d7a59a093a6f783f4544773ddbaeb5046a9ac4f5679acfd409126f125.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Lovart%20AI",
+  "raw_string": "Lovart AI",
+  "fetched_at": "2026-12-08T18:53:06Z",
+  "http_status": 200,
+  "content_sha256": "6bc1b174dc30477cc2db4e5ef6afa497ffa12aa87855e3d2b5ce3605f49f9edb",
+  "raw_path": "data/raw/v5_supplemental/ror/6bc1b174dc30477cc2db4e5ef6afa497ffa12aa87855e3d2b5ce3605f49f9edb.json.gz"
+}

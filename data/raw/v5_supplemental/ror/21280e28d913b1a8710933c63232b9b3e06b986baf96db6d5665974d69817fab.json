@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Meta%20Reality%20Labs%20Research",
+  "raw_string": "Meta Reality Labs Research",
+  "fetched_at": "2026-12-08T18:49:46Z",
+  "http_status": 200,
+  "content_sha256": "8706267a4e54b0b10f53fdbdcb4531a6d571a4d9eab4bd20dbc62bee165f9cd7",
+  "raw_path": "data/raw/v5_supplemental/ror/8706267a4e54b0b10f53fdbdcb4531a6d571a4d9eab4bd20dbc62bee165f9cd7.json.gz"
+}

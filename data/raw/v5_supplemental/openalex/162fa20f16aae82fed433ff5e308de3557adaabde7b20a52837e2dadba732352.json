@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22DeepAlign%3A+Mitigating+Modality+Conflict+through+Modality-Specific+Alignment%22",
+  "fetched_at": "2026-12-08T18:45:11Z",
+  "http_status": 200,
+  "content_sha256": "aa2c522437f15fc6c56b7ad2575ddf17a56496b9a91523a01155adfe59aec59e",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/aa2c522437f15fc6c56b7ad2575ddf17a56496b9a91523a01155adfe59aec59e.json.gz"
+}

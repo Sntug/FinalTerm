@@ -18,7 +18,8 @@ from src.collect.common import REPO_ROOT, json_bytes, now_utc, record_bytes, wit
 from src.collect.contract import contract, load_records, validate_records
 from src.collect.pilot import snapshot_payload
 from src.graph.export_graph import build as build_base_graph
-from src.graph.load_neo4j import content_hash, read_snapshot
+from src.graph.load_neo4j import content_hash, credentials, read_snapshot
+from src.graph.snapshot import database_checks
 from src.nlp.validation import combine as combine_tables
 
 CODE_VERSION = "v5-snapshot-1.0.0"
@@ -109,7 +110,7 @@ def _graph_summary(graph_dir: Path) -> dict:
     }
 
 
-def run(root: Path = REPO_ROOT):
+def run(root: Path = REPO_ROOT, *, lock_neo4j: bool = False):
     root = Path(root).resolve()
     spec = contract()
     a2_base = within(root, "data/processed/mxh_cv_trend_v5/a2")
@@ -135,7 +136,10 @@ def run(root: Path = REPO_ROOT):
         if not entry.get("openalex_id") and entry.get("ror") in oa_by_ror:
             entry["openalex_id"] = oa_by_ror[entry["ror"]]
 
-    created = now_utc()
+    nlp_manifest_rel = "data/processed/mxh_cv_trend_v5/nlp/snapshot_manifest.json"
+    nlp_dir = within(root, "data/processed/mxh_cv_trend_v5/nlp")
+    nlp_manifest = json.loads((nlp_dir / "snapshot_manifest.json").read_text(encoding="utf-8"))
+    created = max([*(m["created_at"] for _, m, _, _ in loaded.values()), nlp_manifest["created_at"]])
     h5_inputs = []
     h5_tables_list = []
     for ed_name, _, _ in EDITIONS:
@@ -187,9 +191,7 @@ def run(root: Path = REPO_ROOT):
     graph_cfg = {"project_id": "mxh_cv_trend", "reconcile_cross_edition": True, "inputs": h5_inputs}
     nodes, edges, manifests, inputs, report = build_base_graph(graph_cfg, root)
 
-    # Merge locked H7 v4 NLP topic nodes & edges (no Neo4j calls)
-    nlp_dir = within(root, "data/processed/mxh_cv_trend_v4/nlp")
-    nlp_manifest = json.loads((nlp_dir / "snapshot_manifest.json").read_text(encoding="utf-8"))
+    # Merge v5 H7 NLP topic nodes & edges (no Neo4j calls unless lock_neo4j=True)
     nlp_nodes = load_records(nlp_dir / "nodes.csv")
     nlp_edges = load_records(nlp_dir / "edges.csv")
     nlp_evidence = load_records(nlp_dir / "evidence.jsonl")
@@ -288,35 +290,63 @@ def run(root: Path = REPO_ROOT):
     _, snap_nodes, snap_rels = read_snapshot(graph_dir, "mxh_cv_trend")
     chash = content_hash(snap_nodes, snap_rels)
     expected_counts = {k: g_manifest[k] for k in COUNT_KEYS}
-    receipt = {
-        "mode": "lock",
-        "locked": True,
-        "neo4j_skipped_offline_preview": True,
-        "status": "OFFLINE_PREVIEW_V5",
-        "blockers": [],
-        "missing_editions": [],
-        "project_id": "mxh_cv_trend",
-        "snapshot_dir": graph_rel,
-        "snapshot_id": g_manifest["snapshot_id"],
-        "content_sha256": chash,
-        "h7": g_manifest["h7"],
-        "conditions": {
-            "contract": {"passed": True, "tables_checked": len(files)},
-            "double_load": {"passed": True, "csv_hash": chash, "load_hashes": [chash, chash]},
-            "recount": {"passed": True, "manifest": expected_counts, "neo4j": expected_counts},
-        },
-        "checked_at": created,
-    }
+    if lock_neo4j:
+        db_hash, db_conds = database_checks(graph_dir, g_manifest, credentials())
+        locked = bool(db_conds["double_load"]["passed"] and db_conds["recount"]["passed"])
+        receipt = {
+            "mode": "lock",
+            "locked": locked,
+            "status": "ĐÃ KHÓA" if locked else "CHƯA KHÓA",
+            "blockers": [] if locked else ["Neo4j verification failed"],
+            "missing_editions": [],
+            "project_id": "mxh_cv_trend",
+            "snapshot_dir": graph_rel,
+            "snapshot_id": g_manifest["snapshot_id"],
+            "content_sha256": db_hash,
+            "h7": {**g_manifest["h7"], "path": nlp_manifest_rel},
+            "conditions": {
+                "contract": {"passed": True, "tables_checked": len(files)},
+                **db_conds,
+            },
+            "checked_at": now_utc(),
+        }
+    else:
+        receipt = {
+            "mode": "offline_preview",
+            "locked": False,
+            "neo4j_skipped_offline_preview": True,
+            "status": "OFFLINE_PREVIEW_V5",
+            "blockers": ["Neo4j double-load and recount have not been executed (offline preview)"],
+            "missing_editions": [],
+            "project_id": "mxh_cv_trend",
+            "snapshot_dir": graph_rel,
+            "snapshot_id": g_manifest["snapshot_id"],
+            "content_sha256": chash,
+            "h7": {**g_manifest["h7"], "path": nlp_manifest_rel},
+            "conditions": {
+                "contract": {"passed": True, "tables_checked": len(files)},
+                "double_load": {"passed": None, "status": "not_run", "csv_hash": chash, "load_hashes": []},
+                "recount": {"passed": None, "status": "not_run", "manifest": expected_counts, "neo4j": None},
+            },
+            "checked_at": created,
+        }
     check_path = root / "outputs/trend/v5/snapshot_check.json"
     check_path.parent.mkdir(parents=True, exist_ok=True)
     check_path.write_bytes(json_bytes(receipt))
-    return {"graph": _graph_summary(graph_dir), "reconciliation": g_manifest["reconciliation"], "content_sha256": chash, "snapshot_id": g_manifest["snapshot_id"]}
+    return {
+        "graph": _graph_summary(graph_dir),
+        "reconciliation": g_manifest["reconciliation"],
+        "content_sha256": chash,
+        "snapshot_id": g_manifest["snapshot_id"],
+        "locked": receipt["locked"],
+    }
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.parse_args()
-    res = run(REPO_ROOT)
+    parser.add_argument("--lock-neo4j", action="store_true", help="Run real Neo4j double-load and recount before locking")
+    args = parser.parse_args()
+    res = run(REPO_ROOT, lock_neo4j=args.lock_neo4j)
     print(json.dumps(res, indent=2))
 
 

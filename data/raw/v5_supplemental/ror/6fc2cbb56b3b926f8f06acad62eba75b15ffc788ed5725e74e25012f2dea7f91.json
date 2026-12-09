@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Key%20Laboratory%20of%20Intelligent%20Digital%20Media%20Technology%20of%20Sichuan%20Province",
+  "raw_string": "Key Laboratory of Intelligent Digital Media Technology of Sichuan Province",
+  "fetched_at": "2026-12-08T18:53:09Z",
+  "http_status": 200,
+  "content_sha256": "0668e239b712f36cc4037d10f29d5aa851e0c44d2745c5a290910c691f86bb55",
+  "raw_path": "data/raw/v5_supplemental/ror/0668e239b712f36cc4037d10f29d5aa851e0c44d2745c5a290910c691f86bb55.json.gz"
+}

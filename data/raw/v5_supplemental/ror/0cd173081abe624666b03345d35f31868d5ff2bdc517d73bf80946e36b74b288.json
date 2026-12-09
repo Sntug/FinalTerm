@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=TuKe%20Research",
+  "raw_string": "TuKe Research",
+  "fetched_at": "2026-12-08T18:54:02Z",
+  "http_status": 200,
+  "content_sha256": "2d4d48e6ec3d9472f81add22cbd8144b7bf87b8b89a62907e580438299fc1f86",
+  "raw_path": "data/raw/v5_supplemental/ror/2d4d48e6ec3d9472f81add22cbd8144b7bf87b8b89a62907e580438299fc1f86.json.gz"
+}

@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22D2T2+-+Multimodal+Automated+Planning+for+Brachytherapy%22",
+  "fetched_at": "2026-12-08T18:46:18Z",
+  "http_status": 200,
+  "content_sha256": "012207381d7156a69da42c61b6d9d018e3bc27f913fa29c022b28cb7264cf432",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/012207381d7156a69da42c61b6d9d018e3bc27f913fa29c022b28cb7264cf432.json.gz"
+}

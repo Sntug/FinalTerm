@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=PAII%20Inc.%2CUSA",
+  "raw_string": "PAII Inc.,USA",
+  "fetched_at": "2026-12-08T18:50:11Z",
+  "http_status": 200,
+  "content_sha256": "c09b95a802b4f28f6c0f17e603028ef5bf8094efdeec1b2b8b8d5e746ea17f4c",
+  "raw_path": "data/raw/v5_supplemental/ror/c09b95a802b4f28f6c0f17e603028ef5bf8094efdeec1b2b8b8d5e746ea17f4c.json.gz"
+}

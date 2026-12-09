@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Sofia%20University%2CINSAIT",
+  "raw_string": "Sofia University,INSAIT",
+  "fetched_at": "2026-12-08T18:51:32Z",
+  "http_status": 200,
+  "content_sha256": "954f6c12ce0c14f5e8b3b247e30d88a71973ae08566186abd611e18d1663ca45",
+  "raw_path": "data/raw/v5_supplemental/ror/954f6c12ce0c14f5e8b3b247e30d88a71973ae08566186abd611e18d1663ca45.json.gz"
+}

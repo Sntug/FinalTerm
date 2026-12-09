@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Fysics%20Intelligence%20Technologies%20Co.%2C%20Ltd",
+  "raw_string": "Fysics Intelligence Technologies Co., Ltd",
+  "fetched_at": "2026-12-08T18:49:47Z",
+  "http_status": 200,
+  "content_sha256": "d964f388aff63c6195034ca631b3b2365627c1fbd2000c40cdc1be36c4949604",
+  "raw_path": "data/raw/v5_supplemental/ror/d964f388aff63c6195034ca631b3b2365627c1fbd2000c40cdc1be36c4949604.json.gz"
+}

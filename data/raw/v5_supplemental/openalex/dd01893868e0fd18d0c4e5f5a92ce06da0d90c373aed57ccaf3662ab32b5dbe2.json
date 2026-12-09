@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Simple+Agents+Outperform+Experts+in+Biomedical+Imaging+Workflow+Optimization%22",
+  "fetched_at": "2026-12-08T18:47:09Z",
+  "http_status": 200,
+  "content_sha256": "6fd4b95ddba438a65622bcbe0d75a7ca7a5cfed00a09d366738baf3af1a2cc3f",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/6fd4b95ddba438a65622bcbe0d75a7ca7a5cfed00a09d366738baf3af1a2cc3f.json.gz"
+}

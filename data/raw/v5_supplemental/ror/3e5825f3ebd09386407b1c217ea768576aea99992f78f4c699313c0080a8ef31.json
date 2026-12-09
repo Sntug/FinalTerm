@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Terminus%20Group",
+  "raw_string": "Terminus Group",
+  "fetched_at": "2026-12-08T18:51:49Z",
+  "http_status": 200,
+  "content_sha256": "a6cdc014796af7e601941f7309a01b3a55920943e1339295a1a32dd761d83514",
+  "raw_path": "data/raw/v5_supplemental/ror/a6cdc014796af7e601941f7309a01b3a55920943e1339295a1a32dd761d83514.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Pazhou%20Lab%2C%20China",
+  "raw_string": "Pazhou Lab, China",
+  "fetched_at": "2026-12-08T18:54:07Z",
+  "http_status": 200,
+  "content_sha256": "2d9391ddc105bb98fec0860ae524d40977548306d10db16fd764f8f32ca0e5a3",
+  "raw_path": "data/raw/v5_supplemental/ror/2d9391ddc105bb98fec0860ae524d40977548306d10db16fd764f8f32ca0e5a3.json.gz"
+}

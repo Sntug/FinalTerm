@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=SmartMore%20Corporation%2CChina",
+  "raw_string": "SmartMore Corporation,China",
+  "fetched_at": "2026-12-08T18:51:06Z",
+  "http_status": 200,
+  "content_sha256": "67355081ada5ddb8ecd14425eeaf6f729eb9686227a9df4b1987ec941e29636f",
+  "raw_path": "data/raw/v5_supplemental/ror/67355081ada5ddb8ecd14425eeaf6f729eb9686227a9df4b1987ec941e29636f.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=University%20North%20China%20Institute%20of%20Computer%20Systems%20Engineering",
+  "raw_string": "University North China Institute of Computer Systems Engineering",
+  "fetched_at": "2026-12-08T18:52:56Z",
+  "http_status": 200,
+  "content_sha256": "90e59a8e7733e30b1f11cdb8ab01b51e663cbe43d8aebc05d1504d56bf469eb5",
+  "raw_path": "data/raw/v5_supplemental/ror/90e59a8e7733e30b1f11cdb8ab01b51e663cbe43d8aebc05d1504d56bf469eb5.json.gz"
+}

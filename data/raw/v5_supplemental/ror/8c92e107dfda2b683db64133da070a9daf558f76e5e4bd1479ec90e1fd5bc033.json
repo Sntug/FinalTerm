@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Pixiv",
+  "raw_string": "Pixiv",
+  "fetched_at": "2026-12-08T18:52:04Z",
+  "http_status": 200,
+  "content_sha256": "010adeb138a107fd69bb05a20901cdc49d71514626693b1215e40963217ac699",
+  "raw_path": "data/raw/v5_supplemental/ror/010adeb138a107fd69bb05a20901cdc49d71514626693b1215e40963217ac699.json.gz"
+}

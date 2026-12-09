@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Parse%2C+Search%2C+and+Confirmation%3A+Training-Free+Aerial+Vision-and-Dialog+Navigation+with+Chain-of-Thought+Reasoning+and+Structured+Spatial+Memory%22",
+  "fetched_at": "2026-12-08T18:45:09Z",
+  "http_status": 200,
+  "content_sha256": "54d59d6c5ee365dcfa46c0a4b252326952b8e62fd8c88ddf19754da55401757c",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/54d59d6c5ee365dcfa46c0a4b252326952b8e62fd8c88ddf19754da55401757c.json.gz"
+}

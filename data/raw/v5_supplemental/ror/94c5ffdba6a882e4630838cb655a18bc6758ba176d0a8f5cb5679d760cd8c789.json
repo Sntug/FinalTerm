@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Sixie%20Capital",
+  "raw_string": "Sixie Capital",
+  "fetched_at": "2026-12-08T18:54:36Z",
+  "http_status": 200,
+  "content_sha256": "47c6ab34e4134ff6e7e79cdfa0e4e7140f7874fd27bb421fa7ced538716c9bc9",
+  "raw_path": "data/raw/v5_supplemental/ror/47c6ab34e4134ff6e7e79cdfa0e4e7140f7874fd27bb421fa7ced538716c9bc9.json.gz"
+}

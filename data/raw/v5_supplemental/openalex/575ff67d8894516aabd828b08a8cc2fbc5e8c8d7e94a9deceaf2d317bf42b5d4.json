@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Curvature-Aware+Zeroth-Order+Optimization+for+Memory-Efficient+Test-Time+Adaptation%22",
+  "fetched_at": "2026-12-08T18:47:43Z",
+  "http_status": 200,
+  "content_sha256": "010f44a5e650ba52dc6c72db3944ec8a50b656f3cd7bfe76f12e33b6005c67cf",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/010f44a5e650ba52dc6c72db3944ec8a50b656f3cd7bfe76f12e33b6005c67cf.json.gz"
+}

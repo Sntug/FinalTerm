@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Transvascular%20Implantation%20Devices%20Research%20Institute%20and%20Liangzhu%20Laboratory",
+  "raw_string": "Transvascular Implantation Devices Research Institute and Liangzhu Laboratory",
+  "fetched_at": "2026-12-08T18:50:47Z",
+  "http_status": 200,
+  "content_sha256": "49c88409be4440b6a53ddb13c2493003b5b8a571e19ca1e2ae2999df3d2f6dae",
+  "raw_path": "data/raw/v5_supplemental/ror/49c88409be4440b6a53ddb13c2493003b5b8a571e19ca1e2ae2999df3d2f6dae.json.gz"
+}

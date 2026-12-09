@@ -1140,9 +1140,9 @@
   "sigma": 55.848313
  },
  "snapshot": {
-  "content_hash": "dce0d946c2ef900687bc2708a6a152d7ca345c1ee8d9edf4c38c95b13cb7ffcf",
+  "content_hash": "26dde3f96167b148f606417a9afcb0346130d344be04bf05af16bb11117507ba",
   "path": "data/processed/mxh_cv_trend_v5/graph",
   "project_id": "mxh_cv_trend",
-  "snapshot_id": "snapshot:v2:c0f0fe0cbaecd76702b77a9cd6d2a77b900878d702e31bc0119b0a93de3217d5"
+  "snapshot_id": "snapshot:v2:1d577e4fba12609cb19ce166b2258d4194b7d9e89a79cfa7bf520a8bdeb3b7c2"
  }
 }

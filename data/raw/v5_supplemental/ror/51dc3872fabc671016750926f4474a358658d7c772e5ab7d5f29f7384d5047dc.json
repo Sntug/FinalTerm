@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Woven%20by%20Toyota",
+  "raw_string": "Woven by Toyota",
+  "fetched_at": "2026-12-08T18:53:57Z",
+  "http_status": 200,
+  "content_sha256": "79d7d907376a1fb9b85a832932996760830f9178691d39278d2654ea36d468f5",
+  "raw_path": "data/raw/v5_supplemental/ror/79d7d907376a1fb9b85a832932996760830f9178691d39278d2654ea36d468f5.json.gz"
+}

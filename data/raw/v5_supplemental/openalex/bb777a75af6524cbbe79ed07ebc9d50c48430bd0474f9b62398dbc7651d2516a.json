@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search=X-Adapter%3A+Adding+Universal+Compatibility+of+Plugins+for+Upgraded+Diffusion+Model",
+  "fetched_at": "2026-12-08T18:44:02Z",
+  "http_status": 200,
+  "content_sha256": "d3088c5c156bfddcace74e43abf746850c6538d51b086d2cb99c4c36e95d6af8",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/d3088c5c156bfddcace74e43abf746850c6538d51b086d2cb99c4c36e95d6af8.json.gz"
+}

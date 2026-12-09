@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Dzine%20AI%20%2C",
+  "raw_string": "Dzine AI ,",
+  "fetched_at": "2026-12-08T18:50:45Z",
+  "http_status": 200,
+  "content_sha256": "140f33b368376eb694d0a072beee80e91b71b7870ca484204cf4d907b1e6e858",
+  "raw_path": "data/raw/v5_supplemental/ror/140f33b368376eb694d0a072beee80e91b71b7870ca484204cf4d907b1e6e858.json.gz"
+}

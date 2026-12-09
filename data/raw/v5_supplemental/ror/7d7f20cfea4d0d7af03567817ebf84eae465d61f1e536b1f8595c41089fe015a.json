@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Max%20Planck%20Institute%20for%20Intelligent%20Systems%2CTubingen%2CGermany",
+  "raw_string": "Max Planck Institute for Intelligent Systems,Tubingen,Germany",
+  "fetched_at": "2026-12-08T18:51:48Z",
+  "http_status": 200,
+  "content_sha256": "a327578f901eafd40ee60992cf35b00aed95078975e7fc94d0c66d1c36b27c05",
+  "raw_path": "data/raw/v5_supplemental/ror/a327578f901eafd40ee60992cf35b00aed95078975e7fc94d0c66d1c36b27c05.json.gz"
+}

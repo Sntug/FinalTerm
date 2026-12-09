@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=The%20Key%20Research%20Center%20for%20Surface%20Monitoring%20and%20Analysis%20of%20Relics%20%2C%20SMARC",
+  "raw_string": "The Key Research Center for Surface Monitoring and Analysis of Relics , SMARC",
+  "fetched_at": "2026-12-08T18:49:36Z",
+  "http_status": 200,
+  "content_sha256": "98cdd5d2768cf52630c02df30ddf78c3becd1636075a306ffaf651c36dba4d1a",
+  "raw_path": "data/raw/v5_supplemental/ror/98cdd5d2768cf52630c02df30ddf78c3becd1636075a306ffaf651c36dba4d1a.json.gz"
+}

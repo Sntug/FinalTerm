@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22H%5E2A%5E2%3A+Homogeneity-Aware+and+Heterogeneity-Aware+Feature+Perception+for+Unified+Indoor+3D+Object+Detection%22",
+  "fetched_at": "2026-12-08T18:46:40Z",
+  "http_status": 200,
+  "content_sha256": "fe3f57f8db9cdb155d72e4230bc4a856febca5a57cc03d1abb6a279f60e10ec8",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/fe3f57f8db9cdb155d72e4230bc4a856febca5a57cc03d1abb6a279f60e10ec8.json.gz"
+}

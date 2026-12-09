@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=The%20University%20of%20Melbourne",
+  "raw_string": "The University of Melbourne",
+  "fetched_at": "2026-12-08T18:52:39Z",
+  "http_status": 200,
+  "content_sha256": "1fff814fea545378939ae5e3a04c95b344eb356c95ff62df05f31e88a8974cad",
+  "raw_path": "data/raw/v5_supplemental/ror/1fff814fea545378939ae5e3a04c95b344eb356c95ff62df05f31e88a8974cad.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Huawei%20Noah%27s%20Ark%20Lab",
+  "raw_string": "Huawei Noah's Ark Lab",
+  "fetched_at": "2026-12-08T18:50:16Z",
+  "http_status": 200,
+  "content_sha256": "1af30f22babaf01ffc3dbe235a3e24e392e114f64989917011f0ec06a8449709",
+  "raw_path": "data/raw/v5_supplemental/ror/1af30f22babaf01ffc3dbe235a3e24e392e114f64989917011f0ec06a8449709.json.gz"
+}

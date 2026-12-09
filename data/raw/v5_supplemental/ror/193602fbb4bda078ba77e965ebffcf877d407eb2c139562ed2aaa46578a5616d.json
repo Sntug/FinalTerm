@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=.%20Shanghai%20Key%20Laboratory%20of%20Multimodal%20Embodied%20AI",
+  "raw_string": ". Shanghai Key Laboratory of Multimodal Embodied AI",
+  "fetched_at": "2026-12-08T18:52:53Z",
+  "http_status": 200,
+  "content_sha256": "ec9cbed77d8fe8cb5135afcce0d295bd0c2351eaec753920571357069f5a666e",
+  "raw_path": "data/raw/v5_supplemental/ror/ec9cbed77d8fe8cb5135afcce0d295bd0c2351eaec753920571357069f5a666e.json.gz"
+}

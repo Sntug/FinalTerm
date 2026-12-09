@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=INSAIT%2C%20Sofia%20University%20%E2%80%9CSt.%20Kliment%20Ohridski%E2%80%9D",
+  "raw_string": "INSAIT, Sofia University “St. Kliment Ohridski”",
+  "fetched_at": "2026-12-08T18:54:46Z",
+  "http_status": 200,
+  "content_sha256": "1201ab5977a272cafb93b8c8df99cd10c79b3e7ed6534dd95743dd96337b0b04",
+  "raw_path": "data/raw/v5_supplemental/ror/1201ab5977a272cafb93b8c8df99cd10c79b3e7ed6534dd95743dd96337b0b04.json.gz"
+}

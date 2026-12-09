@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=T%C3%BCbingen%20AI%20Center%20%2C%20University%20of%20T%C3%BCbingen%20%2C%20Germany",
+  "raw_string": "Tübingen AI Center , University of Tübingen , Germany",
+  "fetched_at": "2026-12-08T18:53:04Z",
+  "http_status": 200,
+  "content_sha256": "fc540a42dc502a2cc1b2037ccf559adf8cda86afa1f8520a4b9e45ce41d12e7c",
+  "raw_path": "data/raw/v5_supplemental/ror/fc540a42dc502a2cc1b2037ccf559adf8cda86afa1f8520a4b9e45ce41d12e7c.json.gz"
+}

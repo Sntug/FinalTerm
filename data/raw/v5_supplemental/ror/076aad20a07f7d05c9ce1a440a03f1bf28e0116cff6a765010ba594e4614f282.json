@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=College%20of%20Computer%20Science%20and%20Technology%2C%20National%20University%20of%20Deffense%20Technology%2CChina",
+  "raw_string": "College of Computer Science and Technology, National University of Deffense Technology,China",
+  "fetched_at": "2026-12-08T18:54:19Z",
+  "http_status": 200,
+  "content_sha256": "aef0b708b804798f01dd446324f61ad30e9123c59650787789376d4c050af4ab",
+  "raw_path": "data/raw/v5_supplemental/ror/aef0b708b804798f01dd446324f61ad30e9123c59650787789376d4c050af4ab.json.gz"
+}

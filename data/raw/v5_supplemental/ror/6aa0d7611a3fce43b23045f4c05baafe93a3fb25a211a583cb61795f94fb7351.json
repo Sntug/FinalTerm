@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=POSTECH%2CDepartment%20of%20Computer%20Science%20and%20Engineering",
+  "raw_string": "POSTECH,Department of Computer Science and Engineering",
+  "fetched_at": "2026-12-08T18:52:29Z",
+  "http_status": 200,
+  "content_sha256": "54f53b097f3cd7ed8663eb5445e1fca84326587c3355b1544cef1b1256090af8",
+  "raw_path": "data/raw/v5_supplemental/ror/54f53b097f3cd7ed8663eb5445e1fca84326587c3355b1544cef1b1256090af8.json.gz"
+}

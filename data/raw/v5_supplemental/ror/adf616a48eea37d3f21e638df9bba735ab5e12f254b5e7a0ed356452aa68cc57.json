@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=University%20of%20California%2CIrvine",
+  "raw_string": "University of California,Irvine",
+  "fetched_at": "2026-12-08T18:52:33Z",
+  "http_status": 200,
+  "content_sha256": "ed29593d25d8db0f64d3f918f98244094a25c1fb6bb33413319108e5398db99e",
+  "raw_path": "data/raw/v5_supplemental/ror/ed29593d25d8db0f64d3f918f98244094a25c1fb6bb33413319108e5398db99e.json.gz"
+}

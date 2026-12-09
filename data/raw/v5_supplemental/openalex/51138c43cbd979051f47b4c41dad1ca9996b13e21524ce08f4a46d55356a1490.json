@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Generative+Diffusion+Priors+for+3D+Mapping+of+the+Dark+Universe%22",
+  "fetched_at": "2026-12-08T18:46:38Z",
+  "http_status": 200,
+  "content_sha256": "0a10f76dbafcd256493e11bb7e3e086f23a364a00c42e25b07b8624d5a3fe4f9",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/0a10f76dbafcd256493e11bb7e3e086f23a364a00c42e25b07b8624d5a3fe4f9.json.gz"
+}

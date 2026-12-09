@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Peking%20University",
+  "raw_string": "Peking University",
+  "fetched_at": "2026-12-08T18:54:29Z",
+  "http_status": 200,
+  "content_sha256": "556237246d6c5c4b1a9da308b8c9c4982e87f8ad7687e1fe933845220fa390a8",
+  "raw_path": "data/raw/v5_supplemental/ror/556237246d6c5c4b1a9da308b8c9c4982e87f8ad7687e1fe933845220fa390a8.json.gz"
+}

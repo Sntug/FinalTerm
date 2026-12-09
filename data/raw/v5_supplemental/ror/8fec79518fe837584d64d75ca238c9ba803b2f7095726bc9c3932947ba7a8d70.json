@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Geely%20Automobile%20Research%20Institute%20%28Ningbo%29%20Co.%2C%20Ltd",
+  "raw_string": "Geely Automobile Research Institute (Ningbo) Co., Ltd",
+  "fetched_at": "2026-12-08T18:50:26Z",
+  "http_status": 200,
+  "content_sha256": "ca2d670b47c824be96c53116d880178ac657e94337c78404108ba5e6c6d37034",
+  "raw_path": "data/raw/v5_supplemental/ror/ca2d670b47c824be96c53116d880178ac657e94337c78404108ba5e6c6d37034.json.gz"
+}

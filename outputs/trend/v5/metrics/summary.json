@@ -1,8 +1,8 @@
 {
   "version": "h10a-1.0.0",
-  "snapshot_id": "snapshot:v2:c0f0fe0cbaecd76702b77a9cd6d2a77b900878d702e31bc0119b0a93de3217d5",
-  "content_sha256": "dce0d946c2ef900687bc2708a6a152d7ca345c1ee8d9edf4c38c95b13cb7ffcf",
-  "config_sha256": "ec32beba99b30d683e18dbb429af2c136625636b5e5ac6e4db9e8af52147fe23",
+  "snapshot_id": "snapshot:v2:1d577e4fba12609cb19ce166b2258d4194b7d9e89a79cfa7bf520a8bdeb3b7c2",
+  "content_sha256": "26dde3f96167b148f606417a9afcb0346130d344be04bf05af16bb11117507ba",
+  "config_sha256": "b4f7ecb683c1c121fe590271652aa748897e0a1eb7846851c98929fa83d3e471",
   "network_requests": 0,
   "model_calls": 0,
   "topic_count": 144,
@@ -11,7 +11,7 @@
     "Method": 55,
     "Task": 60
   },
-  "nlp_edges": 1693,
+  "nlp_edges": 1707,
   "machines": {
     "a-cuda": 875,
     "b-m1": 875
@@ -24,8 +24,8 @@
       "selection_verified": true,
       "selection_snapshot_id": "selection:1982008fe5f2c0adfb2b68c87782fde3e513ba08df087388c25b442599bb5d63",
       "n": 350,
-      "papers_with_topic": 216,
-      "papers_without_topic": 134
+      "papers_with_topic": 217,
+      "papers_without_topic": 133
     },
     "CVPR2025": {
       "selected_count": 350,
@@ -34,8 +34,8 @@
       "selection_verified": true,
       "selection_snapshot_id": "selection:2895b64716327d734a6f62ebdc6b66ff150b027d589323964de70ccb7d1d710f",
       "n": 350,
-      "papers_with_topic": 222,
-      "papers_without_topic": 128
+      "papers_with_topic": 223,
+      "papers_without_topic": 127
     },
     "CVPR2026": {
       "selected_count": 350,
@@ -54,8 +54,8 @@
       "selection_verified": true,
       "selection_snapshot_id": "selection:e67dcc129934e4187baf30f83712703366b5c958bcf710a5f02085567c3502fd",
       "n": 350,
-      "papers_with_topic": 236,
-      "papers_without_topic": 114
+      "papers_with_topic": 238,
+      "papers_without_topic": 112
     },
     "ICCV2025": {
       "selected_count": 350,
@@ -105,6 +105,6 @@
     "Fixed sample and abstract-only frozen NLP; not exhaustive conference/literature counts.",
     "Wilson/Fisher/BH quantify sampling variation, not NLP error; official audit/test evaluation remains separate.",
     "Topic universe is 121 accepted H8 nodes, not all 137 dictionary entries. No UI filtering before BH.",
-    "Materialized on v5 H8 (rescued OpenAlex works + ROR affiliations + cross-edition reconciliation)."
+    "Materialized on v5 H8 (v5 NLP + rescued OpenAlex works + ROR affiliations + cross-edition reconciliation)."
   ]
 }

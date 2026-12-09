@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Hefei%20University%20of%20Technology",
+  "raw_string": "Hefei University of Technology",
+  "fetched_at": "2026-12-08T18:54:14Z",
+  "http_status": 200,
+  "content_sha256": "26b6fbec9b93fbd7df03ac8140fe231e05404a2e35e63ab53f0df67e06ecf3ad",
+  "raw_path": "data/raw/v5_supplemental/ror/26b6fbec9b93fbd7df03ac8140fe231e05404a2e35e63ab53f0df67e06ecf3ad.json.gz"
+}

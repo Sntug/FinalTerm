@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Beijing%20Institute%20of%20Tracking%20and%20Telecommunication%20Technology",
+  "raw_string": "Beijing Institute of Tracking and Telecommunication Technology",
+  "fetched_at": "2026-12-08T18:51:50Z",
+  "http_status": 200,
+  "content_sha256": "2c9743fc6908fd57b97019ec0031bb06d10e83a222903e60884599db0c11d2ec",
+  "raw_path": "data/raw/v5_supplemental/ror/2c9743fc6908fd57b97019ec0031bb06d10e83a222903e60884599db0c11d2ec.json.gz"
+}

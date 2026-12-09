@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Oxford%20Internet%20Institute",
+  "raw_string": "Oxford Internet Institute",
+  "fetched_at": "2026-12-08T18:54:00Z",
+  "http_status": 200,
+  "content_sha256": "55da69df023e5f4f7c2c22182159126d1d4f508be464cad2566543cfa4fa4b8d",
+  "raw_path": "data/raw/v5_supplemental/ror/55da69df023e5f4f7c2c22182159126d1d4f508be464cad2566543cfa4fa4b8d.json.gz"
+}

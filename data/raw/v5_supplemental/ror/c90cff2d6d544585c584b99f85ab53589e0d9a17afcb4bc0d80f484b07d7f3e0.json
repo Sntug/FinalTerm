@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=FPT%20Software%20AI%20Center%2CVietnam",
+  "raw_string": "FPT Software AI Center,Vietnam",
+  "fetched_at": "2026-12-08T18:50:28Z",
+  "http_status": 200,
+  "content_sha256": "30da5df84c6600afae1d16637cad6ad8f27932167a80a9062d91032098d7d0ea",
+  "raw_path": "data/raw/v5_supplemental/ror/30da5df84c6600afae1d16637cad6ad8f27932167a80a9062d91032098d7d0ea.json.gz"
+}

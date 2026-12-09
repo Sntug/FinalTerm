@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Institute%20of%20Software%20Chinese%20Academy%20of%20Sciences%20%2C",
+  "raw_string": "Institute of Software Chinese Academy of Sciences ,",
+  "fetched_at": "2026-12-08T18:53:16Z",
+  "http_status": 200,
+  "content_sha256": "c6734cc68c59c8a2ab4a7da61906813860cb32ee7066ad13acd9e7efc3585724",
+  "raw_path": "data/raw/v5_supplemental/ror/c6734cc68c59c8a2ab4a7da61906813860cb32ee7066ad13acd9e7efc3585724.json.gz"
+}

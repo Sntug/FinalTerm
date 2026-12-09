@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Meta%20Reality%20Labs%2CBurlingame%2CCA%2CUSA",
+  "raw_string": "Meta Reality Labs,Burlingame,CA,USA",
+  "fetched_at": "2026-12-08T18:54:12Z",
+  "http_status": 200,
+  "content_sha256": "ff0d9930bb2454d0f1f71529fbbaa302d2e2d1251770fcc53151d30a6b2907fa",
+  "raw_path": "data/raw/v5_supplemental/ror/ff0d9930bb2454d0f1f71529fbbaa302d2e2d1251770fcc53151d30a6b2907fa.json.gz"
+}

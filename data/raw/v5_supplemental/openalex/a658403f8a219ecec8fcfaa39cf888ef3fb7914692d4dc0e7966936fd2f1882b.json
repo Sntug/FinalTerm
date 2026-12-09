@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Alert-CLIP%3A+Abnormality-aware+Latent-Enhanced+Representation+Tuning+of+CLIP+for+Video+Anomaly+Detection%22",
+  "fetched_at": "2026-12-08T18:45:24Z",
+  "http_status": 200,
+  "content_sha256": "85f9525e985e3891cd38cd8d7edeba93c11ccd82abf5e26ca33f3421f5da1bf2",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/85f9525e985e3891cd38cd8d7edeba93c11ccd82abf5e26ca33f3421f5da1bf2.json.gz"
+}

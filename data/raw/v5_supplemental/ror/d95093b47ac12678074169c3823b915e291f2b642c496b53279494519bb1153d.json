@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Alkaid%20Pte.%20Ltd.%2CSingapore",
+  "raw_string": "Alkaid Pte. Ltd.,Singapore",
+  "fetched_at": "2026-12-08T18:54:50Z",
+  "http_status": 200,
+  "content_sha256": "5c1f1e0fe5b2aa5975672087c3da3fae32a56ee57dac2a8996cdb408b727ac9d",
+  "raw_path": "data/raw/v5_supplemental/ror/5c1f1e0fe5b2aa5975672087c3da3fae32a56ee57dac2a8996cdb408b727ac9d.json.gz"
+}

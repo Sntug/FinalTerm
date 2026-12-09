@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Beijing%20Advanced%20Innovation%20Center%20for%20Future%20Blockchain%20and%20Privacy%20Computing",
+  "raw_string": "Beijing Advanced Innovation Center for Future Blockchain and Privacy Computing",
+  "fetched_at": "2026-12-08T18:52:30Z",
+  "http_status": 200,
+  "content_sha256": "0abd47b3470881aebae6873bb48ac42342057f8ebfedb67258032461e3bdfa99",
+  "raw_path": "data/raw/v5_supplemental/ror/0abd47b3470881aebae6873bb48ac42342057f8ebfedb67258032461e3bdfa99.json.gz"
+}

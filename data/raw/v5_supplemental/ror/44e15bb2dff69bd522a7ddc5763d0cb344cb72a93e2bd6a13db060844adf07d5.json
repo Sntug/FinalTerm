@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=BIGAI%2CState%20Key%20Laboratory%20of%20General%20Artificial%20Intelligence%2CBeijing%2CChina",
+  "raw_string": "BIGAI,State Key Laboratory of General Artificial Intelligence,Beijing,China",
+  "fetched_at": "2026-12-08T18:54:34Z",
+  "http_status": 200,
+  "content_sha256": "5de8f5299975a794d8e1b3bb81e1f4bb09c476e95ca7f9a2394a30dfc913cc49",
+  "raw_path": "data/raw/v5_supplemental/ror/5de8f5299975a794d8e1b3bb81e1f4bb09c476e95ca7f9a2394a30dfc913cc49.json.gz"
+}

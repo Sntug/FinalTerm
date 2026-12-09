@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Harbin%20Institute%20of%20Technology%2CChina",
+  "raw_string": "Harbin Institute of Technology,China",
+  "fetched_at": "2026-12-08T18:55:01Z",
+  "http_status": 200,
+  "content_sha256": "680c8f8a80aa94e474f48e906120e8cbcf839b886cdefbce45b165f022f24cb9",
+  "raw_path": "data/raw/v5_supplemental/ror/680c8f8a80aa94e474f48e906120e8cbcf839b886cdefbce45b165f022f24cb9.json.gz"
+}

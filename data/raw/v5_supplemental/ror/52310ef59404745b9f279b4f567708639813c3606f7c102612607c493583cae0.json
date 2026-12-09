@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Christian%20Doppler%20Laboratory%20for%20Embedded%20Machine%20Learning",
+  "raw_string": "Christian Doppler Laboratory for Embedded Machine Learning",
+  "fetched_at": "2026-12-08T18:49:45Z",
+  "http_status": 200,
+  "content_sha256": "bf068f2bcdd92056354e1e286cf5c5ff3e52861f83f661306e209cb7197630d7",
+  "raw_path": "data/raw/v5_supplemental/ror/bf068f2bcdd92056354e1e286cf5c5ff3e52861f83f661306e209cb7197630d7.json.gz"
+}

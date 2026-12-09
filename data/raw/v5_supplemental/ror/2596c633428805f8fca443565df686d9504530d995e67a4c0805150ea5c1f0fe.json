@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=IIT%20Madras",
+  "raw_string": "IIT Madras",
+  "fetched_at": "2026-12-08T18:51:56Z",
+  "http_status": 200,
+  "content_sha256": "a2b681d14d6c85d8e43059fa4a34473a7586f6b25427e354362ba02aa52ff072",
+  "raw_path": "data/raw/v5_supplemental/ror/a2b681d14d6c85d8e43059fa4a34473a7586f6b25427e354362ba02aa52ff072.json.gz"
+}

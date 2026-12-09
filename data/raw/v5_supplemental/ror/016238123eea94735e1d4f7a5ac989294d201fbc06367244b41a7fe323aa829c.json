@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=The%20Hong%20Kong%20Polytechnic%20University%2CDepartment%20of%20Electronical%20and%20Electronic%20Engineering",
+  "raw_string": "The Hong Kong Polytechnic University,Department of Electronical and Electronic Engineering",
+  "fetched_at": "2026-12-08T18:54:55Z",
+  "http_status": 200,
+  "content_sha256": "ca8cf8d6b8b1cad9ed1a92bfaf5be1c85671c2153b48f7aa8ae33193e5c59e5a",
+  "raw_path": "data/raw/v5_supplemental/ror/ca8cf8d6b8b1cad9ed1a92bfaf5be1c85671c2153b48f7aa8ae33193e5c59e5a.json.gz"
+}

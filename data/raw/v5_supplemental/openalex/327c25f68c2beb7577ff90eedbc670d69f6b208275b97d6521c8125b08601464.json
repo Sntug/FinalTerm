@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works/W7118010205",
+  "fetched_at": "2026-12-08T18:46:24Z",
+  "http_status": 200,
+  "content_sha256": "d363795ff60c30db5230861209630ba8c704a2121dd52b64b24296df5aa808ff",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/d363795ff60c30db5230861209630ba8c704a2121dd52b64b24296df5aa808ff.json.gz"
+}

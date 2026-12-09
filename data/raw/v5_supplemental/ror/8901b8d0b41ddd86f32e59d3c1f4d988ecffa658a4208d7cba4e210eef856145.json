@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=OPPO%20Seattle%20Research%20Center%2CUSA",
+  "raw_string": "OPPO Seattle Research Center,USA",
+  "fetched_at": "2026-12-08T18:49:50Z",
+  "http_status": 200,
+  "content_sha256": "b1d3c161d51120695058c8e871fd8a8473c0ce16daac0c156c37f8dc4fe934c9",
+  "raw_path": "data/raw/v5_supplemental/ror/b1d3c161d51120695058c8e871fd8a8473c0ce16daac0c156c37f8dc4fe934c9.json.gz"
+}

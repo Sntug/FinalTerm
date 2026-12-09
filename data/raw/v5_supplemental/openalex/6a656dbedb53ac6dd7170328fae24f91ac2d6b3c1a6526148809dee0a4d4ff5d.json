@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Exploring+Visual+Pretraining+for+Learning+Language+Intelligence%22",
+  "fetched_at": "2026-12-08T18:44:43Z",
+  "http_status": 200,
+  "content_sha256": "c581b6e58bf2f13b78162873bf3ae0ff06867f94e2d233c314d1ce9dde3e012f",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/c581b6e58bf2f13b78162873bf3ae0ff06867f94e2d233c314d1ce9dde3e012f.json.gz"
+}

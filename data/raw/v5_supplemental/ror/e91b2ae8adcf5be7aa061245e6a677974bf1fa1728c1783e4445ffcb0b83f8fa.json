@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Tulane%20University",
+  "raw_string": "Tulane University",
+  "fetched_at": "2026-12-08T18:51:05Z",
+  "http_status": 200,
+  "content_sha256": "09e00d1ef0a31975e888118d4f87772d0933e75623ff83d087f1d240e4422272",
+  "raw_path": "data/raw/v5_supplemental/ror/09e00d1ef0a31975e888118d4f87772d0933e75623ff83d087f1d240e4422272.json.gz"
+}

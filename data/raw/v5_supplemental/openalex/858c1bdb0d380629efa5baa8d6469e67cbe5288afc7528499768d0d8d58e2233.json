@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22VP3D%3A+Unleashing+2D+Visual+Prompt+for+Text-to-3D+Generation%22",
+  "fetched_at": "2026-12-08T18:44:00Z",
+  "http_status": 200,
+  "content_sha256": "ce5464a2b0f494b9353a0bba8f40e9be140292fc496b3d4fdb99fda04a5fce39",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/ce5464a2b0f494b9353a0bba8f40e9be140292fc496b3d4fdb99fda04a5fce39.json.gz"
+}

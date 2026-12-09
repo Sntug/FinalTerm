@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Hear+What+You+See%3A+Video-to-Audio+Generation+with+Diffusion+Transformer+and+Semantic-Temporal+Alignment-Ranked+Direct+Preference+Optimization%22",
+  "fetched_at": "2026-12-08T18:46:26Z",
+  "http_status": 200,
+  "content_sha256": "288c944961b7a12b029449b12a7eaf24ade8c8246b3505bef0c8f1d62b2fdf2c",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/288c944961b7a12b029449b12a7eaf24ade8c8246b3505bef0c8f1d62b2fdf2c.json.gz"
+}

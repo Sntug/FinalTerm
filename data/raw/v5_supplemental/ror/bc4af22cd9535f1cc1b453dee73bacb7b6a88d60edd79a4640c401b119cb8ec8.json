@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Houmo%20AI",
+  "raw_string": "Houmo AI",
+  "fetched_at": "2026-12-08T18:53:58Z",
+  "http_status": 200,
+  "content_sha256": "4a1c68bbfb512b266500a1bb191fb01eb4ae67647587f20a98d51fa68d301c57",
+  "raw_path": "data/raw/v5_supplemental/ror/4a1c68bbfb512b266500a1bb191fb01eb4ae67647587f20a98d51fa68d301c57.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=University%20of%20California%20%2C%20Santa",
+  "raw_string": "University of California , Santa",
+  "fetched_at": "2026-12-08T18:52:49Z",
+  "http_status": 200,
+  "content_sha256": "c76d2f997df0e6fa4f8daea2924afb3f32717aedb83bec07b1b7b7f6593c66a0",
+  "raw_path": "data/raw/v5_supplemental/ror/c76d2f997df0e6fa4f8daea2924afb3f32717aedb83bec07b1b7b7f6593c66a0.json.gz"
+}

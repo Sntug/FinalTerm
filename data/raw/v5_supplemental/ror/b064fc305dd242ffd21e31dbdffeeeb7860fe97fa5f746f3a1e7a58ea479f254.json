@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=National%20University%20of%20Singapore",
+  "raw_string": "National University of Singapore",
+  "fetched_at": "2026-12-08T18:50:39Z",
+  "http_status": 200,
+  "content_sha256": "36fff919cc3a39fbf3c27569307160ee3a7f5d46f70367a3b3ef9069e28da4a0",
+  "raw_path": "data/raw/v5_supplemental/ror/36fff919cc3a39fbf3c27569307160ee3a7f5d46f70367a3b3ef9069e28da4a0.json.gz"
+}

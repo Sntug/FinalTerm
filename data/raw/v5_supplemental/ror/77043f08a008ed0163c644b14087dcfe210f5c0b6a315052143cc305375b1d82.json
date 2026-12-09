@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Netease%20Fuxi%20AI%20Lab",
+  "raw_string": "Netease Fuxi AI Lab",
+  "fetched_at": "2026-12-08T18:49:50Z",
+  "http_status": 200,
+  "content_sha256": "afa254d55e63270af88b6e78928f88e85851bf7ae123e9ec14e3946c4a8cc65f",
+  "raw_path": "data/raw/v5_supplemental/ror/afa254d55e63270af88b6e78928f88e85851bf7ae123e9ec14e3946c4a8cc65f.json.gz"
+}

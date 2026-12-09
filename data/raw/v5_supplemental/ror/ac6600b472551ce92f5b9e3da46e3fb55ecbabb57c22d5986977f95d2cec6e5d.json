@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Intelligent%20Game%20and%20Decision%20Lab%2CBeijing%2CChina",
+  "raw_string": "Intelligent Game and Decision Lab,Beijing,China",
+  "fetched_at": "2026-12-08T18:50:53Z",
+  "http_status": 200,
+  "content_sha256": "6b82b6e85362a7c17f709b8a11d62f7bbc2f9eeb51d8720b60ae1b92675ff915",
+  "raw_path": "data/raw/v5_supplemental/ror/6b82b6e85362a7c17f709b8a11d62f7bbc2f9eeb51d8720b60ae1b92675ff915.json.gz"
+}

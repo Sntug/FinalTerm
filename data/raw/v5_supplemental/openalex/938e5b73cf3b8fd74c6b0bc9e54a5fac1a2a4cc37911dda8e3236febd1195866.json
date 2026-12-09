@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22CompetitorFormer%3A+Mitigating+Query+Conflicts+for+3D+Instance+Segmentation+via+Competitive+Strategy%22",
+  "fetched_at": "2026-12-08T18:46:33Z",
+  "http_status": 200,
+  "content_sha256": "a4d4c8ab542973402166676e8500f1ef2f8e58448fe8b3d6abe31d849a86514f",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/a4d4c8ab542973402166676e8500f1ef2f8e58448fe8b3d6abe31d849a86514f.json.gz"
+}

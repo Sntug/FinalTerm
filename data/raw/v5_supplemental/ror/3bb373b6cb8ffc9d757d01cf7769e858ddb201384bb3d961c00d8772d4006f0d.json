@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=vivo%20BlueImage%20Lab%20%2C%20vivo%20Mobile%20Communication%20Co.%20%2C%20Ltd.%20%2C%20China",
+  "raw_string": "vivo BlueImage Lab , vivo Mobile Communication Co. , Ltd. , China",
+  "fetched_at": "2026-12-08T18:49:59Z",
+  "http_status": 200,
+  "content_sha256": "614c8708b1d918213a4e0aa4b1a740c2eea874e38b36a25b67d2cb6c95664429",
+  "raw_path": "data/raw/v5_supplemental/ror/614c8708b1d918213a4e0aa4b1a740c2eea874e38b36a25b67d2cb6c95664429.json.gz"
+}

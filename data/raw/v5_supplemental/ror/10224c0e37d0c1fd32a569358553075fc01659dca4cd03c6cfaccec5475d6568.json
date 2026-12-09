@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Tencent%20Hunyuan",
+  "raw_string": "Tencent Hunyuan",
+  "fetched_at": "2026-12-08T18:52:56Z",
+  "http_status": 200,
+  "content_sha256": "18b7df7d4ea3d11bfa342c157112bf59aee95f2dba64587b7818998c6fd1fac4",
+  "raw_path": "data/raw/v5_supplemental/ror/18b7df7d4ea3d11bfa342c157112bf59aee95f2dba64587b7818998c6fd1fac4.json.gz"
+}

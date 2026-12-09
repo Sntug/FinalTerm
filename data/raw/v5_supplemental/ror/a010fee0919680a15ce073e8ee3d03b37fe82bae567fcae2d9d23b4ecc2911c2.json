@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Department%20of%20Informatics%20%2C",
+  "raw_string": "Department of Informatics ,",
+  "fetched_at": "2026-12-08T18:51:10Z",
+  "http_status": 200,
+  "content_sha256": "1bedd1912d8ec2329f9818c7695c2b98f726927dee0cc0d021fee20038fb2a99",
+  "raw_path": "data/raw/v5_supplemental/ror/1bedd1912d8ec2329f9818c7695c2b98f726927dee0cc0d021fee20038fb2a99.json.gz"
+}

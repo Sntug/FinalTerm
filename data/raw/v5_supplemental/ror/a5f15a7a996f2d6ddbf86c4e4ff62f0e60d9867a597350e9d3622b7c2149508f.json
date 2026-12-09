@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=International%20Digital%20Economy%20Academy",
+  "raw_string": "International Digital Economy Academy",
+  "fetched_at": "2026-12-08T18:53:47Z",
+  "http_status": 200,
+  "content_sha256": "8481adc75834457d1cecf067c739c98650e8f49de1039f631c6d9829bed1e6c0",
+  "raw_path": "data/raw/v5_supplemental/ror/8481adc75834457d1cecf067c739c98650e8f49de1039f631c6d9829bed1e6c0.json.gz"
+}

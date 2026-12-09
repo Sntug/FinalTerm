@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Zhongguancun%20Academy%20%2C%20Beijing%20%2C%20China",
+  "raw_string": "Zhongguancun Academy , Beijing , China",
+  "fetched_at": "2026-12-08T18:53:17Z",
+  "http_status": 200,
+  "content_sha256": "4e04cc521836f5f1cc3502aa09a8c77e29c5ef6aaa8c4d4a926c49b1f6b758fc",
+  "raw_path": "data/raw/v5_supplemental/ror/4e04cc521836f5f1cc3502aa09a8c77e29c5ef6aaa8c4d4a926c49b1f6b758fc.json.gz"
+}

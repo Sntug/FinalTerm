@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22MuM%3A+Multi-View+Masked+Image+Modeling+for+3D+Vision%22",
+  "fetched_at": "2026-12-08T18:46:54Z",
+  "http_status": 200,
+  "content_sha256": "464f2b4de0bc8e0d4e95e0444f362075eac6f8c9de14be9dbf058c7cf53c551d",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/464f2b4de0bc8e0d4e95e0444f362075eac6f8c9de14be9dbf058c7cf53c551d.json.gz"
+}

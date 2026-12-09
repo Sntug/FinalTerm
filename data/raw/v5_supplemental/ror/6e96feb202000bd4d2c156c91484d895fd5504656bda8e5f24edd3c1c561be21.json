@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=VCIP%2C%20CS%2C%20Nankai%20University",
+  "raw_string": "VCIP, CS, Nankai University",
+  "fetched_at": "2026-12-08T18:52:06Z",
+  "http_status": 200,
+  "content_sha256": "d4e969bae3d1150fe851e0d6561aec06c7717445b2ae766fcc515dbe6acaa8f9",
+  "raw_path": "data/raw/v5_supplemental/ror/d4e969bae3d1150fe851e0d6561aec06c7717445b2ae766fcc515dbe6acaa8f9.json.gz"
+}

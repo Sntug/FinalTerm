@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Deemos%20Technology%20PARSE-10K%20VLM%20for%20Spatial",
+  "raw_string": "Deemos Technology PARSE-10K VLM for Spatial",
+  "fetched_at": "2026-12-08T18:51:16Z",
+  "http_status": 200,
+  "content_sha256": "d95e9820e610ce30efad57becdba695e78b780ca1c9427c83a7bd2ca6a298c1e",
+  "raw_path": "data/raw/v5_supplemental/ror/d95e9820e610ce30efad57becdba695e78b780ca1c9427c83a7bd2ca6a298c1e.json.gz"
+}

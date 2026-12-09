@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Centre%20for%20Artificial%20Intelligence%20and%20Robotics%2C%20HKISI%20CAS%2C%20HongKong%2C%20China",
+  "raw_string": "Centre for Artificial Intelligence and Robotics, HKISI CAS, HongKong, China",
+  "fetched_at": "2026-12-08T18:51:24Z",
+  "http_status": 200,
+  "content_sha256": "6ffa0a8cf4882e7ae42eb2ddf8e03d93499b7a8779e2660f015f693f465efa78",
+  "raw_path": "data/raw/v5_supplemental/ror/6ffa0a8cf4882e7ae42eb2ddf8e03d93499b7a8779e2660f015f693f465efa78.json.gz"
+}

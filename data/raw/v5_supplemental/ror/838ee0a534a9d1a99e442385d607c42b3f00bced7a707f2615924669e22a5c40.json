@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=OpenBayes%20Information%20Technology%20Co.%2C%20Ltd",
+  "raw_string": "OpenBayes Information Technology Co., Ltd",
+  "fetched_at": "2026-12-08T18:51:05Z",
+  "http_status": 200,
+  "content_sha256": "1d653bdfaac0373893a40435b65fbd9ef38d4a2edc48681bfd15797d1fc78c13",
+  "raw_path": "data/raw/v5_supplemental/ror/1d653bdfaac0373893a40435b65fbd9ef38d4a2edc48681bfd15797d1fc78c13.json.gz"
+}

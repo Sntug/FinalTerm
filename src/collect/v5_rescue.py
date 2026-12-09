@@ -61,7 +61,7 @@ def _evaluate_candidates(cache: OpenAlexCache, paper: dict, raw_json: dict, sear
     return None, search_sources, None
 
 
-def rescue_paper(cache: OpenAlexCache, paper: dict, old_search_sources: list[dict], bodies: dict[str, bytes], *, fetch: bool):
+def rescue_paper(cache: OpenAlexCache, paper: dict, old_search_sources: list[dict], bodies: dict[str, bytes], *, fetch: bool = False):
     """Attempt Pass A (cached V2), Pass B (arXiv-DOI), and Pass C (fresh OpenAlex title search)."""
     def _is_not_found(exc: SourceFailure) -> bool:
         return "HTTP 404" in str(exc) or "offline cache miss" in str(exc)
@@ -78,10 +78,7 @@ def rescue_paper(cache: OpenAlexCache, paper: dict, old_search_sources: list[dic
             if not _is_not_found(exc):
                 raise
 
-    if not fetch:
-        return None, None, [], None
-
-    # Pass B: exact arXiv-DOI lookup on OpenAlex
+    # Pass B: exact arXiv-DOI lookup on OpenAlex (uses offline cache when fetch=False)
     arxiv_parts = arxiv_identifier(paper.get("arxiv_url") or "")
     if arxiv_parts:
         base_id = arxiv_parts[0]
@@ -178,6 +175,8 @@ def run(root: Path = REPO_ROOT, *, fetch: bool = False):
             (out_dir / name).write_bytes(body)
             files.append(dict(path=f"{out_rel}/{name}", sha256=sha256(body), record_count=len(rows), role=spec["files"][name]["stage"]))
 
+        fetched_times = [s["fetched_at"] for s in records["source_records.jsonl"] if s.get("fetched_at")]
+        created_at = max([manifest["created_at"], *fetched_times]) if rescued_pids else manifest["created_at"]
         out_manifest = dict(
             project_id=manifest["project_id"],
             schema_version=spec["schema_version"],
@@ -191,7 +190,7 @@ def run(root: Path = REPO_ROOT, *, fetch: bool = False):
             node_count=None,
             edge_count=None,
             files=files,
-            created_at=now_utc() if rescued_pids else manifest["created_at"],
+            created_at=created_at,
             source_snapshot_id=manifest["snapshot_id"],
         )
         out_manifest["snapshot_id"] = "snapshot:v2:" + sha256(canonical_json(snapshot_payload(out_manifest)).encode())

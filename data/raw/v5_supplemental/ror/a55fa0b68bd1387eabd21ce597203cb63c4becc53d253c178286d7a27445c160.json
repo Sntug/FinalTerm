@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Electronic%20Information%20School%2C%20Wuhan%20University%2CWuhan%2CChina%2C430072",
+  "raw_string": "Electronic Information School, Wuhan University,Wuhan,China,430072",
+  "fetched_at": "2026-12-08T18:54:59Z",
+  "http_status": 200,
+  "content_sha256": "33a1c35d23cda541e3b20505ff4f07a49cc516aabf08edc91d7e049f71ab6f21",
+  "raw_path": "data/raw/v5_supplemental/ror/33a1c35d23cda541e3b20505ff4f07a49cc516aabf08edc91d7e049f71ab6f21.json.gz"
+}

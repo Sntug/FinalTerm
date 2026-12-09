@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=SenseAuto%20Research",
+  "raw_string": "SenseAuto Research",
+  "fetched_at": "2026-12-08T18:50:32Z",
+  "http_status": 200,
+  "content_sha256": "6b55240cb470e148383f7315a0b635963f195a711ec5154d2cea9b8ddf159a2c",
+  "raw_path": "data/raw/v5_supplemental/ror/6b55240cb470e148383f7315a0b635963f195a711ec5154d2cea9b8ddf159a2c.json.gz"
+}

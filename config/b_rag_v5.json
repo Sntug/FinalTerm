@@ -7,7 +7,7 @@
   "paper_limit": 5,
   "lexicon": [
     "data/processed/mxh_cv_trend_v5/graph/nodes.csv",
-    "data/processed/mxh_cv_trend_v4/nlp/nodes.csv"
+    "data/processed/mxh_cv_trend_v5/nlp/nodes.csv"
   ],
   "slm": {
     "cache_dir": "outputs/trend/rag/slm_cache"

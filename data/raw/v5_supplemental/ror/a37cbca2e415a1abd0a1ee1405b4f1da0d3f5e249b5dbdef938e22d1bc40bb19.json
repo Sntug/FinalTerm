@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=IntelliFusion%20Inc",
+  "raw_string": "IntelliFusion Inc",
+  "fetched_at": "2026-12-08T18:52:46Z",
+  "http_status": 200,
+  "content_sha256": "d3eb6b04cb7a6988344f81aef223c578ae77a21a980f25e77e5a4c1194ffd21b",
+  "raw_path": "data/raw/v5_supplemental/ror/d3eb6b04cb7a6988344f81aef223c578ae77a21a980f25e77e5a4c1194ffd21b.json.gz"
+}

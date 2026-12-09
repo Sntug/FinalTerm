@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Bi-directional+Autoregressive+Diffusion+for+Large+Complex+Motion+Interpolation%22",
+  "fetched_at": "2026-12-08T18:45:16Z",
+  "http_status": 200,
+  "content_sha256": "44da6aad0719f294132602bf868e4a2b27aef275a386c130281c85b1d780d6ea",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/44da6aad0719f294132602bf868e4a2b27aef275a386c130281c85b1d780d6ea.json.gz"
+}

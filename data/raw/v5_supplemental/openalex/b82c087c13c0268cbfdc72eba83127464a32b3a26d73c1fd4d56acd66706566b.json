@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Generalized+Sum+Pooling+for+Metric+Learning%22",
+  "fetched_at": "2026-12-08T18:47:49Z",
+  "http_status": 200,
+  "content_sha256": "b820da74e2a262a6e05133467de06f7bcc40587d86c03b037c89603183b8f448",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/b820da74e2a262a6e05133467de06f7bcc40587d86c03b037c89603183b8f448.json.gz"
+}

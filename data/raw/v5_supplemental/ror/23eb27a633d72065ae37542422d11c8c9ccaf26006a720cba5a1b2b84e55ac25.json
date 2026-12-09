@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Hupan%20Lab",
+  "raw_string": "Hupan Lab",
+  "fetched_at": "2026-12-08T18:52:11Z",
+  "http_status": 200,
+  "content_sha256": "8a627cf16be78c3c6425c04db0e5434a7e6315678ddd5232fbce29938200967a",
+  "raw_path": "data/raw/v5_supplemental/ror/8a627cf16be78c3c6425c04db0e5434a7e6315678ddd5232fbce29938200967a.json.gz"
+}

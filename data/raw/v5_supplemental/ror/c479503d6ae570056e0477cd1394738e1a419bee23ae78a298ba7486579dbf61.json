@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=KAIST%2CDaejeon%2CSouth%20Korea",
+  "raw_string": "KAIST,Daejeon,South Korea",
+  "fetched_at": "2026-12-08T18:54:27Z",
+  "http_status": 200,
+  "content_sha256": "cc4062dbf8213114c98a008253c018bf343f1b1de03beeecc2ab87a435dbc5d4",
+  "raw_path": "data/raw/v5_supplemental/ror/cc4062dbf8213114c98a008253c018bf343f1b1de03beeecc2ab87a435dbc5d4.json.gz"
+}

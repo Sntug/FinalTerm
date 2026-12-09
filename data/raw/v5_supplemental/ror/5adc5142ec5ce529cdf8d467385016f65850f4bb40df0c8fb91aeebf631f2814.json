@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=University%20of%20Central%20Florida%2CCenter%20for%20Research%20in%20Computer%20Vision%2CUSA",
+  "raw_string": "University of Central Florida,Center for Research in Computer Vision,USA",
+  "fetched_at": "2026-12-08T18:54:53Z",
+  "http_status": 200,
+  "content_sha256": "465da3336169eac9e2ccea8926dbf4744720d5b41828f0040239f5286637ada1",
+  "raw_path": "data/raw/v5_supplemental/ror/465da3336169eac9e2ccea8926dbf4744720d5b41828f0040239f5286637ada1.json.gz"
+}

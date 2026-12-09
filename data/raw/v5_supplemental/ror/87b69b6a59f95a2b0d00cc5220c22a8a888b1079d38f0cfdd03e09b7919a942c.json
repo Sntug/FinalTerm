@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Shanghai%20Academy%20of%20Artificial%20Intelligence%20for%20Science",
+  "raw_string": "Shanghai Academy of Artificial Intelligence for Science",
+  "fetched_at": "2026-12-08T18:51:32Z",
+  "http_status": 200,
+  "content_sha256": "80e57195541974c1ce0c1ff4d05136539b90bb584559c41b1cdaa1dc5910fb5d",
+  "raw_path": "data/raw/v5_supplemental/ror/80e57195541974c1ce0c1ff4d05136539b90bb584559c41b1cdaa1dc5910fb5d.json.gz"
+}

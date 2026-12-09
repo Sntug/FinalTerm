@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=ShanghaiTech%20University",
+  "raw_string": "ShanghaiTech University",
+  "fetched_at": "2026-12-08T18:54:24Z",
+  "http_status": 200,
+  "content_sha256": "28a7a495314126e97b7e67c69ad0020e3fd8cc83fe3b968c0e6fb63d31f82828",
+  "raw_path": "data/raw/v5_supplemental/ror/28a7a495314126e97b7e67c69ad0020e3fd8cc83fe3b968c0e6fb63d31f82828.json.gz"
+}

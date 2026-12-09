@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Toyota%20Motor%20Europe",
+  "raw_string": "Toyota Motor Europe",
+  "fetched_at": "2026-12-08T18:49:40Z",
+  "http_status": 200,
+  "content_sha256": "40b4340563d92bc3e5f808792902755f556261c1b396802d2bb21bd238b53f1e",
+  "raw_path": "data/raw/v5_supplemental/ror/40b4340563d92bc3e5f808792902755f556261c1b396802d2bb21bd238b53f1e.json.gz"
+}

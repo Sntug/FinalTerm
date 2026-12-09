@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Key%20Research%20Center%20for%20Surface%20Monitoring%20and%20Analysis%20of%20Relics%20%2C%20State%20Administration%20of%20Cultural%20Heritage",
+  "raw_string": "Key Research Center for Surface Monitoring and Analysis of Relics , State Administration of Cultural Heritage",
+  "fetched_at": "2026-12-08T18:53:29Z",
+  "http_status": 200,
+  "content_sha256": "587a3ad09f236367255ec3b3c6e89aa33c9f3c76c8d00feab5ca67b1adc71be5",
+  "raw_path": "data/raw/v5_supplemental/ror/587a3ad09f236367255ec3b3c6e89aa33c9f3c76c8d00feab5ca67b1adc71be5.json.gz"
+}

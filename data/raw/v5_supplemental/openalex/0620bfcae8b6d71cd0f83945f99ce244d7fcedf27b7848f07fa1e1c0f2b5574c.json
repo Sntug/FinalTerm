@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22GenColorBench%3A+A+Color+Evaluation+Benchmark+for+Text-to-Image+Generation%22",
+  "fetched_at": "2026-12-08T18:44:44Z",
+  "http_status": 200,
+  "content_sha256": "3e2de23591cf9e9ef82c28c49b2bb5c5422dd49c04d6a7a3a01ec56c0ca88f0b",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/3e2de23591cf9e9ef82c28c49b2bb5c5422dd49c04d6a7a3a01ec56c0ca88f0b.json.gz"
+}

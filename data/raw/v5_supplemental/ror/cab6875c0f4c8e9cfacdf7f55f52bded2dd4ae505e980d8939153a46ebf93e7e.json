@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=FAIR%20at%20Meta",
+  "raw_string": "FAIR at Meta",
+  "fetched_at": "2026-12-08T18:51:01Z",
+  "http_status": 200,
+  "content_sha256": "99b14be63af08307ebdf6dfb14b5bbc3b808a8ef12445a410b73abe47215bcc2",
+  "raw_path": "data/raw/v5_supplemental/ror/99b14be63af08307ebdf6dfb14b5bbc3b808a8ef12445a410b73abe47215bcc2.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Sony%20Semiconductor%20Solutions%20Europe",
+  "raw_string": "Sony Semiconductor Solutions Europe",
+  "fetched_at": "2026-12-08T18:52:03Z",
+  "http_status": 200,
+  "content_sha256": "e8c9d4f09a1b5a2704a37eb6ccde062a90178504cab3c73727341d03c00be28a",
+  "raw_path": "data/raw/v5_supplemental/ror/e8c9d4f09a1b5a2704a37eb6ccde062a90178504cab3c73727341d03c00be28a.json.gz"
+}

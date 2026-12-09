@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Wormpex%20AI%20Research",
+  "raw_string": "Wormpex AI Research",
+  "fetched_at": "2026-12-08T18:53:43Z",
+  "http_status": 200,
+  "content_sha256": "b93ef25ee1380026280fc8e3de2ccc062916560f6e928e3b6e29a7363f563579",
+  "raw_path": "data/raw/v5_supplemental/ror/b93ef25ee1380026280fc8e3de2ccc062916560f6e928e3b6e29a7363f563579.json.gz"
+}

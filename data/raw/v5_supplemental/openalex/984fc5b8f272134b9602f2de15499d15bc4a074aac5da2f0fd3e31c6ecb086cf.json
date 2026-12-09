@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22LayoutAD%3A+Exploring+Semantic-Geometric+Misalignment+Reasoning+for+Scene+Layout+Anomaly+Detection%22",
+  "fetched_at": "2026-12-08T18:46:09Z",
+  "http_status": 200,
+  "content_sha256": "0feb3e90518e140fadcb9957cf847a0592f741f98aa75977e5de6d4166a54cd6",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/0feb3e90518e140fadcb9957cf847a0592f741f98aa75977e5de6d4166a54cd6.json.gz"
+}

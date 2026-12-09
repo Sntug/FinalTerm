@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22EV-CGNet%3A+Co-visible+Focused+3D-guided+2D+Event+Keypoint+Detection+Network%22",
+  "fetched_at": "2026-12-08T18:46:23Z",
+  "http_status": 200,
+  "content_sha256": "c8766227c612d2436de6f98ac2a2ceb42b833d8fda927681978313941a63003e",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/c8766227c612d2436de6f98ac2a2ceb42b833d8fda927681978313941a63003e.json.gz"
+}

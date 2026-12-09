@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=National%20Key%20Lab%20of%20Autonomous%20Intelligent%20Unmanned%20Systems",
+  "raw_string": "National Key Lab of Autonomous Intelligent Unmanned Systems",
+  "fetched_at": "2026-12-08T18:51:12Z",
+  "http_status": 200,
+  "content_sha256": "fd1b516c820a4be227b0a5e530275cfdc5170979b4c039dae7a6b49d6752d8e4",
+  "raw_path": "data/raw/v5_supplemental/ror/fd1b516c820a4be227b0a5e530275cfdc5170979b4c039dae7a6b49d6752d8e4.json.gz"
+}

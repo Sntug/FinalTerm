@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search=3D-LATTE%3A+Latent+Space+3D+Editing+from+Textual+Instructions",
+  "fetched_at": "2026-12-08T18:45:34Z",
+  "http_status": 200,
+  "content_sha256": "13091e647e1f1840aa78c837bf42a063938c7a02e91ce9be4e1b14a6923189e6",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/13091e647e1f1840aa78c837bf42a063938c7a02e91ce9be4e1b14a6923189e6.json.gz"
+}

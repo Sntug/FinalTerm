@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Huawei%20Noah%27s%20Ark%20Lab%20London%20%2C%20UK",
+  "raw_string": "Huawei Noah's Ark Lab London , UK",
+  "fetched_at": "2026-12-08T18:50:06Z",
+  "http_status": 200,
+  "content_sha256": "712d3d41e65a933fcb392ec30c209281c61d060972049c34f82fd2931bbc4614",
+  "raw_path": "data/raw/v5_supplemental/ror/712d3d41e65a933fcb392ec30c209281c61d060972049c34f82fd2931bbc4614.json.gz"
+}

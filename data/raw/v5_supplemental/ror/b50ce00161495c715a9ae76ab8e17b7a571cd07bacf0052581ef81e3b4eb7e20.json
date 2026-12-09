@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Noah%E2%80%99s%20Ark%20Lab%2CParis",
+  "raw_string": "Noah’s Ark Lab,Paris",
+  "fetched_at": "2026-12-08T18:52:15Z",
+  "http_status": 200,
+  "content_sha256": "57a0f6582faa9e3e85f4e1e669228ee951a43df83f27af9b45aecd805414f00e",
+  "raw_path": "data/raw/v5_supplemental/ror/57a0f6582faa9e3e85f4e1e669228ee951a43df83f27af9b45aecd805414f00e.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Hanwha%20Systems%20Corporation",
+  "raw_string": "Hanwha Systems Corporation",
+  "fetched_at": "2026-12-08T18:52:13Z",
+  "http_status": 200,
+  "content_sha256": "e99d7c54f4f591278dd24b9e5cb76ab93a892b07918cb8fb26183ab9492e48e6",
+  "raw_path": "data/raw/v5_supplemental/ror/e99d7c54f4f591278dd24b9e5cb76ab93a892b07918cb8fb26183ab9492e48e6.json.gz"
+}

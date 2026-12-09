@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22M3-UDA%3A+A+New+Benchmark+for+Unsupervised+Domain+Adaptive+Fetal+Cardiac+Structure+Detection%22",
+  "fetched_at": "2026-12-08T18:43:58Z",
+  "http_status": 200,
+  "content_sha256": "60bd371af0d555c35b3fec191a0b3e4c8fc5a1642c5b18010076e9f1cda2b034",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/60bd371af0d555c35b3fec191a0b3e4c8fc5a1642c5b18010076e9f1cda2b034.json.gz"
+}

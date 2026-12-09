@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Australian%20Institute%20for%20Machine%20Learning%2C%20University%20of%20Adelaide%2CAustralia",
+  "raw_string": "Australian Institute for Machine Learning, University of Adelaide,Australia",
+  "fetched_at": "2026-12-08T18:54:20Z",
+  "http_status": 200,
+  "content_sha256": "4611bf04111e66eb61dee0083a3ae61bed062495bc90a43be0fe6b5e9b9a9afe",
+  "raw_path": "data/raw/v5_supplemental/ror/4611bf04111e66eb61dee0083a3ae61bed062495bc90a43be0fe6b5e9b9a9afe.json.gz"
+}

@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Look+Before+You+Fuse%3A+2D-Guided+Cross-Modal+Alignment+for+Robust+3D+Detection%22",
+  "fetched_at": "2026-12-08T18:47:32Z",
+  "http_status": 200,
+  "content_sha256": "046528ba8f30045788eedeadc4fa6633b86af0c93265b4c833ee25036b281dd9",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/046528ba8f30045788eedeadc4fa6633b86af0c93265b4c833ee25036b281dd9.json.gz"
+}

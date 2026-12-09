@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search=TiViBench%3A+Benchmarking+Think-in-Video+Reasoning+for+Video+Generation",
+  "fetched_at": "2026-12-08T18:46:00Z",
+  "http_status": 200,
+  "content_sha256": "f89c2d38f92fe6c786c6b647f91f823d6f8f267794bb15743ff17f6cc1d1ff1f",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/f89c2d38f92fe6c786c6b647f91f823d6f8f267794bb15743ff17f6cc1d1ff1f.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Lenovo%20Research",
+  "raw_string": "Lenovo Research",
+  "fetched_at": "2026-12-08T18:52:02Z",
+  "http_status": 200,
+  "content_sha256": "e300f0f2a63fc046b2532930493ac29286ec2813fb991bb7e5d8c5280bda6af2",
+  "raw_path": "data/raw/v5_supplemental/ror/e300f0f2a63fc046b2532930493ac29286ec2813fb991bb7e5d8c5280bda6af2.json.gz"
+}

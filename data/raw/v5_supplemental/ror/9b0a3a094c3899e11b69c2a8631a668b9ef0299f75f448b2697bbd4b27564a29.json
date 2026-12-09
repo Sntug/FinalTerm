@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Kuaishou%20Technology%20%2C",
+  "raw_string": "Kuaishou Technology ,",
+  "fetched_at": "2026-12-08T18:53:10Z",
+  "http_status": 200,
+  "content_sha256": "e41ea2f2f2a5b5638baf00b78cbd2b50ead7653c47ee6d2a6a477e5537ebf9c5",
+  "raw_path": "data/raw/v5_supplemental/ror/e41ea2f2f2a5b5638baf00b78cbd2b50ead7653c47ee6d2a6a477e5537ebf9c5.json.gz"
+}

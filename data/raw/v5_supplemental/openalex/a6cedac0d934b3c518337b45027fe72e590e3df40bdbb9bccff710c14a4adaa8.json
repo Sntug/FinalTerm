@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?filter=doi%3A10.48550%2Farxiv.2604.23996&per_page=10",
+  "fetched_at": "2026-12-08T18:46:14Z",
+  "http_status": 200,
+  "content_sha256": "15d5782070704eba0c21c9836899d165393f77089524c57b707a481da2de44c9",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/15d5782070704eba0c21c9836899d165393f77089524c57b707a481da2de44c9.json.gz"
+}

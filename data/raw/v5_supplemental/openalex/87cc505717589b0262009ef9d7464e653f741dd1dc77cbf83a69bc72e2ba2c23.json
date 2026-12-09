@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22MAPo%3A+Motion-Aware+Partitioning+of+Deformable+3D+Gaussian+Splatting+for+High-Fidelity+Dynamic+Scene+Reconstruction%22",
+  "fetched_at": "2026-12-08T18:46:49Z",
+  "http_status": 200,
+  "content_sha256": "cc010ecd49715533e2eb8d8b6ab2d706b1377d49d80455b79b5c5071f455755e",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/cc010ecd49715533e2eb8d8b6ab2d706b1377d49d80455b79b5c5071f455755e.json.gz"
+}

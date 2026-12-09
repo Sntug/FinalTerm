@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=University%20of%20Technology",
+  "raw_string": "University of Technology",
+  "fetched_at": "2026-12-08T18:50:02Z",
+  "http_status": 200,
+  "content_sha256": "06ed2d36f1c09070f4446d4762204abd4ac0e701df51c504065f6695ff01dd47",
+  "raw_path": "data/raw/v5_supplemental/ror/06ed2d36f1c09070f4446d4762204abd4ac0e701df51c504065f6695ff01dd47.json.gz"
+}

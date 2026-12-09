@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%223D+Gaussian+Splatting+at+Arbitrary+Resolutions+with+Compact+Proxy+Anchors%22",
+  "fetched_at": "2026-12-08T18:45:17Z",
+  "http_status": 200,
+  "content_sha256": "d1b92a444f03e8be96ec7d4e9d88e30dee7f804615309c0087b9b7cef744f8dc",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/d1b92a444f03e8be96ec7d4e9d88e30dee7f804615309c0087b9b7cef744f8dc.json.gz"
+}

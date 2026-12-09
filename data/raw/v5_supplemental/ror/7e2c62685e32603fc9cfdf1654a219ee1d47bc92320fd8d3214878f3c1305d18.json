@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=RIKEN%20AIP%2CChina",
+  "raw_string": "RIKEN AIP,China",
+  "fetched_at": "2026-12-08T18:54:33Z",
+  "http_status": 200,
+  "content_sha256": "c0ca5215e7a256afabfc579fd5841e27a38b934984f90780bfe1524f99a9fd50",
+  "raw_path": "data/raw/v5_supplemental/ror/c0ca5215e7a256afabfc579fd5841e27a38b934984f90780bfe1524f99a9fd50.json.gz"
+}

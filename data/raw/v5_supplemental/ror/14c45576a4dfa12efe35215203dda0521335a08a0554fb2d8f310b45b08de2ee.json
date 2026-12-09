@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Key%20Laboratory%20of%20Multimedia%20Trusted%20Perception%20and%20Efficient%20Computing%20%2C%20Ministry%20of%20Education%20of%20China%20%2C%20Xiamen%20University%20%2C%20Xiamen%20%2C%20China",
+  "raw_string": "Key Laboratory of Multimedia Trusted Perception and Efficient Computing , Ministry of Education of China , Xiamen University , Xiamen , China",
+  "fetched_at": "2026-12-08T18:50:37Z",
+  "http_status": 200,
+  "content_sha256": "b437c62565eb8e009188c50a418de75a88594e149c373c0884784ccaee34aec1",
+  "raw_path": "data/raw/v5_supplemental/ror/b437c62565eb8e009188c50a418de75a88594e149c373c0884784ccaee34aec1.json.gz"
+}

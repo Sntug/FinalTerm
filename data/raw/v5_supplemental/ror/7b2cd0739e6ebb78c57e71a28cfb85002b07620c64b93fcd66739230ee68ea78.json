@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Avolution%20AI",
+  "raw_string": "Avolution AI",
+  "fetched_at": "2026-12-08T18:51:03Z",
+  "http_status": 200,
+  "content_sha256": "77ec0e70cbfbe7a67d070a9831018d7c531872dfc02b1c15f0300f3cfa1f160a",
+  "raw_path": "data/raw/v5_supplemental/ror/77ec0e70cbfbe7a67d070a9831018d7c531872dfc02b1c15f0300f3cfa1f160a.json.gz"
+}

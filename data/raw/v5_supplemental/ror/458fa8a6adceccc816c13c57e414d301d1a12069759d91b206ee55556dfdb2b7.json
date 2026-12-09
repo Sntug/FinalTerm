@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Technion%2C%20NVIDIA",
+  "raw_string": "Technion, NVIDIA",
+  "fetched_at": "2026-12-08T18:54:27Z",
+  "http_status": 200,
+  "content_sha256": "3df66395db41e62162d18b42a04ff4ccf69a0ee75fe5507d28bc816712815749",
+  "raw_path": "data/raw/v5_supplemental/ror/3df66395db41e62162d18b42a04ff4ccf69a0ee75fe5507d28bc816712815749.json.gz"
+}

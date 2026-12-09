@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=AI%20Institute%2C%20Shanghai%20Jiao%20Tong%20University%2CMoE%20Key%20Lab%20of%20Artificial%20Intelligence",
+  "raw_string": "AI Institute, Shanghai Jiao Tong University,MoE Key Lab of Artificial Intelligence",
+  "fetched_at": "2026-12-08T18:54:44Z",
+  "http_status": 200,
+  "content_sha256": "8ff304b742294992c9b9d3cbc2b5f59b472d407f6c482ec3c02c467bef6b9ab4",
+  "raw_path": "data/raw/v5_supplemental/ror/8ff304b742294992c9b9d3cbc2b5f59b472d407f6c482ec3c02c467bef6b9ab4.json.gz"
+}

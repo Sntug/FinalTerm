@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Max%20Planck%20Institute%20for%20Informatics%20%2C%20Saarland%20Informatics%20Campus%20%2C%20Germany",
+  "raw_string": "Max Planck Institute for Informatics , Saarland Informatics Campus , Germany",
+  "fetched_at": "2026-12-08T18:53:03Z",
+  "http_status": 200,
+  "content_sha256": "1aaee4a9d68afbe3e2b0e908c3c38702d75abadd817f0b85ab0764a6691ffe07",
+  "raw_path": "data/raw/v5_supplemental/ror/1aaee4a9d68afbe3e2b0e908c3c38702d75abadd817f0b85ab0764a6691ffe07.json.gz"
+}

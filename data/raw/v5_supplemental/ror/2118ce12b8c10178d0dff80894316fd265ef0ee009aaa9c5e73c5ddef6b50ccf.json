@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Indian%20Institute%20of%20Technology%20Madras%2CIndia",
+  "raw_string": "Indian Institute of Technology Madras,India",
+  "fetched_at": "2026-12-08T18:52:44Z",
+  "http_status": 200,
+  "content_sha256": "3004011f6c1b7a509c122785cc36c4b39ec0d221fad74be446df6f80220ebfdd",
+  "raw_path": "data/raw/v5_supplemental/ror/3004011f6c1b7a509c122785cc36c4b39ec0d221fad74be446df6f80220ebfdd.json.gz"
+}

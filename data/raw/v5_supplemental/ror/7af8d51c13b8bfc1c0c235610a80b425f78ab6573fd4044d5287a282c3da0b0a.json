@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Zhejiang%20University%2CState%20Key%20Lab%20of%20CAD%26CG",
+  "raw_string": "Zhejiang University,State Key Lab of CAD&CG",
+  "fetched_at": "2026-12-08T18:51:37Z",
+  "http_status": 200,
+  "content_sha256": "9e64e08f0529c1f0a0bf8059b3f30c4610649ed24bceb4c42cc6f59806b70ab0",
+  "raw_path": "data/raw/v5_supplemental/ror/9e64e08f0529c1f0a0bf8059b3f30c4610649ed24bceb4c42cc6f59806b70ab0.json.gz"
+}

@@ -90,17 +90,16 @@ def analyze_graph(root: Path, graph_dir: Path, *, draws: int = 50, seed: int = 2
         elif t == "CITES":
             cites_edges.append((e["src"], e["dst"]))
 
-    # Map paper -> verified institutions via COLLABORATED_WITH paper_ids (or AUTHORED + AFFILIATED_WITH)
-    author_insts = defaultdict(set)
+    # Map paper -> verified institutions strictly per paper (using AFFILIATED_WITH.paper_ids and COLLABORATED_WITH.paper_ids)
     for e in edges:
         if e["type"] == "AFFILIATED_WITH":
-            author_insts[e["src"]].add(e["dst"])
-    for pid, auths in paper_authors.items():
-        for a in auths:
-            paper_insts[pid] |= author_insts.get(a, set())
-    for e in edges:
-        if e["type"] == "COLLABORATED_WITH":
-            for pid in json.loads(e["paper_ids"]):
+            author_id = e["src"]
+            inst_id = e["dst"]
+            for pid in json.loads(e.get("paper_ids") or "[]"):
+                if author_id in paper_authors.get(pid, set()):
+                    paper_insts[pid].add(inst_id)
+        elif e["type"] == "COLLABORATED_WITH":
+            for pid in json.loads(e.get("paper_ids") or "[]"):
                 paper_insts[pid].add(e["src"])
                 paper_insts[pid].add(e["dst"])
 

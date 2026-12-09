@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Deformable+Gaussian+Occupancy%3A+Decoupling+Rigid+and+Nonrigid+Motion+with+Factorized+Distillation%22",
+  "fetched_at": "2026-12-08T18:44:47Z",
+  "http_status": 200,
+  "content_sha256": "6f3d6d313ef80c1e51f497645194a6d8413da20803289312c6225cd0331f4c3e",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/6f3d6d313ef80c1e51f497645194a6d8413da20803289312c6225cd0331f4c3e.json.gz"
+}

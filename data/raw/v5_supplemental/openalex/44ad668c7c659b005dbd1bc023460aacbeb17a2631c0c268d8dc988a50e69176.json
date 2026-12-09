@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22GeoCoT%3A+Towards+Reliable+Remote+Sensing+Reasoning+with+Manifold+Perspective%22",
+  "fetched_at": "2026-12-08T18:44:52Z",
+  "http_status": 200,
+  "content_sha256": "572e250eca5a0cf75f02237581615cef013cad7faa9885d5c6b7289b130d56d3",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/572e250eca5a0cf75f02237581615cef013cad7faa9885d5c6b7289b130d56d3.json.gz"
+}

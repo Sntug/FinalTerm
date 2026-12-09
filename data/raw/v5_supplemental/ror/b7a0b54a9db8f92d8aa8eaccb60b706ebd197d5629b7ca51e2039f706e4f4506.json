@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Tencent%20PCG%2CARC%20Lab",
+  "raw_string": "Tencent PCG,ARC Lab",
+  "fetched_at": "2026-12-08T18:52:22Z",
+  "http_status": 200,
+  "content_sha256": "5573b6e993bdeaf9cae38078e010b0fc5d5aeef82a37aa1ef94acb94a90e4be8",
+  "raw_path": "data/raw/v5_supplemental/ror/5573b6e993bdeaf9cae38078e010b0fc5d5aeef82a37aa1ef94acb94a90e4be8.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Dalian%20University%20of%20Technology",
+  "raw_string": "Dalian University of Technology",
+  "fetched_at": "2026-12-08T18:52:51Z",
+  "http_status": 200,
+  "content_sha256": "e1e5f3b9b64897e3dda7d5b0930e86a1165cc0c6b54d379245c9f0bbd0c7665f",
+  "raw_path": "data/raw/v5_supplemental/ror/e1e5f3b9b64897e3dda7d5b0930e86a1165cc0c6b54d379245c9f0bbd0c7665f.json.gz"
+}

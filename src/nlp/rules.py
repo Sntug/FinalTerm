@@ -4,7 +4,6 @@ import json
 import re
 
 import spacy
-from spacy.language import Language
 from spacy.matcher import Matcher, PhraseMatcher
 
 from src.collect.common import REPO_ROOT
@@ -24,34 +23,8 @@ class Candidate:
     reason: str | None
 
 
-_NON_TERMINAL_ABBREVS = (
-    "fig.", "figs.", "sec.", "secs.", "tab.", "tabs.", "eq.", "eqs.",
-    "vs.", "w.r.t.", "e.g.", "i.e.", "eg.", "ie.", "a.k.a.", "dr.", "mr.", "ms.", "prof.",
-)
-_CONDITIONAL_ABBREVS = ("etc.", "et al.", "approx.")
-
-
-@Language.component("abbrev_sent_guard")
-def abbrev_sent_guard(doc):
-    """Prevent sentencizer from splitting mid-sentence at academic abbreviations."""
-    text = doc.text
-    for i in range(1, len(doc)):
-        if not doc[i].is_sent_start or doc[i - 1].text != ".":
-            continue
-        prefix = text[:doc[i - 1].idx + 1].lower()
-        next_tok = doc[i].text
-        if any(prefix.endswith(abbr) and (len(prefix) == len(abbr) or not prefix[-len(abbr) - 1].isalnum()) for abbr in _NON_TERMINAL_ABBREVS):
-            doc[i].is_sent_start = False
-        elif next_tok and next_tok[0].islower():
-            doc[i].is_sent_start = False
-        elif any(prefix.endswith(abbr) and (len(prefix) == len(abbr) or not prefix[-len(abbr) - 1].isalnum()) for abbr in _CONDITIONAL_ABBREVS):
-            if next_tok and (next_tok[0].islower() or next_tok[0].isdigit()):
-                doc[i].is_sent_start = False
-    return doc
-
-
 class Extractor:
-    def __init__(self, dictionary=None, model="auto", *, preserve_abbreviations=False):
+    def __init__(self, dictionary=None, model="auto"):
         self.dictionary = dictionary or json.loads((REPO_ROOT / "config/a4_dictionary.json").read_text(encoding="utf-8"))
         if model == "auto":
             model = "en_core_web_sm" if spacy.util.is_package("en_core_web_sm") else "blank"
@@ -64,12 +37,7 @@ class Extractor:
         for pipe in list(self.nlp.pipe_names):
             self.nlp.remove_pipe(pipe)
         self.nlp.add_pipe("sentencizer")
-        if preserve_abbreviations:
-            self.nlp.add_pipe("abbrev_sent_guard", after="sentencizer")
-        self.runtime = (
-            f"spacy-{spacy.__version__}:{model}-{self.nlp.meta.get('version', '0.0.0')}:sentencizer-1"
-            + (":abbrev-1" if preserve_abbreviations else "")
-        )
+        self.runtime = f"spacy-{spacy.__version__}:{model}-{self.nlp.meta.get('version', '0.0.0')}:sentencizer-1"
         self.model = model
         self.entities = {}
         self.phrases = PhraseMatcher(self.nlp.vocab, attr="LOWER", validate=True)

@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Progressive+Neural+Architecture+Generation%22",
+  "fetched_at": "2026-12-08T18:44:50Z",
+  "http_status": 200,
+  "content_sha256": "11cd402c4056b7353d310f362ddeddbdfd179bc8a29cb763619be2bdcffe3194",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/11cd402c4056b7353d310f362ddeddbdfd179bc8a29cb763619be2bdcffe3194.json.gz"
+}

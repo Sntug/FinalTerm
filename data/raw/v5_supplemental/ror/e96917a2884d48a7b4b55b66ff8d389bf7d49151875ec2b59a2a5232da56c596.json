@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Southeast%20University%2C%20Nanjing%2C%20China",
+  "raw_string": "Southeast University, Nanjing, China",
+  "fetched_at": "2026-12-08T18:54:06Z",
+  "http_status": 200,
+  "content_sha256": "6b4eedc4d6dca8e0757de41ffc78a504e385fc5c5a8b092d50df9520c8b8d775",
+  "raw_path": "data/raw/v5_supplemental/ror/6b4eedc4d6dca8e0757de41ffc78a504e385fc5c5a8b092d50df9520c8b8d775.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Photogrammetry%20and%20Remote%20Sensing%2C%20ETH%20Z%C3%BCrich",
+  "raw_string": "Photogrammetry and Remote Sensing, ETH Zürich",
+  "fetched_at": "2026-12-08T18:51:51Z",
+  "http_status": 200,
+  "content_sha256": "f626b81c28b971e504740c200e630eee3d40fb79b537c4e1da48975c2b499f3f",
+  "raw_path": "data/raw/v5_supplemental/ror/f626b81c28b971e504740c200e630eee3d40fb79b537c4e1da48975c2b499f3f.json.gz"
+}

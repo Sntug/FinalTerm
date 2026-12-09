@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Google%20DeepMind",
+  "raw_string": "Google DeepMind",
+  "fetched_at": "2026-12-08T18:50:57Z",
+  "http_status": 200,
+  "content_sha256": "682c4203351ae2f94bd27771247e9aa5b5c74b3e66bb03f3b9b200a65266c8bc",
+  "raw_path": "data/raw/v5_supplemental/ror/682c4203351ae2f94bd27771247e9aa5b5c74b3e66bb03f3b9b200a65266c8bc.json.gz"
+}

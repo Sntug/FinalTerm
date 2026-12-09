@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Munich%20Data%20Science%20Institute",
+  "raw_string": "Munich Data Science Institute",
+  "fetched_at": "2026-12-08T18:51:25Z",
+  "http_status": 200,
+  "content_sha256": "9e60551ac35724c68a374d038f4179c18043f0b6b369de869358e8ae383cb75e",
+  "raw_path": "data/raw/v5_supplemental/ror/9e60551ac35724c68a374d038f4179c18043f0b6b369de869358e8ae383cb75e.json.gz"
+}

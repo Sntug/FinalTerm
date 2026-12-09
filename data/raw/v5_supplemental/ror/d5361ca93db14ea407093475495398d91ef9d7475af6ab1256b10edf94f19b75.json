@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=LMU%20Munich%2C%20Germany",
+  "raw_string": "LMU Munich, Germany",
+  "fetched_at": "2026-12-08T18:53:55Z",
+  "http_status": 200,
+  "content_sha256": "2972f674a1220531554c3389e624b0f194f324ec1438d9469284db559a2b0acc",
+  "raw_path": "data/raw/v5_supplemental/ror/2972f674a1220531554c3389e624b0f194f324ec1438d9469284db559a2b0acc.json.gz"
+}

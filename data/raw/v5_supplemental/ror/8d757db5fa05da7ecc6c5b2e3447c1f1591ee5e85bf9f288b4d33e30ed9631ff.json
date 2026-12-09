@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Hangzhou%20High-Tech%20Zone%20%28Binjiang%29%20Institute%20of%20Blockchain%20and%20Data%20Security",
+  "raw_string": "Hangzhou High-Tech Zone (Binjiang) Institute of Blockchain and Data Security",
+  "fetched_at": "2026-12-08T18:53:33Z",
+  "http_status": 200,
+  "content_sha256": "1f6317039b19d733ae239ecf9375558537eb3bd3a15b9002da3d207bd2edcf53",
+  "raw_path": "data/raw/v5_supplemental/ror/1f6317039b19d733ae239ecf9375558537eb3bd3a15b9002da3d207bd2edcf53.json.gz"
+}

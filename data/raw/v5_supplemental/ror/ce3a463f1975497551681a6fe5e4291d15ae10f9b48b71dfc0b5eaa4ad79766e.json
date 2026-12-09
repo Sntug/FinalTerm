@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Zhejiang%20Provincial%20Key%20Laboratory%20of%20Low%20Altitude%20Ubiquitous%20Networking%20Technology",
+  "raw_string": "Zhejiang Provincial Key Laboratory of Low Altitude Ubiquitous Networking Technology",
+  "fetched_at": "2026-12-08T18:50:15Z",
+  "http_status": 200,
+  "content_sha256": "3ea0a8baa6fc174b5bcb4cb15aac77c7f97c4a9567c066b8f1782bb9472c3fbc",
+  "raw_path": "data/raw/v5_supplemental/ror/3ea0a8baa6fc174b5bcb4cb15aac77c7f97c4a9567c066b8f1782bb9472c3fbc.json.gz"
+}

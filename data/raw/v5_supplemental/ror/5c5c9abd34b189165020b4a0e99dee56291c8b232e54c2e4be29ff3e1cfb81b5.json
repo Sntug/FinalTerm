@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Chalmers%20University%20of%20Technology%2CGothenburg%2CSweden",
+  "raw_string": "Chalmers University of Technology,Gothenburg,Sweden",
+  "fetched_at": "2026-12-08T18:50:52Z",
+  "http_status": 200,
+  "content_sha256": "61bda5f535843530bae87fc7d017b72be4b3df577cabd19bce4537020011e9cb",
+  "raw_path": "data/raw/v5_supplemental/ror/61bda5f535843530bae87fc7d017b72be4b3df577cabd19bce4537020011e9cb.json.gz"
+}

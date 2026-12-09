@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Migu%20Culture%20Technology%20Co.%2C%20Ltd",
+  "raw_string": "Migu Culture Technology Co., Ltd",
+  "fetched_at": "2026-12-08T18:53:44Z",
+  "http_status": 200,
+  "content_sha256": "fe0581b7dab770f10847f5fef4ce26b45ba43b3b104c140d8cdd0120708a7464",
+  "raw_path": "data/raw/v5_supplemental/ror/fe0581b7dab770f10847f5fef4ce26b45ba43b3b104c140d8cdd0120708a7464.json.gz"
+}

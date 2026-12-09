@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=ShanghaiTecn%20University",
+  "raw_string": "ShanghaiTecn University",
+  "fetched_at": "2026-12-08T18:51:52Z",
+  "http_status": 200,
+  "content_sha256": "e80dead19226354c4ddcb5854e8cc33ef7df2c2a1dc19b470df433516513a4c9",
+  "raw_path": "data/raw/v5_supplemental/ror/e80dead19226354c4ddcb5854e8cc33ef7df2c2a1dc19b470df433516513a4c9.json.gz"
+}

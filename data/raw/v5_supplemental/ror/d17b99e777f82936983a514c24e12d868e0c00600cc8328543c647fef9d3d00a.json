@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Mohamed%20Bin%20Zayed%20University%20for%20Humanities%2CStrategy%20Affairs%20Office",
+  "raw_string": "Mohamed Bin Zayed University for Humanities,Strategy Affairs Office",
+  "fetched_at": "2026-12-08T18:53:50Z",
+  "http_status": 200,
+  "content_sha256": "21f0710af08e1197f1eeea0536e71d07933a04946aea17d60d772f13a9749062",
+  "raw_path": "data/raw/v5_supplemental/ror/21f0710af08e1197f1eeea0536e71d07933a04946aea17d60d772f13a9749062.json.gz"
+}

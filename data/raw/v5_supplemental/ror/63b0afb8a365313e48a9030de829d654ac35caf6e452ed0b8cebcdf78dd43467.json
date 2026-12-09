@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Huawei%20Noah%E2%80%99s%20Ark%20Lab%2CMontreal%2CCanada",
+  "raw_string": "Huawei Noah’s Ark Lab,Montreal,Canada",
+  "fetched_at": "2026-12-08T18:49:57Z",
+  "http_status": 200,
+  "content_sha256": "48e0d48026c91239850d31eaad6c0dea6a48bf483f77e80f8175b9c5f63d76a8",
+  "raw_path": "data/raw/v5_supplemental/ror/48e0d48026c91239850d31eaad6c0dea6a48bf483f77e80f8175b9c5f63d76a8.json.gz"
+}

@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22TAR%3A+Token-Aware+Refinement+for+Fine-grained+Generalized+Category+Discovery%22",
+  "fetched_at": "2026-12-08T18:44:55Z",
+  "http_status": 200,
+  "content_sha256": "e5d9333051f378d0d9f39105dff573b0605f073f05810502c6b97e4b1efb03ce",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/e5d9333051f378d0d9f39105dff573b0605f073f05810502c6b97e4b1efb03ce.json.gz"
+}

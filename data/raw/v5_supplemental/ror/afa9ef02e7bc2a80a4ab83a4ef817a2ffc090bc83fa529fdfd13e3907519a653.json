@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Beijing%20Weilan%20Technology%20Co.%2C%20Ltd",
+  "raw_string": "Beijing Weilan Technology Co., Ltd",
+  "fetched_at": "2026-12-08T18:52:01Z",
+  "http_status": 200,
+  "content_sha256": "ef3c3e89ec6a8bb2f8eaf3b05a436d51ff46316c00c920a4d3eca91ae5bd97e5",
+  "raw_path": "data/raw/v5_supplemental/ror/ef3c3e89ec6a8bb2f8eaf3b05a436d51ff46316c00c920a4d3eca91ae5bd97e5.json.gz"
+}

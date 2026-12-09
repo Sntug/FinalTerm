@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Berkeley%20AI%20Research",
+  "raw_string": "Berkeley AI Research",
+  "fetched_at": "2026-12-08T18:51:01Z",
+  "http_status": 200,
+  "content_sha256": "5ebdecc62504230315c9e5fd8488670486dcf25ca08727d4d7fcc73b130cc23f",
+  "raw_path": "data/raw/v5_supplemental/ror/5ebdecc62504230315c9e5fd8488670486dcf25ca08727d4d7fcc73b130cc23f.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Institute%20of%20Automation%2C%20Chinese%20Academy%20of%20Sciences%2CState%20Key%20Laboratory%20of%20Multimodal%20Artificial%20Intelligence%20Systems",
+  "raw_string": "Institute of Automation, Chinese Academy of Sciences,State Key Laboratory of Multimodal Artificial Intelligence Systems",
+  "fetched_at": "2026-12-08T18:54:53Z",
+  "http_status": 200,
+  "content_sha256": "9f486f1386b08f021f9aa7a702f13a63b7d0a81e55ae99df27b920db93424e43",
+  "raw_path": "data/raw/v5_supplemental/ror/9f486f1386b08f021f9aa7a702f13a63b7d0a81e55ae99df27b920db93424e43.json.gz"
+}

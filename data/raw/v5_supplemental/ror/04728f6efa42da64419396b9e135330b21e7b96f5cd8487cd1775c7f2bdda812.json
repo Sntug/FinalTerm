@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=I%2C%20A%2ASTAR",
+  "raw_string": "I, A*STAR",
+  "fetched_at": "2026-12-08T18:54:57Z",
+  "http_status": 200,
+  "content_sha256": "8560d3ba635b186bc7c6fc7c3b2ba7751a06ae0a0349b2c469b489941f1016c1",
+  "raw_path": "data/raw/v5_supplemental/ror/8560d3ba635b186bc7c6fc7c3b2ba7751a06ae0a0349b2c469b489941f1016c1.json.gz"
+}

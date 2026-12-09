@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=RiDream.ai%20Inc",
+  "raw_string": "RiDream.ai Inc",
+  "fetched_at": "2026-12-08T18:50:27Z",
+  "http_status": 200,
+  "content_sha256": "87b4fc7e31cdee8116645c9134240a614f2059238877408e4a4dcb41a94a3603",
+  "raw_path": "data/raw/v5_supplemental/ror/87b4fc7e31cdee8116645c9134240a614f2059238877408e4a4dcb41a94a3603.json.gz"
+}

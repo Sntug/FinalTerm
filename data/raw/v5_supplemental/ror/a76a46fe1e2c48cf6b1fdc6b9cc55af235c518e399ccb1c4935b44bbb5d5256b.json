@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Analytical%20Solution%20Team%20%2C%20Daesang%20Corporation%20%2C%20South%20Korea",
+  "raw_string": "Analytical Solution Team , Daesang Corporation , South Korea",
+  "fetched_at": "2026-12-08T18:53:15Z",
+  "http_status": 200,
+  "content_sha256": "96d9bd7dec870e89320f371b932ce4af472c5ad637d51a694d0e5361fe52e08e",
+  "raw_path": "data/raw/v5_supplemental/ror/96d9bd7dec870e89320f371b932ce4af472c5ad637d51a694d0e5361fe52e08e.json.gz"
+}

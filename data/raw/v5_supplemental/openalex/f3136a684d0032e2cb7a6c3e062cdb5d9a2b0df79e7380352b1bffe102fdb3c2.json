@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22CoIn%3A+Coverage+and+Informativeness-Guided+Token+Reduction+for+Efficient+Large+Multimodal+Models%22",
+  "fetched_at": "2026-12-08T18:44:54Z",
+  "http_status": 200,
+  "content_sha256": "84cf04bb002a2ff6b00f2917d035b65813afd91cece21c1d34ea998f4d2031dc",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/84cf04bb002a2ff6b00f2917d035b65813afd91cece21c1d34ea998f4d2031dc.json.gz"
+}

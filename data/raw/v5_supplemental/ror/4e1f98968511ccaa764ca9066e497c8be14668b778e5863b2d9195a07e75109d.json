@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Key%20Laboratory%20of%20Machine%20Intelligence%20and%20Advanced%20Computing%2C%20MOE%2C%20Guangzhou%2C%20China",
+  "raw_string": "Key Laboratory of Machine Intelligence and Advanced Computing, MOE, Guangzhou, China",
+  "fetched_at": "2026-12-08T18:50:21Z",
+  "http_status": 200,
+  "content_sha256": "07d8cb712179f4a2b69dc77bb4a37c590f8db3af85f07347702bda04cabfd201",
+  "raw_path": "data/raw/v5_supplemental/ror/07d8cb712179f4a2b69dc77bb4a37c590f8db3af85f07347702bda04cabfd201.json.gz"
+}

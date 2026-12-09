@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Sony%20Research%20India",
+  "raw_string": "Sony Research India",
+  "fetched_at": "2026-12-08T18:50:31Z",
+  "http_status": 200,
+  "content_sha256": "c1ea4025a32c529f50603e06257c7dfd655810fcda18ec290b1f4294eeb7e576",
+  "raw_path": "data/raw/v5_supplemental/ror/c1ea4025a32c529f50603e06257c7dfd655810fcda18ec290b1f4294eeb7e576.json.gz"
+}

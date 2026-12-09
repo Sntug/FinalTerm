@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Exploring+Adaptive+Masked+Reconstruction+for+Self-Supervised+Skeleton-Based+Action+Recognition%22",
+  "fetched_at": "2026-12-08T18:47:29Z",
+  "http_status": 200,
+  "content_sha256": "a956ffa0d1c707ef8c007e033a355c46a2111c59d6a09ea16be206ab0b1594da",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/a956ffa0d1c707ef8c007e033a355c46a2111c59d6a09ea16be206ab0b1594da.json.gz"
+}

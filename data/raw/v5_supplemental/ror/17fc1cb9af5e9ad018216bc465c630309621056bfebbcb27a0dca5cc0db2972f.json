@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Huawei%20Technologies%20Co.%2C%20Ltd",
+  "raw_string": "Huawei Technologies Co., Ltd",
+  "fetched_at": "2026-12-08T18:54:54Z",
+  "http_status": 200,
+  "content_sha256": "87a92d49646a667b636ea2cb71d01b6097bd502297140456fe64e44b02320fb2",
+  "raw_path": "data/raw/v5_supplemental/ror/87a92d49646a667b636ea2cb71d01b6097bd502297140456fe64e44b02320fb2.json.gz"
+}

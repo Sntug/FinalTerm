@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22HumanVBench%3A+Probing+Human-Centric+Video+Understanding+in+MLLMs+with+Automatically+Synthesized+Benchmarks%22",
+  "fetched_at": "2026-12-08T18:46:41Z",
+  "http_status": 200,
+  "content_sha256": "f20c9f7a172e36c4196436b925c62ccb219d9bc27a8f8d27a9122406892847da",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/f20c9f7a172e36c4196436b925c62ccb219d9bc27a8f8d27a9122406892847da.json.gz"
+}

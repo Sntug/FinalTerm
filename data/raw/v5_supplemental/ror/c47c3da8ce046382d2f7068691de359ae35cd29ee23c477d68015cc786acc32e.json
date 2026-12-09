@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Zoom%20Communications",
+  "raw_string": "Zoom Communications",
+  "fetched_at": "2026-12-08T18:50:12Z",
+  "http_status": 200,
+  "content_sha256": "61c8fd25eb15240c8cd88051003bd2c92176c7b381ea8b35ed684632fcf7ae37",
+  "raw_path": "data/raw/v5_supplemental/ror/61c8fd25eb15240c8cd88051003bd2c92176c7b381ea8b35ed684632fcf7ae37.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Flawless%20AI",
+  "raw_string": "Flawless AI",
+  "fetched_at": "2026-12-08T18:51:42Z",
+  "http_status": 200,
+  "content_sha256": "aac2ef216f40da486df71221646e20f4c5a9b22910da2e5b383bf7d1b38377ef",
+  "raw_path": "data/raw/v5_supplemental/ror/aac2ef216f40da486df71221646e20f4c5a9b22910da2e5b383bf7d1b38377ef.json.gz"
+}

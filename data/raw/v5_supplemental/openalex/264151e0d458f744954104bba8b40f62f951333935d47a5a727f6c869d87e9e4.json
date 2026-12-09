@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Accelerating+Autoregressive+Video+Diffusion+via+History-Guided+Cache+and+Residual+Correction%22",
+  "fetched_at": "2026-12-08T18:47:26Z",
+  "http_status": 200,
+  "content_sha256": "df29c729ee35d782759c36f162db8d40fda49bbae2a3a362ea09029d8498627b",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/df29c729ee35d782759c36f162db8d40fda49bbae2a3a362ea09029d8498627b.json.gz"
+}

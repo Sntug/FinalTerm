@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=CREATOR%20%28CHINA%29%20TECH%20CO.%2C%20LTD",
+  "raw_string": "CREATOR (CHINA) TECH CO., LTD",
+  "fetched_at": "2026-12-08T18:54:41Z",
+  "http_status": 200,
+  "content_sha256": "0b8658333ddf7272ab2967a8242d27bc8445ab71fe5765ea8ed926eed26c123b",
+  "raw_path": "data/raw/v5_supplemental/ror/0b8658333ddf7272ab2967a8242d27bc8445ab71fe5765ea8ed926eed26c123b.json.gz"
+}

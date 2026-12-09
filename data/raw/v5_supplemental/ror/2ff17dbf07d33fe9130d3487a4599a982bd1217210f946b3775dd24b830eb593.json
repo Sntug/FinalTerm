@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=College%20of%20Computer%20Science%20%2C%20Northwest%20University%20%2C%20China",
+  "raw_string": "College of Computer Science , Northwest University , China",
+  "fetched_at": "2026-12-08T18:53:23Z",
+  "http_status": 200,
+  "content_sha256": "9b28c7dd0792f1f31894b433b4064095672d433dd2451f4061b5a9fb6d524648",
+  "raw_path": "data/raw/v5_supplemental/ror/9b28c7dd0792f1f31894b433b4064095672d433dd2451f4061b5a9fb6d524648.json.gz"
+}

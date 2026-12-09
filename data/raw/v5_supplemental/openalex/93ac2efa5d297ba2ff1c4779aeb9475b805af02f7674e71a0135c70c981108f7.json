@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Hunting+Normality+from+Query+Sample+via+Residual+Learning+for+Generalist+Anomaly+Detection%22",
+  "fetched_at": "2026-12-08T18:45:39Z",
+  "http_status": 200,
+  "content_sha256": "b627f5f5402445fcf3e680bd6f7d6f573efc7deca27b2b7dc2b0f7748837bb2e",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/b627f5f5402445fcf3e680bd6f7d6f573efc7deca27b2b7dc2b0f7748837bb2e.json.gz"
+}

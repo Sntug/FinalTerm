@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22VDE%3A+Training-Free+Accelerating+Rectified+Flow+Model+via+Velocity+Decomposition+and+Estimation%22",
+  "fetched_at": "2026-12-08T18:45:46Z",
+  "http_status": 200,
+  "content_sha256": "b13b85ad990dd40b4a4a0d6af515cb62449092da7bc52b7a18155b7a775cd08b",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/b13b85ad990dd40b4a4a0d6af515cb62449092da7bc52b7a18155b7a775cd08b.json.gz"
+}

@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Bayesian+Decomposition+and+Semantic+Completion+for+Few-shot+Semantic+Segmentation%22",
+  "fetched_at": "2026-12-08T18:44:59Z",
+  "http_status": 200,
+  "content_sha256": "0bc1867c9972a46063d63df9631f3b6c7775e2a8291e3518619314838cfb36d7",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/0bc1867c9972a46063d63df9631f3b6c7775e2a8291e3518619314838cfb36d7.json.gz"
+}

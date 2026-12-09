@@ -13,24 +13,24 @@
    "sha256": "d249f8f0eb06c73f2337d2da92ad82d082e7b8ae3f35b014def94f4bf31b703e"
   }
  ],
- "code_commit": "3d00355b4e4be62e6ccadadd8e53a212077edb45",
+ "code_commit": "898e15e506c6ddb942a68af2148ea69b66922e0b",
  "config": {
   "path": "config/b_embed_v5.json",
   "sha256": "d9470ca9670a7fa277560b4af08cade37225440974ecfa50f9ad53b02731ebea"
  },
- "content_sha256": "dce0d946c2ef900687bc2708a6a152d7ca345c1ee8d9edf4c38c95b13cb7ffcf",
+ "content_sha256": "26dde3f96167b148f606417a9afcb0346130d344be04bf05af16bb11117507ba",
  "files": [
   {
-   "bytes": 38190,
+   "bytes": 38320,
    "path": "similar_topics.csv",
-   "record_count": 658,
-   "sha256": "4f1bcc3fede053324042c9271f1bcbbea2afcaff86f11da7fa314566878a4b8a"
+   "record_count": 660,
+   "sha256": "127828275a23352b6cfc8022f1d29804b24a6d0f947b57fc6823f503b492e620"
   },
   {
-   "bytes": 6383,
+   "bytes": 6384,
    "path": "topic_umap.csv",
    "record_count": 144,
-   "sha256": "b22a01392626e0497851933ec31ffc9a01e9947f3b7a30905db7a4f3b62ee51f"
+   "sha256": "ad24fd9aafa550542e10531011106788c36c3f152c4ad3e6dc8832d03112d02f"
   }
  ],
  "hashing": "Hash của file kết quả tính trên byte gốc. Hash của code và config là hash byte trong commit git (LF); kiểm tra bằng git show <code_commit>:<path>.",
@@ -40,21 +40,21 @@
  },
  "project_id": "mxh_cv_trend",
  "runtime": {
-  "measured_at": "2026-12-08T19:13:32Z",
+  "measured_at": "2026-12-09T17:04:46Z",
   "path": "outputs/trend/v5/embed/runtime_h12.json",
-  "sha256": "73df23884c8f7505bf5b4641ba4f2cc977ef66266b0b33601c85785e687f1c3a",
+  "sha256": "d7ed760f3c88151ef5a7ca6fb476d8068f81b80404be6b0dec8ed1eb0a1df318",
   "steps": {
    "fastrp": {
     "calls": 8,
-    "seconds": 9.323
+    "seconds": 9.396
    },
    "nearest": {
     "calls": 1,
-    "seconds": 0.03
+    "seconds": 0.027
    },
    "project_2d": {
     "calls": 1,
-    "seconds": 7.509
+    "seconds": 8.082
    },
    "read_graph": {
     "calls": 1,
@@ -65,7 +65,7 @@
     "seconds": 0.002
    }
   },
-  "total_s": 17.46
+  "total_s": 18.102
  },
  "seed": {
   "fastrp": [
@@ -80,6 +80,6 @@
   ],
   "umap": 42
  },
- "snapshot_id": "snapshot:v2:c0f0fe0cbaecd76702b77a9cd6d2a77b900878d702e31bc0119b0a93de3217d5",
+ "snapshot_id": "snapshot:v2:1d577e4fba12609cb19ce166b2258d4194b7d9e89a79cfa7bf520a8bdeb3b7c2",
  "version": "h12-b-1.0.0"
 }

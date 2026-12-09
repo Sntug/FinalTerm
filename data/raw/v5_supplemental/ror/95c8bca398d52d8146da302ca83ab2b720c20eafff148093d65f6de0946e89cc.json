@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=ACCESS%20-%20AI%20Chip%20Center%20for%20Emerging%20Smart%20Systems",
+  "raw_string": "ACCESS - AI Chip Center for Emerging Smart Systems",
+  "fetched_at": "2026-12-08T18:53:45Z",
+  "http_status": 200,
+  "content_sha256": "6950bc47bdf2dd6a38f1be76af7e55f13b04b796bc9d1d44cbae00267f2ebe6a",
+  "raw_path": "data/raw/v5_supplemental/ror/6950bc47bdf2dd6a38f1be76af7e55f13b04b796bc9d1d44cbae00267f2ebe6a.json.gz"
+}

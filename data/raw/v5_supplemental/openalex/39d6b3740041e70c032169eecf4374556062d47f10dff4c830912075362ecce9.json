@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22EgoEdit%3A+Dataset%2C+Real-Time+Streaming+Model%2C+and+Benchmark+for+Egocentric+Video+Editing%22",
+  "fetched_at": "2026-12-08T18:45:37Z",
+  "http_status": 200,
+  "content_sha256": "8eccafcbf47a86bdd3848a51819c92fe8976ed7ae5463f2b597a0260be5628aa",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/8eccafcbf47a86bdd3848a51819c92fe8976ed7ae5463f2b597a0260be5628aa.json.gz"
+}

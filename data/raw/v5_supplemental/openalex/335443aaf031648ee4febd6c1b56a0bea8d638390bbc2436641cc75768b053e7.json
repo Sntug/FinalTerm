@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22When+CLIP+Sees+More%2C+It+Fights+Back+Harder%3A+Multi-View+Guided+Adaptive+Counterattacks+for+Test-Time+Adversarial+Robustness%22",
+  "fetched_at": "2026-12-08T18:47:12Z",
+  "http_status": 200,
+  "content_sha256": "d6680b454c2ac555d21944b1ab82c0b5998d1b855c73a2a3eebc90baa90234b1",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/d6680b454c2ac555d21944b1ab82c0b5998d1b855c73a2a3eebc90baa90234b1.json.gz"
+}

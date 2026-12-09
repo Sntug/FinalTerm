@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=CASIA%2CBrainCog%20Lab%2CUK",
+  "raw_string": "CASIA,BrainCog Lab,UK",
+  "fetched_at": "2026-12-08T18:49:54Z",
+  "http_status": 200,
+  "content_sha256": "34db0c3545cf213db344e314904d89bfe2ef8e0741188d145389475c6675010a",
+  "raw_path": "data/raw/v5_supplemental/ror/34db0c3545cf213db344e314904d89bfe2ef8e0741188d145389475c6675010a.json.gz"
+}

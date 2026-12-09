@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Hanhwa%20Systems",
+  "raw_string": "Hanhwa Systems",
+  "fetched_at": "2026-12-08T18:51:08Z",
+  "http_status": 200,
+  "content_sha256": "e68d100d61716d683bdb59a56bae7dad28e5da0f0d2a0ade69d259e770587a14",
+  "raw_path": "data/raw/v5_supplemental/ror/e68d100d61716d683bdb59a56bae7dad28e5da0f0d2a0ade69d259e770587a14.json.gz"
+}

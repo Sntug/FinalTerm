@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Key%20Laboratory%20of%20Collaborative%20Sensing%20and%20Autonomous%20Unmanned%20Systems%20of%20Zhejiang%20Province",
+  "raw_string": "Key Laboratory of Collaborative Sensing and Autonomous Unmanned Systems of Zhejiang Province",
+  "fetched_at": "2026-12-08T18:53:52Z",
+  "http_status": 200,
+  "content_sha256": "198448e32b7b8f869960ed8632ed372a110bbb8a699daf1d143b95465fdccf70",
+  "raw_path": "data/raw/v5_supplemental/ror/198448e32b7b8f869960ed8632ed372a110bbb8a699daf1d143b95465fdccf70.json.gz"
+}

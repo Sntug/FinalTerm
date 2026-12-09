@@ -1,9 +1,9 @@
 {
   "version": "h11-a-1.0.0",
   "metrics_config": "config/trend_metrics_v5.json",
-  "metrics_config_sha256": "ec32beba99b30d683e18dbb429af2c136625636b5e5ac6e4db9e8af52147fe23",
+  "metrics_config_sha256": "b4f7ecb683c1c121fe590271652aa748897e0a1eb7846851c98929fa83d3e471",
   "metrics_manifest": "outputs/trend/v5/metrics/metrics_manifest.json",
-  "metrics_manifest_sha256": "89369472b93f28de185fa53475e1a1d86ec4c1e057cc74fd2875b3df5569bc95",
+  "metrics_manifest_sha256": "016c95e6fd766adcd270276b1e989c39c9b313871ab88964386dcf2c8ab417d8",
   "templates": {
     "Q1": "queries/trend_q1.cypher",
     "Q3": "queries/trend_q3.cypher"

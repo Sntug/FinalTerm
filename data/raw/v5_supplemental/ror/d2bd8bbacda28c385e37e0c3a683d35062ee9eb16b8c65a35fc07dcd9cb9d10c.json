@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Pixelwise%20AI",
+  "raw_string": "Pixelwise AI",
+  "fetched_at": "2026-12-08T18:54:35Z",
+  "http_status": 200,
+  "content_sha256": "8532b2298147271a47a1c8e8ed5e2afd8bea019446d531d6f1d2d3659b3a730c",
+  "raw_path": "data/raw/v5_supplemental/ror/8532b2298147271a47a1c8e8ed5e2afd8bea019446d531d6f1d2d3659b3a730c.json.gz"
+}

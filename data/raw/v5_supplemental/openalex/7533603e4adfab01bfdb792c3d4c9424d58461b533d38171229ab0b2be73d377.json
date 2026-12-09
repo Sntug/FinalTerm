@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Spe-BEVHead%3A+Rethinking+the+Detection+Head+Design+for+Bird%27s-Eye-View+Object+Detection%22",
+  "fetched_at": "2026-12-08T18:45:44Z",
+  "http_status": 200,
+  "content_sha256": "8f21d4f8b2d708c408c550a643572cb531fb63868ea7922ad29b1d0433e9d709",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/8f21d4f8b2d708c408c550a643572cb531fb63868ea7922ad29b1d0433e9d709.json.gz"
+}

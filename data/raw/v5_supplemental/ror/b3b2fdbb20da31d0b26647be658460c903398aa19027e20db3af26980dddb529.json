@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Huawei%20International%20Pte%20Ltd",
+  "raw_string": "Huawei International Pte Ltd",
+  "fetched_at": "2026-12-08T18:53:48Z",
+  "http_status": 200,
+  "content_sha256": "1dfcce8a4152e9f9ab67e460e1f8b64a1006b6e2a9a8fca3a039b8a5dae65919",
+  "raw_path": "data/raw/v5_supplemental/ror/1dfcce8a4152e9f9ab67e460e1f8b64a1006b6e2a9a8fca3a039b8a5dae65919.json.gz"
+}

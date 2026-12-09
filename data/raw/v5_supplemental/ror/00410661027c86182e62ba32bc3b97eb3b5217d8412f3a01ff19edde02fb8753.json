@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=MIIT%20Key%20Laboratory%20of%20Pattern%20Analysis%20and%20Machine%20Intelligence%2C%20Nanjing%2C%20China",
+  "raw_string": "MIIT Key Laboratory of Pattern Analysis and Machine Intelligence, Nanjing, China",
+  "fetched_at": "2026-12-08T18:50:23Z",
+  "http_status": 200,
+  "content_sha256": "f086ae0386f8f84c9b932b9213553de15e4ade78fa7d7899d97f6341ddc5a41b",
+  "raw_path": "data/raw/v5_supplemental/ror/f086ae0386f8f84c9b932b9213553de15e4ade78fa7d7899d97f6341ddc5a41b.json.gz"
+}

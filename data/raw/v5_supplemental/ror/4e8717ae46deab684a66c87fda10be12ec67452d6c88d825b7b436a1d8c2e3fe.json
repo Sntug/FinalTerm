@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Application%20and%20Cybersecurity%2CZhejiang%20Key%20Laboratory%20of%20Multidimensional%20Perception%20Technology%2CChina",
+  "raw_string": "Application and Cybersecurity,Zhejiang Key Laboratory of Multidimensional Perception Technology,China",
+  "fetched_at": "2026-12-08T18:53:53Z",
+  "http_status": 200,
+  "content_sha256": "87ce86711ca2cb75eeab0adc16a31fe53f9cd7319187f45eacb67c8689491421",
+  "raw_path": "data/raw/v5_supplemental/ror/87ce86711ca2cb75eeab0adc16a31fe53f9cd7319187f45eacb67c8689491421.json.gz"
+}

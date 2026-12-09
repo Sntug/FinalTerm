@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Helmholtz%20Imaging",
+  "raw_string": "Helmholtz Imaging",
+  "fetched_at": "2026-12-08T18:50:54Z",
+  "http_status": 200,
+  "content_sha256": "6bdc3c967d933fe57990e6a515d739bfa2113eae73465382248582055a050a4a",
+  "raw_path": "data/raw/v5_supplemental/ror/6bdc3c967d933fe57990e6a515d739bfa2113eae73465382248582055a050a4a.json.gz"
+}

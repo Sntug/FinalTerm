@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Black-Box+Domain+Adaptation+for+Object+Detection+with+Retention-Driven+Knowledge+Compression%22",
+  "fetched_at": "2026-12-08T18:47:35Z",
+  "http_status": 200,
+  "content_sha256": "ecae88bba608a49a6b1757f41d35dd8a0c94376f4253c3d94e0df26d53b00e8d",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/ecae88bba608a49a6b1757f41d35dd8a0c94376f4253c3d94e0df26d53b00e8d.json.gz"
+}

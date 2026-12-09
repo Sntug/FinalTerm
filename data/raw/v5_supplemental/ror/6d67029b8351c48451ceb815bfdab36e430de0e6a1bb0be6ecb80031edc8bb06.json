@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Safe%20Intelligence",
+  "raw_string": "Safe Intelligence",
+  "fetched_at": "2026-12-08T18:50:19Z",
+  "http_status": 200,
+  "content_sha256": "3eaf271339a229e89828b004ec51818e2194ee632a87befa1673df05f31155e0",
+  "raw_path": "data/raw/v5_supplemental/ror/3eaf271339a229e89828b004ec51818e2194ee632a87befa1673df05f31155e0.json.gz"
+}

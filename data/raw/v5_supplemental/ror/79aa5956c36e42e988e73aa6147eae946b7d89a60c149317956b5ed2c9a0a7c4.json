@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=.%20AnyScale%20AI",
+  "raw_string": ". AnyScale AI",
+  "fetched_at": "2026-12-08T18:50:37Z",
+  "http_status": 200,
+  "content_sha256": "5e57b8253f402aa8fdb1788920d450f00b64234e8ae8467cb85424a4d491881a",
+  "raw_path": "data/raw/v5_supplemental/ror/5e57b8253f402aa8fdb1788920d450f00b64234e8ae8467cb85424a4d491881a.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Tencent%20Youtu%20Lab",
+  "raw_string": "Tencent Youtu Lab",
+  "fetched_at": "2026-12-08T18:53:30Z",
+  "http_status": 200,
+  "content_sha256": "3a75c85816abd435cb3e712d78ce28cd3bfdc027eb3addd13692f28d6c4506ed",
+  "raw_path": "data/raw/v5_supplemental/ror/3a75c85816abd435cb3e712d78ce28cd3bfdc027eb3addd13692f28d6c4506ed.json.gz"
+}

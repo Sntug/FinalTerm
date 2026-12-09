@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Arm%20Inc",
+  "raw_string": "Arm Inc",
+  "fetched_at": "2026-12-08T18:49:55Z",
+  "http_status": 200,
+  "content_sha256": "20ca15957396247f730ae21c9c11af37db2623bddec1873ec5f2a290a13b6a09",
+  "raw_path": "data/raw/v5_supplemental/ror/20ca15957396247f730ae21c9c11af37db2623bddec1873ec5f2a290a13b6a09.json.gz"
+}

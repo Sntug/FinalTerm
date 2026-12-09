@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Northwestern%20University%2CUSA",
+  "raw_string": "Northwestern University,USA",
+  "fetched_at": "2026-12-08T18:54:26Z",
+  "http_status": 200,
+  "content_sha256": "db9be51cfe641f6dd830cbc59db133dbd4d99d97249664e4ac03fd441447794b",
+  "raw_path": "data/raw/v5_supplemental/ror/db9be51cfe641f6dd830cbc59db133dbd4d99d97249664e4ac03fd441447794b.json.gz"
+}

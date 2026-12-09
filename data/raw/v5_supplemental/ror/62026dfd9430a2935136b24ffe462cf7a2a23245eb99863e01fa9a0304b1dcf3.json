@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Noah%E2%80%99s%20Ark%20IoV%20Team%2CHuawei%2CFrance",
+  "raw_string": "Noah’s Ark IoV Team,Huawei,France",
+  "fetched_at": "2026-12-08T18:50:20Z",
+  "http_status": 200,
+  "content_sha256": "a2dc5aba58dcc85d6b54c13a87dc049b83bfde47332f7cf94c3ad6ead296e568",
+  "raw_path": "data/raw/v5_supplemental/ror/a2dc5aba58dcc85d6b54c13a87dc049b83bfde47332f7cf94c3ad6ead296e568.json.gz"
+}

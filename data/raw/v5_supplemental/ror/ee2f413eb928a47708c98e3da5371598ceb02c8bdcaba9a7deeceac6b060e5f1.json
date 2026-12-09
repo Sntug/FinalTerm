@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Amirkabir%20University%20of%20Technology%20%28Tehran%20Polytechnic%29%2CTehran%2CIran",
+  "raw_string": "Amirkabir University of Technology (Tehran Polytechnic),Tehran,Iran",
+  "fetched_at": "2026-12-08T18:50:51Z",
+  "http_status": 200,
+  "content_sha256": "3219dd70df8301b948eeee68e0f5dc7d9be7947d6e9d291fe7892f132670efdf",
+  "raw_path": "data/raw/v5_supplemental/ror/3219dd70df8301b948eeee68e0f5dc7d9be7947d6e9d291fe7892f132670efdf.json.gz"
+}

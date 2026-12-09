@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Bilkent%20University",
+  "raw_string": "Bilkent University",
+  "fetched_at": "2026-12-08T18:52:42Z",
+  "http_status": 200,
+  "content_sha256": "9f93103026917955dedc4d79d43008548b856110f48bfdc0ff20009b3033ada4",
+  "raw_path": "data/raw/v5_supplemental/ror/9f93103026917955dedc4d79d43008548b856110f48bfdc0ff20009b3033ada4.json.gz"
+}

@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22VSRELL%3A+A+Simple+Baseline+for+Video+Super-Resolution+and+Enhancement+in+Low-Light+Environment%22",
+  "fetched_at": "2026-12-08T18:46:59Z",
+  "http_status": 200,
+  "content_sha256": "b34da7a48857420c520d0c26549b403c378b160d9101b132e8aa4fc30d2e954c",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/b34da7a48857420c520d0c26549b403c378b160d9101b132e8aa4fc30d2e954c.json.gz"
+}

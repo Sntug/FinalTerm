@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Shanghai%20AI%20Laboratory",
+  "raw_string": "Shanghai AI Laboratory",
+  "fetched_at": "2026-12-08T18:52:25Z",
+  "http_status": 200,
+  "content_sha256": "99d9563b0b7e3dbd8025b415d2271fe860b60980e22e6540f50c7bccc1e513e9",
+  "raw_path": "data/raw/v5_supplemental/ror/99d9563b0b7e3dbd8025b415d2271fe860b60980e22e6540f50c7bccc1e513e9.json.gz"
+}

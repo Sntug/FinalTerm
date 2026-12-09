@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Spatialtemporal%20AI",
+  "raw_string": "Spatialtemporal AI",
+  "fetched_at": "2026-12-08T18:53:27Z",
+  "http_status": 200,
+  "content_sha256": "75a2d670483044cec2ef18db829d153d6e6753854a8b66e162c130cc2401909e",
+  "raw_path": "data/raw/v5_supplemental/ror/75a2d670483044cec2ef18db829d153d6e6753854a8b66e162c130cc2401909e.json.gz"
+}

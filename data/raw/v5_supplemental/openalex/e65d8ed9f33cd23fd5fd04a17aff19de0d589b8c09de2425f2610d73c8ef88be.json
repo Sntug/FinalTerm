@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Simple-ViLMedSAM%3A+Simple+Text+Prompts+Meet+Vision-Language+Models+for+Medical+Image+Segmentation%22",
+  "fetched_at": "2026-12-08T18:45:21Z",
+  "http_status": 200,
+  "content_sha256": "63d3cce5a0a46afffc500967597c0005e09b2e72861f4bb895b06b6dedd4c369",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/63d3cce5a0a46afffc500967597c0005e09b2e72861f4bb895b06b6dedd4c369.json.gz"
+}

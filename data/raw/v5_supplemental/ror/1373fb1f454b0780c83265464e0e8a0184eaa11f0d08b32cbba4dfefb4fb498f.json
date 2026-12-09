@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=CUHK%20Shenzhen%20Research%20Institute",
+  "raw_string": "CUHK Shenzhen Research Institute",
+  "fetched_at": "2026-12-08T18:54:05Z",
+  "http_status": 200,
+  "content_sha256": "be5c62b455496cb6e69633b47a4b420fe9b6adca84684c05b4ca05a4735c82f4",
+  "raw_path": "data/raw/v5_supplemental/ror/be5c62b455496cb6e69633b47a4b420fe9b6adca84684c05b4ca05a4735c82f4.json.gz"
+}

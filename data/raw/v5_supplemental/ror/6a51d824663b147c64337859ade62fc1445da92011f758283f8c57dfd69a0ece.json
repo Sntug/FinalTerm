@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Huawei%20UKRD",
+  "raw_string": "Huawei UKRD",
+  "fetched_at": "2026-12-08T18:51:19Z",
+  "http_status": 200,
+  "content_sha256": "21fadd47e807d510b495e845093c7e99164fd04e1ac53c76a2e3f83b269211a8",
+  "raw_path": "data/raw/v5_supplemental/ror/21fadd47e807d510b495e845093c7e99164fd04e1ac53c76a2e3f83b269211a8.json.gz"
+}

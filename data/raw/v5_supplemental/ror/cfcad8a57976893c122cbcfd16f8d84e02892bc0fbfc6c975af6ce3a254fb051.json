@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Institute%20of%20Computing%20Technology%2CKey%20Lab%20of%20Intelligent%20Information%20Processing%20Laboratory%20of%20the%20Chinese%20Academy%20of%20Sciences%20%28CAS%29%2CBeijing",
+  "raw_string": "Institute of Computing Technology,Key Lab of Intelligent Information Processing Laboratory of the Chinese Academy of Sciences (CAS),Beijing",
+  "fetched_at": "2026-12-08T18:54:40Z",
+  "http_status": 200,
+  "content_sha256": "ef928d4e7c39716de2a46b3120832d16630ce7affd1d4d2564df18f13c68038d",
+  "raw_path": "data/raw/v5_supplemental/ror/ef928d4e7c39716de2a46b3120832d16630ce7affd1d4d2564df18f13c68038d.json.gz"
+}

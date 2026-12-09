@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=PingAn%20Technology%2CChina",
+  "raw_string": "PingAn Technology,China",
+  "fetched_at": "2026-12-08T18:52:08Z",
+  "http_status": 200,
+  "content_sha256": "0df23b648872b6152dec0009af0b0ffce83d303c3fc4dbc123cb0759847d97bf",
+  "raw_path": "data/raw/v5_supplemental/ror/0df23b648872b6152dec0009af0b0ffce83d303c3fc4dbc123cb0759847d97bf.json.gz"
+}

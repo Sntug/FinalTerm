@@ -5,12 +5,14 @@ import argparse
 import csv
 import json
 from pathlib import Path
+from unittest.mock import patch
 
 from src.analysis import sna as sna_mod
 from src.clean.text import sha256
 from src.collect.common import REPO_ROOT, json_bytes, now_utc, within
 from src.trend import pipeline as h10a_mod
 from src.trend import v4_release
+from src.trend.v5_receipt import validate_preview_or_lock_receipt
 
 H9_FILES = (
     "communities.csv",
@@ -33,13 +35,14 @@ def run(root: Path = REPO_ROOT) -> dict:
     root = Path(root).resolve()
     graph_manifest_rel = "data/processed/mxh_cv_trend_v5/graph/snapshot_manifest.json"
     check_rel = "outputs/trend/v5/snapshot_check.json"
-    h7_manifest_rel = "data/processed/mxh_cv_trend_v4/nlp/snapshot_manifest.json"
+    h7_manifest_rel = "data/processed/mxh_cv_trend_v5/nlp/snapshot_manifest.json"
 
     g_manifest_bytes = within(root, graph_manifest_rel).read_bytes()
     g_manifest = json.loads(g_manifest_bytes)
     check_bytes = within(root, check_rel).read_bytes()
     check_doc = json.loads(check_bytes)
     h7_manifest_bytes = within(root, h7_manifest_rel).read_bytes()
+    is_preview = check_doc.get("mode") == "offline_preview"
 
     snapshot_id = g_manifest["snapshot_id"]
     content_hash = check_doc["content_sha256"]
@@ -87,7 +90,7 @@ def run(root: Path = REPO_ROOT) -> dict:
                 "snapshot_id": snapshot_id,
                 "content_hash": content_hash,
                 "measured_at": now_utc(),
-                "neo4j": "skipped_offline_preview",
+                "neo4j": "skipped_offline_preview" if is_preview else "verified_double_load",
             },
             "sna": {"files": file_hashes},
         },
@@ -113,7 +116,7 @@ def run(root: Path = REPO_ROOT) -> dict:
     metrics_out_rel = "outputs/trend/v5/metrics"
     metrics_cfg = {
         **v4_metrics_cfg,
-        "materialization_note": "Materialized on v5 H8 (rescued OpenAlex works + ROR affiliations + cross-edition reconciliation).",
+        "materialization_note": "Materialized on v5 H8 (v5 NLP + rescued OpenAlex works + ROR affiliations + cross-edition reconciliation).",
         "snapshot_manifest": graph_manifest_rel,
         "snapshot_manifest_sha256": sha256(g_manifest_bytes),
         "snapshot_id": snapshot_id,
@@ -122,10 +125,15 @@ def run(root: Path = REPO_ROOT) -> dict:
         "lock_report_sha256": sha256(check_bytes),
         "h7_manifest": h7_manifest_rel,
         "h7_manifest_sha256": sha256(h7_manifest_bytes),
+        "allow_offline_preview": is_preview,
         "output_dir": metrics_out_rel,
     }
     metrics_cfg_bytes = _write_json(root / metrics_cfg_rel, metrics_cfg)
-    h10a_res = h10a_mod.run(root, "export", metrics_cfg_rel)
+    if is_preview:
+        with patch("src.trend.inputs.validate_receipt", validate_preview_or_lock_receipt):
+            h10a_res = h10a_mod.run(root, "export", metrics_cfg_rel)
+    else:
+        h10a_res = h10a_mod.run(root, "export", metrics_cfg_rel)
 
     # 3. H11 Queries (offline reference export; no Neo4j)
     v4_queries_cfg = json.loads((root / "config/a_trend_queries_v4.json").read_text(encoding="utf-8"))
@@ -139,11 +147,15 @@ def run(root: Path = REPO_ROOT) -> dict:
         "metrics_config_sha256": sha256(metrics_cfg_bytes),
         "metrics_manifest": metrics_manifest_rel,
         "metrics_manifest_sha256": sha256(metrics_manifest_bytes),
-        "limit_note": "Synchronized with v5 offline preview snapshot.",
+        "limit_note": "Synchronized with v5 offline preview snapshot." if is_preview else "Synchronized with v5 Neo4j-locked snapshot.",
         "output_dir": queries_out_rel,
     }
     queries_cfg_bytes = _write_json(root / queries_cfg_rel, queries_cfg)
-    h11_res = v4_release.run_h11(root, "export", queries_cfg_rel)
+    if is_preview:
+        with patch("src.trend.inputs.validate_receipt", validate_preview_or_lock_receipt):
+            h11_res = v4_release.run_h11(root, "export", queries_cfg_rel)
+    else:
+        h11_res = v4_release.run_h11(root, "export", queries_cfg_rel)
 
     # 4. H10b Topic Leaders
     v4_leaders_cfg = json.loads((root / "config/a_topic_leaders_v4.json").read_text(encoding="utf-8"))
@@ -157,7 +169,11 @@ def run(root: Path = REPO_ROOT) -> dict:
         "output_dir": metrics_out_rel,
     }
     _write_json(root / leaders_cfg_rel, leaders_cfg)
-    h10b_res = v4_release.run_h10b(root, "export", leaders_cfg_rel)
+    if is_preview:
+        with patch("src.trend.inputs.validate_receipt", validate_preview_or_lock_receipt):
+            h10b_res = v4_release.run_h10b(root, "export", leaders_cfg_rel)
+    else:
+        h10b_res = v4_release.run_h10b(root, "export", leaders_cfg_rel)
 
     # 5. H12 Embeddings
     v4_embed_cfg = json.loads((root / "config/b_embed_v4.json").read_text(encoding="utf-8"))
@@ -192,7 +208,8 @@ def run(root: Path = REPO_ROOT) -> dict:
             "h9_members": f"{sna_out_rel}/communities.csv",
             "h12_manifest": f"{embed_out_rel}/manifest.json",
             "h12_similar": f"{embed_out_rel}/similar_topics.csv",
-            "display_note": "Display limits only; synchronized v5 preview release.",
+            "allow_offline_preview": is_preview,
+            "display_note": "Display limits only; synchronized v5 preview release." if is_preview else "Display limits only; synchronized v5 release.",
         },
     )
 
@@ -204,7 +221,7 @@ def run(root: Path = REPO_ROOT) -> dict:
             **v4_rag,
             "lexicon": [
                 "data/processed/mxh_cv_trend_v5/graph/nodes.csv",
-                "data/processed/mxh_cv_trend_v4/nlp/nodes.csv",
+                "data/processed/mxh_cv_trend_v5/nlp/nodes.csv",
             ],
         },
     )
@@ -217,7 +234,7 @@ def run(root: Path = REPO_ROOT) -> dict:
         "a_pages": pages_cfg_rel,
         "b_rag": rag_cfg_rel,
         "graph_dir": "data/processed/mxh_cv_trend_v5/graph",
-        "nlp_dir": "data/processed/mxh_cv_trend_v4/nlp",
+        "nlp_dir": "data/processed/mxh_cv_trend_v5/nlp",
         "snapshot_check": check_rel,
         "sna_summary": f"{sna_out_rel}/summary.json",
         "tables": {

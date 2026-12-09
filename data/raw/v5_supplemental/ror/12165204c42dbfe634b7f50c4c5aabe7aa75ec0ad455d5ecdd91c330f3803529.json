@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=E-surfing%20Vision%20Technology%20Co.%2C%20Ltd",
+  "raw_string": "E-surfing Vision Technology Co., Ltd",
+  "fetched_at": "2026-12-08T18:51:33Z",
+  "http_status": 200,
+  "content_sha256": "108c2b30a49f9a407d88ae1d11c5fc1bab802d8cf549409b85e7ca60419cf130",
+  "raw_path": "data/raw/v5_supplemental/ror/108c2b30a49f9a407d88ae1d11c5fc1bab802d8cf549409b85e7ca60419cf130.json.gz"
+}

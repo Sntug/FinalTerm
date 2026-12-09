@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Self-Attention+Driven+Tensor+Representation+for+High-Order+Data+Recovery%22",
+  "fetched_at": "2026-12-08T18:45:56Z",
+  "http_status": 200,
+  "content_sha256": "673bcc413094001ca3ce6e1e1649ca8db686e7c147a956ab49af7e14f28311ee",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/673bcc413094001ca3ce6e1e1649ca8db686e7c147a956ab49af7e14f28311ee.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Advanced%20Micro%20Devices%2C%20Inc.%2C%20Beijing%2C%20China",
+  "raw_string": "Advanced Micro Devices, Inc., Beijing, China",
+  "fetched_at": "2026-12-08T18:49:43Z",
+  "http_status": 200,
+  "content_sha256": "a43c8c1a6a49e79946abb6870bf6915f1f1203de1f46c6fd1dd09bb2ff09b047",
+  "raw_path": "data/raw/v5_supplemental/ror/a43c8c1a6a49e79946abb6870bf6915f1f1203de1f46c6fd1dd09bb2ff09b047.json.gz"
+}

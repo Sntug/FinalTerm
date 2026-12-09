@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Hefei%20Comprehensive%20National%20Science%20Center",
+  "raw_string": "Hefei Comprehensive National Science Center",
+  "fetched_at": "2026-12-08T18:54:15Z",
+  "http_status": 200,
+  "content_sha256": "008943c29bddf7048b0f12478a05100e5e95ac4293bbf05bc7b36e99027afc1e",
+  "raw_path": "data/raw/v5_supplemental/ror/008943c29bddf7048b0f12478a05100e5e95ac4293bbf05bc7b36e99027afc1e.json.gz"
+}

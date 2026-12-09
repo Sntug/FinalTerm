@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=LiangDao%20GmbH",
+  "raw_string": "LiangDao GmbH",
+  "fetched_at": "2026-12-08T18:54:18Z",
+  "http_status": 200,
+  "content_sha256": "f470a999db7204d08adfb0069cb2a53debcdb1f2f7e6cd81830a781dad57f3a1",
+  "raw_path": "data/raw/v5_supplemental/ror/f470a999db7204d08adfb0069cb2a53debcdb1f2f7e6cd81830a781dad57f3a1.json.gz"
+}

@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Is+CLIP+ideal%3F+No.+Can+we+fix+it%3F+Yes%21%22",
+  "fetched_at": "2026-12-08T18:48:08Z",
+  "http_status": 200,
+  "content_sha256": "76b491c1a8f0b94d3a91d1ff8e285daed8d6485e1168d9580e3ff3c344b13489",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/76b491c1a8f0b94d3a91d1ff8e285daed8d6485e1168d9580e3ff3c344b13489.json.gz"
+}

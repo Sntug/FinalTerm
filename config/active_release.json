@@ -54,7 +54,7 @@
       "a_pages": "config/a_pages_v5.json",
       "b_rag": "config/b_rag_v5.json",
       "graph_dir": "data/processed/mxh_cv_trend_v5/graph",
-      "nlp_dir": "data/processed/mxh_cv_trend_v4/nlp",
+      "nlp_dir": "data/processed/mxh_cv_trend_v5/nlp",
       "snapshot_check": "outputs/trend/v5/snapshot_check.json",
       "sna_summary": "outputs/trend/v5/sna/summary.json",
       "tables": {

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Carnegie%20Mellon%20University",
+  "raw_string": "Carnegie Mellon University",
+  "fetched_at": "2026-12-08T18:51:31Z",
+  "http_status": 200,
+  "content_sha256": "d3a538f1283dbc333b17e01afea4c802fdc415f1371cc75251ba8b5e641c6710",
+  "raw_path": "data/raw/v5_supplemental/ror/d3a538f1283dbc333b17e01afea4c802fdc415f1371cc75251ba8b5e641c6710.json.gz"
+}

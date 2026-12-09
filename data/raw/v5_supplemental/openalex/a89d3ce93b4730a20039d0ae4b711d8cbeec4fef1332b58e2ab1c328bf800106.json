@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Probabilistic+Precipitation+Nowcasting+with+Rectified+Flow+Transformers%22",
+  "fetched_at": "2026-12-08T18:46:10Z",
+  "http_status": 200,
+  "content_sha256": "c91393a687a5a903a79d0c16fa3e94151b7ca4f5d70afe2c0e0ed34d07097b69",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/c91393a687a5a903a79d0c16fa3e94151b7ca4f5d70afe2c0e0ed34d07097b69.json.gz"
+}

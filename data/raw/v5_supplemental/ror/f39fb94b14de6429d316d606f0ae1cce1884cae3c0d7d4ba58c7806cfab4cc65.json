@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=VIA%20Research%20Center%203%20Google%20%2C%20London",
+  "raw_string": "VIA Research Center 3 Google , London",
+  "fetched_at": "2026-12-08T18:50:18Z",
+  "http_status": 200,
+  "content_sha256": "9292bd91249d8554bc90e5c3c97a53b1a9031ed6bafc90c42b02b598b08bc165",
+  "raw_path": "data/raw/v5_supplemental/ror/9292bd91249d8554bc90e5c3c97a53b1a9031ed6bafc90c42b02b598b08bc165.json.gz"
+}

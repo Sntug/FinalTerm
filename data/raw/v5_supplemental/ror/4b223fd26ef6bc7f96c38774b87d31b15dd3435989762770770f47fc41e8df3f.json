@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=STAR%20%2C%20Singapore",
+  "raw_string": "STAR , Singapore",
+  "fetched_at": "2026-12-08T18:51:13Z",
+  "http_status": 200,
+  "content_sha256": "3bc31128d179635b493bf3915984ffa7eda6c719382e3a2d97b8ebd76e06689d",
+  "raw_path": "data/raw/v5_supplemental/ror/3bc31128d179635b493bf3915984ffa7eda6c719382e3a2d97b8ebd76e06689d.json.gz"
+}

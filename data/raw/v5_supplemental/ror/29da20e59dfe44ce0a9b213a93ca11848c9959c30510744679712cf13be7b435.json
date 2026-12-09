@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=School%20of%20Computer%20Science%20and%20Technology%2C%20Harbin%20Institute%20of%20Technology%2CShenzhen",
+  "raw_string": "School of Computer Science and Technology, Harbin Institute of Technology,Shenzhen",
+  "fetched_at": "2026-12-08T18:54:43Z",
+  "http_status": 200,
+  "content_sha256": "d50286fab0b1499d6c76f73a211f45f4d1e1af37603995b92396511e03f18dc2",
+  "raw_path": "data/raw/v5_supplemental/ror/d50286fab0b1499d6c76f73a211f45f4d1e1af37603995b92396511e03f18dc2.json.gz"
+}

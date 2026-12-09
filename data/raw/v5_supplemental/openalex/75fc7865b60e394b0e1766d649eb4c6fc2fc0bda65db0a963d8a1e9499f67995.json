@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Protect+to+Adapt%3A+Orthogonal+Subspace+Control+with+Ranked+Negative-Prompt+Curriculum+for+Few-Shot+Action+Recognition%22",
+  "fetched_at": "2026-12-08T18:45:26Z",
+  "http_status": 200,
+  "content_sha256": "169094ac771eb53ce2358eb8a5f9c94af7989b2b277f150f0bd84a37de9a6e72",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/169094ac771eb53ce2358eb8a5f9c94af7989b2b277f150f0bd84a37de9a6e72.json.gz"
+}

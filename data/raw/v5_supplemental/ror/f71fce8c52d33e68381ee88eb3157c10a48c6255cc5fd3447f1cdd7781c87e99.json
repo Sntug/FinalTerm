@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Shandong%20Provincial%20Key%20Laboratory%20of%20Computing%20Power%20Internet%20and%20Service%20Computing%20%2C%20Shandong%20Fundamental%20Research%20Center%20for%20Computer%20Science%20%2C%20Jinan%20%2C%20China",
+  "raw_string": "Shandong Provincial Key Laboratory of Computing Power Internet and Service Computing , Shandong Fundamental Research Center for Computer Science , Jinan , China",
+  "fetched_at": "2026-12-08T18:49:45Z",
+  "http_status": 200,
+  "content_sha256": "fd632cd15da6c3ae0ebadb685dbf278a4ae6dfdcb5513a1c2b8fe535beb357c0",
+  "raw_path": "data/raw/v5_supplemental/ror/fd632cd15da6c3ae0ebadb685dbf278a4ae6dfdcb5513a1c2b8fe535beb357c0.json.gz"
+}

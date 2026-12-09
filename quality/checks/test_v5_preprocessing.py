@@ -20,9 +20,12 @@ from src.collect.openalex import (
     match_byline_bipartite,
     name_tokens_match,
 )
+from src.collect.common import REPO_ROOT
 from src.collect.v5_rescue import rescue_paper
 from src.graph.export_graph import build
 from src.nlp.rules import Extractor
+from src.nlp.slm_shards import verify_freeze
+from src.nlp.v5_rules import V5Extractor
 
 STAMP = "2026-12-09T00:00:00Z"
 
@@ -337,7 +340,7 @@ class TextAndSentenceOptInTests(unittest.TestCase):
 
     def test_spacy_preserve_abbreviations(self):
         ext_default = Extractor({"version": "v3"}, "blank")
-        ext_v5 = Extractor({"version": "v3"}, "blank", preserve_abbreviations=True)
+        ext_v5 = V5Extractor({"version": "v3"}, "blank", preserve_abbreviations=True)
 
         samples = [
             "The results depicted in Fig. 1 rendered at full HD resolution.",
@@ -484,6 +487,78 @@ class Phase2RescueAndSensitivityTests(unittest.TestCase):
             self.assertAlmostEqual(by_ed["ICCV 2023"]["subsample_p_min"], 0.001, places=4)
             self.assertEqual(by_ed["CVPR 2026"]["subsample_k"], 4)
             self.assertEqual(by_ed["ICCV 2023"]["subsample_k"], 2)
+
+    def test_sampling_sensitivity_per_paper_affiliation_no_leak(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "config").mkdir()
+            (root / "graph").mkdir()
+            for fname, cand in [
+                ("b_iccv2023_trend_350_selection.json", 2000),
+                ("a_cvpr2024_350_selection.json", 2000),
+                ("a_cvpr2025_350_selection.json", 2000),
+                ("b_iccv2025_350_selection.json", 2000),
+                ("a_cvpr2026_350_selection.json", 2000),
+            ]:
+                (root / "config" / fname).write_text(json.dumps({"candidate_count": cand}), encoding="utf-8")
+
+            edges = [
+                {"edge_id": "pub:p1", "src": "p1", "dst": "venue:CVPR:2024:main", "type": "PUBLISHED_IN", "weight": 1, "paper_ids": "[]"},
+                {"edge_id": "pub:p2", "src": "p2", "dst": "venue:CVPR:2024:main", "type": "PUBLISHED_IN", "weight": 1, "paper_ids": "[]"},
+                {"edge_id": "au:p1:a1", "src": "a1", "dst": "p1", "type": "AUTHORED", "weight": 1, "paper_ids": "[]"},
+                {"edge_id": "au:p2:a1", "src": "a1", "dst": "p2", "type": "AUTHORED", "weight": 1, "paper_ids": "[]"},
+                {"edge_id": "aff:a1:I1", "src": "a1", "dst": "I1", "type": "AFFILIATED_WITH", "weight": 1, "paper_ids": json.dumps(["p1"])},
+                {"edge_id": "aff:a1:I2", "src": "a1", "dst": "I2", "type": "AFFILIATED_WITH", "weight": 1, "paper_ids": json.dumps(["p2"])},
+            ]
+            for v in ("venue:ICCV:2023:main", "venue:CVPR:2025:main", "venue:ICCV:2025:main", "venue:CVPR:2026:main"):
+                edges.append({"edge_id": f"pub:{v}", "src": f"{v}:p", "dst": v, "type": "PUBLISHED_IN", "weight": 1, "paper_ids": "[]"})
+                edges.append({"edge_id": f"au:{v}", "src": f"{v}:a", "dst": f"{v}:p", "type": "AUTHORED", "weight": 1, "paper_ids": "[]"})
+            with (root / "graph/edges.csv").open("w", encoding="utf-8", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=list(edges[0].keys()))
+                w.writeheader()
+                w.writerows(edges)
+
+            rows = analyze_graph(root, root / "graph", draws=5, seed=1)
+            cvpr24 = next(r for r in rows if r["edition"] == "CVPR 2024")
+            self.assertEqual(cvpr24["obs_collab_edges"], 0)
+            self.assertEqual(cvpr24["sub_collab_edges_mean"], 0.0)
+
+    def test_freeze_unchanged_and_v5_h7_h8_receipt_contracts(self):
+        from src.trend.inputs import validate_receipt
+        from src.trend.v5_receipt import validate_preview_or_lock_receipt
+
+        verify_freeze(REPO_ROOT)
+
+        nlp_manifest = json.loads((REPO_ROOT / "data/processed/mxh_cv_trend_v5/nlp/snapshot_manifest.json").read_text("utf-8"))
+        g_manifest = json.loads((REPO_ROOT / "data/processed/mxh_cv_trend_v5/graph/snapshot_manifest.json").read_text("utf-8"))
+        receipt = json.loads((REPO_ROOT / "outputs/trend/v5/snapshot_check.json").read_text("utf-8"))
+        metrics_cfg = json.loads((REPO_ROOT / "config/trend_metrics_v5.json").read_text("utf-8"))
+        active = json.loads((REPO_ROOT / "config/active_release.json").read_text("utf-8"))
+
+        self.assertEqual(g_manifest["h7"]["snapshot_id"], nlp_manifest["snapshot_id"])
+        self.assertEqual(receipt["h7"]["snapshot_id"], nlp_manifest["snapshot_id"])
+        self.assertEqual(metrics_cfg["h7_manifest"], "data/processed/mxh_cv_trend_v5/nlp/snapshot_manifest.json")
+        self.assertEqual(active["releases"]["v5"]["nlp_dir"], "data/processed/mxh_cv_trend_v5/nlp")
+
+        with (REPO_ROOT / "data/processed/mxh_cv_trend_v5/nlp/edges.csv").open(encoding="utf-8-sig") as f:
+            h7_edges = {(r["src"], r["type"], r["dst"], r["evidence_ids"]) for r in csv.DictReader(f)}
+        with (REPO_ROOT / "data/processed/mxh_cv_trend_v5/graph/edges.csv").open(encoding="utf-8-sig") as f:
+            h8_nlp_edges = {
+                (r["src"], r["type"], r["dst"], r["evidence_ids"])
+                for r in csv.DictReader(f)
+                if r["type"] in {"STUDIES_TASK", "USES_METHOD", "EVALUATED_ON"}
+            }
+        self.assertEqual(len(h7_edges), 1707)
+        self.assertEqual(h8_nlp_edges, h7_edges)
+
+        # Strict validate_receipt must reject offline preview
+        if receipt.get("mode") == "offline_preview":
+            with self.assertRaises(ValueError):
+                validate_receipt(receipt, g_manifest, receipt["content_sha256"], "mxh_cv_trend")
+            validate_preview_or_lock_receipt(receipt, g_manifest, receipt["content_sha256"], "mxh_cv_trend")
+            bad = {**receipt, "locked": True}
+            with self.assertRaises(ValueError):
+                validate_preview_or_lock_receipt(bad, g_manifest, receipt["content_sha256"], "mxh_cv_trend")
 
 
 if __name__ == "__main__":

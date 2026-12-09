@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=HAOMO.AI%20Technology%20Co.%2C%20Ltd",
+  "raw_string": "HAOMO.AI Technology Co., Ltd",
+  "fetched_at": "2026-12-08T18:53:51Z",
+  "http_status": 200,
+  "content_sha256": "5ee08fb7ef0d5ba8bbbad73f77fec467806f807eafc6e6d8575e6e0011f7eb5b",
+  "raw_path": "data/raw/v5_supplemental/ror/5ee08fb7ef0d5ba8bbbad73f77fec467806f807eafc6e6d8575e6e0011f7eb5b.json.gz"
+}

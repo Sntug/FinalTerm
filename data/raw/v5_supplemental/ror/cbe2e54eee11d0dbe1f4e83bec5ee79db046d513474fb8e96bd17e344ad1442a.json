@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Zuse%20School%20ELIZA%20%2C%20Germany",
+  "raw_string": "Zuse School ELIZA , Germany",
+  "fetched_at": "2026-12-08T18:53:08Z",
+  "http_status": 200,
+  "content_sha256": "dff4a50d5542899d5320836f1f86df0b9051e7fce0e89a3d73e9a371256123c1",
+  "raw_path": "data/raw/v5_supplemental/ror/dff4a50d5542899d5320836f1f86df0b9051e7fce0e89a3d73e9a371256123c1.json.gz"
+}

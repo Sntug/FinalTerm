@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Lambda%20%2C%20Inc",
+  "raw_string": "Lambda , Inc",
+  "fetched_at": "2026-12-08T18:50:42Z",
+  "http_status": 200,
+  "content_sha256": "4e117e152df1414ba8aa4b62b29d36e57f43d64524555c31870cfbb8a87a04eb",
+  "raw_path": "data/raw/v5_supplemental/ror/4e117e152df1414ba8aa4b62b29d36e57f43d64524555c31870cfbb8a87a04eb.json.gz"
+}

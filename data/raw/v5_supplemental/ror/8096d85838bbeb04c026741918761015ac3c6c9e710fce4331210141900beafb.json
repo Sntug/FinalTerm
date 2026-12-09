@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=WeChat%20AI%20%2C%20China",
+  "raw_string": "WeChat AI , China",
+  "fetched_at": "2026-12-08T18:51:16Z",
+  "http_status": 200,
+  "content_sha256": "6058003846605ec1a27a650d34a27a3c52f54828b9ba4f86b871c099bb5164c9",
+  "raw_path": "data/raw/v5_supplemental/ror/6058003846605ec1a27a650d34a27a3c52f54828b9ba4f86b871c099bb5164c9.json.gz"
+}

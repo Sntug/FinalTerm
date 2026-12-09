@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Key%20Laboratory%20of%20Big%20Data%20and%20Intelligent%20Robot%2C%20Ministry%20of%20Education",
+  "raw_string": "Key Laboratory of Big Data and Intelligent Robot, Ministry of Education",
+  "fetched_at": "2026-12-08T18:54:09Z",
+  "http_status": 200,
+  "content_sha256": "ab7992473c36e2ead9b58411b2171729282cd1feb9c804d76eba31adecae8926",
+  "raw_path": "data/raw/v5_supplemental/ror/ab7992473c36e2ead9b58411b2171729282cd1feb9c804d76eba31adecae8926.json.gz"
+}

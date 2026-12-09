@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22SpatialDiff%3A+3D-Aware+Object+Movement+via+Implicit+Spatial+Modeling%22",
+  "fetched_at": "2026-12-08T18:46:51Z",
+  "http_status": 200,
+  "content_sha256": "cad883c977072be414c07e81aa35d50adf4a15e5fde09e3e301453f6723252a8",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/cad883c977072be414c07e81aa35d50adf4a15e5fde09e3e301453f6723252a8.json.gz"
+}

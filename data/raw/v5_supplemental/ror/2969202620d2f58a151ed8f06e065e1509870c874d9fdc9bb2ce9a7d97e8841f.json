@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=NYUAD%2CEmbodied%20AI%20and%20Robotics%20%28AIR%29%20Lab",
+  "raw_string": "NYUAD,Embodied AI and Robotics (AIR) Lab",
+  "fetched_at": "2026-12-08T18:50:06Z",
+  "http_status": 200,
+  "content_sha256": "bf8941b9a61303f6da6705c525eaed06e587c1cfacf21dd8f8a8b7f7e5310b3b",
+  "raw_path": "data/raw/v5_supplemental/ror/bf8941b9a61303f6da6705c525eaed06e587c1cfacf21dd8f8a8b7f7e5310b3b.json.gz"
+}

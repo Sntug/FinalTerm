@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Ego-Humans%3A+An+Ego-Centric+3D+Multi-Human+Benchmark%22",
+  "fetched_at": "2026-12-08T18:47:51Z",
+  "http_status": 200,
+  "content_sha256": "5944baf72ac5020259961e24efeac753e21c187d02d71edd960f7b449b3fcf77",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/5944baf72ac5020259961e24efeac753e21c187d02d71edd960f7b449b3fcf77.json.gz"
+}

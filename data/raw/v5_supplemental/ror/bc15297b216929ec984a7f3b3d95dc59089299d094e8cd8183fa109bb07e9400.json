@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Psyche%20AI%20Inc",
+  "raw_string": "Psyche AI Inc",
+  "fetched_at": "2026-12-08T18:52:00Z",
+  "http_status": 200,
+  "content_sha256": "726f5272e6bad0ce3d75b724070e898251d10cec17b6e7206e591c2880f99198",
+  "raw_path": "data/raw/v5_supplemental/ror/726f5272e6bad0ce3d75b724070e898251d10cec17b6e7206e591c2880f99198.json.gz"
+}

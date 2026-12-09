@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Tongyi%20Lab",
+  "raw_string": "Tongyi Lab",
+  "fetched_at": "2026-12-08T18:51:17Z",
+  "http_status": 200,
+  "content_sha256": "9a44b7d2a38af43b72c837f66c8889a9c75a942486a24d7915bc20bcba3253cf",
+  "raw_path": "data/raw/v5_supplemental/ror/9a44b7d2a38af43b72c837f66c8889a9c75a942486a24d7915bc20bcba3253cf.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Caltech",
+  "raw_string": "Caltech",
+  "fetched_at": "2026-12-08T18:53:38Z",
+  "http_status": 200,
+  "content_sha256": "e67af66699df54e1ea80494d9d543f7aeb1e31c339d6fe24122ed968d3b80514",
+  "raw_path": "data/raw/v5_supplemental/ror/e67af66699df54e1ea80494d9d543f7aeb1e31c339d6fe24122ed968d3b80514.json.gz"
+}

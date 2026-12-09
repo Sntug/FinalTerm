@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=The%20University%20of%20Western%20Australia",
+  "raw_string": "The University of Western Australia",
+  "fetched_at": "2026-12-08T18:52:10Z",
+  "http_status": 200,
+  "content_sha256": "d661510608de30202afd54e32487bc84a19fcd939fa799122697e2a41622fca9",
+  "raw_path": "data/raw/v5_supplemental/ror/d661510608de30202afd54e32487bc84a19fcd939fa799122697e2a41622fca9.json.gz"
+}

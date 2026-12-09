@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=AgileX%20Robotics",
+  "raw_string": "AgileX Robotics",
+  "fetched_at": "2026-12-08T18:51:38Z",
+  "http_status": 200,
+  "content_sha256": "219ac2304cc54a1c012c66019df9a56028b9de7a712a89d62ce0465d30133c6d",
+  "raw_path": "data/raw/v5_supplemental/ror/219ac2304cc54a1c012c66019df9a56028b9de7a712a89d62ce0465d30133c6d.json.gz"
+}

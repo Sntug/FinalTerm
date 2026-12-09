@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Applied%20Computing%20Technologies",
+  "raw_string": "Applied Computing Technologies",
+  "fetched_at": "2026-12-08T18:52:59Z",
+  "http_status": 200,
+  "content_sha256": "2d63eeed5c9079b34baeca1f5de16246668d4a61f371899f73d36176fea0d32b",
+  "raw_path": "data/raw/v5_supplemental/ror/2d63eeed5c9079b34baeca1f5de16246668d4a61f371899f73d36176fea0d32b.json.gz"
+}

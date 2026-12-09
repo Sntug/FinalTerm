@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22AdaSVD%3A+Singular+Value+Decomposition+with+Adaptive+Mechanisms+for+Large+Multimodal+Models%22",
+  "fetched_at": "2026-12-08T18:46:58Z",
+  "http_status": 200,
+  "content_sha256": "be1f3714a17578bd11764a32e7df56f66087f95d9289e3605722d8f86142dc9a",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/be1f3714a17578bd11764a32e7df56f66087f95d9289e3605722d8f86142dc9a.json.gz"
+}

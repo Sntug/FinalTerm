@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Hyundai%20Motor%20Company",
+  "raw_string": "Hyundai Motor Company",
+  "fetched_at": "2026-12-08T18:50:49Z",
+  "http_status": 200,
+  "content_sha256": "c8768801b446e5155207835919af631acbc7790760c31b4ff77794ebe25396b3",
+  "raw_path": "data/raw/v5_supplemental/ror/c8768801b446e5155207835919af631acbc7790760c31b4ff77794ebe25396b3.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Beijing%20Key%20Laboratory%20of%20Big%20Data%20Management%20and%20Analysis%20Methods",
+  "raw_string": "Beijing Key Laboratory of Big Data Management and Analysis Methods",
+  "fetched_at": "2026-12-08T18:50:46Z",
+  "http_status": 200,
+  "content_sha256": "732961827ec5592846ee34a094efe0dbe814ad080ae00736b7ce0c05efbca477",
+  "raw_path": "data/raw/v5_supplemental/ror/732961827ec5592846ee34a094efe0dbe814ad080ae00736b7ce0c05efbca477.json.gz"
+}

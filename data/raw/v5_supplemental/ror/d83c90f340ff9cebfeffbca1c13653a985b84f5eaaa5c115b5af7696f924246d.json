@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=University%20of%20California%2CBerkeley",
+  "raw_string": "University of California,Berkeley",
+  "fetched_at": "2026-12-08T18:52:07Z",
+  "http_status": 200,
+  "content_sha256": "7fe3dcfe8d1feecc2d4cbf7caec4bd46037e8a1464d313d504cf556105059bba",
+  "raw_path": "data/raw/v5_supplemental/ror/7fe3dcfe8d1feecc2d4cbf7caec4bd46037e8a1464d313d504cf556105059bba.json.gz"
+}

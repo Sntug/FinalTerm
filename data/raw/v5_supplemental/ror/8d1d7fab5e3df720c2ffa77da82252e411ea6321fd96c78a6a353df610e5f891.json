@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=School%20of%20Computer%20Science%20and%20Engineering%2C%20Sun%20Yat-sen%20University%2CChina",
+  "raw_string": "School of Computer Science and Engineering, Sun Yat-sen University,China",
+  "fetched_at": "2026-12-08T18:54:35Z",
+  "http_status": 200,
+  "content_sha256": "25b9b34315a879f134b3a2cf18dc5ae6957190150e1651b2261a169232039e88",
+  "raw_path": "data/raw/v5_supplemental/ror/25b9b34315a879f134b3a2cf18dc5ae6957190150e1651b2261a169232039e88.json.gz"
+}

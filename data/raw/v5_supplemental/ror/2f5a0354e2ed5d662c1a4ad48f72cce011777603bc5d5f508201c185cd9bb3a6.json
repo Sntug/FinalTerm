@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=IDEAS%20Research%20Institute",
+  "raw_string": "IDEAS Research Institute",
+  "fetched_at": "2026-12-08T18:53:34Z",
+  "http_status": 200,
+  "content_sha256": "afe40b3708436ddcd24aead64f5ca4c325d24ffaeb3e0ea2ff5124fc9a9ec73a",
+  "raw_path": "data/raw/v5_supplemental/ror/afe40b3708436ddcd24aead64f5ca4c325d24ffaeb3e0ea2ff5124fc9a9ec73a.json.gz"
+}

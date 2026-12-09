@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Learning+Anchor+in+Dual+Orthogonal+Space+for+Fast+Multi-view+Clustering%22",
+  "fetched_at": "2026-12-08T18:44:34Z",
+  "http_status": 200,
+  "content_sha256": "536753dc30c4471b0347cd6265aefb4d9c71002011a55f8f679cc05b17db29dc",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/536753dc30c4471b0347cd6265aefb4d9c71002011a55f8f679cc05b17db29dc.json.gz"
+}

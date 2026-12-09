@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Institute%20of%20Digital%20Twin%2C%20EIT%2CNingbo%20Key%20Laboratory%20of%20Spatial%20Intelligence%20and%20Digital%20Derivative",
+  "raw_string": "Institute of Digital Twin, EIT,Ningbo Key Laboratory of Spatial Intelligence and Digital Derivative",
+  "fetched_at": "2026-12-08T18:51:29Z",
+  "http_status": 200,
+  "content_sha256": "aeec7be3708eeaae8628c3b9f3c012e138861b9e7f15160d307519dc9e7dcee9",
+  "raw_path": "data/raw/v5_supplemental/ror/aeec7be3708eeaae8628c3b9f3c012e138861b9e7f15160d307519dc9e7dcee9.json.gz"
+}

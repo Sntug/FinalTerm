@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=School%20of%20Computer%20Software%20%2C%20Tianjin%20University%20%2C%20Tianjin%20%2C%20China",
+  "raw_string": "School of Computer Software , Tianjin University , Tianjin , China",
+  "fetched_at": "2026-12-08T18:53:26Z",
+  "http_status": 200,
+  "content_sha256": "ffd10c78c2e11cf48745e72ae0971ed5b456e0f812ca98fd5ca6f4bf0b1ccf61",
+  "raw_path": "data/raw/v5_supplemental/ror/ffd10c78c2e11cf48745e72ae0971ed5b456e0f812ca98fd5ca6f4bf0b1ccf61.json.gz"
+}

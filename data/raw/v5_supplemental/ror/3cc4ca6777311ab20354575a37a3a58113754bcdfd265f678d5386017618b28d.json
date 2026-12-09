@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=NAVER%20LABS",
+  "raw_string": "NAVER LABS",
+  "fetched_at": "2026-12-08T18:50:14Z",
+  "http_status": 200,
+  "content_sha256": "ff08daf9ff8d2d95ecdaec61f1ff1fc93f875dc2185a579219cb39778135c703",
+  "raw_path": "data/raw/v5_supplemental/ror/ff08daf9ff8d2d95ecdaec61f1ff1fc93f875dc2185a579219cb39778135c703.json.gz"
+}

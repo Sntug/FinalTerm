@@ -1,0 +1,943 @@
+{
+  "meta": {
+    "ror": "01zbnvs85",
+    "name": "Meta (United States)",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I4210114444",
+    "source": "curated_alias"
+  },
+  "meta ai": {
+    "ror": "01zbnvs85",
+    "name": "Meta (United States)",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I4210114444",
+    "source": "curated_alias"
+  },
+  "meta ai research": {
+    "ror": "01zbnvs85",
+    "name": "Meta (United States)",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I4210114444",
+    "source": "curated_alias"
+  },
+  "meta genai": {
+    "ror": "01zbnvs85",
+    "name": "Meta (United States)",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I4210114444",
+    "source": "curated_alias"
+  },
+  "genai @ meta": {
+    "ror": "01zbnvs85",
+    "name": "Meta (United States)",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I4210114444",
+    "source": "curated_alias"
+  },
+  "fair, meta": {
+    "ror": "01zbnvs85",
+    "name": "Meta (United States)",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I4210114444",
+    "source": "curated_alias"
+  },
+  "fair, meta ai": {
+    "ror": "01zbnvs85",
+    "name": "Meta (United States)",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I4210114444",
+    "source": "curated_alias"
+  },
+  "fair, meta ai research": {
+    "ror": "01zbnvs85",
+    "name": "Meta (United States)",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I4210114444",
+    "source": "curated_alias"
+  },
+  "meta,codec avatars lab": {
+    "ror": "01zbnvs85",
+    "name": "Meta (United States)",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I4210114444",
+    "source": "curated_alias"
+  },
+  "meta reality labs": {
+    "ror": "01zbnvs85",
+    "name": "Meta (United States)",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I4210114444",
+    "source": "curated_alias"
+  },
+  "reality labs research": {
+    "ror": "01zbnvs85",
+    "name": "Meta (United States)",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I4210114444",
+    "source": "curated_alias"
+  },
+  "reality labs , meta": {
+    "ror": "01zbnvs85",
+    "name": "Meta (United States)",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I4210114444",
+    "source": "curated_alias"
+  },
+  "meta ai research,fair": {
+    "ror": "01zbnvs85",
+    "name": "Meta (United States)",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I4210114444",
+    "source": "curated_alias"
+  },
+  "meta reality labs research": {
+    "ror": "01zbnvs85",
+    "name": "Meta (United States)",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I4210114444",
+    "source": "curated_alias"
+  },
+  "adobe research image generation": {
+    "ror": "059tvcg64",
+    "name": "Adobe Systems (United States)",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I1306409833",
+    "source": "curated_alias"
+  },
+  "qualcomm ai research": {
+    "ror": "002zrf773",
+    "name": "Qualcomm (United States)",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I4210087596",
+    "source": "curated_alias"
+  },
+  "sense time research": {
+    "ror": "049wsmj07",
+    "name": "Sensetime (China)",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I4401727009",
+    "source": "curated_alias"
+  },
+  "sensetime research": {
+    "ror": "049wsmj07",
+    "name": "Sensetime (China)",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I4401727009",
+    "source": "curated_alias"
+  },
+  "sensetime": {
+    "ror": "049wsmj07",
+    "name": "Sensetime (China)",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I4401727009",
+    "source": "curated_alias"
+  },
+  "netease fuxi ai lab": {
+    "ror": "05sdzff81",
+    "name": "Medical Artificial Intelligence Laboratory",
+    "country_code": "NG",
+    "openalex_id": null,
+    "source": "ror_api",
+    "score": 0.96
+  },
+  "huawei noah's ark lab": {
+    "ror": "02dnv4714",
+    "name": "The Ark",
+    "country_code": "IE",
+    "openalex_id": null,
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "senseauto research": {
+    "ror": "04d2k2606",
+    "name": "Luto Research (United Kingdom)",
+    "country_code": "GB",
+    "openalex_id": null,
+    "source": "ror_api",
+    "score": 0.96
+  },
+  "tsinghua university": {
+    "ror": "03cve4549",
+    "name": "Tsinghua University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I99065089",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "key laboratory of multimedia trusted perception and efficient computing , ministry of education of china , xiamen university , xiamen , china": {
+    "ror": "00mcjh785",
+    "name": "Xiamen University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I191208505",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "national university of singapore": {
+    "ror": "01tgyzw49",
+    "name": "National University of Singapore",
+    "country_code": "SG",
+    "openalex_id": "https://openalex.org/I165932596",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "dinnar automation technology": {
+    "ror": "02m0dvq27",
+    "name": "Onai (United States)",
+    "country_code": "US",
+    "openalex_id": null,
+    "source": "ror_api",
+    "score": 0.96
+  },
+  "western movie group,film ai lab": {
+    "ror": "05sdzff81",
+    "name": "Medical Artificial Intelligence Laboratory",
+    "country_code": "NG",
+    "openalex_id": null,
+    "source": "ror_api",
+    "score": 0.96
+  },
+  "amirkabir university of technology (tehran polytechnic),tehran,iran": {
+    "ror": "04gzbav43",
+    "name": "Amirkabir University of Technology",
+    "country_code": "IR",
+    "openalex_id": null,
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "chalmers university of technology,gothenburg,sweden": {
+    "ror": "040wg7k59",
+    "name": "Chalmers University of Technology",
+    "country_code": "SE",
+    "openalex_id": "https://openalex.org/I66862912",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "the ohio state university": {
+    "ror": "00rs6vg23",
+    "name": "The Ohio State University",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I52357470",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "google deepmind": {
+    "ror": "00971b260",
+    "name": "Google DeepMind (United Kingdom)",
+    "country_code": "GB",
+    "openalex_id": "https://openalex.org/I4210090411",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "sea ai lab": {
+    "ror": "05sdzff81",
+    "name": "Medical Artificial Intelligence Laboratory",
+    "country_code": "NG",
+    "openalex_id": null,
+    "source": "ror_api",
+    "score": 0.96
+  },
+  "uc berkeley": {
+    "ror": "01an7q238",
+    "name": "University of California, Berkeley",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I95457486",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "cisco research": {
+    "ror": "04kkd5257",
+    "name": "Scio Research",
+    "country_code": "CZ",
+    "openalex_id": null,
+    "source": "ror_api",
+    "score": 0.96
+  },
+  "tulane university": {
+    "ror": "04vmvtb21",
+    "name": "Tulane University",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I114832834",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "fujian key laboratory of urban intelligent sensing and computing , school of informatics , xiamen university , xiamen , china": {
+    "ror": "00mcjh785",
+    "name": "Xiamen University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I191208505",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "zhejiang university": {
+    "ror": "00a2xv884",
+    "name": "Zhejiang University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I76130692",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "baidu inc": {
+    "ror": "03vs3wt56",
+    "name": "Baidu (China)",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I98301712",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "carnegie mellon university": {
+    "ror": "05x2bcf33",
+    "name": "Carnegie Mellon University",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I74973139",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "university of science and technology of china": {
+    "ror": "04c4dkn09",
+    "name": "University of Science and Technology of China",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I126520041",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "beijing university of technology": {
+    "ror": "037b1pp87",
+    "name": "Beijing University of Technology",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I37796252",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "tongyi lab, alibaba group": {
+    "ror": "00k642b80",
+    "name": "Alibaba Group (China)",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I45928872",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "agency for science, technology and research,cfar and ihpc,singapore": {
+    "ror": "036wvzt09",
+    "name": "Agency for Science, Technology and Research",
+    "country_code": "SG",
+    "openalex_id": "https://openalex.org/I115228651",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "max planck institute for intelligent systems,tubingen,germany": {
+    "ror": "04fq9j139",
+    "name": "Max Planck Institute for Intelligent Systems",
+    "country_code": "DE",
+    "openalex_id": "https://openalex.org/I4210135521",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "photogrammetry and remote sensing, eth zürich": {
+    "ror": "05a28rw58",
+    "name": "ETH Zurich",
+    "country_code": "CH",
+    "openalex_id": "https://openalex.org/I35440088",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "ge healthcare": {
+    "ror": "01bwa4v12",
+    "name": "GE HealthCare (United States)",
+    "country_code": "US",
+    "openalex_id": null,
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "iit madras": {
+    "ror": "03v0r5n49",
+    "name": "Indian Institute of Technology Madras",
+    "country_code": "IN",
+    "openalex_id": "https://openalex.org/I24676775",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "school of computer science and technology, harbin institute of technology": {
+    "ror": "01yqg2h08",
+    "name": "Harbin Institute of Technology",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I204983213",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "beijing institute of technology": {
+    "ror": "01skt4w74",
+    "name": "Beijing Institute of Technology",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I125839683",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "vcip, cs, nankai university": {
+    "ror": "01y1kjr75",
+    "name": "Nankai University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I205237279",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "the university of western australia": {
+    "ror": "047272k79",
+    "name": "The University of Western Australia",
+    "country_code": "AU",
+    "openalex_id": "https://openalex.org/I177877127",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "university of utah": {
+    "ror": "03r0ha626",
+    "name": "University of Utah",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I223532165",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "delft university of technology": {
+    "ror": "02e2c7k09",
+    "name": "Delft University of Technology",
+    "country_code": "NL",
+    "openalex_id": "https://openalex.org/I98358874",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "noah’s ark lab,paris": {
+    "ror": "02dnv4714",
+    "name": "The Ark",
+    "country_code": "IE",
+    "openalex_id": null,
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "university of illinois urbana-champaign": {
+    "ror": "047426m28",
+    "name": "University of Illinois Urbana-Champaign",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I157725225",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "university of california san diego": {
+    "ror": "0168r3w48",
+    "name": "University of California San Diego",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I36258959",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "tencent pcg,arc lab": {
+    "ror": "054x00070",
+    "name": "Wisconsin Disability Association",
+    "country_code": "US",
+    "openalex_id": null,
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "imperial college london": {
+    "ror": "041kmwe10",
+    "name": "Imperial College London",
+    "country_code": "GB",
+    "openalex_id": "https://openalex.org/I47508984",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "shanghai ai laboratory": {
+    "ror": "03wkvpx79",
+    "name": "Shanghai Artificial Intelligence Laboratory",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I4391012619",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "fudan university": {
+    "ror": "013q1eq08",
+    "name": "Fudan University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I24943067",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "huazhong university of science and technology,school of computer science and technology": {
+    "ror": "00p991c53",
+    "name": "Huazhong University of Science and Technology",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I47720641",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "the university of melbourne": {
+    "ror": "01ej9dk98",
+    "name": "The University of Melbourne",
+    "country_code": "AU",
+    "openalex_id": "https://openalex.org/I165779595",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "university of western australia,australia": {
+    "ror": "047272k79",
+    "name": "The University of Western Australia",
+    "country_code": "AU",
+    "openalex_id": "https://openalex.org/I177877127",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "bilkent university": {
+    "ror": "02vh8a032",
+    "name": "Bilkent University",
+    "country_code": "TR",
+    "openalex_id": "https://openalex.org/I168864056",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "indian institute of technology madras,india": {
+    "ror": "03v0r5n49",
+    "name": "Indian Institute of Technology Madras",
+    "country_code": "IN",
+    "openalex_id": "https://openalex.org/I24676775",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "university of california , santa": {
+    "ror": "00pjdza24",
+    "name": "University of California System",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I2803209242",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "city university of hong kong": {
+    "ror": "03q8dnn23",
+    "name": "City University of Hong Kong",
+    "country_code": "HK",
+    "openalex_id": "https://openalex.org/I168719708",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "dalian university of technology": {
+    "ror": "023hj5876",
+    "name": "Dalian University of Technology",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I27357992",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "jianghuai advance technology center": {
+    "ror": "046wj6g23",
+    "name": "PC TECHNOLOGY CENTER",
+    "country_code": "UA",
+    "openalex_id": null,
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "shenyang university of chemical technology": {
+    "ror": "03dbpdh75",
+    "name": "Shenyang University of Chemical Technology",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I48780066",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "max planck institute for informatics , saarland informatics campus , germany": {
+    "ror": "01w19ak89",
+    "name": "Max Planck Institute for Informatics",
+    "country_code": "DE",
+    "openalex_id": "https://openalex.org/I4210109712",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "tübingen ai center , university of tübingen , germany": {
+    "ror": "03a1kwz48",
+    "name": "University of Tübingen",
+    "country_code": "DE",
+    "openalex_id": "https://openalex.org/I8087733",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "kuaishou technology ,": {
+    "ror": "0258as409",
+    "name": "Kuaishou (China)",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I4401726859",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "school of computer science and technology , tongji university , china": {
+    "ror": "03rc6as71",
+    "name": "Tongji University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I116953780",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "institute of software chinese academy of sciences ,": {
+    "ror": "034t30j35",
+    "name": "Chinese Academy of Sciences",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I19820366",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "university of chinese academy of sciences ,": {
+    "ror": "05qbk4x57",
+    "name": "University of Chinese Academy of Sciences",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I4210165038",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "shanghai artificial intelligence laboratory": {
+    "ror": "03wkvpx79",
+    "name": "Shanghai Artificial Intelligence Laboratory",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I4391012619",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "the chinese university of hong kong": {
+    "ror": "00t33hh48",
+    "name": "Chinese University of Hong Kong",
+    "country_code": "HK",
+    "openalex_id": "https://openalex.org/I177725633",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "kuaishou technology": {
+    "ror": "0258as409",
+    "name": "Kuaishou (China)",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I4401726859",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "northwestern polytechnical university": {
+    "ror": "01y0j0j86",
+    "name": "Northwestern Polytechnical University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I17145004",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "school of computer software , tianjin university , tianjin , china": {
+    "ror": "012tb2g32",
+    "name": "Tianjin University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I162868743",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "college of intelligence and computing , tianjin university": {
+    "ror": "012tb2g32",
+    "name": "Tianjin University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I162868743",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "tongji university , china": {
+    "ror": "03rc6as71",
+    "name": "Tongji University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I116953780",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "anhui polytechnic university": {
+    "ror": "041sj0284",
+    "name": "Anhui Polytechnic University",
+    "country_code": "CN",
+    "openalex_id": null,
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "ideas research institute": {
+    "ror": "01k9ej520",
+    "name": "IDEAS Research Institute",
+    "country_code": "PL",
+    "openalex_id": null,
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "caltech": {
+    "ror": "05dxps055",
+    "name": "California Institute of Technology",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I122411786",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "ciirc - ctu in prague, czechia": {
+    "ror": "03kqpb082",
+    "name": "Czech Technical University in Prague",
+    "country_code": "CZ",
+    "openalex_id": "https://openalex.org/I44504214",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "university of maryland, college park": {
+    "ror": "047s2c258",
+    "name": "University of Maryland, College Park",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I66946132",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "mohamed bin zayed university for humanities,strategy affairs office": {
+    "ror": "00ksens45",
+    "name": "Mohamed Bin Zayed University for Humanities",
+    "country_code": "AE",
+    "openalex_id": null,
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "lmu munich, germany": {
+    "ror": "05591te55",
+    "name": "Ludwig-Maximilians-Universität München",
+    "country_code": "DE",
+    "openalex_id": "https://openalex.org/I8204097",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "aionflow research": {
+    "ror": "021wvan87",
+    "name": "Qi2",
+    "country_code": "US",
+    "openalex_id": null,
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "university of wisconsin-madison": {
+    "ror": "01y2jtd41",
+    "name": "University of Wisconsin–Madison",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I135310074",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "hefei university of technology": {
+    "ror": "02czkny70",
+    "name": "Hefei University of Technology",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I16365422",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "drake university,department of mathematics and computer science,des moines,ia,usa": {
+    "ror": "001skmk61",
+    "name": "Drake University",
+    "country_code": "US",
+    "openalex_id": null,
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "tianjin university,china": {
+    "ror": "012tb2g32",
+    "name": "Tianjin University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I162868743",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "sun yat-sen university,china": {
+    "ror": "0064kty71",
+    "name": "Sun Yat-sen University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I157773358",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "shanghaitech university": {
+    "ror": "030bhh786",
+    "name": "ShanghaiTech University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I30809798",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "air, tsinghua university": {
+    "ror": "03cve4549",
+    "name": "Tsinghua University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I99065089",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "peking university": {
+    "ror": "02v51f717",
+    "name": "Peking University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I20231570",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "shanghai jiao tong university": {
+    "ror": "0220qvk04",
+    "name": "Shanghai Jiao Tong University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I183067930",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "hanyang university": {
+    "ror": "046865y68",
+    "name": "Hanyang University",
+    "country_code": "KR",
+    "openalex_id": "https://openalex.org/I4575257",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "school of computer science and engineering, sun yat-sen university,china": {
+    "ror": "0064kty71",
+    "name": "Sun Yat-sen University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I157773358",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "wuhan university": {
+    "ror": "033vjfk17",
+    "name": "Wuhan University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I37461747",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "zhejiang university,china": {
+    "ror": "00a2xv884",
+    "name": "Zhejiang University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I76130692",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "institute of computing technology,key lab of intelligent information processing laboratory of the chinese academy of sciences (cas),beijing": {
+    "ror": "0090r4d87",
+    "name": "Institute of Computing Technology",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I4210090176",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "university of central florida": {
+    "ror": "036nfer12",
+    "name": "University of Central Florida",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I106165777",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "school of computer science and technology, harbin institute of technology,shenzhen": {
+    "ror": "01yqg2h08",
+    "name": "Harbin Institute of Technology",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I204983213",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "ai institute, shanghai jiao tong university,moe key lab of artificial intelligence": {
+    "ror": "0220qvk04",
+    "name": "Shanghai Jiao Tong University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I183067930",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "institute for artificial intelligence, peking university": {
+    "ror": "02v51f717",
+    "name": "Peking University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I20231570",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "stanford university,usa": {
+    "ror": "00f54p054",
+    "name": "Stanford University",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I97018004",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "institute of automation, chinese academy of sciences,state key laboratory of multimodal artificial intelligence systems": {
+    "ror": "034t30j35",
+    "name": "Chinese Academy of Sciences",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I19820366",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "university of central florida,center for research in computer vision,usa": {
+    "ror": "036nfer12",
+    "name": "University of Central Florida",
+    "country_code": "US",
+    "openalex_id": "https://openalex.org/I106165777",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "huawei technologies co., ltd": {
+    "ror": "00cmhce21",
+    "name": "Huawei Technologies (China)",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I2250955327",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "the hong kong polytechnic university,department of electronical and electronic engineering": {
+    "ror": "0030zas98",
+    "name": "Hong Kong Polytechnic University",
+    "country_code": "HK",
+    "openalex_id": "https://openalex.org/I14243506",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "college of future information technology, fudan university,china": {
+    "ror": "013q1eq08",
+    "name": "Fudan University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I24943067",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "university of bonn": {
+    "ror": "041nas322",
+    "name": "University of Bonn",
+    "country_code": "DE",
+    "openalex_id": "https://openalex.org/I135140700",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "electronic information school, wuhan university,wuhan,china,430072": {
+    "ror": "033vjfk17",
+    "name": "Wuhan University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I37461747",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "institute of medical technology, peking university health science center, peking university": {
+    "ror": "02v51f717",
+    "name": "Peking University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I20231570",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "harbin institute of technology,china": {
+    "ror": "01yqg2h08",
+    "name": "Harbin Institute of Technology",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I204983213",
+    "source": "ror_api",
+    "score": 1.0
+  },
+  "ai institute, shanghai jiao tong university": {
+    "ror": "0220qvk04",
+    "name": "Shanghai Jiao Tong University",
+    "country_code": "CN",
+    "openalex_id": "https://openalex.org/I183067930",
+    "source": "ror_api",
+    "score": 1.0
+  }
+}

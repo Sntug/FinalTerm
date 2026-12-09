@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Explaining+CLIP%27s+Performance+Disparities+on+Data+from+Blind%2FLow+Vision+Users%22",
+  "fetched_at": "2026-12-08T18:43:51Z",
+  "http_status": 200,
+  "content_sha256": "3ec528e59e1333002c6794db23db3954f78e553ba25c79ca7d8c7ca0979ae86f",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/3ec528e59e1333002c6794db23db3954f78e553ba25c79ca7d8c7ca0979ae86f.json.gz"
+}

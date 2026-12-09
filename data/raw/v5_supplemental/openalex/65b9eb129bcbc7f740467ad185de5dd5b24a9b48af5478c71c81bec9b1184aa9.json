@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search=RL-ScanIQA%3A+Reinforcement-Learned+Scanpaths+for+Blind+360deg+Image+Quality+Assessment",
+  "fetched_at": "2026-12-08T18:44:33Z",
+  "http_status": 200,
+  "content_sha256": "ba587ab704abb60c7786aff7bb08f7156fb6ce402c29c538435c3ddee879ebcb",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/ba587ab704abb60c7786aff7bb08f7156fb6ce402c29c538435c3ddee879ebcb.json.gz"
+}

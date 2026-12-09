@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=University%20of%20Science%20and%20Technology%20of%20China",
+  "raw_string": "University of Science and Technology of China",
+  "fetched_at": "2026-12-08T18:51:34Z",
+  "http_status": 200,
+  "content_sha256": "22e0df798f853c4b00dcfbf60affe4c829ccef99ebc0741cd7848b1664ec74ba",
+  "raw_path": "data/raw/v5_supplemental/ror/22e0df798f853c4b00dcfbf60affe4c829ccef99ebc0741cd7848b1664ec74ba.json.gz"
+}

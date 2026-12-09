@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search=Beyond+Objects%3A+Contextual+Synthetic+Data+Generation+for+Fine-Grained+Classification",
+  "fetched_at": "2026-12-08T18:45:49Z",
+  "http_status": 200,
+  "content_sha256": "9dbb126e435a3ec07c501b8df474cb4668ebcc872fb800829b0a2c8677b277d1",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/9dbb126e435a3ec07c501b8df474cb4668ebcc872fb800829b0a2c8677b277d1.json.gz"
+}

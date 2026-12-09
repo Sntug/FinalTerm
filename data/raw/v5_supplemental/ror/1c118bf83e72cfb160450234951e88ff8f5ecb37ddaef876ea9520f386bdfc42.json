@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Electronic%20Science%20and%20Technology%20of%20China%2CChina",
+  "raw_string": "Electronic Science and Technology of China,China",
+  "fetched_at": "2026-12-08T18:54:51Z",
+  "http_status": 200,
+  "content_sha256": "6a9376a527e16ff26507a106b7551733b3e3c1daff24760b13bf3a716aae4845",
+  "raw_path": "data/raw/v5_supplemental/ror/6a9376a527e16ff26507a106b7551733b3e3c1daff24760b13bf3a716aae4845.json.gz"
+}

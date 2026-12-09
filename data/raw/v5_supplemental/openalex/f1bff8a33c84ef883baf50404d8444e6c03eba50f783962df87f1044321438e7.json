@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22UniEdit-I%3A+Training-free+Image+Editing+for+Unified+VLM+via+Iterative+Understanding%2C+Editing+and+Verifying%22",
+  "fetched_at": "2026-12-08T18:46:30Z",
+  "http_status": 200,
+  "content_sha256": "9883fa81d1c260694544d6983de5ac286fb6918bc939e71a2942bd7e3c3076da",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/9883fa81d1c260694544d6983de5ac286fb6918bc939e71a2942bd7e3c3076da.json.gz"
+}

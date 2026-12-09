@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=University%20of%20Illinois%20Urbana-Champaign",
+  "raw_string": "University of Illinois Urbana-Champaign",
+  "fetched_at": "2026-12-08T18:52:18Z",
+  "http_status": 200,
+  "content_sha256": "7229334fd256000382c88c57e6499d5d630eca0cae805f2b0da775aa6140741c",
+  "raw_path": "data/raw/v5_supplemental/ror/7229334fd256000382c88c57e6499d5d630eca0cae805f2b0da775aa6140741c.json.gz"
+}

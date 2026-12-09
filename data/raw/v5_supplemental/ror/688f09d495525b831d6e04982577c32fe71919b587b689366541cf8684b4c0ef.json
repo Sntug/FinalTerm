@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Hangzhou%20Zhuoxi%20Institute%20of%20Brain%20and%20Intelligence",
+  "raw_string": "Hangzhou Zhuoxi Institute of Brain and Intelligence",
+  "fetched_at": "2026-12-08T18:53:35Z",
+  "http_status": 200,
+  "content_sha256": "323f80d9461208517c7877f9b483f93ec0a3cc1990ad539d114fc839491a0099",
+  "raw_path": "data/raw/v5_supplemental/ror/323f80d9461208517c7877f9b483f93ec0a3cc1990ad539d114fc839491a0099.json.gz"
+}

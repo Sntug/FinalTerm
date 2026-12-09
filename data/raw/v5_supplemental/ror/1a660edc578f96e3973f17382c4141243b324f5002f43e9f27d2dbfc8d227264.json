@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=RIKEN%20AIP%3B%2C%20Institute%20of%20Science%2CTokyo%2CChina",
+  "raw_string": "RIKEN AIP;, Institute of Science,Tokyo,China",
+  "fetched_at": "2026-12-08T18:51:36Z",
+  "http_status": 200,
+  "content_sha256": "461133194b2b01338c0c139678dc070f8b97868d0df9f666bcb454069fd8aff3",
+  "raw_path": "data/raw/v5_supplemental/ror/461133194b2b01338c0c139678dc070f8b97868d0df9f666bcb454069fd8aff3.json.gz"
+}

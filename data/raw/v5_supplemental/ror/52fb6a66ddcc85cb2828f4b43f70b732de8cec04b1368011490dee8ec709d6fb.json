@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Nari%20Technology%20Co.%2CLtd.%2CChina",
+  "raw_string": "Nari Technology Co.,Ltd.,China",
+  "fetched_at": "2026-12-08T18:51:44Z",
+  "http_status": 200,
+  "content_sha256": "a7d8f4e2974cb4896b6574350a381b9b9e564b2e22fdcab13a0197197b915267",
+  "raw_path": "data/raw/v5_supplemental/ror/a7d8f4e2974cb4896b6574350a381b9b9e564b2e22fdcab13a0197197b915267.json.gz"
+}

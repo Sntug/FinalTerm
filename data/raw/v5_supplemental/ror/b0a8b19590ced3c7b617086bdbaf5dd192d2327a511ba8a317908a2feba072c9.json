@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=VinAI%20Research",
+  "raw_string": "VinAI Research",
+  "fetched_at": "2026-12-08T18:51:46Z",
+  "http_status": 200,
+  "content_sha256": "775da307eacb8a487f7d236db1a27d446ac49f64188f632e953ac93734fe7162",
+  "raw_path": "data/raw/v5_supplemental/ror/775da307eacb8a487f7d236db1a27d446ac49f64188f632e953ac93734fe7162.json.gz"
+}

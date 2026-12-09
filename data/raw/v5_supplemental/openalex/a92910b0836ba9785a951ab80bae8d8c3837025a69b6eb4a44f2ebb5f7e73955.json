@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Stop+Learning+it+all+to+Mitigate+Visual+Hallucination%2C+Focus+on+the+Hallucination+Target.%22",
+  "fetched_at": "2026-12-08T18:44:16Z",
+  "http_status": 200,
+  "content_sha256": "d753c33264345e00ef8d6f8e786ac5da38250f1cc0730ac24afda687c9d8f2ef",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/d753c33264345e00ef8d6f8e786ac5da38250f1cc0730ac24afda687c9d8f2ef.json.gz"
+}

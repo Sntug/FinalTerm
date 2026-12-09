@@ -12,6 +12,7 @@ from src.clean.text import sha256
 from src.collect.common import within
 from src.graph.load_neo4j import content_hash, read_snapshot
 from src.trend.inputs import validate_receipt
+from src.trend.v5_receipt import validate_preview_or_lock_receipt
 from src.trend.query_reference import QueryGraph, TOPIC_TYPES, normalized_rows
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -91,7 +92,10 @@ def load_metrics(root=ROOT):
     h8 = json.loads(checked(root, cfg["graph_manifest"], sources[cfg["graph_manifest"]]))
     receipt = json.loads(checked(root, metric_cfg["lock_report"], metric_cfg["lock_report_sha256"]))
     checked(root, metric_cfg["h7_manifest"], metric_cfg["h7_manifest_sha256"])
-    validate_receipt(receipt, h8, cfg["content_sha256"], cfg["project_id"])
+    if cfg.get("allow_offline_preview") is True and receipt.get("mode") == "offline_preview":
+        validate_preview_or_lock_receipt(receipt, h8, cfg["content_sha256"], cfg["project_id"])
+    else:
+        validate_receipt(receipt, h8, cfg["content_sha256"], cfg["project_id"])
     folder = within(root, cfg["metrics_manifest"]).parent
     tables, summary = {}, None
     for entry in manifest["files"]:

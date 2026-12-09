@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22The+Change+You+Want+To+Detect%3A+Semantic+Change+Detection+In+Earth+Observation+With+Hybrid+Data+Generationf%22",
+  "fetched_at": "2026-12-08T18:44:10Z",
+  "http_status": 200,
+  "content_sha256": "d4d16a1945fb54affd0ffd47e8b00a708c07440fda37d6e28b130054f4fe25c0",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/d4d16a1945fb54affd0ffd47e8b00a708c07440fda37d6e28b130054f4fe25c0.json.gz"
+}

@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22ManifoldNeuS%3A+Manifold-aware+View+Optimizability+for+Pose-Free+Neural+Surface+Reconstruction%22",
+  "fetched_at": "2026-12-08T18:44:27Z",
+  "http_status": 200,
+  "content_sha256": "75a1ed360a21b971defd2bf602e82f97387b41ad25ed5a739d02d785d6cfa14b",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/75a1ed360a21b971defd2bf602e82f97387b41ad25ed5a739d02d785d6cfa14b.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Tongji%20University%20%2C%20China",
+  "raw_string": "Tongji University , China",
+  "fetched_at": "2026-12-08T18:53:31Z",
+  "http_status": 200,
+  "content_sha256": "2f300c4c024608523b1da81951547079981c3a5add0cce3838ce5d64435929cb",
+  "raw_path": "data/raw/v5_supplemental/ror/2f300c4c024608523b1da81951547079981c3a5add0cce3838ce5d64435929cb.json.gz"
+}

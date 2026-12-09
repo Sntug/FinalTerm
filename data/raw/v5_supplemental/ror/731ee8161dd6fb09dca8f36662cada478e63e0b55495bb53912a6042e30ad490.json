@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=OPPO%20AI%20Center",
+  "raw_string": "OPPO AI Center",
+  "fetched_at": "2026-12-08T18:49:32Z",
+  "http_status": 200,
+  "content_sha256": "cd41ca90d6fdf9aaf8e63d67ab2ed60ef96fbba202e10ba37850fcd1a73199b4",
+  "raw_path": "data/raw/v5_supplemental/ror/cd41ca90d6fdf9aaf8e63d67ab2ed60ef96fbba202e10ba37850fcd1a73199b4.json.gz"
+}

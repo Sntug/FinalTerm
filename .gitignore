@@ -96,3 +96,13 @@ __pycache__/
 /data/processed/mxh_cv_trend_v5/h5/
 /data/processed/mxh_cv_trend_v5/graph/*
 !/data/processed/mxh_cv_trend_v5/graph/snapshot_manifest.json
+
+# V5 supplemental OpenAlex & ROR caches required for offline replay.
+!/data/raw/v5_supplemental/
+!/data/raw/v5_supplemental/openalex/
+!/data/raw/v5_supplemental/openalex/[0-9a-f]*.json.gz
+!/data/raw/v5_supplemental/openalex/[0-9a-f]*.json
+!/data/raw/v5_supplemental/ror/
+!/data/raw/v5_supplemental/ror/[0-9a-f]*.json.gz
+!/data/raw/v5_supplemental/ror/[0-9a-f]*.json
+!/data/raw/v5_supplemental/ror/resolved_map.json

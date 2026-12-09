@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Wuhan%20United%20Imaging%20Surgical%20Healthcare%20Co.%20%2C%20Ltd",
+  "raw_string": "Wuhan United Imaging Surgical Healthcare Co. , Ltd",
+  "fetched_at": "2026-12-08T18:53:21Z",
+  "http_status": 200,
+  "content_sha256": "f4070039d2a431004ab4adc9e89679f94e0c8b8e1a0b13ea168830cf5b29c671",
+  "raw_path": "data/raw/v5_supplemental/ror/f4070039d2a431004ab4adc9e89679f94e0c8b8e1a0b13ea168830cf5b29c671.json.gz"
+}

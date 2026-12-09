@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Zhejiang%20University",
+  "raw_string": "Zhejiang University",
+  "fetched_at": "2026-12-08T18:51:26Z",
+  "http_status": 200,
+  "content_sha256": "ff8bcef0ede145887f6890cfe2413869a317f0fcb881f3f2f2ff55dd04da612b",
+  "raw_path": "data/raw/v5_supplemental/ror/ff8bcef0ede145887f6890cfe2413869a317f0fcb881f3f2f2ff55dd04da612b.json.gz"
+}

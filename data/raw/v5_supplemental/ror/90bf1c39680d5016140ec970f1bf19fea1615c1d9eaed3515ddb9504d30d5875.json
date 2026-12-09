@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Zhongguancun%20Laboratory",
+  "raw_string": "Zhongguancun Laboratory",
+  "fetched_at": "2026-12-08T18:54:01Z",
+  "http_status": 200,
+  "content_sha256": "320a77a1c37dce42f9637bb55f6dc437739032e7e2ce920ae25c83f14cc4960c",
+  "raw_path": "data/raw/v5_supplemental/ror/320a77a1c37dce42f9637bb55f6dc437739032e7e2ce920ae25c83f14cc4960c.json.gz"
+}

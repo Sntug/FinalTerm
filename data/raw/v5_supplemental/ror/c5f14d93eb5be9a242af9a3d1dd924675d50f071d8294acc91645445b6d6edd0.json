@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Institute%20for%20Artificial%20Intelligence%2C%20Peking%20University",
+  "raw_string": "Institute for Artificial Intelligence, Peking University",
+  "fetched_at": "2026-12-08T18:54:45Z",
+  "http_status": 200,
+  "content_sha256": "bcc6f10849c67122fff26aaa7b664cbe64ec19837acb9b0b95445a082995f10c",
+  "raw_path": "data/raw/v5_supplemental/ror/bcc6f10849c67122fff26aaa7b664cbe64ec19837acb9b0b95445a082995f10c.json.gz"
+}

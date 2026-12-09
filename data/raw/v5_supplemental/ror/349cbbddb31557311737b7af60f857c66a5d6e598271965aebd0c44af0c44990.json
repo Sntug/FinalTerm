@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Tecent%2CYoutu%20Lab%2CChina",
+  "raw_string": "Tecent,Youtu Lab,China",
+  "fetched_at": "2026-12-08T18:51:00Z",
+  "http_status": 200,
+  "content_sha256": "41fe1f93aef212370ed98503f479e39cd0745b85401b0eea1c5a198c49cdabfa",
+  "raw_path": "data/raw/v5_supplemental/ror/41fe1f93aef212370ed98503f479e39cd0745b85401b0eea1c5a198c49cdabfa.json.gz"
+}

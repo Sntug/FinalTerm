@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Shandong%20Key%20Laboratory%20of%20Intelligent%20Oil%20%26%20Gas%20Industrial%20Software%20%2C%20Qingdao%20Institute%20of%20Software%20%2C%20College%20of%20Computer%20Science%20and%20Technology%20%2C%20China%20University%20of%20Petroleum%20%28East%20China%29",
+  "raw_string": "Shandong Key Laboratory of Intelligent Oil & Gas Industrial Software , Qingdao Institute of Software , College of Computer Science and Technology , China University of Petroleum (East China)",
+  "fetched_at": "2026-12-08T18:53:05Z",
+  "http_status": 200,
+  "content_sha256": "3b7ac1dc31f9917d5d4cc7ddab48d4a69e2cd90b9f6a7bcba71259bfd1ac4098",
+  "raw_path": "data/raw/v5_supplemental/ror/3b7ac1dc31f9917d5d4cc7ddab48d4a69e2cd90b9f6a7bcba71259bfd1ac4098.json.gz"
+}

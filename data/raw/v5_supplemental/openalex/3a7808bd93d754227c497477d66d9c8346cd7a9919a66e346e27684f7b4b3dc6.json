@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search=AniMimic%3A+Imitating+3D+Animation+from+Video+Priors",
+  "fetched_at": "2026-12-08T18:46:17Z",
+  "http_status": 200,
+  "content_sha256": "86927aef1bf28f730019fa996543712e02b97ebab52f3df64c38c1317b0ee425",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/86927aef1bf28f730019fa996543712e02b97ebab52f3df64c38c1317b0ee425.json.gz"
+}

@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search=Reinforcing+Video+Object+Segmentation+to+Think+before+it+Segments",
+  "fetched_at": "2026-12-08T18:46:09Z",
+  "http_status": 200,
+  "content_sha256": "d5d00ee8dae64336b6c5220981a64949049b7c1226272507fb1a41c9c570245b",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/d5d00ee8dae64336b6c5220981a64949049b7c1226272507fb1a41c9c570245b.json.gz"
+}

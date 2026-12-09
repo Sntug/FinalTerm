@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Tianjin%20AiForward%20Science%20and%20Technology%20Co.%2C%20Ltd.%2C%20China",
+  "raw_string": "Tianjin AiForward Science and Technology Co., Ltd., China",
+  "fetched_at": "2026-12-08T18:53:35Z",
+  "http_status": 200,
+  "content_sha256": "78f7c7e9e0438251aff49393e6094968b182127e779ee24a30067674c00aa231",
+  "raw_path": "data/raw/v5_supplemental/ror/78f7c7e9e0438251aff49393e6094968b182127e779ee24a30067674c00aa231.json.gz"
+}

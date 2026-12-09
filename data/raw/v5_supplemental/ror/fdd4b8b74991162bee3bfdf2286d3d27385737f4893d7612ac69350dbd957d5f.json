@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Delft%20University%20of%20Technology",
+  "raw_string": "Delft University of Technology",
+  "fetched_at": "2026-12-08T18:52:14Z",
+  "http_status": 200,
+  "content_sha256": "1f58d232ff78df244d95dccb76959eb24724e2b02c200c106d44e76e56f9b894",
+  "raw_path": "data/raw/v5_supplemental/ror/1f58d232ff78df244d95dccb76959eb24724e2b02c200c106d44e76e56f9b894.json.gz"
+}

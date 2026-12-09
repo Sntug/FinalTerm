@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Huazhong%20University%20of%20Science%20and%20Technology%2CSchool%20of%20Computer%20Science%20and%20Technology",
+  "raw_string": "Huazhong University of Science and Technology,School of Computer Science and Technology",
+  "fetched_at": "2026-12-08T18:52:32Z",
+  "http_status": 200,
+  "content_sha256": "b8ffa39ca23dc4cbc28d895a872358deeb3c8c2a849db2b9e306ae3bce18a9be",
+  "raw_path": "data/raw/v5_supplemental/ror/b8ffa39ca23dc4cbc28d895a872358deeb3c8c2a849db2b9e306ae3bce18a9be.json.gz"
+}

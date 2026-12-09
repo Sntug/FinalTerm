@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Merge3D%3A+Efficient+3D+Multimodal+LLMs+via+Joint+2D-3D+Token+Merging%22",
+  "fetched_at": "2026-12-08T18:47:22Z",
+  "http_status": 200,
+  "content_sha256": "d088208d8366d51321f448b6fffd9c89f0ff27860b5e18e34cc4a7313fc8e488",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/d088208d8366d51321f448b6fffd9c89f0ff27860b5e18e34cc4a7313fc8e488.json.gz"
+}

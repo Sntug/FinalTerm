@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22TRCoRSurg%3A+Temporal-Relational+Co-Reasoning+for+Surgical+Video+Triplet+Recognition%22",
+  "fetched_at": "2026-12-08T18:47:07Z",
+  "http_status": 200,
+  "content_sha256": "d838b6b0887c961e42b1928e2e8c3985c13ed86c9edb048384c975757244680f",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/d838b6b0887c961e42b1928e2e8c3985c13ed86c9edb048384c975757244680f.json.gz"
+}

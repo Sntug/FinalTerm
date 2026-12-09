@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Meta%20AI%20Research%2CFAIR",
+  "raw_string": "Meta AI Research,FAIR",
+  "fetched_at": "2026-12-08T18:49:28Z",
+  "http_status": 200,
+  "content_sha256": "dafc54154b1811c388cbb338b40f78c70d0cd3893aaa7e089d066a70b1dcc0b7",
+  "raw_path": "data/raw/v5_supplemental/ror/dafc54154b1811c388cbb338b40f78c70d0cd3893aaa7e089d066a70b1dcc0b7.json.gz"
+}

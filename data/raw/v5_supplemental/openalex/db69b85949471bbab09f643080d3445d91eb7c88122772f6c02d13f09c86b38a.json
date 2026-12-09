@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22SAMIX%3A+Reinforcing+SAM2+with+Semantic+Adapter+and+Reference+Selecting+Policy+for+Mix-Supervised+Segmentation%22",
+  "fetched_at": "2026-12-08T18:46:46Z",
+  "http_status": 200,
+  "content_sha256": "5b92571a365774adeb0d6552e0d169d652ca48651c06712b6d40a80b6c0b4684",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/5b92571a365774adeb0d6552e0d169d652ca48651c06712b6d40a80b6c0b4684.json.gz"
+}

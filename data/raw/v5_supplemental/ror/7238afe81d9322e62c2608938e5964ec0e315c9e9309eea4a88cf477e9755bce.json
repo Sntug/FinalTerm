@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Vision%20Lab%2C%20AI%20R%26D%20Center%2C%20SK%20Telecom",
+  "raw_string": "Vision Lab, AI R&D Center, SK Telecom",
+  "fetched_at": "2026-12-08T18:50:34Z",
+  "http_status": 200,
+  "content_sha256": "761b4f25f1e169a80d80b9bf435129f49dc05ef1d162494a396b5b5444ed1f82",
+  "raw_path": "data/raw/v5_supplemental/ror/761b4f25f1e169a80d80b9bf435129f49dc05ef1d162494a396b5b5444ed1f82.json.gz"
+}

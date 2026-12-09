@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Hefei%20Comprehensive%20National%20Science%20Center%2C%20Institute%20of%20Artificial%20Intelligence",
+  "raw_string": "Hefei Comprehensive National Science Center, Institute of Artificial Intelligence",
+  "fetched_at": "2026-12-08T18:53:59Z",
+  "http_status": 200,
+  "content_sha256": "ed5ec054711bc205b289ae02b8e42d2ff314d2be13b340dc70449ea49de1dd04",
+  "raw_path": "data/raw/v5_supplemental/ror/ed5ec054711bc205b289ae02b8e42d2ff314d2be13b340dc70449ea49de1dd04.json.gz"
+}

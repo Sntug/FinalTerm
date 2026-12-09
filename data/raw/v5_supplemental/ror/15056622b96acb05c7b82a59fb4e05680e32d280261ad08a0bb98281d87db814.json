@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Silo%20AI",
+  "raw_string": "Silo AI",
+  "fetched_at": "2026-12-08T18:51:23Z",
+  "http_status": 200,
+  "content_sha256": "9c4e909e156b6a477e2f59c60c568ba8e5c2aa9cc793a913523147a345535e89",
+  "raw_path": "data/raw/v5_supplemental/ror/9c4e909e156b6a477e2f59c60c568ba8e5c2aa9cc793a913523147a345535e89.json.gz"
+}

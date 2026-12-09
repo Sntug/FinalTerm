@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Northwestern%20Polytechnical%20University",
+  "raw_string": "Northwestern Polytechnical University",
+  "fetched_at": "2026-12-08T18:53:25Z",
+  "http_status": 200,
+  "content_sha256": "7b884f26c3361bd78e88805427f7667fb44fc5d09d6ddda79da21468c75dce7a",
+  "raw_path": "data/raw/v5_supplemental/ror/7b884f26c3361bd78e88805427f7667fb44fc5d09d6ddda79da21468c75dce7a.json.gz"
+}

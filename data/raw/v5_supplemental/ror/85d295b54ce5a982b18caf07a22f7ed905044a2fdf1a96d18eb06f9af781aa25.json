@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Tsinghua%20University",
+  "raw_string": "Tsinghua University",
+  "fetched_at": "2026-12-08T18:50:33Z",
+  "http_status": 200,
+  "content_sha256": "343b3f1b4506983854e6c20ecc0337e4612b134a17a0ef526608f3649da0fa35",
+  "raw_path": "data/raw/v5_supplemental/ror/343b3f1b4506983854e6c20ecc0337e4612b134a17a0ef526608f3649da0fa35.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Samsung%20Electro-Mechanics",
+  "raw_string": "Samsung Electro-Mechanics",
+  "fetched_at": "2026-12-08T18:51:30Z",
+  "http_status": 200,
+  "content_sha256": "c8c060edc0a0fdfe8684a0ff9a0be4021d053f795d095376bda890f0c8b214e3",
+  "raw_path": "data/raw/v5_supplemental/ror/c8c060edc0a0fdfe8684a0ff9a0be4021d053f795d095376bda890f0c8b214e3.json.gz"
+}

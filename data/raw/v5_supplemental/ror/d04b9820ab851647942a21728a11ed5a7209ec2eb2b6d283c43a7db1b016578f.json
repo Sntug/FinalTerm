@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Dealicious%20Inc",
+  "raw_string": "Dealicious Inc",
+  "fetched_at": "2026-12-08T18:50:10Z",
+  "http_status": 200,
+  "content_sha256": "65f8b31c4c294d6b9c10808a6bed30876d792e56dcca940ffdeafcf564b12635",
+  "raw_path": "data/raw/v5_supplemental/ror/65f8b31c4c294d6b9c10808a6bed30876d792e56dcca940ffdeafcf564b12635.json.gz"
+}

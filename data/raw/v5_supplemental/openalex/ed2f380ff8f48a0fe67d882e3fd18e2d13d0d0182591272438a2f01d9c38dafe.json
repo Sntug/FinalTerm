@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Chain-of-Thought+Guided+Multi-Modal+Object+Re-Identification%22",
+  "fetched_at": "2026-12-08T18:47:21Z",
+  "http_status": 200,
+  "content_sha256": "ea3b1022fadfd82383e2a197d46013fcd9a53c24d17db8ab09539741265d6490",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/ea3b1022fadfd82383e2a197d46013fcd9a53c24d17db8ab09539741265d6490.json.gz"
+}

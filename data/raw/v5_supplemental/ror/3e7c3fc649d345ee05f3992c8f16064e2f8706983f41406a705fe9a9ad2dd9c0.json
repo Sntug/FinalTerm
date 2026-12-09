@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=AIR%2C%20Tsinghua%20University",
+  "raw_string": "AIR, Tsinghua University",
+  "fetched_at": "2026-12-08T18:54:25Z",
+  "http_status": 200,
+  "content_sha256": "d650027a5bb6539aba50ca5763e7a7170653a7b62741f22de2a52273d4481cb1",
+  "raw_path": "data/raw/v5_supplemental/ror/d650027a5bb6539aba50ca5763e7a7170653a7b62741f22de2a52273d4481cb1.json.gz"
+}

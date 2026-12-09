@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Visym%20Labs",
+  "raw_string": "Visym Labs",
+  "fetched_at": "2026-12-08T18:52:05Z",
+  "http_status": 200,
+  "content_sha256": "f151de4b463f598d83ff335d468bb2764e122950d2571aec82f5ac4b9d6e7795",
+  "raw_path": "data/raw/v5_supplemental/ror/f151de4b463f598d83ff335d468bb2764e122950d2571aec82f5ac4b9d6e7795.json.gz"
+}

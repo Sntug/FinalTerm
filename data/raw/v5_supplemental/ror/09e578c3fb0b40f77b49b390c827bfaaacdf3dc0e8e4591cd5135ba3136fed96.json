@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=College%20of%20Future%20Information%20Technology%2C%20Fudan%20University%2CChina",
+  "raw_string": "College of Future Information Technology, Fudan University,China",
+  "fetched_at": "2026-12-08T18:54:56Z",
+  "http_status": 200,
+  "content_sha256": "64e7418b8d6ff5a33602b9824cdedd979121fba06c8f29a646aa688d8611bd4d",
+  "raw_path": "data/raw/v5_supplemental/ror/64e7418b8d6ff5a33602b9824cdedd979121fba06c8f29a646aa688d8611bd4d.json.gz"
+}

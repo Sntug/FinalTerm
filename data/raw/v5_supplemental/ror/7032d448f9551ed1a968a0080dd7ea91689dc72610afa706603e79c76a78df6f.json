@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Huawei%20Hilbert%20Research%20Center%20%28Dresden%20%29",
+  "raw_string": "Huawei Hilbert Research Center (Dresden )",
+  "fetched_at": "2026-12-08T18:53:00Z",
+  "http_status": 200,
+  "content_sha256": "5d40abb2eae0606349c75e090c98b65b66b3a19f6db865a980e5bf575a86f83a",
+  "raw_path": "data/raw/v5_supplemental/ror/5d40abb2eae0606349c75e090c98b65b66b3a19f6db865a980e5bf575a86f83a.json.gz"
+}

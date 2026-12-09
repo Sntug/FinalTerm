@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Tianjin%20University%2CChina",
+  "raw_string": "Tianjin University,China",
+  "fetched_at": "2026-12-08T18:54:21Z",
+  "http_status": 200,
+  "content_sha256": "d83320ef440391dbc06366e4244be9325d9685a3855665267c26ab4e37b4a24e",
+  "raw_path": "data/raw/v5_supplemental/ror/d83320ef440391dbc06366e4244be9325d9685a3855665267c26ab4e37b4a24e.json.gz"
+}

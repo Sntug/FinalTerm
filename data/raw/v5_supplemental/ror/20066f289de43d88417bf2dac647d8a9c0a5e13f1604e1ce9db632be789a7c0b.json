@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=University%20of%20Wisconsin-Madison",
+  "raw_string": "University of Wisconsin-Madison",
+  "fetched_at": "2026-12-08T18:54:05Z",
+  "http_status": 200,
+  "content_sha256": "44f40c8f3919d148ae0afe3466cac43ab2e14b391adfc36dd0940854b2fcb9e4",
+  "raw_path": "data/raw/v5_supplemental/ror/44f40c8f3919d148ae0afe3466cac43ab2e14b391adfc36dd0940854b2fcb9e4.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Western%20Movie%20Group%2CFilm%20AI%20Lab",
+  "raw_string": "Western Movie Group,Film AI Lab",
+  "fetched_at": "2026-12-08T18:50:48Z",
+  "http_status": 200,
+  "content_sha256": "8dbf6659c0dbfb36f76a7422ca4277512263bee6c199ba86fd373b214e2f2615",
+  "raw_path": "data/raw/v5_supplemental/ror/8dbf6659c0dbfb36f76a7422ca4277512263bee6c199ba86fd373b214e2f2615.json.gz"
+}

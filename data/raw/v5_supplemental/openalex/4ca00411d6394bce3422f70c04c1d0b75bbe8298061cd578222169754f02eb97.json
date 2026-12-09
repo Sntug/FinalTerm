@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search=Real-Time+Neural+Video+Compression+with+Unified+Intra+and+Inter+Coding",
+  "fetched_at": "2026-12-08T18:47:15Z",
+  "http_status": 200,
+  "content_sha256": "29e9fd3ecabd25d628b62f3ef981888279184e392083ea5106e3c259e9cbde9a",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/29e9fd3ecabd25d628b62f3ef981888279184e392083ea5106e3c259e9cbde9a.json.gz"
+}

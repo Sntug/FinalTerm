@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Intel%20Labs",
+  "raw_string": "Intel Labs",
+  "fetched_at": "2026-12-08T18:51:55Z",
+  "http_status": 200,
+  "content_sha256": "9016d26226896dce86ea28c4343ba4eea838e0215dbd24d0496e9bf5022230e9",
+  "raw_path": "data/raw/v5_supplemental/ror/9016d26226896dce86ea28c4343ba4eea838e0215dbd24d0496e9bf5022230e9.json.gz"
+}

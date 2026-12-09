@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22GHPT%3A+Real-Time+Relightable+Gaussian+Splatting+using+Hybrid+Path+Tracing%22",
+  "fetched_at": "2026-12-08T18:46:48Z",
+  "http_status": 200,
+  "content_sha256": "4007771cb6869d8ebb9de493c65bf14af37c128981c22a4a4618569dabe4d565",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/4007771cb6869d8ebb9de493c65bf14af37c128981c22a4a4618569dabe4d565.json.gz"
+}

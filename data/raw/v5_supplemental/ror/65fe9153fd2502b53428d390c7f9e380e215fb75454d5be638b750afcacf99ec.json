@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Shanghai%20Academy%20of%20Al%20for%20Science%2CChina",
+  "raw_string": "Shanghai Academy of Al for Science,China",
+  "fetched_at": "2026-12-08T18:54:22Z",
+  "http_status": 200,
+  "content_sha256": "8cf12509473308a8ca2688b994d190621d570f984fea04280df52755433bb1dc",
+  "raw_path": "data/raw/v5_supplemental/ror/8cf12509473308a8ca2688b994d190621d570f984fea04280df52755433bb1dc.json.gz"
+}

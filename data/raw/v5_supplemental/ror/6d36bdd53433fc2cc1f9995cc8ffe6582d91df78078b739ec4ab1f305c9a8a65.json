@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Stability%20AI",
+  "raw_string": "Stability AI",
+  "fetched_at": "2026-12-08T18:50:54Z",
+  "http_status": 200,
+  "content_sha256": "ed2fbf96b27840a0fae690211b92754c7cd3b0a8253dceea572ead354b816a88",
+  "raw_path": "data/raw/v5_supplemental/ror/ed2fbf96b27840a0fae690211b92754c7cd3b0a8253dceea572ead354b816a88.json.gz"
+}

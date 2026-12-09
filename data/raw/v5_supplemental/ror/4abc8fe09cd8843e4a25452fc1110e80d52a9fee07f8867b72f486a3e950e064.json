@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Waymo%20LLC",
+  "raw_string": "Waymo LLC",
+  "fetched_at": "2026-12-08T18:49:42Z",
+  "http_status": 200,
+  "content_sha256": "6728efd30c16acd9088373595b9d519ba20549805444798a2911f594740726f5",
+  "raw_path": "data/raw/v5_supplemental/ror/6728efd30c16acd9088373595b9d519ba20549805444798a2911f594740726f5.json.gz"
+}

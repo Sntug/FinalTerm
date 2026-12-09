@@ -1,6 +1,6 @@
 {
   "code_version": "v5-work-rescue-1.0.0",
-  "fetch_enabled": true,
+  "fetch_enabled": false,
   "editions": {
     "CVPR2024": {
       "v4_matched": 328,
@@ -64,5 +64,5 @@
     "pass_b_arxiv_doi": 1,
     "pass_c_fresh_search": 111
   },
-  "network_requests": 384
+  "network_requests": 0
 }

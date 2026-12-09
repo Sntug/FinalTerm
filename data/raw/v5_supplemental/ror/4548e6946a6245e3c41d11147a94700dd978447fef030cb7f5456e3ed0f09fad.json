@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Beijing%20Institute%20of%20Space%20Mechanics%20and%20Electricity%2CBeijing%2CChina",
+  "raw_string": "Beijing Institute of Space Mechanics and Electricity,Beijing,China",
+  "fetched_at": "2026-12-08T18:52:09Z",
+  "http_status": 200,
+  "content_sha256": "967c32a77a103989b6fa6e5a4670b6fda2b43d253b995b30fc142533c198d767",
+  "raw_path": "data/raw/v5_supplemental/ror/967c32a77a103989b6fa6e5a4670b6fda2b43d253b995b30fc142533c198d767.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Shanghai%20Jiao%20Tong%20University",
+  "raw_string": "Shanghai Jiao Tong University",
+  "fetched_at": "2026-12-08T18:54:31Z",
+  "http_status": 200,
+  "content_sha256": "70d4ddffdf251e9a45441d671bc2f946b2a4918b9cd05920db5e0ce978b7b95f",
+  "raw_path": "data/raw/v5_supplemental/ror/70d4ddffdf251e9a45441d671bc2f946b2a4918b9cd05920db5e0ce978b7b95f.json.gz"
+}

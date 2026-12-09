@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Will+Multimodal+Models+Be+Dazzled+by+Multi-Image+Visual+Puzzles%3F%22",
+  "fetched_at": "2026-12-08T18:46:57Z",
+  "http_status": 200,
+  "content_sha256": "858a41e20d0c0295e4a86809f68b5ae7ff1952df9e09ea9d21297eb44bb4cf04",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/858a41e20d0c0295e4a86809f68b5ae7ff1952df9e09ea9d21297eb44bb4cf04.json.gz"
+}

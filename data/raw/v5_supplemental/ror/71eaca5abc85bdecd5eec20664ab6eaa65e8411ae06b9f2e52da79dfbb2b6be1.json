@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=New%20Hope%20Investment%20Group",
+  "raw_string": "New Hope Investment Group",
+  "fetched_at": "2026-12-08T18:53:36Z",
+  "http_status": 200,
+  "content_sha256": "79313aa435376d1ce8095cd9a1ba604625ae8aca4938e7984338679ea6e519b2",
+  "raw_path": "data/raw/v5_supplemental/ror/79313aa435376d1ce8095cd9a1ba604625ae8aca4938e7984338679ea6e519b2.json.gz"
+}

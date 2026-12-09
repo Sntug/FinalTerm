@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=KOKONI3D%2C%20Moxin%20%28Huzhou%29%20Technology%20Co.%2C%20LTD",
+  "raw_string": "KOKONI3D, Moxin (Huzhou) Technology Co., LTD",
+  "fetched_at": "2026-12-08T18:52:08Z",
+  "http_status": 200,
+  "content_sha256": "e8b5fbd54acc5b13056de74b67a28f4c016d3918b4c1661db32aca45c75a2040",
+  "raw_path": "data/raw/v5_supplemental/ror/e8b5fbd54acc5b13056de74b67a28f4c016d3918b4c1661db32aca45c75a2040.json.gz"
+}

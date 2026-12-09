@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Simple+but+Effective+Triplet-Based+Compression+Strategies+for+Compact+Visual+Localization%22",
+  "fetched_at": "2026-12-08T18:45:04Z",
+  "http_status": 200,
+  "content_sha256": "7ef3dcec1976ee9e05639b95430c3ae3b5cfdb5a7255cd0078532efc4d90422f",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/7ef3dcec1976ee9e05639b95430c3ae3b5cfdb5a7255cd0078532efc4d90422f.json.gz"
+}

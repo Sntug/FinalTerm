@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Convexity-Aware+Noise+Calibration%3A+A+Self-Supervised+Framework+for+Noise-Level-Unknown+Image+Denoising%22",
+  "fetched_at": "2026-12-08T18:46:20Z",
+  "http_status": 200,
+  "content_sha256": "3785bd19578deea24c6078f89f37a47ad680fadb6f64ed52158a612fc18fd288",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/3785bd19578deea24c6078f89f37a47ad680fadb6f64ed52158a612fc18fd288.json.gz"
+}

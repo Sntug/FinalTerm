@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search=AdaDARE-gamma%3A+Balancing+Stability+and+Plasticity+in+Multi-modal+LLMs+through+Efficient+Adaptation",
+  "fetched_at": "2026-12-08T18:44:17Z",
+  "http_status": 200,
+  "content_sha256": "fac397586561a60b7fe2349b5eccfafb4a72e19410bd6366c1c2fc6c9f825530",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/fac397586561a60b7fe2349b5eccfafb4a72e19410bd6366c1c2fc6c9f825530.json.gz"
+}

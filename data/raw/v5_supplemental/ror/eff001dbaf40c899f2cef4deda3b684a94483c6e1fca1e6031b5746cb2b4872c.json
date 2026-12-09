@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Key%20Laboratory%20of%20Image%20Processing%20and%20Intelligent%20Control%20%2C%20School",
+  "raw_string": "Key Laboratory of Image Processing and Intelligent Control , School",
+  "fetched_at": "2026-12-08T18:50:04Z",
+  "http_status": 200,
+  "content_sha256": "96448fc3d0d035bcfbdc934bddda44c82f1bf404a4970641d75ca29927524aec",
+  "raw_path": "data/raw/v5_supplemental/ror/96448fc3d0d035bcfbdc934bddda44c82f1bf404a4970641d75ca29927524aec.json.gz"
+}

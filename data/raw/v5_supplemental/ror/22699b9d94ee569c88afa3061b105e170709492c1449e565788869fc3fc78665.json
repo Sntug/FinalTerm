@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Ericsson%20Research%2CSweden",
+  "raw_string": "Ericsson Research,Sweden",
+  "fetched_at": "2026-12-08T18:54:38Z",
+  "http_status": 200,
+  "content_sha256": "a26bca26186cfc0c5422063e485822b7b513edb6b07b38e77d5ff506f2b6bd30",
+  "raw_path": "data/raw/v5_supplemental/ror/a26bca26186cfc0c5422063e485822b7b513edb6b07b38e77d5ff506f2b6bd30.json.gz"
+}

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=NKIARI%2CShenzhen%20Futian",
+  "raw_string": "NKIARI,Shenzhen Futian",
+  "fetched_at": "2026-12-08T18:50:29Z",
+  "http_status": 200,
+  "content_sha256": "3a8e1cf47f694bf864f3aacd71440ef6c0fa9fe7d54734e271b276c4fe6e28c8",
+  "raw_path": "data/raw/v5_supplemental/ror/3a8e1cf47f694bf864f3aacd71440ef6c0fa9fe7d54734e271b276c4fe6e28c8.json.gz"
+}

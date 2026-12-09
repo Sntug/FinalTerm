@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Vivix%20Group%20Limited",
+  "raw_string": "Vivix Group Limited",
+  "fetched_at": "2026-12-08T18:49:42Z",
+  "http_status": 200,
+  "content_sha256": "129f92e31c813011ec4e9bdc9791f783dfb12990e03d696d1c995a7d46c4879c",
+  "raw_path": "data/raw/v5_supplemental/ror/129f92e31c813011ec4e9bdc9791f783dfb12990e03d696d1c995a7d46c4879c.json.gz"
+}

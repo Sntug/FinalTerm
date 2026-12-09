@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=GRG%20Banking%20Equipment%20Co.%2C%20Ltd",
+  "raw_string": "GRG Banking Equipment Co., Ltd",
+  "fetched_at": "2026-12-08T18:52:21Z",
+  "http_status": 200,
+  "content_sha256": "60f19c8d0a3b9c275dc515daca8fe1446ee8475bc62f53ac961ffe970b178cdc",
+  "raw_path": "data/raw/v5_supplemental/ror/60f19c8d0a3b9c275dc515daca8fe1446ee8475bc62f53ac961ffe970b178cdc.json.gz"
+}

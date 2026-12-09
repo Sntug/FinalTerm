@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Re%3APolyWorld+-+A+Graph+Neural+Network+for+Polygonal+Scene+Parsing%22",
+  "fetched_at": "2026-12-08T18:47:55Z",
+  "http_status": 200,
+  "content_sha256": "78cb42d890534e9ac8e1d6c17bb22c7966d34db6794253660d853e574a481f07",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/78cb42d890534e9ac8e1d6c17bb22c7966d34db6794253660d853e574a481f07.json.gz"
+}

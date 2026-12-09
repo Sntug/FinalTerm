@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Beijing%20Key%20Laboratory%20of%20Intelligent%20Space%20Robotic%20Systems%20Technology%20and%20Applications",
+  "raw_string": "Beijing Key Laboratory of Intelligent Space Robotic Systems Technology and Applications",
+  "fetched_at": "2026-12-08T18:51:15Z",
+  "http_status": 200,
+  "content_sha256": "d8ed44051e17a22385401850407fc895a44f6b652a488a40b1212cdee0b80669",
+  "raw_path": "data/raw/v5_supplemental/ror/d8ed44051e17a22385401850407fc895a44f6b652a488a40b1212cdee0b80669.json.gz"
+}

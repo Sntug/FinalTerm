@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Northeastern%20University%2CShenyang%2CChina",
+  "raw_string": "Northeastern University,Shenyang,China",
+  "fetched_at": "2026-12-08T18:54:14Z",
+  "http_status": 200,
+  "content_sha256": "e3bddbf0578569e42e9f13609a9186b7bd80f2d1cd9ac0051f3d218f3df2757d",
+  "raw_path": "data/raw/v5_supplemental/ror/e3bddbf0578569e42e9f13609a9186b7bd80f2d1cd9ac0051f3d218f3df2757d.json.gz"
+}

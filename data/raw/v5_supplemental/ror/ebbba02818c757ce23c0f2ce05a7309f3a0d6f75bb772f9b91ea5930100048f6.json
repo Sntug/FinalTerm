@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Institute%20of%20Medical%20Technology%2C%20Peking%20University%20Health%20Science%20Center%2C%20Peking%20University",
+  "raw_string": "Institute of Medical Technology, Peking University Health Science Center, Peking University",
+  "fetched_at": "2026-12-08T18:55:00Z",
+  "http_status": 200,
+  "content_sha256": "6781b7a0f6a2eb0af26750ed2220ba3d036e9a1ebe0f801c9396cad11194be98",
+  "raw_path": "data/raw/v5_supplemental/ror/6781b7a0f6a2eb0af26750ed2220ba3d036e9a1ebe0f801c9396cad11194be98.json.gz"
+}

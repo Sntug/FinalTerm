@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Nokia%20Bell%20Labs",
+  "raw_string": "Nokia Bell Labs",
+  "fetched_at": "2026-12-08T18:51:49Z",
+  "http_status": 200,
+  "content_sha256": "0d18891ed98bd57140686da1e21bfc1517ee7da55fb3512389270bbb5fe9d4bd",
+  "raw_path": "data/raw/v5_supplemental/ror/0d18891ed98bd57140686da1e21bfc1517ee7da55fb3512389270bbb5fe9d4bd.json.gz"
+}

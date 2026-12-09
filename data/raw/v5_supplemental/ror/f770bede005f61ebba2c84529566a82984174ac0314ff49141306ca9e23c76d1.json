@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=GIST%20AI%20Graduate%20School",
+  "raw_string": "GIST AI Graduate School",
+  "fetched_at": "2026-12-08T18:50:27Z",
+  "http_status": 200,
+  "content_sha256": "dea8f00ae5b5788bfbc61452ea0bd1e2cb7b5adb3a33fd62f39938e4d99a4a10",
+  "raw_path": "data/raw/v5_supplemental/ror/dea8f00ae5b5788bfbc61452ea0bd1e2cb7b5adb3a33fd62f39938e4d99a4a10.json.gz"
+}

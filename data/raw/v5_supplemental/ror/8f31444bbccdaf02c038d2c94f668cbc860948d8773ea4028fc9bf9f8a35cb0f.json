@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=FaceChain%20Community",
+  "raw_string": "FaceChain Community",
+  "fetched_at": "2026-12-08T18:49:48Z",
+  "http_status": 200,
+  "content_sha256": "a4e9184d81777b9304e46eaaf03695931504ef97072317c275a33b88bee66dc8",
+  "raw_path": "data/raw/v5_supplemental/ror/a4e9184d81777b9304e46eaaf03695931504ef97072317c275a33b88bee66dc8.json.gz"
+}

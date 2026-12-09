@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Natural+Human+Motion+Recovery+by+Aligning+High-Order+Temporal+Dynamics+from+Monocular+Videos%22",
+  "fetched_at": "2026-12-08T18:44:26Z",
+  "http_status": 200,
+  "content_sha256": "514c0b8cfe12c1d443e1993b044df3033e4f76e5dd8fd744ffe110cdd5bb4bb4",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/514c0b8cfe12c1d443e1993b044df3033e4f76e5dd8fd744ffe110cdd5bb4bb4.json.gz"
+}

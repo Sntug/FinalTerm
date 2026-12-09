@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=XITASO%20GmbH",
+  "raw_string": "XITASO GmbH",
+  "fetched_at": "2026-12-08T18:50:24Z",
+  "http_status": 200,
+  "content_sha256": "42bd108a4629cd256df5c1cdfda7f68cf07dae9913763401b32c82f951e32b7f",
+  "raw_path": "data/raw/v5_supplemental/ror/42bd108a4629cd256df5c1cdfda7f68cf07dae9913763401b32c82f951e32b7f.json.gz"
+}

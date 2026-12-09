@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Bridging+the+Modality+Gap+in+Compositional+Zero-Shot+Learning+via+Sparse+Alignment+and+Unimodal+Memory+Bank%22",
+  "fetched_at": "2026-12-08T18:47:19Z",
+  "http_status": 200,
+  "content_sha256": "ca36cc2236e4a593f219d9f98f41d9f0de48e3fc550e2611fea41590f0ab2f8b",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/ca36cc2236e4a593f219d9f98f41d9f0de48e3fc550e2611fea41590f0ab2f8b.json.gz"
+}

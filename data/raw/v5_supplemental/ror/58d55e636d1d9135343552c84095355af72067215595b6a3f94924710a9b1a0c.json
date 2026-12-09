@@ -1,0 +1,8 @@
+{
+  "url": "https://api.ror.org/organizations?affiliation=Microsoft%20Research",
+  "raw_string": "Microsoft Research",
+  "fetched_at": "2026-12-08T18:52:31Z",
+  "http_status": 200,
+  "content_sha256": "ce74555c8e929c3f0b57e72d5162ec35de664f94cb32c0044d379054d661aba0",
+  "raw_path": "data/raw/v5_supplemental/ror/ce74555c8e929c3f0b57e72d5162ec35de664f94cb32c0044d379054d661aba0.json.gz"
+}

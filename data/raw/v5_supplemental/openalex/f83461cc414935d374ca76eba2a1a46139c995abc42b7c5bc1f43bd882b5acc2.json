@@ -1,0 +1,10 @@
+{
+  "url": "https://api.openalex.org/works?per_page=10&search.title=%22Gravitation-Driven+Semantic+Alignment+for+Text+Video+Retrieval%22",
+  "fetched_at": "2026-12-08T18:47:05Z",
+  "http_status": 200,
+  "content_sha256": "eb1964cbba723398ca21735ba10cc1c7975f1c1263405c6e10d9ded9b5c32fd8",
+  "content_type": "application/json",
+  "etag": null,
+  "last_modified": null,
+  "raw_path": "data/raw/v5_supplemental/openalex/eb1964cbba723398ca21735ba10cc1c7975f1c1263405c6e10d9ded9b5c32fd8.json.gz"
+}
