@@ -1,0 +1,19 @@
+{
+  "environment": {
+    "project_id": "mxh_cv_trend",
+    "snapshot_id": "snapshot:v2:c0f0fe0cbaecd76702b77a9cd6d2a77b900878d702e31bc0119b0a93de3217d5",
+    "content_hash": "dce0d946c2ef900687bc2708a6a152d7ca345c1ee8d9edf4c38c95b13cb7ffcf",
+    "measured_at": "2026-12-08T19:14:41Z",
+    "neo4j": "skipped_offline_preview"
+  },
+  "sna": {
+    "files": {
+      "communities.csv": "c4a94c3f9ee1756e17e8a00e1eaa5273b78a686c4e02cecc6bc61cb94a0fc04f",
+      "group_ranking.csv": "8b13593cde27bfdd3c91126d5755fd45e7a6b113d790e062dec1f1d77f07ba21",
+      "kcore.csv": "c6556a18338f826395b12df5eb4ce3419bfe4a7b30a8ad436214713a063c886d",
+      "pagerank_author.csv": "ed8c526611923b3db0d69b56ab562c828e8b7fca75266bee5221cbb1c8008f62",
+      "pagerank_institution.csv": "5c4ca68c845c6b84577443d6c4160c31f64cea6e4ad2cbb828258884dd0ddb9d",
+      "summary.json": "30365c2ddf99074e1877172367f8e294da3d51c65d819cf7fcb817df7e2b13e2"
+    }
+  }
+}

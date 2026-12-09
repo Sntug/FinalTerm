@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / "handoff/mxh_contract_v2"))
 from contract_v2.migrate import read_csv, read_jsonl, write_records  # noqa: E402
 from contract_v2.model import NODE_PROPERTIES  # noqa: E402
 from contract_v2.text import canonical_json, identifier, sha256  # noqa: E402
+from src.collect.openalex import name_tokens_match  # noqa: E402
 
 DERIVED = {"COAUTHORED_WITH", "COLLABORATED_WITH"}
 CONFIG = ROOT / "config/b_graph_700.json"
@@ -46,6 +47,64 @@ def merge_node(old, new, conflicts):
             old["properties_json"][k] = v
         elif cur != v:
             conflicts.append((old["id"], k, cur, v))
+
+
+def reconcile_cross_edition(nodes, authorships, conflicts, report):
+    """Merge duplicate ORCID Author nodes and quarantine cross-edition identity conflicts."""
+    bad_author_ids = {nid for nid, field, _, _ in conflicts if field == "orcid"}
+    for nid, field, old_v, new_v in conflicts:
+        if field == "name" and nid in nodes and nodes[nid]["label"] == "Author":
+            if not name_tokens_match({"name": old_v, "name_raw": old_v}, new_v):
+                bad_author_ids.add(nid)
+    for nid in sorted(bad_author_ids):
+        nodes.pop(nid, None)
+    report["quarantined_authors"] = sorted(bad_author_ids)
+
+    bad_inst_cc = {nid for nid, field, _, _ in conflicts if field == "country_code"}
+    for nid in sorted(bad_inst_cc):
+        if nid in nodes:
+            nodes[nid]["properties_json"].pop("country_code", None)
+    report["quarantined_institution_countries"] = sorted(bad_inst_cc)
+
+    paper_counts = Counter()
+    for a in authorships:
+        if a["identity_status"] == "resolved" and a["author_id"] and a["author_id"] not in bad_author_ids:
+            paper_counts[a["author_id"]] += 1
+
+    by_orcid = defaultdict(list)
+    for nid, node in nodes.items():
+        if node["label"] == "Author":
+            oid = node["properties_json"].get("orcid")
+            if oid:
+                by_orcid[oid].append(nid)
+
+    id_map = {}
+    for oid, nids in sorted(by_orcid.items()):
+        if len(nids) < 2:
+            continue
+        ranked = sorted(nids, key=lambda nid: (-paper_counts[nid], nid))
+        canonical = nodes[ranked[0]]
+        for other_id in ranked[1:]:
+            other = nodes[other_id]
+            if not name_tokens_match({"name": canonical["name"], "name_raw": canonical["name"]}, other["name"]):
+                continue
+            canonical["source_origin"] = sorted(set(canonical["source_origin"]) | set(other["source_origin"]))
+            canonical["source_record_ids"] = sorted(set(canonical["source_record_ids"]) | set(other["source_record_ids"]))
+            canonical["owner"] = owners(canonical["owner"], other["owner"])
+            aliases = set(canonical["properties_json"].get("aliases") or []) | set(other["properties_json"].get("aliases") or [])
+            aliases.add(other["name"])
+            canonical["properties_json"]["aliases"] = sorted(aliases)
+            nodes.pop(other_id)
+            id_map[other_id] = canonical["id"]
+    report["merged_orcid_authors"] = id_map
+
+    for a in authorships:
+        aid = a.get("author_id")
+        if aid in bad_author_ids:
+            a["author_id"] = None
+            a["identity_status"] = "needs_review"
+        elif aid in id_map:
+            a["author_id"] = id_map[aid]
 
 
 def build(cfg, root=ROOT):
@@ -87,6 +146,9 @@ def build(cfg, root=ROOT):
         inputs.append({"name": inp["name"], "papers_snapshot_id": m["snapshot_id"], "a3_snapshot_id": m3["snapshot_id"]})
     report["paper_status"] = dict(Counter(r["status"] for r in registry.values()))
     report["name_prop_conflicts"] = conflicts
+    reconcile = bool(cfg.get("reconcile_cross_edition"))
+    if reconcile:
+        reconcile_cross_edition(nodes, authorships, conflicts, report)
 
     # Paper / VenueEdition
     accepted = {i for i, r in registry.items() if r["status"] == "cvf_verified"}
@@ -135,11 +197,17 @@ def build(cfg, root=ROOT):
             pair_ev[(a["author_id"], "AFFILIATED_WITH", a["institution_id"])] |= evidence.get((a["paper_id"], a["affiliation_source_record_id"]), set())
     # B4 derived undirected edges: distinct authors on one paper (COAUTHORED_WITH) / at different institutions (COLLABORATED_WITH).
     co, collab = defaultdict(set), defaultdict(set)
+    unlinked_inst_papers = defaultdict(set)
     for a in authorships:
-        if a["paper_id"] in accepted and a["identity_status"] == "resolved" and a["author_id"]:
+        if a["paper_id"] not in accepted:
+            continue
+        if a["identity_status"] == "resolved" and a["author_id"]:
             co[a["paper_id"]].add((a["author_id"], a["author_id"], a["owner"], a["identity_source_record_id"]))
             if a["affiliation_status"] == "verified" and a["institution_id"]:
                 collab[a["paper_id"]].add((a["author_id"], a["institution_id"], a["owner"], a["affiliation_source_record_id"]))
+        elif reconcile and a["affiliation_status"] == "verified" and a["institution_id"]:
+            collab[a["paper_id"]].add((a["authorship_id"], a["institution_id"], a["owner"], a["affiliation_source_record_id"]))
+            unlinked_inst_papers[a["institution_id"]].add(a["paper_id"])
     for typ, per_paper in (("COAUTHORED_WITH", co), ("COLLABORATED_WITH", collab)):
         for p, items in per_paper.items():
             for g1, n1, o1, s1 in items:
@@ -167,6 +235,8 @@ def build(cfg, root=ROOT):
     for (s, t, d), e in edges.items():
         if t == "AFFILIATED_WITH":
             inst_papers[d] |= e["papers"]
+    for iid, pids in unlinked_inst_papers.items():
+        inst_papers[iid] |= pids
     for iid in sorted(inst_papers):
         cc = nodes[iid]["properties_json"].get("country_code")
         if cc:  # BASED_IN supported by the papers whose verified affiliations use this institution

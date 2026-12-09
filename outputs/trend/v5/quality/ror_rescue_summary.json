@@ -1,0 +1,137 @@
+{
+  "total_unique_unresolved": 400,
+  "total_occurrences": 1007,
+  "resolved_unique_keys": 120,
+  "matched_occurrences_curated": 183,
+  "matched_occurrences_ror_api": 135,
+  "skipped_blocklist_occurrences": 33,
+  "unmatched_unique": 281,
+  "network_requests": 0,
+  "top_unmatched": [
+    {
+      "raw": "Zenseact",
+      "count": 14,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "Li Auto",
+      "count": 12,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "OMNIVISION",
+      "count": 12,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "International Digital Economy Academy (IDEA)",
+      "count": 12,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "OPPO AI Center",
+      "count": 10,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "NAVER LABS Europe",
+      "count": 10,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "PhiGent Robotics",
+      "count": 10,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "The Key Research Center for Surface Monitoring and Analysis of Relics , SMARC",
+      "count": 9,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "Xiaobing.AI",
+      "count": 8,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "Toyota Motor Europe",
+      "count": 7,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "Hangzhou HighTech Zone (Binjiang) Blockchain and Data Security Research Institute , China",
+      "count": 7,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "Vivix Group Limited",
+      "count": 7,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "Waymo LLC",
+      "count": 7,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "Advanced Micro Devices, Inc., Beijing, China",
+      "count": 7,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "Niantic",
+      "count": 6,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "Christian Doppler Laboratory for Embedded Machine Learning",
+      "count": 6,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "Shandong Provincial Key Laboratory of Computing Power Internet and Service Computing , Shandong Fundamental Research Center for Computer Science , Jinan , China",
+      "count": 6,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "Fysics Intelligence Technologies Co., Ltd",
+      "count": 6,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "Institute of Artificial Intelligence, Hefei Comprehensive National Science Center",
+      "count": 6,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "FaceChain Community",
+      "count": 5,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "ÉTS Montréal",
+      "count": 5,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "OPPO Seattle Research Center,USA",
+      "count": 5,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "Meshcapade",
+      "count": 5,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "TheraPanacea,France",
+      "count": 5,
+      "reason": "not_chosen"
+    },
+    {
+      "raw": "Naver Labs Europe",
+      "count": 5,
+      "reason": "not_chosen"
+    }
+  ]
+}

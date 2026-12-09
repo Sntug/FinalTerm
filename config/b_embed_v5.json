@@ -1,0 +1,38 @@
+{
+  "input_dir": "data/processed/mxh_cv_trend_v5/graph",
+  "output_dir": "outputs/trend/v5/embed",
+  "node_labels": [
+    "Paper",
+    "Author",
+    "Task",
+    "Method",
+    "Dataset"
+  ],
+  "topic_labels": [
+    "Task",
+    "Method",
+    "Dataset"
+  ],
+  "edge_types": [
+    "AUTHORED",
+    "STUDIES_TASK",
+    "USES_METHOD",
+    "EVALUATED_ON"
+  ],
+  "parameter_source": "FastRP, Chen et al., CIKM 2019, arXiv:1908.11512: N_i = A N_{i-1}, A = D^-1 S, N_1 = A L R, L_jj = (d_j/2m)^beta, R very sparse with s = sqrt(n), alpha_1 = alpha_2 = 0, alpha_3 = 1, alpha_4 searched in [2^-3, 2^6], beta searched in [-1, 0]. alpha_4 = 1 and beta = -0.5 are untuned values inside the search ranges. The paper uses d = 512; d = 8192 is used here because top-k neighbours on this small graph change too much between seeds at 512.",
+  "stability_source": "Same deterministic FastRP + UMAP parameters on v5 H8 snapshot.",
+  "seed": 42,
+  "seed_count": 8,
+  "dimension": 8192,
+  "iteration_weights": [
+    0.0,
+    0.0,
+    1.0,
+    1.0
+  ],
+  "normalization_beta": -0.5,
+  "top_k": 5,
+  "min_cosine": 0.02,
+  "umap_neighbors": 15,
+  "umap_min_dist": 0.1
+}

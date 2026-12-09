@@ -9,6 +9,7 @@ from src.clean.text import evidence_id, identifier, normalize, text_record
 
 RULE_VERSION = "1.1.0"
 CVPR_2026_RULE_VERSION = "1.2.0"
+RULE_VERSION_V2 = "2.0.0"
 
 
 def rule_version(edition):
@@ -19,6 +20,98 @@ def rule_version(edition):
 
 def comparable(value):
     return re.sub(r"[^\w]", "", unicodedata.normalize("NFKC", value or "").casefold())
+
+
+def comparable_ascii(value):
+    decomposed = unicodedata.normalize("NFKD", value or "")
+    stripped = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+    return re.sub(r"[^\w]", "", stripped.casefold())
+
+
+def _name_tokens(value):
+    text = value or ""
+    if text.count(",") == 1:
+        family, given = text.split(",", 1)
+        text = f"{given} {family}"
+    decomposed = unicodedata.normalize("NFKD", text)
+    stripped = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+    return re.findall(r"[a-z0-9]+", stripped.casefold())
+
+
+def name_tokens_match(cvf_author, observed_name, *, allow_initial_anchor=False):
+    """Compare author names tolerating diacritics, middle initials, and 2-token swaps."""
+    if not comparable_ascii(observed_name):
+        return False
+    if comparable_ascii(cvf_author["name"]) == comparable_ascii(observed_name):
+        return True
+    raw = (cvf_author.get("name_raw") or "").split(",")
+    obs_parts = (observed_name or "").split(",")
+    if len(raw) == len(obs_parts) == 2:
+        if all(comparable_ascii(p) for p in raw) and [comparable_ascii(p) for p in raw] == [comparable_ascii(p) for p in obs_parts]:
+            return True
+    cvf_t = _name_tokens(cvf_author["name"])
+    obs_t = _name_tokens(observed_name)
+    if not cvf_t or not obs_t:
+        return False
+    if len(cvf_t) == len(obs_t) == 2 and cvf_t == [obs_t[1], obs_t[0]]:
+        return True
+    if len(cvf_t) >= 2 and len(obs_t) >= 2 and cvf_t[0] == obs_t[0] and cvf_t[-1] == obs_t[-1]:
+        m1, m2 = cvf_t[1:-1], obs_t[1:-1]
+        if not m1 or not m2:
+            return True
+        if len(m1) == len(m2) and all(a == b or (len(a) == 1 and b.startswith(a)) or (len(b) == 1 and a.startswith(b)) for a, b in zip(m1, m2)):
+            return True
+    if allow_initial_anchor and len(cvf_t) >= 2 and len(obs_t) >= 2 and cvf_t[-1] == obs_t[-1]:
+        if cvf_t[0][0] == obs_t[0][0] and (len(cvf_t[0]) == 1 or len(obs_t[0]) == 1):
+            return True
+    return False
+
+
+def _lock_unique_pairs(pairs, matched_left, matched_right):
+    by_left, by_right = {}, {}
+    for i, j in pairs:
+        if i in matched_left or j in matched_right:
+            continue
+        by_left.setdefault(i, []).append(j)
+        by_right.setdefault(j, []).append(i)
+    result = {}
+    for i, js in by_left.items():
+        if len(js) == 1:
+            j = js[0]
+            if len(by_right[j]) == 1:
+                result[i] = j
+    return result
+
+
+def match_byline_bipartite(cvf_authors, openalex_authorships):
+    """Match CVF authors 1-to-1 to OpenAlex authorships without requiring strict index parity."""
+    obs_names = [a.get("raw_author_name") or (a.get("author") or {}).get("display_name") for a in openalex_authorships]
+    matched = {}
+    used_oa = set()
+
+    exact_pairs = []
+    for i, author in enumerate(cvf_authors):
+        raw = (author.get("name_raw") or "").split(",")
+        for j, obs in enumerate(obs_names):
+            if not comparable_ascii(obs):
+                continue
+            obs_parts = (obs or "").split(",")
+            raw_hit = len(raw) == len(obs_parts) == 2 and all(comparable_ascii(p) for p in raw) and [comparable_ascii(p) for p in raw] == [comparable_ascii(p) for p in obs_parts]
+            if comparable_ascii(author["name"]) == comparable_ascii(obs) or raw_hit:
+                exact_pairs.append((i, j))
+    for i, j in _lock_unique_pairs(exact_pairs, set(), set()).items():
+        matched[i] = j
+        used_oa.add(j)
+
+    token_pairs = [
+        (i, j)
+        for i, author in enumerate(cvf_authors) if i not in matched
+        for j, obs in enumerate(obs_names) if j not in used_oa and name_tokens_match(author, obs)
+    ]
+    for i, j in _lock_unique_pairs(token_pairs, set(matched), used_oa).items():
+        matched[i] = j
+        used_oa.add(j)
+    return matched
 
 
 def matches_cvf_name(cvf_author, observed_name):
@@ -72,15 +165,25 @@ def arxiv_linked(cvf_url, work_urls):
     return bool(same_id) and all(not target[1] or not version or version == target[1] for _, version in same_id)
 
 
-def assessment(paper, work):
-    title = comparable(paper["title"]) == comparable(work.get("display_name"))
-    authors = ordered_byline_matches(paper, work.get("authorships", []))
+def assessment(paper, work, *, version=None):
+    active_version = version or rule_version(paper)
     locations = work.get("locations") or []
     links = {x.get(k) for x in locations for k in ("landing_page_url", "pdf_url") if x.get(k)}
-    linked = bool(links & {paper["cvf_url"], paper.get("pdf_url"), paper.get("arxiv_url")})
-    if rule_version(paper) == CVPR_2026_RULE_VERSION:
+    if active_version == RULE_VERSION_V2:
+        title = comparable_ascii(paper["title"]) == comparable_ascii(work.get("display_name"))
+        work_authors = work.get("authorships", [])
+        matched_map = match_byline_bipartite(paper["authors"], work_authors)
+        denom = max(len(paper["authors"]), len(work_authors), 1)
+        authors = bool(paper["authors"]) and (len(matched_map) == len(paper["authors"]) or len(matched_map) / denom >= 0.85)
         linked = bool(links & {paper["cvf_url"], paper.get("pdf_url")}) or arxiv_linked(
             paper.get("arxiv_url"), links | {work.get("doi")})
+    else:
+        title = comparable(paper["title"]) == comparable(work.get("display_name"))
+        authors = ordered_byline_matches(paper, work.get("authorships", []))
+        linked = bool(links & {paper["cvf_url"], paper.get("pdf_url"), paper.get("arxiv_url")})
+        if active_version == CVPR_2026_RULE_VERSION:
+            linked = bool(links & {paper["cvf_url"], paper.get("pdf_url")}) or arxiv_linked(
+                paper.get("arxiv_url"), links | {work.get("doi")})
     venue_names = [((x.get("source") or {}).get("display_name") or "").casefold() for x in locations]
     venue = any((paper["conference"].lower() in name or
                  ("conference on computer vision and pattern recognition" if paper["conference"] == "CVPR" else "international conference on computer vision") in name)
@@ -93,7 +196,8 @@ def assessment(paper, work):
             "venue_match": venue, "year_equal": year, "version_link": linked, "doi_equal": doi, "accepted": accepted}
 
 
-def collect_work(cache, paper):
+def collect_work(cache, paper, *, version=None):
+    active_version = version or rule_version(paper)
     params = {"per_page": 10}
     if paper.get("doi"):
         params["filter"] = "doi:" + paper["doi"]
@@ -106,22 +210,23 @@ def collect_work(cache, paper):
         value, meta = cache.get("https://api.openalex.org/works?" + urlencode({"per_page": 10, "search": paper["title"]}))
         sources.append(openalex_source(meta, paper["paper_id"], "work_search"))
     candidates = value["results"]
-    checks = [assessment(paper, work) for work in candidates]
+    checks = [assessment(paper, work, version=version) for work in candidates]
     accepted = [c for c in checks if c["accepted"]]
     status = "not_found" if not candidates else "needs_review"
     work = None
     truncated = value.get("meta", {}).get("count", len(candidates)) > len(candidates)
-    if len(accepted) == 1 and not truncated:
+    strong_truncated_ok = active_version == RULE_VERSION_V2 and len(accepted) == 1 and (accepted[0]["doi_equal"] or accepted[0]["version_link"])
+    if len(accepted) == 1 and (not truncated or strong_truncated_ok):
         wid = accepted[0]["work_id"]
         if not re.fullmatch(r"https://openalex.org/W\d+", wid or ""):
             raise ValueError("Malformed Work ID")
         work, detail = cache.get("https://api.openalex.org/works/" + wid.rsplit("/", 1)[-1])
         sources.append(openalex_source(detail, paper["paper_id"], "work_detail"))
-        if work.get("id") == wid and assessment(paper, work)["accepted"]:
+        if work.get("id") == wid and assessment(paper, work, version=version)["accepted"]:
             status = "matched"
         else:
             work = None
-    audit = {"paper_id": paper["paper_id"], "status": status, "rule_version": rule_version(paper),
+    audit = {"paper_id": paper["paper_id"], "status": status, "rule_version": active_version,
              "candidate_checks": checks, "search_truncated": truncated,
              "source_record_ids": [s["source_record_id"] for s in sources],
              "work_id": work["id"] if work else None}

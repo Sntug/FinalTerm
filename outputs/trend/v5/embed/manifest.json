@@ -1,0 +1,85 @@
+{
+ "code": [
+  {
+   "path": "src/embed/__init__.py",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "path": "src/embed/embed.py",
+   "sha256": "4b214d71d57643e795eeb54b0424716ea7a75f0756373ed756cd64ce0f726fe2"
+  },
+  {
+   "path": "src/trend/v4_release.py",
+   "sha256": "d249f8f0eb06c73f2337d2da92ad82d082e7b8ae3f35b014def94f4bf31b703e"
+  }
+ ],
+ "code_commit": "3d00355b4e4be62e6ccadadd8e53a212077edb45",
+ "config": {
+  "path": "config/b_embed_v5.json",
+  "sha256": "d9470ca9670a7fa277560b4af08cade37225440974ecfa50f9ad53b02731ebea"
+ },
+ "content_sha256": "dce0d946c2ef900687bc2708a6a152d7ca345c1ee8d9edf4c38c95b13cb7ffcf",
+ "files": [
+  {
+   "bytes": 38190,
+   "path": "similar_topics.csv",
+   "record_count": 658,
+   "sha256": "4f1bcc3fede053324042c9271f1bcbbea2afcaff86f11da7fa314566878a4b8a"
+  },
+  {
+   "bytes": 6383,
+   "path": "topic_umap.csv",
+   "record_count": 144,
+   "sha256": "b22a01392626e0497851933ec31ffc9a01e9947f3b7a30905db7a4f3b62ee51f"
+  }
+ ],
+ "hashing": "Hash của file kết quả tính trên byte gốc. Hash của code và config là hash byte trong commit git (LF); kiểm tra bằng git show <code_commit>:<path>.",
+ "libraries": {
+  "numpy": "2.2.6",
+  "python": "3.12.7"
+ },
+ "project_id": "mxh_cv_trend",
+ "runtime": {
+  "measured_at": "2026-12-08T19:13:32Z",
+  "path": "outputs/trend/v5/embed/runtime_h12.json",
+  "sha256": "73df23884c8f7505bf5b4641ba4f2cc977ef66266b0b33601c85785e687f1c3a",
+  "steps": {
+   "fastrp": {
+    "calls": 8,
+    "seconds": 9.323
+   },
+   "nearest": {
+    "calls": 1,
+    "seconds": 0.03
+   },
+   "project_2d": {
+    "calls": 1,
+    "seconds": 7.509
+   },
+   "read_graph": {
+    "calls": 1,
+    "seconds": 0.594
+   },
+   "write_csv": {
+    "calls": 2,
+    "seconds": 0.002
+   }
+  },
+  "total_s": 17.46
+ },
+ "seed": {
+  "fastrp": [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49
+  ],
+  "umap": 42
+ },
+ "snapshot_id": "snapshot:v2:c0f0fe0cbaecd76702b77a9cd6d2a77b900878d702e31bc0119b0a93de3217d5",
+ "version": "h12-b-1.0.0"
+}

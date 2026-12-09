@@ -1,0 +1,52 @@
+{
+  "version": "h9-b-1.0.0",
+  "project_id": "mxh_cv_trend",
+  "snapshot_id": "snapshot:v2:c0f0fe0cbaecd76702b77a9cd6d2a77b900878d702e31bc0119b0a93de3217d5",
+  "content_sha256": "dce0d946c2ef900687bc2708a6a152d7ca345c1ee8d9edf4c38c95b13cb7ffcf",
+  "code_commit": "3d00355b4e4be62e6ccadadd8e53a212077edb45",
+  "config": {
+    "path": "config/trend_sna_v5.json",
+    "sha256": "b0f16f7a00a1650879e91c633bae589a353996682878fe6f26d83a62c02dd62a"
+  },
+  "files": [
+    {
+      "path": "communities.csv",
+      "sha256": "c4a94c3f9ee1756e17e8a00e1eaa5273b78a686c4e02cecc6bc61cb94a0fc04f",
+      "bytes": 256103,
+      "record_count": 7760
+    },
+    {
+      "path": "group_ranking.csv",
+      "sha256": "8b13593cde27bfdd3c91126d5755fd45e7a6b113d790e062dec1f1d77f07ba21",
+      "bytes": 54986,
+      "record_count": 1189
+    },
+    {
+      "path": "kcore.csv",
+      "sha256": "c6556a18338f826395b12df5eb4ce3419bfe4a7b30a8ad436214713a063c886d",
+      "bytes": 499157,
+      "record_count": 7760
+    },
+    {
+      "path": "pagerank_author.csv",
+      "sha256": "ed8c526611923b3db0d69b56ab562c828e8b7fca75266bee5221cbb1c8008f62",
+      "bytes": 499547,
+      "record_count": 7760
+    },
+    {
+      "path": "pagerank_institution.csv",
+      "sha256": "5c4ca68c845c6b84577443d6c4160c31f64cea6e4ad2cbb828258884dd0ddb9d",
+      "bytes": 67138,
+      "record_count": 758
+    },
+    {
+      "path": "summary.json",
+      "sha256": "30365c2ddf99074e1877172367f8e294da3d51c65d819cf7fcb817df7e2b13e2",
+      "bytes": 12103
+    }
+  ],
+  "runtime": {
+    "path": "outputs/trend/v5/sna/runtime_h8.json",
+    "sha256": "d48f3244e48fafbfa150774b9f7ad5da4479f5bc3a93df052de20331150463a6"
+  }
+}

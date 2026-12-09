@@ -48,6 +48,30 @@
         "similar_topics": "outputs/trend/embed/similar_topics.csv",
         "topic_umap": "outputs/trend/embed/topic_umap.csv"
       }
+    },
+    "v5": {
+      "name": "v5",
+      "a_pages": "config/a_pages_v5.json",
+      "b_rag": "config/b_rag_v5.json",
+      "graph_dir": "data/processed/mxh_cv_trend_v5/graph",
+      "nlp_dir": "data/processed/mxh_cv_trend_v4/nlp",
+      "snapshot_check": "outputs/trend/v5/snapshot_check.json",
+      "sna_summary": "outputs/trend/v5/sna/summary.json",
+      "tables": {
+        "communities": "outputs/trend/v5/sna/communities.csv",
+        "pagerank_author": "outputs/trend/v5/sna/pagerank_author.csv",
+        "pagerank_institution": "outputs/trend/v5/sna/pagerank_institution.csv",
+        "kcore": "outputs/trend/v5/sna/kcore.csv",
+        "group_ranking": "outputs/trend/v5/sna/group_ranking.csv",
+        "topic_share": "outputs/trend/v5/metrics/topic_share.csv",
+        "topic_change": "outputs/trend/v5/metrics/topic_change.csv",
+        "emerging": "outputs/trend/v5/metrics/emerging.csv",
+        "venue_gap_2025": "outputs/trend/v5/metrics/venue_gap_2025.csv",
+        "comparability": "outputs/trend/v5/metrics/comparability.csv",
+        "topic_leaders": "outputs/trend/v5/metrics/topic_leaders.csv",
+        "similar_topics": "outputs/trend/v5/embed/similar_topics.csv",
+        "topic_umap": "outputs/trend/v5/embed/topic_umap.csv"
+      }
     }
   }
 }

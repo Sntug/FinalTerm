@@ -1,0 +1,141 @@
+{
+  "blocklist": [
+    "research",
+    "university",
+    "ai",
+    "ai lab",
+    "lab",
+    "laboratory",
+    "institute",
+    "department",
+    "school",
+    "college",
+    "center",
+    "centre",
+    "inc",
+    "inc.",
+    "ltd",
+    "china",
+    "usa",
+    "uk",
+    "usa.",
+    "independent researcher",
+    "school of software"
+  ],
+  "aliases": {
+    "meta": {
+      "ror": "01zbnvs85",
+      "openalex_id": "https://openalex.org/I4210114444",
+      "name": "Meta (United States)",
+      "country_code": "US"
+    },
+    "meta ai": {
+      "ror": "01zbnvs85",
+      "openalex_id": "https://openalex.org/I4210114444",
+      "name": "Meta (United States)",
+      "country_code": "US"
+    },
+    "meta ai research": {
+      "ror": "01zbnvs85",
+      "openalex_id": "https://openalex.org/I4210114444",
+      "name": "Meta (United States)",
+      "country_code": "US"
+    },
+    "meta genai": {
+      "ror": "01zbnvs85",
+      "openalex_id": "https://openalex.org/I4210114444",
+      "name": "Meta (United States)",
+      "country_code": "US"
+    },
+    "genai @ meta": {
+      "ror": "01zbnvs85",
+      "openalex_id": "https://openalex.org/I4210114444",
+      "name": "Meta (United States)",
+      "country_code": "US"
+    },
+    "fair, meta": {
+      "ror": "01zbnvs85",
+      "openalex_id": "https://openalex.org/I4210114444",
+      "name": "Meta (United States)",
+      "country_code": "US"
+    },
+    "fair, meta ai": {
+      "ror": "01zbnvs85",
+      "openalex_id": "https://openalex.org/I4210114444",
+      "name": "Meta (United States)",
+      "country_code": "US"
+    },
+    "fair, meta ai research": {
+      "ror": "01zbnvs85",
+      "openalex_id": "https://openalex.org/I4210114444",
+      "name": "Meta (United States)",
+      "country_code": "US"
+    },
+    "meta,codec avatars lab": {
+      "ror": "01zbnvs85",
+      "openalex_id": "https://openalex.org/I4210114444",
+      "name": "Meta (United States)",
+      "country_code": "US"
+    },
+    "meta reality labs": {
+      "ror": "01zbnvs85",
+      "openalex_id": "https://openalex.org/I4210114444",
+      "name": "Meta (United States)",
+      "country_code": "US"
+    },
+    "reality labs research": {
+      "ror": "01zbnvs85",
+      "openalex_id": "https://openalex.org/I4210114444",
+      "name": "Meta (United States)",
+      "country_code": "US"
+    },
+    "reality labs , meta": {
+      "ror": "01zbnvs85",
+      "openalex_id": "https://openalex.org/I4210114444",
+      "name": "Meta (United States)",
+      "country_code": "US"
+    },
+    "meta ai research,fair": {
+      "ror": "01zbnvs85",
+      "openalex_id": "https://openalex.org/I4210114444",
+      "name": "Meta (United States)",
+      "country_code": "US"
+    },
+    "meta reality labs research": {
+      "ror": "01zbnvs85",
+      "openalex_id": "https://openalex.org/I4210114444",
+      "name": "Meta (United States)",
+      "country_code": "US"
+    },
+    "adobe research image generation": {
+      "ror": "059tvcg64",
+      "openalex_id": "https://openalex.org/I1306409833",
+      "name": "Adobe Systems (United States)",
+      "country_code": "US"
+    },
+    "qualcomm ai research": {
+      "ror": "002zrf773",
+      "openalex_id": "https://openalex.org/I4210087596",
+      "name": "Qualcomm (United States)",
+      "country_code": "US"
+    },
+    "sense time research": {
+      "ror": "049wsmj07",
+      "openalex_id": "https://openalex.org/I4401727009",
+      "name": "Sensetime (China)",
+      "country_code": "CN"
+    },
+    "sensetime research": {
+      "ror": "049wsmj07",
+      "openalex_id": "https://openalex.org/I4401727009",
+      "name": "Sensetime (China)",
+      "country_code": "CN"
+    },
+    "sensetime": {
+      "ror": "049wsmj07",
+      "openalex_id": "https://openalex.org/I4401727009",
+      "name": "Sensetime (China)",
+      "country_code": "CN"
+    }
+  }
+}

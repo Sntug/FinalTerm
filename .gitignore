@@ -91,3 +91,8 @@ __pycache__/
 
 .neo4j-pilot/
 .streamlit_app.pid
+
+/data/processed/mxh_cv_trend_v5/a2/
+/data/processed/mxh_cv_trend_v5/h5/
+/data/processed/mxh_cv_trend_v5/graph/*
+!/data/processed/mxh_cv_trend_v5/graph/snapshot_manifest.json

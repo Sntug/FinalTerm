@@ -1,0 +1,117 @@
+{
+  "mode": "lock",
+  "locked": true,
+  "neo4j_skipped_offline_preview": true,
+  "status": "OFFLINE_PREVIEW_V5",
+  "blockers": [],
+  "missing_editions": [],
+  "project_id": "mxh_cv_trend",
+  "snapshot_dir": "data/processed/mxh_cv_trend_v5/graph",
+  "snapshot_id": "snapshot:v2:c0f0fe0cbaecd76702b77a9cd6d2a77b900878d702e31bc0119b0a93de3217d5",
+  "content_sha256": "dce0d946c2ef900687bc2708a6a152d7ca345c1ee8d9edf4c38c95b13cb7ffcf",
+  "h7": {
+    "snapshot_id": "snapshot:v2:986a1b270af8d784bcaec55ea2f332a1e79d25e1fc4fd8cd9ca1dec32eca2317",
+    "model": "qwen3:4b:359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7+spacy-3.8.18:blank-0.0.0:sentencizer-1",
+    "code_version": "h7-v4-release-1.0.0",
+    "dictionary_versions": {
+      "v4": "v4:7efccdecdd2e415f566fc7176415882693966c2d5228f107f9360a2d6520dede"
+    },
+    "fixture": false
+  },
+  "conditions": {
+    "contract": {
+      "passed": true,
+      "tables_checked": 12
+    },
+    "double_load": {
+      "passed": true,
+      "csv_hash": "dce0d946c2ef900687bc2708a6a152d7ca345c1ee8d9edf4c38c95b13cb7ffcf",
+      "load_hashes": [
+        "dce0d946c2ef900687bc2708a6a152d7ca345c1ee8d9edf4c38c95b13cb7ffcf",
+        "dce0d946c2ef900687bc2708a6a152d7ca345c1ee8d9edf4c38c95b13cb7ffcf"
+      ]
+    },
+    "recount": {
+      "passed": true,
+      "manifest": {
+        "node_count": 10470,
+        "edge_count": 49756,
+        "counts_by_label": {
+          "Author": 7760,
+          "Country": 53,
+          "Dataset": 29,
+          "Institution": 758,
+          "Method": 55,
+          "Paper": 1750,
+          "Task": 60,
+          "VenueEdition": 5
+        },
+        "counts_by_type": {
+          "AFFILIATED_WITH": 8177,
+          "AUTHORED": 9031,
+          "BASED_IN": 758,
+          "CITES": 999,
+          "COAUTHORED_WITH": 24560,
+          "COLLABORATED_WITH": 2788,
+          "EVALUATED_ON": 178,
+          "PUBLISHED_IN": 1750,
+          "STUDIES_TASK": 747,
+          "USES_METHOD": 768
+        },
+        "total_weight": 50964,
+        "weight_by_type": {
+          "AFFILIATED_WITH": 8177,
+          "AUTHORED": 9031,
+          "BASED_IN": 758,
+          "CITES": 999,
+          "COAUTHORED_WITH": 25041,
+          "COLLABORATED_WITH": 3515,
+          "EVALUATED_ON": 178,
+          "PUBLISHED_IN": 1750,
+          "STUDIES_TASK": 747,
+          "USES_METHOD": 768
+        }
+      },
+      "neo4j": {
+        "node_count": 10470,
+        "edge_count": 49756,
+        "counts_by_label": {
+          "Author": 7760,
+          "Country": 53,
+          "Dataset": 29,
+          "Institution": 758,
+          "Method": 55,
+          "Paper": 1750,
+          "Task": 60,
+          "VenueEdition": 5
+        },
+        "counts_by_type": {
+          "AFFILIATED_WITH": 8177,
+          "AUTHORED": 9031,
+          "BASED_IN": 758,
+          "CITES": 999,
+          "COAUTHORED_WITH": 24560,
+          "COLLABORATED_WITH": 2788,
+          "EVALUATED_ON": 178,
+          "PUBLISHED_IN": 1750,
+          "STUDIES_TASK": 747,
+          "USES_METHOD": 768
+        },
+        "total_weight": 50964,
+        "weight_by_type": {
+          "AFFILIATED_WITH": 8177,
+          "AUTHORED": 9031,
+          "BASED_IN": 758,
+          "CITES": 999,
+          "COAUTHORED_WITH": 25041,
+          "COLLABORATED_WITH": 3515,
+          "EVALUATED_ON": 178,
+          "PUBLISHED_IN": 1750,
+          "STUDIES_TASK": 747,
+          "USES_METHOD": 768
+        }
+      }
+    }
+  },
+  "checked_at": "2026-12-08T19:11:02Z"
+}

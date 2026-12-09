@@ -1,0 +1,59 @@
+{
+  "version": "h10a-1.0.0",
+  "project_id": "mxh_cv_trend",
+  "threshold_source": "docs/SPEC_trend_app.md §6.3; docs/PLAN_trend_app.md C0",
+  "materialization_note": "Materialized on v5 H8 (rescued OpenAlex works + ROR affiliations + cross-edition reconciliation).",
+  "snapshot_manifest": "data/processed/mxh_cv_trend_v5/graph/snapshot_manifest.json",
+  "snapshot_manifest_sha256": "61fa6afae0a3544c766c6521be9596dda1e18d4d224572af1c0ee06f89be8ee2",
+  "snapshot_id": "snapshot:v2:c0f0fe0cbaecd76702b77a9cd6d2a77b900878d702e31bc0119b0a93de3217d5",
+  "content_sha256": "dce0d946c2ef900687bc2708a6a152d7ca345c1ee8d9edf4c38c95b13cb7ffcf",
+  "lock_report": "outputs/trend/v5/snapshot_check.json",
+  "lock_report_sha256": "b31908db61cf9f8c28311409c2583499a29944692c26c89cace2418b783530a8",
+  "h7_manifest": "data/processed/mxh_cv_trend_v4/nlp/snapshot_manifest.json",
+  "h7_manifest_sha256": "c409e29d8a672aae6a34b4c90203ea6bec53aff35b543030a6c823f9dd2cc370",
+  "selection_policy": "config/a_trend_project.json",
+  "selection_locks": {
+    "CVPR2024": "config/a_cvpr2024_350_selection.json",
+    "CVPR2025": "config/a_cvpr2025_350_selection.json",
+    "CVPR2026": "config/a_cvpr2026_350_selection.json",
+    "ICCV2023": "config/b_iccv2023_trend_350_selection.json",
+    "ICCV2025": "config/b_iccv2025_350_selection.json"
+  },
+  "comparisons": [
+    {
+      "pair_id": "CVPR2025_2026",
+      "before": "CVPR2025",
+      "after": "CVPR2026",
+      "priority": "primary"
+    },
+    {
+      "pair_id": "CVPR2024_2025",
+      "before": "CVPR2024",
+      "after": "CVPR2025",
+      "priority": "secondary"
+    },
+    {
+      "pair_id": "ICCV2023_2025",
+      "before": "ICCV2023",
+      "after": "ICCV2025",
+      "priority": "secondary"
+    }
+  ],
+  "venue_gap": {
+    "left": "CVPR2025",
+    "right": "ICCV2025"
+  },
+  "gate": {
+    "min_text_coverage": 0.95,
+    "max_text_coverage_gap_pp": 5.0,
+    "min_nlp_success": 0.95
+  },
+  "alpha": 0.05,
+  "emerging": {
+    "before_share_lt": 0.01,
+    "after_share_ge": 0.03,
+    "after_count_ge": 15
+  },
+  "topic_universe": "all accepted Task/Method/Dataset nodes in the locked H8, including zero counts per edition",
+  "output_dir": "outputs/trend/v5/metrics"
+}

@@ -13,6 +13,56 @@ def clean_text(value):
     return normalize(html.unescape(value).replace('\ufeff', '').replace('\x00', ''))
 
 
+_LATEX_SYMBOL_MAP = {
+    "circ": "°",
+    "downarrow": "↓",
+    "uparrow": "↑",
+    "ge": "≥",
+    "geq": "≥",
+    "le": "≤",
+    "leq": "≤",
+    "neq": "≠",
+    "in": "∈",
+    "alpha": "α",
+    "beta": "β",
+    "gamma": "γ",
+    "oslash": "∅",
+    "nrightarrow": "↛",
+    "times": "×",
+    "pm": "±",
+}
+_LATEX_WRAPPER_RE = re.compile(
+    r"\\(?:underline|texttt|text|mathcal|mathit|textbf|textit|emph|mathrm|mathbf|textsuperscript)\{([^{}]*)\}"
+)
+_LATEX_BARE_FORMAT_RE = re.compile(
+    r"\\(?:underline|texttt|text|mathcal|mathit|textbf|textit|emph|mathrm|mathbf|rm|textsuperscript|urlstyle|hypersetup)(?![A-Za-z])\s*"
+)
+_LATEX_SYMBOL_RE = re.compile(
+    r"\\(" + "|".join(sorted(_LATEX_SYMBOL_MAP, key=len, reverse=True)) + r")(?![A-Za-z])"
+)
+
+
+def clean_latex_text(value):
+    """Opt-in conservative LaTeX macro/symbol cleanup on top of clean_text."""
+    if value is None:
+        return None
+    s = clean_text(value)
+    s = re.sub(r"\\href\{[^{}]*\}\{([^{}]*)\}", r"\1", s)
+    s = re.sub(r"\\href\s+https?://\S+\s*", "", s)
+    s = re.sub(r"\{\\color\{[^{}]*\}\s*([^{}]*)\}", r"\1", s)
+    s = re.sub(r"\\color\{[^{}]*\}\s*", "", s)
+    s = re.sub(r"\\color(?![A-Za-z])\s*", "", s)
+    for _ in range(4):
+        updated = _LATEX_WRAPPER_RE.sub(r"\1", s)
+        if updated == s:
+            break
+        s = updated
+    s = _LATEX_BARE_FORMAT_RE.sub("", s)
+    s = _LATEX_SYMBOL_RE.sub(lambda m: _LATEX_SYMBOL_MAP[m.group(1)], s)
+    s = re.sub(r"\$([^$\s]{1,4})\$", r"\1", s)
+    return normalize(s)
+
+
 def clean_url(value):
     if not value:
         return None

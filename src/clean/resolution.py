@@ -5,7 +5,14 @@ from difflib import SequenceMatcher
 import json
 
 from src.collect.contract import contract, validate_records
-from src.collect.openalex import comparable, matches_cvf_name, ordered_byline_matches
+from src.collect.openalex import (
+    comparable,
+    comparable_ascii,
+    match_byline_bipartite,
+    matches_cvf_name,
+    name_tokens_match,
+    ordered_byline_matches,
+)
 from .normalize import clean_text, clean_url, doi, openalex, arxiv, orcid, ror
 from .text import canonical_json, evidence_id, identifier, text_record
 
@@ -22,18 +29,21 @@ def rule_version(edition):
 
 
 class Audit:
-    def __init__(self, records, snapshot, decided_at):
-        self.records, self.snapshot, self.decided_at = records, snapshot, decided_at
+    def __init__(self, records, snapshot, decided_at, *, v2=False):
+        self.records, self.snapshot, self.decided_at, self.v2 = records, snapshot, decided_at, v2
         self.sources = {s['source_record_id']: s for s in records['source_records.jsonl']}
         self.aliases = {}
         self.nodes = {}
+
+    def _rule_version(self, paper):
+        return '2.0.0' if self.v2 else rule_version(paper)
 
     def evidence(self, paper, sid, path, value=None):
         source = self.sources[sid]
         row = dict.fromkeys(contract()['files']['evidence.jsonl']['fields'])
         row.update(evidence_kind='metadata', paper_id=paper['paper_id'], source_record_id=sid,
                    source_url=source['url'], field_path=path, evidence_text=value,
-                   rule_id=RULE, rule_version=rule_version(paper), captured_at=source['fetched_at'],
+                   rule_id=RULE, rule_version=self._rule_version(paper), captured_at=source['fetched_at'],
                    supporting_evidence_ids=[], owner=paper['owner'])
         row['evidence_id'] = evidence_id(row)
         self.records['evidence.jsonl'].append(row)
@@ -47,7 +57,7 @@ class Audit:
             review_status='open', assigned_to=paper['owner'], resolution_decision_id=None))
 
     def decision(self, paper, entity, inputs, outputs, evidence, reason, aid=None):
-        version = rule_version(paper)
+        version = self._rule_version(paper)
         did = identifier('decision', RULE, version, self.snapshot, entity, canonical_json(inputs),
                          canonical_json(outputs), canonical_json(sorted(evidence)), aid or '')
         row = dict(decision_id=did, action='link', entity_type=entity, input_ids=inputs,
@@ -91,11 +101,12 @@ class Audit:
                 row['properties_json'][key] = value
 
 
-def identity_conflicts(works):
+def identity_conflicts(works, *, v2=False):
     """Detect contradictory assignments across the entire batch before linking any row."""
     author_names, author_orcids, orcid_authors = defaultdict(set), defaultdict(set), defaultdict(set)
     inst_rors, ror_insts, inst_countries = defaultdict(set), defaultdict(set), defaultdict(set)
     bad_authors, bad_institutions = set(), set()
+    cmp_fn = comparable_ascii if v2 else comparable
     for work in works.values():
         ids = [openalex((a.get('author') or {}).get('id'), 'A') for a in work.get('authorships', [])]
         bad_authors.update(k for k, count in Counter(ids).items() if k and count > 1)
@@ -103,7 +114,7 @@ def identity_conflicts(works):
             au = a.get('author') or {}
             aid, oid = openalex(au.get('id'), 'A'), orcid(au.get('orcid'))
             if aid:
-                author_names[aid].add(comparable(clean_text(a.get('raw_author_name') or au.get('display_name'))))
+                author_names[aid].add(cmp_fn(clean_text(a.get('raw_author_name') or au.get('display_name'))))
                 if oid:
                     author_orcids[aid].add(oid)
                     orcid_authors[oid].add(aid)
@@ -213,9 +224,78 @@ def normalize_papers(records, audit):
             registry[p['paper_id']][field] = p[field]
 
 
-def resolve(records, bodies, snapshot, decided_at):
+def _extract_institutions(audit, p, row, observed, sid, oa_idx, ev, raw_strings, bad_institutions, ror_ids, bad_rors, ror_map=None):
+    aid = row['authorship_id']
+    inst_rows, unresolved_raw = [], set(raw_strings)
+    institutions = observed.get('institutions') or []
+    seen_insts = set()
+    for pos, inst in enumerate(institutions):
+        iid, rid = openalex(inst.get('id'), 'I'), ror(inst.get('ror'))
+        canonical_iid = iid or ror_ids.get(rid)
+        name = clean_text(inst.get('display_name'))
+        if canonical_iid in bad_institutions or rid in bad_rors or (not iid and not rid) or not name or name.casefold() in ('unknown', 'none', 'nan'):
+            audit.review(p, 'Institution', iid or aid, 'institution_conflict',
+                         'Invalid/conflicting institution identity or missing name; no placeholder created.',
+                         [x for x in (iid, rid) if x], [ev])
+            continue
+        icid = 'institution:openalex:' + canonical_iid.rsplit('/', 1)[-1] if canonical_iid else 'institution:ror:' + rid
+        if icid in seen_insts:
+            continue
+        seen_insts.add(icid)
+        mapped = [a['raw_affiliation_string'] for a in observed.get('affiliations') or []
+                  if iid and iid in (a.get('institution_ids') or []) and a.get('raw_affiliation_string')]
+        unresolved_raw.difference_update(mapped)
+        inst_row = {**row, 'institution_id': icid, 'affiliation_status': 'verified',
+                    'affiliation_raw': canonical_json(mapped) if mapped else None}
+        inst_rows.append(inst_row)
+        ie = audit.evidence(p, sid, f'json:authorships[{oa_idx}].institutions[{pos}]', canonical_json(inst))
+        if iid:
+            audit.alias(p, 'Institution', 'OpenAlex', iid, icid, [ie])
+        if rid:
+            audit.alias(p, 'Institution', 'ROR', rid, icid, [ie])
+        elif inst.get('ror'):
+            audit.review(p, 'Institution', icid, 'invalid_ror', 'Malformed/checksum-invalid ROR not linked.', [inst['ror']], [ie])
+        audit.node(p, 'Institution', icid, name, sid,
+                   {'openalex_id': iid, 'ror': rid, 'country_code': inst.get('country_code')})
+    if ror_map and unresolved_raw:
+        for raw_s in sorted(unresolved_raw):
+            key = (clean_text(raw_s) or '').casefold()
+            match = ror_map.get(key)
+            if not match:
+                continue
+            rid = ror(match.get('ror'))
+            canonical_iid = openalex(match.get('openalex_id'), 'I') if match.get('openalex_id') else None
+            if not canonical_iid and rid:
+                canonical_iid = ror_ids.get(rid)
+            if canonical_iid in bad_institutions or rid in bad_rors or (not canonical_iid and not rid):
+                continue
+            icid = 'institution:openalex:' + canonical_iid.rsplit('/', 1)[-1] if canonical_iid else 'institution:ror:' + rid
+            unresolved_raw.discard(raw_s)
+            if icid in seen_insts:
+                continue
+            seen_insts.add(icid)
+            inst_row = {**row, 'institution_id': icid, 'affiliation_status': 'verified',
+                        'affiliation_raw': canonical_json([raw_s])}
+            inst_rows.append(inst_row)
+            ie = audit.evidence(p, sid, f'json:authorships[{oa_idx}].raw_affiliation_strings', raw_s)
+            if rid:
+                audit.alias(p, 'Institution', 'ROR', rid, icid, [ie])
+            audit.node(p, 'Institution', icid, match['name'], sid,
+                       {'openalex_id': canonical_iid, 'ror': rid, 'country_code': match.get('country_code')})
+    if unresolved_raw or (institutions and not inst_rows):
+        audit.review(p, 'Institution', aid, 'affiliation_unresolved',
+                     'Raw per-work affiliations could not all be mapped to verified Institution IDs; retained in null row.',
+                     [i['id'] for i in institutions if i.get('id')], [ev])
+        inst_rows.append({**row, 'affiliation_status': 'needs_review',
+                          'affiliation_raw': canonical_json(sorted(unresolved_raw)) if unresolved_raw else row['affiliation_raw']})
+    if not inst_rows:
+        inst_rows.append({**row, 'affiliation_status': 'missing_in_source'})
+    return inst_rows
+
+
+def resolve(records, bodies, snapshot, decided_at, *, v2=False, ror_map=None):
     records = deepcopy(records)
-    audit = Audit(records, snapshot, decided_at)
+    audit = Audit(records, snapshot, decided_at, v2=v2)
     normalize_papers(records, audit)
     papers = {p['paper_id']: p for p in records['papers.jsonl']}
     registry = {p['paper_id']: p for p in records['paper_registry.csv']}
@@ -248,8 +328,12 @@ def resolve(records, bodies, snapshot, decided_at):
                     path = 'html:meta[name=citation_title]@content'
                 ev = audit.evidence(p, esid, path)
                 audit.alias(p, 'Paper', source, value, pid, [ev])
-    bad_authors, bad_institutions = identity_conflicts(works)
+    bad_authors, bad_institutions = identity_conflicts(works, v2=v2)
     orcid_ids, ror_ids, bad_orcids, bad_rors = secondary_identifiers(works)
+    bipartite_maps = {
+        pid: match_byline_bipartite(papers[pid]['authors'], work.get('authorships') or [])
+        for pid, work in works.items()
+    } if v2 else {}
     new_rows = []
     for old in records['authorships.csv']:
         p = papers[old['paper_id']]
@@ -264,29 +348,45 @@ def resolve(records, bodies, snapshot, decided_at):
             continue
         work, sid = works[pid], work_sources[pid]
         wa = work.get('authorships') or []
-        if uses_cvf_raw_names(p):
-            byline_matches = ordered_byline_matches(p, wa)
-        else:
-            names = [comparable(clean_text(a.get('raw_author_name') or (a.get('author') or {}).get('display_name'))) for a in wa]
-            byline_matches = names == [comparable(a['name']) for a in p['authors']]
-        if not byline_matches:
-            row['identity_status'] = row['affiliation_status'] = 'needs_review'
-            ev = audit.evidence(p, sid, 'json:authorships')
-            audit.review(p, 'Author', aid, 'byline_mismatch', 'Ordered Work byline differs from CVF; positional links withheld.', [], [ev])
-            new_rows.append(row)
-            continue
         index = row['author_order'] - 1
-        observed = wa[index]
+        if v2:
+            oa_idx = bipartite_maps[pid].get(index)
+            if oa_idx is None:
+                row['identity_status'] = row['affiliation_status'] = 'needs_review'
+                ev = audit.evidence(p, sid, 'json:authorships')
+                audit.review(p, 'Author', aid, 'byline_mismatch', 'Work byline did not uniquely match this CVF author; link withheld.', [], [ev])
+                new_rows.append(row)
+                continue
+        else:
+            if uses_cvf_raw_names(p):
+                byline_matches = ordered_byline_matches(p, wa)
+            else:
+                names = [comparable(clean_text(a.get('raw_author_name') or (a.get('author') or {}).get('display_name'))) for a in wa]
+                byline_matches = names == [comparable(a['name']) for a in p['authors']]
+            if not byline_matches:
+                row['identity_status'] = row['affiliation_status'] = 'needs_review'
+                ev = audit.evidence(p, sid, 'json:authorships')
+                audit.review(p, 'Author', aid, 'byline_mismatch', 'Ordered Work byline differs from CVF; positional links withheld.', [], [ev])
+                new_rows.append(row)
+                continue
+            oa_idx = index
+        observed = wa[oa_idx]
         au = observed.get('author') or {}
         profile = clean_text(au.get('display_name'))
-        if uses_cvf_raw_names(p):
+        external, oid = openalex(au.get('id'), 'A'), orcid(au.get('orcid'))
+        raw_oid = orcid(observed.get('raw_orcid'))
+        if v2:
+            raw_obs = clean_text(observed.get('raw_author_name'))
+            raw_name_matches = bool(raw_obs) and name_tokens_match(p['authors'][index], raw_obs)
+            profile_matches = name_tokens_match(
+                p['authors'][index], profile, allow_initial_anchor=bool(oid or raw_oid or raw_name_matches)
+            )
+        elif uses_cvf_raw_names(p):
             profile_matches = matches_cvf_name(p['authors'][index], profile)
         else:
             profile_matches = comparable(profile) == comparable(row['author_name'])
-        external, oid = openalex(au.get('id'), 'A'), orcid(au.get('orcid'))
-        raw_oid = orcid(observed.get('raw_orcid'))
         canonical_external = external or orcid_ids.get(raw_oid)
-        ev = audit.evidence(p, sid, f'json:authorships[{index}]', canonical_json(observed))
+        ev = audit.evidence(p, sid, f'json:authorships[{oa_idx}]', canonical_json(observed))
         cvf_ev = audit.evidence(p, row['source_record_id'], 'html:meta[name=citation_author]@content[]', row['author_name_raw'])
         raw_strings = list(dict.fromkeys((observed.get('raw_affiliation_strings') or []) +
             [a['raw_affiliation_string'] for a in observed.get('affiliations') or [] if a.get('raw_affiliation_string')]))
@@ -305,7 +405,10 @@ def resolve(records, bodies, snapshot, decided_at):
         if problem:
             row['identity_status'] = row['affiliation_status'] = 'needs_review'
             audit.review(p, 'Author', aid, 'identity_conflict', problem, [x for x in (external, oid, raw_oid) if x], [ev, cvf_ev])
-            new_rows.append(row)
+            if v2 and not external and not raw_oid and not observed.get('raw_orcid'):
+                new_rows.extend(_extract_institutions(audit, p, row, observed, sid, oa_idx, ev, raw_strings, bad_institutions, ror_ids, bad_rors, ror_map=ror_map))
+            else:
+                new_rows.append(row)
             continue
         cid = 'author:openalex:' + canonical_external.rsplit('/', 1)[-1] if canonical_external else 'author:orcid:' + raw_oid
         row.update(author_id=cid, identity_status='resolved', identity_source_record_id=sid)
@@ -317,45 +420,7 @@ def resolve(records, bodies, snapshot, decided_at):
         elif au.get('orcid'):
             audit.review(p, 'Author', cid, 'invalid_orcid', 'Malformed/checksum-invalid ORCID not linked.', [au['orcid']], [ev])
         audit.node(p, 'Author', cid, row['author_name'], sid, {'openalex_id': external, 'orcid': oid or raw_oid})
-        inst_rows, unresolved_raw = [], set(raw_strings)
-        institutions = observed.get('institutions') or []
-        seen_insts = set()
-        for pos, inst in enumerate(institutions):
-            iid, rid = openalex(inst.get('id'), 'I'), ror(inst.get('ror'))
-            canonical_iid = iid or ror_ids.get(rid)
-            name = clean_text(inst.get('display_name'))
-            if canonical_iid in bad_institutions or rid in bad_rors or (not iid and not rid) or not name or name.casefold() in ('unknown', 'none', 'nan'):
-                audit.review(p, 'Institution', iid or aid, 'institution_conflict',
-                             'Invalid/conflicting institution identity or missing name; no placeholder created.',
-                             [x for x in (iid, rid) if x], [ev])
-                continue
-            icid = 'institution:openalex:' + canonical_iid.rsplit('/', 1)[-1] if canonical_iid else 'institution:ror:' + rid
-            if icid in seen_insts:
-                continue
-            seen_insts.add(icid)
-            mapped = [a['raw_affiliation_string'] for a in observed.get('affiliations') or []
-                      if iid and iid in (a.get('institution_ids') or []) and a.get('raw_affiliation_string')]
-            unresolved_raw.difference_update(mapped)
-            inst_row = {**row, 'institution_id': icid, 'affiliation_status': 'verified',
-                        'affiliation_raw': canonical_json(mapped) if mapped else None}
-            inst_rows.append(inst_row)
-            ie = audit.evidence(p, sid, f'json:authorships[{index}].institutions[{pos}]', canonical_json(inst))
-            if iid:
-                audit.alias(p, 'Institution', 'OpenAlex', iid, icid, [ie])
-            if rid:
-                audit.alias(p, 'Institution', 'ROR', rid, icid, [ie])
-            elif inst.get('ror'):
-                audit.review(p, 'Institution', icid, 'invalid_ror', 'Malformed/checksum-invalid ROR not linked.', [inst['ror']], [ie])
-            audit.node(p, 'Institution', icid, name, sid,
-                       {'openalex_id': iid, 'ror': rid, 'country_code': inst.get('country_code')})
-        if unresolved_raw or (institutions and not inst_rows):
-            audit.review(p, 'Institution', aid, 'affiliation_unresolved',
-                         'Raw per-work affiliations could not all be mapped to verified Institution IDs; retained in null row.',
-                         [i['id'] for i in institutions if i.get('id')], [ev])
-            inst_rows.append({**row, 'affiliation_status': 'needs_review',
-                              'affiliation_raw': canonical_json(sorted(unresolved_raw)) if unresolved_raw else row['affiliation_raw']})
-        if not inst_rows:
-            inst_rows.append({**row, 'affiliation_status': 'missing_in_source'})
+        inst_rows = _extract_institutions(audit, p, row, observed, sid, oa_idx, ev, raw_strings, bad_institutions, ror_ids, bad_rors, ror_map=ror_map)
         dec = audit.decision(p, 'Author', [aid], [cid], [ev, cvf_ev],
                              'Verified Work, complete ordered CVF byline, unique corroborated Author ID; affiliations from this Work only.', aid)
         for item in inst_rows:

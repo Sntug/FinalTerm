@@ -11,7 +11,7 @@ from .resolution import resolve
 from .text import canonical_json, sha256, identifier, evidence_id, text_record
 
 
-def validate_integrity(data):
+def validate_integrity(data, *, allow_unlinked_affiliations=False):
     for name, rows in data.items():
         validate_records(name, rows)
     papers = {r['paper_id']: r for r in data['papers.jsonl']}
@@ -56,7 +56,7 @@ def validate_integrity(data):
             raise ValueError('Resolved Author missing source/entity')
         if (row['affiliation_status'] == 'verified') != bool(row['institution_id']):
             raise ValueError('Institution ID/status mismatch')
-        if row['institution_id'] and (not row['author_id'] or not row['affiliation_source_record_id'] or row['institution_id'] not in nodes or nodes[row['institution_id']]['label'] != 'Institution'):
+        if row['institution_id'] and ((not allow_unlinked_affiliations and not row['author_id']) or not row['affiliation_source_record_id'] or row['institution_id'] not in nodes or nodes[row['institution_id']]['label'] != 'Institution'):
             raise ValueError('Verified affiliation missing source/entity')
         if any(d not in decisions for d in row['decision_ids']):
             raise ValueError('Authorship decision missing')
