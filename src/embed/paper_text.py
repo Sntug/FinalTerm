@@ -27,11 +27,18 @@ def _read_csv_rows(path: Path) -> list[dict]:
         return list(csv.DictReader(f))
 
 
-def _read_id_set(path: Path | None) -> set[str]:
-    if path is None:
-        return set()
-    rows = _read_csv_rows(path)
-    return {r["paper_id"] for r in rows if r.get("paper_id")}
+def _require_id_set(path: Path | None, label: str) -> tuple[set[str], str]:
+    if path is None or not path.is_file():
+        raise ValueError(f"Missing required {label} guard file: {path}")
+    raw = path.read_bytes()
+    with path.open("r", encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        if reader.fieldnames is None or "paper_id" not in reader.fieldnames:
+            raise ValueError(f"Missing paper_id column in {label} guard file: {path}")
+        ids = {r["paper_id"] for r in reader if r.get("paper_id")}
+    if not ids:
+        raise ValueError(f"Empty {label} guard file: {path}")
+    return ids, _sha256_bytes(raw.replace(b"\r\n", b"\n"))
 
 
 def _csv_bytes(rows: list[dict], fieldnames: list[str]) -> bytes:
@@ -67,23 +74,26 @@ def _check_leakage_guards(
     holdout_ids_path: Path | None,
     exclusions_path: Path | None,
     historical_gold_path: Path | None,
-) -> dict[str, int]:
-    holdout_ids = _read_id_set(holdout_ids_path)
+) -> dict[str, int | str]:
+    holdout_ids, holdout_sha = _require_id_set(holdout_ids_path, "holdout")
     if allowed_set & holdout_ids:
         raise ValueError("Allowlist contains holdout paper IDs")
 
-    exclusion_ids = _read_id_set(exclusions_path)
+    exclusion_ids, exclusions_sha = _require_id_set(exclusions_path, "exclusion")
     if allowed_set & exclusion_ids:
         raise ValueError("Allowlist contains exposure exclusion paper IDs")
 
-    gold_ids = _read_id_set(historical_gold_path)
+    gold_ids, gold_sha = _require_id_set(historical_gold_path, "historical gold")
     if allowed_set & gold_ids:
         raise ValueError("Allowlist contains historical gold paper IDs")
 
     return {
         "holdout_checked_count": len(holdout_ids),
+        "holdout_ids_sha256": holdout_sha,
         "exclusions_checked_count": len(exclusion_ids),
+        "exclusions_sha256": exclusions_sha,
         "historical_gold_checked_count": len(gold_ids),
+        "historical_gold_sha256": gold_sha,
     }
 
 
@@ -178,8 +188,8 @@ def run_discovery(
     config_path: Path = CONFIG,
     allowed_ids_path: Path,
     output_dir: Path,
-    holdout_ids_path: Path | None = None,
-    exclusions_path: Path | None = None,
+    holdout_ids_path: Path,
+    exclusions_path: Path,
     historical_gold_path: Path | None = None,
     texts_jsonl_path: Path | None = None,
     root: Path = ROOT,
@@ -196,7 +206,7 @@ def run_discovery(
         set(allowed_ids),
         Path(holdout_ids_path) if holdout_ids_path is not None else None,
         Path(exclusions_path) if exclusions_path is not None else None,
-        gold_path if gold_path.exists() else None,
+        gold_path,
     )
 
     if texts_jsonl_path is not None:
@@ -291,8 +301,8 @@ def main():
     parser = argparse.ArgumentParser(description="Deterministic local paper text discovery (C1)")
     parser.add_argument("--config", default=str(CONFIG))
     parser.add_argument("--allowed-ids", required=True)
-    parser.add_argument("--holdout-ids", default=None)
-    parser.add_argument("--exclusions", default=None)
+    parser.add_argument("--holdout-ids", required=True)
+    parser.add_argument("--exclusions", required=True)
     parser.add_argument("--historical-gold", default=None)
     parser.add_argument("--texts-jsonl", default=None)
     parser.add_argument("--output-dir", required=True)
@@ -301,8 +311,8 @@ def main():
         config_path=Path(args.config),
         allowed_ids_path=Path(args.allowed_ids),
         output_dir=Path(args.output_dir),
-        holdout_ids_path=Path(args.holdout_ids) if args.holdout_ids else None,
-        exclusions_path=Path(args.exclusions) if args.exclusions else None,
+        holdout_ids_path=Path(args.holdout_ids),
+        exclusions_path=Path(args.exclusions),
         historical_gold_path=Path(args.historical_gold) if args.historical_gold else None,
         texts_jsonl_path=Path(args.texts_jsonl) if args.texts_jsonl else None,
     )

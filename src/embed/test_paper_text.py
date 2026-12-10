@@ -4,8 +4,9 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
-from .paper_text import CONFIG, load_config, run_discovery
+from .paper_text import CONFIG, load_config, main, run_discovery
 
 
 def _sha256_bytes(data: bytes) -> str:
@@ -218,6 +219,8 @@ class PaperTextDiscoveryTests(unittest.TestCase):
             self.assertEqual(manifest["allowed_paper_count"], 6)
             for key in ("config_sha256", "allowed_ids_sha256"):
                 self.assertRegex(manifest[key], r"^[0-9a-f]{64}$")
+            for guard_hash_key in ("holdout_ids_sha256", "exclusions_sha256", "historical_gold_sha256"):
+                self.assertRegex(manifest["guards"][guard_hash_key], r"^[0-9a-f]{64}$")
             for lib in ("python", "numpy", "scipy", "scikit_learn"):
                 self.assertIn(lib, manifest["runtime"])
             self.assertEqual(
@@ -228,6 +231,65 @@ class PaperTextDiscoveryTests(unittest.TestCase):
                 manifest["files"]["neighbors.csv"]["sha256"],
                 _sha256_bytes((out1 / "neighbors.csv").read_bytes()),
             )
+
+    def test_rejects_missing_or_empty_guard_files(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            _, texts_path, allowed_path, holdout_path, exclusions_path, gold_path = _make_fixture(tmp)
+            empty_holdout = _write_csv(tmp / "empty_holdout.csv", ["paper_id"], [])
+            empty_exc = _write_csv(tmp / "empty_exc.csv", ["paper_id", "reason"], [])
+            empty_gold = _write_csv(tmp / "empty_gold.csv", ["paper_id", "split"], [])
+
+            cases = [
+                ("holdout", dict(holdout_ids_path=None, exclusions_path=exclusions_path, historical_gold_path=gold_path)),
+                ("exclusion", dict(holdout_ids_path=holdout_path, exclusions_path=None, historical_gold_path=gold_path)),
+                ("holdout", dict(holdout_ids_path=tmp / "missing_holdout.csv", exclusions_path=exclusions_path, historical_gold_path=gold_path)),
+                ("gold", dict(holdout_ids_path=holdout_path, exclusions_path=exclusions_path, historical_gold_path=tmp / "missing_gold.csv")),
+                ("holdout", dict(holdout_ids_path=empty_holdout, exclusions_path=exclusions_path, historical_gold_path=gold_path)),
+                ("exclusion", dict(holdout_ids_path=holdout_path, exclusions_path=empty_exc, historical_gold_path=gold_path)),
+                ("gold", dict(holdout_ids_path=holdout_path, exclusions_path=exclusions_path, historical_gold_path=empty_gold)),
+            ]
+            for idx, (pattern, kwargs) in enumerate(cases):
+                out = tmp / f"guard_fail_{idx}"
+                with self.assertRaisesRegex(ValueError, pattern):
+                    run_discovery(
+                        config_path=CONFIG,
+                        allowed_ids_path=allowed_path,
+                        texts_jsonl_path=texts_path,
+                        output_dir=out,
+                        **kwargs,
+                    )
+                self.assertFalse(out.exists())
+
+    def test_cli_requires_holdout_and_exclusions_args(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            _, texts_path, allowed_path, holdout_path, exclusions_path, gold_path = _make_fixture(tmp)
+            missing_holdout_argv = [
+                "paper_text",
+                "--allowed-ids", str(allowed_path),
+                "--exclusions", str(exclusions_path),
+                "--historical-gold", str(gold_path),
+                "--texts-jsonl", str(texts_path),
+                "--output-dir", str(tmp / "cli_out1"),
+            ]
+            with mock.patch("sys.argv", missing_holdout_argv):
+                with self.assertRaises(SystemExit) as ctx:
+                    main()
+                self.assertNotEqual(ctx.exception.code, 0)
+
+            missing_exc_argv = [
+                "paper_text",
+                "--allowed-ids", str(allowed_path),
+                "--holdout-ids", str(holdout_path),
+                "--historical-gold", str(gold_path),
+                "--texts-jsonl", str(texts_path),
+                "--output-dir", str(tmp / "cli_out2"),
+            ]
+            with mock.patch("sys.argv", missing_exc_argv):
+                with self.assertRaises(SystemExit) as ctx:
+                    main()
+                self.assertNotEqual(ctx.exception.code, 0)
 
 
 if __name__ == "__main__":
