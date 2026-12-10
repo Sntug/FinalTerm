@@ -6,6 +6,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from app.lib.release import active_release
 from app.lib.theme import THEME, apply_theme, finding
 from .graph_view import render_subgraph
 from src.collect.common import record_bytes
@@ -58,12 +59,20 @@ def gate_reason(reason):
     return "chênh lệch độ phủ văn bản giữa hai kỳ vượt ngưỡng" if reason == "text_coverage_gap_exceeds_threshold" else reason
 
 
+def is_locked_receipt(bundle):
+    receipt = bundle.get("receipt") or {}
+    return receipt.get("mode") == "lock" and receipt.get("locked") is True
+
+
 def load_page(needs_graph=False):
     try:
         sig = data.signature(ROOT, needs_graph)
-        with st.spinner("Đang kiểm tra bản dữ liệu đã khóa…"):
+        with st.spinner("Đang kiểm tra dữ liệu…"):
             bundle = get_metrics(str(ROOT), sig)
             graph = get_graph(str(ROOT), sig) if needs_graph else None
+        if not is_locked_receipt(bundle):
+            rel_name = active_release(ROOT).get("name", "v5")
+            st.warning(f"Bản xem trước {rel_name} — dữ liệu offline đã kiểm tra; chưa thực hiện double-load và recount trên Neo4j.")
         return bundle, graph, sig
     except (ValueError, KeyError, OSError) as error:
         st.error("Không thể dùng bản dữ liệu hiện tại. " + str(error))
@@ -73,7 +82,10 @@ def load_page(needs_graph=False):
 
 def source_note(bundle):
     with st.expander("Nguồn và phạm vi"):
-        st.write("Mẫu 350 bài mỗi kỳ, 5 kỳ CVPR/ICCV. Số đếm phản ánh NLP từ tiêu đề và abstract theo cấu hình đã khóa.")
+        if is_locked_receipt(bundle):
+            st.write("Mẫu 350 bài mỗi kỳ, 5 kỳ CVPR/ICCV. Số đếm phản ánh NLP từ tiêu đề và abstract theo cấu hình đã khóa.")
+        else:
+            st.write("Mẫu 350 bài mỗi kỳ, 5 kỳ CVPR/ICCV. Bản xem trước offline đã kiểm tra hash; chưa thực hiện double-load và recount trên Neo4j.")
         st.caption("Bài không có cạnh chủ đề vẫn nằm trong mẫu số tỷ trọng. Khoảng Wilson và kiểm định không bao gồm sai số NLP.")
         st.code(bundle["config"]["snapshot_id"], language=None)
 

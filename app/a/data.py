@@ -110,7 +110,7 @@ def load_metrics(root=ROOT):
             summary = json.loads(body)
     if summary is None or summary["snapshot_id"] != cfg["snapshot_id"]:
         raise DataError("Thiếu summary đúng snapshot")
-    return dict(config=cfg, metrics_config=metric_cfg, tables=tables, summary=summary)
+    return dict(config=cfg, metrics_config=metric_cfg, receipt=receipt, tables=tables, summary=summary)
 
 
 def load_graph(root=ROOT):

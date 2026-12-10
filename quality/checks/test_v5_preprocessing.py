@@ -560,6 +560,29 @@ class Phase2RescueAndSensitivityTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 validate_preview_or_lock_receipt(bad, g_manifest, receipt["content_sha256"], "mxh_cv_trend")
 
+    def test_v5_ui_shows_offline_preview_warning(self):
+        import os
+        from unittest.mock import patch
+        from streamlit.testing.v1 import AppTest
+        from app.a import data as a_data
+        from app.a import ui as a_ui
+
+        with patch.dict(os.environ, {"MXH_RELEASE": "v5"}):
+            bundle = a_data.load_metrics(REPO_ROOT)
+            self.assertEqual(bundle["receipt"]["mode"], "offline_preview")
+            self.assertFalse(bundle["receipt"]["locked"])
+            self.assertFalse(a_ui.is_locked_receipt(bundle))
+            self.assertTrue(a_ui.is_locked_receipt({"receipt": {"mode": "lock", "locked": True}}))
+
+            app = AppTest.from_file(str(REPO_ROOT / "app/Home.py"), default_timeout=60)
+            app.switch_page("pages/1_Xu_huong.py").run()
+            self.assertFalse(app.exception)
+            warnings = [w.value for w in app.warning]
+            self.assertIn(
+                "Bản xem trước v5 — dữ liệu offline đã kiểm tra; chưa thực hiện double-load và recount trên Neo4j.",
+                warnings,
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

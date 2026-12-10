@@ -169,6 +169,40 @@ MXH_RELEASE=v3 streamlit run app/Home.py
 
 Kết quả kiểm chứng Neo4j cho v3 lưu ở `outputs/trend/snapshot_check.json`; khi quay lại v4 mặc định, nạp lại DB từ `data/processed/mxh_cv_trend_v4/graph`. Cách khôi phục bảng H10a xem ở [H10A_TREND](docs/H10A_TREND.md#chạy); chạy lại phân tích, embedding, GraphRAG và đo thời gian xem [RUN_B](docs/RUN_B.md).
 
+### Khôi phục và chạy bản v5 (offline preview)
+
+Môi trường dùng Python 3.12 và `.venv-a4` cài từ `config/requirements_trend_b.txt` (mục 6; trên Windows thay `.venv-a4/bin/python` bằng `.venv-a4\Scripts\python.exe`). Từ checkout sạch, chạy khôi phục **offline** bằng cache `data/raw/v5_supplemental/` đã bàn giao (0 request mạng):
+
+```bash
+.venv-a4/bin/python -m src.collect.v5_rescue
+.venv-a4/bin/python -m src.clean.build_v5_snapshot
+```
+
+Kết quả mong đợi sau hai lệnh trên:
+- `src.collect.v5_rescue`: `1.701/1.750` bài khớp OpenAlex (cứu thêm `173` bài, `network_requests: 0`).
+- `src.clean.build_v5_snapshot`: đồ thị H8 v5 gồm `10.470` nút, `49.770` cạnh (trong đó `1.707` cạnh NLP v5).
+- Snapshot và hash phải khớp đúng `data/processed/mxh_cv_trend_v5/graph/snapshot_manifest.json` và `outputs/trend/v5/snapshot_check.json` (`mode: "offline_preview"`, `locked: false`):
+  - `snapshot_id`: `snapshot:v2:1d577e4fba12609cb19ce166b2258d4194b7d9e89a79cfa7bf520a8bdeb3b7c2`
+  - `content_sha256`: `26dde3f96167b148f606417a9afcb0346130d344be04bf05af16bb11117507ba`
+
+Nếu chạy nghiệm thu trên máy đã bật Neo4j, truyền thêm `--lock-neo4j` cho `src.clean.build_v5_snapshot` để thực hiện double-load và recount thật.
+
+Chạy ứng dụng với bản v5 và chạy lại ba suite test trọng tâm:
+
+```bash
+# macOS / Linux (bash)
+MXH_RELEASE=v5 .venv-a4/bin/python -m streamlit run app/Home.py
+
+# Test trọng tâm (66 test)
+.venv-a4/bin/python -m unittest quality.checks.test_v5_preprocessing src.nlp.test_v4_experimental src.rag.test_rag
+```
+
+```powershell
+# Windows (PowerShell)
+$env:MXH_RELEASE='v5'; .\.venv-a4\Scripts\python.exe -m streamlit run app/Home.py
+.\.venv-a4\Scripts\python.exe -m unittest quality.checks.test_v5_preprocessing src.nlp.test_v4_experimental src.rag.test_rag
+```
+
 ## 9. Chạy test
 
 ```bash
