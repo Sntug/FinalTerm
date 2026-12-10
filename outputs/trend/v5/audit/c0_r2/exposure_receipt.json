@@ -1,0 +1,11 @@
+{
+  "version": "topic-coverage-exposure-receipt-v1",
+  "revision": "c0_r2",
+  "status": "complete",
+  "confirmed_by": ["A", "B"],
+  "inventory_sha256": "ddac43272a03691038c8590b5328e07a4523ef223bdcec683828708bd0d90aa2",
+  "exclusions_sha256": "d188cd19746a4bec465c091dba30ba5535300ec136038b7625a3f071af06fb1d",
+  "protocol_sha256": "4108296ac776ad00a22cd8a71be2b27fd73c000b265d5a222fcd915efe56019a",
+  "b_local_v4_cov_attested": true,
+  "dataset_policy_confirmed": true
+}
