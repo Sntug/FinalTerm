@@ -1,0 +1,39 @@
+{
+  "abstract_records": 100,
+  "annotation_rows": 0,
+  "assignments": {
+    "cross_review": 40,
+    "primary": 60
+  },
+  "c0_protocol_sha256": "4108296ac776ad00a22cd8a71be2b27fd73c000b265d5a222fcd915efe56019a",
+  "code_sha256_lf": "d1e87c016320d6b4f10efc8339a5900db03f58473e31c6f382a32b92fb02a32f",
+  "dev_ids_sha256": "a6e72d50d1dab87e7675f83e5381ee3e02c15b68211b92ae2567c826ce582b66",
+  "dictionary_reference": "config/a_trend_dictionary_v4.json",
+  "files_sha256_lf": {
+    "annotation_protocol.json": "c17c9b2340903f79b52ba018dc1510022c5cd82170da430c4cced2a1278a50b0",
+    "annotations_A_dev.csv": "232a0695ec30f1710662eb706980c0b4c2211f78a39f647cdb33683d18f8d4f0",
+    "dev_inventory_A.csv": "337fca847efa35ca2fc7b5a1ed8939e5145c24832d24ba6538202fb6a36a35da",
+    "dictionary_v4_reference.json": "7efccdecdd2e415f566fc7176415882693966c2d5228f107f9360a2d6520dede",
+    "findings_A_dev.csv": "a52eb190b00a772e91c9d3c9fc2f1b8ead7a2240f4f822e56925abec2e81276e",
+    "reading_A_dev.html": "4b69c26ed3b3fad81f8666183913b23cc9cffb112e9541ccf62796cee422808d",
+    "texts_A_dev.jsonl": "2348a242d7d070b3c9f2ead06cd474fd8f3362d2d0f1e594d8938c1f66d08820",
+    "tracking_A_dev.jsonl": "b22b25fee3701c09fe73dede226b5f0347188348e91c68eaa33aecbc9dcb8c02"
+  },
+  "forms_are_initial_blanks": true,
+  "holdout_content_opened": false,
+  "human_gold_created": false,
+  "limitations": [
+    "Dictionary v4 is an ID reference, not a frozen v5 target. Unknown concepts keep entity_id null.",
+    "Tracking/source/confirmations remain unset until actual review. A/B submissions remain independent.",
+    "C0 ID/hash-only holdout metadata is verified for replay; only dev text is exported."
+  ],
+  "model_calls": 0,
+  "non_dev_records_fully_decoded": false,
+  "non_dev_text_exported": false,
+  "papers": 100,
+  "predictions_read": false,
+  "sampling_manifest_sha256": "b27f6bb9474ea7bacca2fc288958f1c5eb79b6d80dc4cc361861f89a014ff892",
+  "title_records": 100,
+  "tracking_not_started": 100,
+  "version": "topic-coverage-dev-kit-A-v1"
+}
