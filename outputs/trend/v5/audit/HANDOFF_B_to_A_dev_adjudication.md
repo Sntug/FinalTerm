@@ -14,14 +14,15 @@ Reference profile: `assisted_adjudicated_dev` (`official_gold=false`, `holdout_o
 - **Merged duplicates (5 pairs):**
   - `AB-dev-079` (B: `task:image-relighting`) + `AB-dev-325` (A: null `"Inverse rendering"`, existing v4 alias `'inverse rendering'`) -> `task:image-relighting` (`confirmed_by=["A", "B"]`).
   - 4 exact case-insensitive same-paper A+B null pairs: P79 `Transferability Measurement`, P83 `3D Semantic Occupancy Prediction`, P92 `Color Matching`, P100 `Model Merging` (`confirmed_by=["A", "B"]`).
-- **Accepted total: 449** (`199` known-ID + `250` unmapped nulls: `233` A-only, `11` shared/merged A+B, `6` B-only).
+- **Accepted total: 448** (`198` known-ID + `250` unmapped nulls: `233` A-only, `11` shared/merged A+B, `6` B-only; `decisions.jsonl` normalizes all `254` empty `final_entity_id` values to JSON `null`).
 - **Rejected total: 35** (`1` agreed rejection on P93 Contrastive Learning; `1` P1 opposite decision retracted by B on P34 Transformer; `16` retracted B-only known-ID FPs; `13` Priority 4 negative guards; `2` P3 A negative rejects `SCOUT` and `UKBOB`; `2` retracted B-only duplicate nulls `Geo-Localization` on P93 and `Multi-Step Visual Reasoning` on P98).
-- **Open items for A quick ack (`remaining_dev_issues.csv`, 5 rows):**
-  1. `AB-dev-079+AB-dev-325` (P95): ack merging A null `"Inverse rendering"` -> `task:image-relighting`.
-  2. `AB-dev-015` (P11): kept B `task:image-fusion` ("learned task-driven fusion", "conventional HDR image fusion").
-  3. `AB-dev-033` (P37): kept B `method:vision-language-model` ("vision-language models like CLIP", consistent with A human Case 8 accept on `method:clip`).
-  4. `AB-dev-069` (P77): kept B `task:object-detection` (OOD/open-set/incremental object detection).
-  5. `AB-dev-076` (P86): kept B `task:novel-view-synthesis` ("progressive multi-view synthesis", v4 alias `'View Synthesis'`).
+- **Deferred uncertain: 1** (`AB-dev-033`, P37 `method:vision-language-model` — per A's assisted review, evidence lies in `"Current methods..."` background clause; kept `uncertain` in `remaining_dev_issues.csv`, excluded from positive tests, and prior P37 `method:clip` decision preserved).
+- **A assisted-review ack applied (`confirmed_by=["A", "B"]`, `official_gold=false`):**
+  1. `AB-dev-079+AB-dev-325` (P95): accepted merge of A null `"Inverse rendering"` -> `task:image-relighting`.
+  2. `AB-dev-015` (P11): accepted `task:image-fusion`.
+  3. `AB-dev-069` (P77): accepted `task:object-detection`.
+  4. `AB-dev-076` (P86): accepted `task:novel-view-synthesis`.
+  5. `AB-dev-033` (P37): held `uncertain` in `remaining_dev_issues.csv` (1 row remaining).
 
 ## 3. Prioritized NLP v5 Fix List for A (`config/a_trend_dictionary_v5.json`, `src/nlp/v5_coverage.py`)
 
@@ -54,7 +55,7 @@ Reference profile: `assisted_adjudicated_dev` (`official_gold=false`, `holdout_o
 - **Keep in backlog null (`171` rows, do NOT promote to global trend entities):** paper-specific framework acronyms (`DualAD`, `GART`, `FlashAvatar`, `DiffPose`, `COTR`, `VerbDiff`, `DPSeg`, `UETrack`, `HBridge`, `AniMimic`, `PhyCritic`, `DLWM`, `VL-Match`, `3DMOTFormer`, `DeepDPS`, `WaveIPT`, `ACoLP`, `ALOcc`, `GT-Loc`, `Diorama`, `Hipandas`, `STEP-DETR`, `FREE-Merging`) and unnamed single-paper datasets.
 
 ## 4. Deliverable Checksums (CRLF->LF SHA-256)
-- `outputs/trend/v5/audit/adjudicated_dev.csv`: `f90264334ce64bad64517e6599189f0ac7058f5280f2cead7ea78e18d40ecdbf`
-- `outputs/trend/v5/audit/decisions.jsonl`: `2b84407bc90cdc83df4cab7054c23dbf72b44c838b9328cbc77ecb6fd96ec213`
-- `outputs/trend/v5/audit/remaining_dev_issues.csv`: `d95a85b4cb8ad9a3762cc0c6b8abaf9123521aae3df1318c663c4221dd1458d5`
+- `outputs/trend/v5/audit/adjudicated_dev.csv`: `d6ff588118cee07b62d1fce3c3bb0f2e7ebf89dafd71c45d6991ca5d405f9522`
+- `outputs/trend/v5/audit/decisions.jsonl`: `a55dc86b97008c9d999e722d42886b83136518328cb392fb5f9de9d01aca7359`
+- `outputs/trend/v5/audit/remaining_dev_issues.csv`: `a367d5d3762754fda2a820aa6df4b538bd3d2c4ed09421547fdbaf937e173555`
 - `outputs/trend/v5/audit/findings_iccv.csv` (already pushed in `0d395fc8`): `df8468a90eafb57fe810366f00343fa16d6725a0312af981a82b6a1124057e97`
