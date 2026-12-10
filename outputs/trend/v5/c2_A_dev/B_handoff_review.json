@@ -1,0 +1,22 @@
+{
+  "commit": "5b09bf6a8e716001d48477827c390e10aa96577a",
+  "passed": true,
+  "rows": 484,
+  "accept": 448,
+  "reject": 35,
+  "uncertain": 1,
+  "validated_spans": 1115,
+  "JSON_empty_IDs": 0,
+  "JSON_null_IDs": 254,
+  "A_source_preserved": true,
+  "prior_CLIP_P37_preserved": true,
+  "holdout_opened": false,
+  "readiness_note": "b_graph_v5 CVPR2026 h5_v5 is a placeholder; actual A metadata candidate is h5_metadata_v2_r2; align before H8 run. Local scipy unavailable; B readiness 6/6 is reported, not rerun here.",
+  "files_sha256_lf": {
+    "decisions.jsonl": "a55dc86b97008c9d999e722d42886b83136518328cb392fb5f9de9d01aca7359",
+    "adjudicated_dev.csv": "d6ff588118cee07b62d1fce3c3bb0f2e7ebf89dafd71c45d6991ca5d405f9522",
+    "remaining_dev_issues.csv": "a367d5d3762754fda2a820aa6df4b538bd3d2c4ed09421547fdbaf937e173555",
+    "HANDOFF_B_to_A_dev_adjudication.md": "1fbf1f8c1be93cbc31d00681177e7ebf24f109652db3756827469f3b6989874b"
+  },
+  "followup_user_reported": "B has updated the metadata path; A has not rerun H8 against the updated B config."
+}

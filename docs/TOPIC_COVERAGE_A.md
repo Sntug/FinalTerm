@@ -1,8 +1,10 @@
 # Bàn giao A — giao thức độ phủ chủ đề v5
 
-Tài liệu thực thi phía A cho [PLAN_TOPIC_COVERAGE_AB.md](PLAN_TOPIC_COVERAGE_AB.md). Phạm vi hiện tại: công cụ C0, kiểm nhãn và chấm RE; **C0 đã kiểm receipt/hash/mẫu khóa; C1 đang ở kit trắng**. Đã có mẫu do B khóa; chưa có gold dev/hold-out, luật v5 hay release v5. PLAN gốc, gold/freeze, v3/v4 và cấu hình active giữ nguyên.
+Tài liệu kỹ thuật phía A cho [PLAN_TOPIC_COVERAGE_AB.md](PLAN_TOPIC_COVERAGE_AB.md). **Quy trình vận hành hiện hành là bản 2.0 rút gọn ngày 10/12/2026 theo yêu cầu người dùng.** C0 đã kiểm receipt/hash/mẫu khóa; kit trắng bên dưới giữ nguyên. Bản hòa giải dev của B tại `5b09bf6a` đã được kiểm; ứng viên C2 NLP v5 và kết quả 100 dev nằm tại [C2_NLP_V5_DEV.md](C2_NLP_V5_DEV.md). Chưa có gold hold-out hoặc release v5. Các trạng thái chờ trong hồ sơ kit/C0 bên dưới mô tả thời điểm xuất ban đầu, không là trạng thái hiện hành.
 
-## C1 hiện hành — kit trắng 100 dev cho A
+Các CLI gold/receipt ở dưới vẫn mô tả cổng kỹ thuật nghiêm hiện có; chúng không phải điều kiện nhập bản A mixed-source để hòa giải theo kế hoạch rút gọn. Chưa có CLI practical mới được triển khai; giữ đúng nguồn/complete/confirmed_by khi dùng các công cụ này.
+
+## C1 — hồ sơ kit trắng 100 dev cho A
 
 Đã nhận nguyên bốn file khóa từ `ff8d0fcf`: receipt, manifest và hai danh sách ID; không nhận module discovery `1049036c`. Receipt/hash/mẫu đã replay: C0 qua cổng kiểm hồ sơ, 150 ID duy nhất, 100 dev/50 hold-out, đúng từng tầng. Xác nhận A/B trong receipt là khai báo đã bàn giao, không phải công cụ chứng thực danh tính.
 
@@ -32,7 +34,7 @@ Người chấm điền annotator=A, source=human chỉ khi thực sự đã t�
 
 Lượt xuất thử trước review có giải mã máy các dòng H5 trước lọc ID, nhưng không xuất/hiển thị văn bản ngoài dev cho người/model và không tạo dự đoán. Bản cuối dùng bộ đọc ID top-level, chỉ giải mã đầy đủ bản ghi dev; hash và chọn từ cùng byte stream. Test sentinel kiểm điều này. Giữ kín toàn bộ hold-out đến C2; chưa có gold dev hòa giải hay sửa NLP v5. Guard discovery vẫn để B xử lý.
 
-## Revision hiện hành — C0-r2
+## C0-r2 — hồ sơ revision trước khóa mẫu
 
 A xác nhận quy ước dataset/phiên bản B gửi qua người dùng và đã kiểm bộ r2 có sẵn trong worktree, không ghi đè gói r1 tại `6a90abb7`.
 
@@ -124,7 +126,7 @@ Cổng hold-out kiểm C2 trước khi đọc nội dung/nhãn/dự đoán: rece
 
 Điểm RE đếm một lần cho `(paper_id, relation_type, entity_id)` dù nhắc ở nhiều span/title/abstract. Báo TP/FP/FN, P/R/F1 theo quan hệ, kỳ và tầng. Dùng `N_h` sau loại trừ và `n_h` của split để trọng số TP/FP/FN rồi tính tỷ lệ; không lấy trung bình tỷ lệ. Mẫu cân bằng chỉ cho điểm thô trên chính mẫu, không đại diện toàn 1.750 bài. Null ngoài từ điển báo số quan hệ và số bài riêng. Mẫu số 0 là null. Chưa có điểm chất lượng NLP thật hoặc kết luận vượt ngưỡng nghiệm thu.
 
-## Checkpoint và phần cần trả lại
+## Checkpoint lịch sử lúc bàn giao giao thức C0
 
 C0 phía A đã có công cụ/giao thức, kiểm kê và revision r2. Quy ước dataset/phiên bản đã được A xác nhận theo bàn giao B; **C0 chung chờ receipt exposure A/B và B khóa mẫu r2**. Các ví dụ sử dụng/tấn công, baseline, phủ định, huấn luyện/đánh giá và dự định có trong config r1/r2.
 

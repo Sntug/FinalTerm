@@ -1,0 +1,2261 @@
+{
+  "version": "v5",
+  "curation_profile": "C2_DEV_dictionary_only",
+  "reference_kind": "assisted_adjudicated_dev",
+  "official_gold": false,
+  "holdout_opened": false,
+  "source_decisions": ".venv-a4/B_f751c381_review/decisions.jsonl",
+  "source_sha256_lf": "2b84407bc90cdc83df4cab7054c23dbf72b44c838b9328cbc77ecb6fd96ec213",
+  "base_dictionary": "config/a_trend_dictionary_v4.json",
+  "base_dictionary_sha256": "7efccdecdd2e415f566fc7176415882693966c2d5228f107f9360a2d6520dede",
+  "dictionary": "config/a_trend_dictionary_v5.json",
+  "dictionary_sha256": "29093f7f14f8bc198e1eb2228b33b2bc6e8ffb34579b7a8e396dc84a0b66d656",
+  "policy": {
+    "null": "Empty final_entity_id is null; no B reference labels are mutated.",
+    "backlog": "All 171 keep_in_backlog_null records remain unmapped regardless of name overlap.",
+    "matching": "Source mappings use exact entity_type and casefolded final_name or explicit record_id; never fuzzy semantic matching.",
+    "dataset_boundaries": "Preserve distinct COCO variants, ImageNet variants, KITTI/KITTI-360/KITTI360Pose and nuScenes/nuScenes-QA. Only the exact named candidates here are added; no new aliases collapse parent/variant datasets.",
+    "legacy": "All v4 IDs, names, definitions and aliases are retained. P2 additions are recorded separately. Existing legacy semantic groupings are not extended through similar meanings."
+  },
+  "counts": {
+    "proposal_mentions": 79,
+    "mapped_proposal_mentions": 68,
+    "withheld_proposal_mentions": 11,
+    "backlog_mentions_retained_null": 171,
+    "new_entities": 66,
+    "new_entities_by_type": {
+      "Dataset": 30,
+      "Task": 26,
+      "Method": 10
+    },
+    "v4_entities": 155,
+    "v5_entities": 221,
+    "c2_additional_alias_forms": 13
+  },
+  "added_entities": [
+    {
+      "entity_id": "dataset:epic-sounds",
+      "entity_type": "Dataset",
+      "name": "EPIC-Sounds",
+      "aliases": [
+        "EPIC-Sounds"
+      ],
+      "definition": "Egocentric audio event recognition benchmark with sound annotations."
+    },
+    {
+      "entity_id": "task:temporal-action-detection",
+      "entity_type": "Task",
+      "name": "Temporal Action Detection",
+      "aliases": [
+        "temporal action detection",
+        "temporal action localization"
+      ],
+      "definition": "Locate action intervals in untrimmed video and classify their action categories."
+    },
+    {
+      "entity_id": "dataset:pascal-context",
+      "entity_type": "Dataset",
+      "name": "PASCAL-Context",
+      "aliases": [
+        "PASCAL-Context",
+        "PASCAL Context"
+      ],
+      "definition": "Contextual semantic segmentation annotations extending PASCAL VOC images."
+    },
+    {
+      "entity_id": "method:expectation-maximization",
+      "entity_type": "Method",
+      "name": "Expectation Maximization",
+      "aliases": [
+        "expectation maximization",
+        "expectation-maximization",
+        "expectation maximization (EM)"
+      ],
+      "definition": "Iteratively estimate latent variables and optimize model parameters using expectation and maximization steps."
+    },
+    {
+      "entity_id": "task:3d-occupancy-prediction",
+      "entity_type": "Task",
+      "name": "3D Occupancy Prediction",
+      "aliases": [
+        "3D occupancy prediction",
+        "vision-based 3D occupancy prediction"
+      ],
+      "definition": "Predict occupied regions of three-dimensional space from sensor observations."
+    },
+    {
+      "entity_id": "dataset:kitti360pose",
+      "entity_type": "Dataset",
+      "name": "KITTI360Pose",
+      "aliases": [
+        "KITTI360Pose",
+        "KITTI-360Pose"
+      ],
+      "definition": "Text-based localization benchmark built on KITTI-360; distinct from KITTI and KITTI-360."
+    },
+    {
+      "entity_id": "method:energy-based-model",
+      "entity_type": "Method",
+      "name": "Energy-Based Model",
+      "aliases": [
+        "energy-based model",
+        "energy-based models",
+        "energy based model",
+        "energy-based model (EBM)"
+      ],
+      "definition": "Represent compatibility or probability through a learned energy function."
+    },
+    {
+      "entity_id": "dataset:1mpx-event-camera",
+      "entity_type": "Dataset",
+      "name": "1 Mpx Event Camera Dataset",
+      "aliases": [
+        "1 Mpx Event Camera Dataset",
+        "1 Mpx event camera datasets",
+        "1 Mpx event camera",
+        "1Mpx event camera dataset"
+      ],
+      "definition": "High-resolution event-camera object detection benchmark at approximately one-megapixel resolution."
+    },
+    {
+      "entity_id": "dataset:gen1",
+      "entity_type": "Dataset",
+      "name": "Gen1",
+      "aliases": [
+        "Gen1"
+      ],
+      "definition": "Event-camera object detection benchmark recorded with a first-generation automotive event sensor."
+    },
+    {
+      "entity_id": "dataset:hico-det",
+      "entity_type": "Dataset",
+      "name": "HICO-DET",
+      "aliases": [
+        "HICO-DET",
+        "HICO DET"
+      ],
+      "definition": "Image benchmark for detecting human-object interactions."
+    },
+    {
+      "entity_id": "method:visual-autoregressive-modeling",
+      "entity_type": "Method",
+      "name": "Visual Auto-Regressive Modeling",
+      "aliases": [
+        "Visual Auto-Regressive Modeling",
+        "Visual Auto-Regressive Modeling (VAR)",
+        "visual autoregressive modeling",
+        "VAR framework",
+        "VAR"
+      ],
+      "definition": "Generate visual content by next-scale prediction in a coarse-to-fine visual autoregressive hierarchy, distinct from generic autoregressive sequence models."
+    },
+    {
+      "entity_id": "task:image-to-image-translation",
+      "entity_type": "Task",
+      "name": "Image-to-Image Translation",
+      "aliases": [
+        "image-to-image translation",
+        "image to image translation",
+        "image-to-image (I2I) translation",
+        "cross-domain image translation"
+      ],
+      "definition": "Translate an input image into a corresponding image in another visual domain."
+    },
+    {
+      "entity_id": "task:adversarial-robustness",
+      "entity_type": "Task",
+      "name": "Adversarial Robustness",
+      "aliases": [
+        "adversarial robustness"
+      ],
+      "definition": "Study model reliability under deliberately constructed adversarial perturbations."
+    },
+    {
+      "entity_id": "method:sharpness-aware-minimization",
+      "entity_type": "Method",
+      "name": "Sharpness-aware Minimization",
+      "aliases": [
+        "sharpness-aware minimization",
+        "sharpness aware minimization"
+      ],
+      "definition": "Optimize for parameters with low loss in their local parameter neighborhood to encourage flat minima."
+    },
+    {
+      "entity_id": "method:unscented-kalman-filter",
+      "entity_type": "Method",
+      "name": "Unscented Kalman Filter",
+      "aliases": [
+        "Unscented Kalman Filter",
+        "Unscented Kalman Filter (UKF)",
+        "UKF"
+      ],
+      "definition": "Estimate nonlinear dynamical states using an unscented transform within Kalman filtering."
+    },
+    {
+      "entity_id": "dataset:ego-exo4d",
+      "entity_type": "Dataset",
+      "name": "Ego-Exo4D",
+      "aliases": [
+        "Ego-Exo4D"
+      ],
+      "definition": "Synchronized egocentric and exocentric video dataset of skilled human activities; distinct from Ego4D."
+    },
+    {
+      "entity_id": "task:skill-assessment",
+      "entity_type": "Task",
+      "name": "Skill Assessment",
+      "aliases": [
+        "skill assessment"
+      ],
+      "definition": "Estimate the proficiency or quality with which an activity is performed."
+    },
+    {
+      "entity_id": "task:3d-object-recognition",
+      "entity_type": "Task",
+      "name": "3D Object Recognition",
+      "aliases": [
+        "3D object recognition",
+        "zero-shot 3D object recognition"
+      ],
+      "definition": "Recognize object categories from three-dimensional object observations."
+    },
+    {
+      "entity_id": "dataset:nus-wide",
+      "entity_type": "Dataset",
+      "name": "NUS-WIDE",
+      "aliases": [
+        "NUS-WIDE",
+        "NUS WIDE"
+      ],
+      "definition": "Web image benchmark with multiple concept labels."
+    },
+    {
+      "entity_id": "dataset:lasot",
+      "entity_type": "Dataset",
+      "name": "LaSOT",
+      "aliases": [
+        "LaSOT"
+      ],
+      "definition": "Large-scale benchmark for long-term single-object visual tracking."
+    },
+    {
+      "entity_id": "dataset:cholect45",
+      "entity_type": "Dataset",
+      "name": "CholecT45",
+      "aliases": [
+        "CholecT45"
+      ],
+      "definition": "Surgical video benchmark for instrument-verb-target action triplet recognition."
+    },
+    {
+      "entity_id": "dataset:prostatd",
+      "entity_type": "Dataset",
+      "name": "ProStaTD",
+      "aliases": [
+        "ProStaTD"
+      ],
+      "definition": "Named surgical video action-triplet benchmark evaluated alongside CholecT45."
+    },
+    {
+      "entity_id": "task:multi-view-multi-label-classification",
+      "entity_type": "Task",
+      "name": "Multi-view Multi-label Classification",
+      "aliases": [
+        "multi-view multi-label classification",
+        "multi-view multi-label classification (MVMLC)"
+      ],
+      "definition": "Assign multiple labels to instances represented by multiple views."
+    },
+    {
+      "entity_id": "task:non-rigid-3d-shape-matching",
+      "entity_type": "Task",
+      "name": "Non-rigid 3D Shape Matching",
+      "aliases": [
+        "non-rigid 3D shape matching",
+        "nonrigid 3D shape matching"
+      ],
+      "definition": "Find correspondences between three-dimensional shapes under non-rigid deformations."
+    },
+    {
+      "entity_id": "dataset:aria-digital-twin",
+      "entity_type": "Dataset",
+      "name": "Aria Digital Twin",
+      "aliases": [
+        "Aria Digital Twin",
+        "Aria Digital Twin dataset"
+      ],
+      "definition": "Egocentric multimodal dataset with corresponding digital twin scene information."
+    },
+    {
+      "entity_id": "dataset:reasonseg",
+      "entity_type": "Dataset",
+      "name": "ReasonSeg",
+      "aliases": [
+        "ReasonSeg"
+      ],
+      "definition": "Reasoning-oriented image segmentation benchmark with language instructions."
+    },
+    {
+      "entity_id": "task:reasoning-segmentation",
+      "entity_type": "Task",
+      "name": "Reasoning Segmentation",
+      "aliases": [
+        "reasoning segmentation"
+      ],
+      "definition": "Segment image regions identified through reasoning about an implicit natural-language instruction."
+    },
+    {
+      "entity_id": "dataset:surroundocc",
+      "entity_type": "Dataset",
+      "name": "SurroundOcc",
+      "aliases": [
+        "SurroundOcc"
+      ],
+      "definition": "Named three-dimensional occupancy benchmark and annotations for surrounding-scene understanding."
+    },
+    {
+      "entity_id": "task:3d-occupancy-perception",
+      "entity_type": "Task",
+      "name": "3D Occupancy Perception",
+      "aliases": [
+        "3D occupancy perception"
+      ],
+      "definition": "Perceive the occupied three-dimensional scene representation from sensor inputs."
+    },
+    {
+      "entity_id": "task:4d-occupancy-forecasting",
+      "entity_type": "Task",
+      "name": "4D Occupancy Forecasting",
+      "aliases": [
+        "4D occupancy forecasting"
+      ],
+      "definition": "Forecast how three-dimensional scene occupancy evolves over future time steps."
+    },
+    {
+      "entity_id": "task:interactive-traffic-scenario-understanding",
+      "entity_type": "Task",
+      "name": "Interactive Traffic Scenario Understanding",
+      "aliases": [
+        "interactive traffic scenario understanding",
+        "interactive scenario understanding"
+      ],
+      "definition": "Interpret interactions among participants in a traffic scenario."
+    },
+    {
+      "entity_id": "task:traffic-scenario-understanding",
+      "entity_type": "Task",
+      "name": "Traffic Scenario Understanding",
+      "aliases": [
+        "traffic scenario understanding"
+      ],
+      "definition": "Interpret activities and scene semantics in traffic scenarios."
+    },
+    {
+      "entity_id": "task:image-text-matching",
+      "entity_type": "Task",
+      "name": "Image-Text Matching",
+      "aliases": [
+        "image-text matching",
+        "image text matching"
+      ],
+      "definition": "Determine whether a given image and text describe matching semantic content."
+    },
+    {
+      "entity_id": "task:image-text-retrieval",
+      "entity_type": "Task",
+      "name": "Image-Text Retrieval",
+      "aliases": [
+        "image-text retrieval",
+        "image text retrieval",
+        "text-image retrieval",
+        "text-to-image retrieval",
+        "image-to-text retrieval",
+        "text-based image retrieval"
+      ],
+      "definition": "Retrieve images from text queries or text from image queries by cross-modal relevance."
+    },
+    {
+      "entity_id": "task:curve-shape-analysis",
+      "entity_type": "Task",
+      "name": "Curve Shape Analysis",
+      "aliases": [
+        "curve shape analysis",
+        "shape analysis of Euclidean curves"
+      ],
+      "definition": "Analyze geometric shape properties and variations of curves."
+    },
+    {
+      "entity_id": "task:shape-analysis",
+      "entity_type": "Task",
+      "name": "Shape Analysis",
+      "aliases": [
+        "shape analysis"
+      ],
+      "definition": "Analyze and compare geometric properties of shapes."
+    },
+    {
+      "entity_id": "dataset:cityscapes-dvps",
+      "entity_type": "Dataset",
+      "name": "Cityscapes-DVPS",
+      "aliases": [
+        "Cityscapes-DVPS"
+      ],
+      "definition": "Depth-aware video panoptic segmentation benchmark based on Cityscapes; distinct from the parent dataset."
+    },
+    {
+      "entity_id": "dataset:semkitti-dvps",
+      "entity_type": "Dataset",
+      "name": "SemKITTI-DVPS",
+      "aliases": [
+        "SemKITTI-DVPS"
+      ],
+      "definition": "Depth-aware video panoptic segmentation benchmark based on SemanticKITTI; distinct from the parent dataset."
+    },
+    {
+      "entity_id": "dataset:deepfashion",
+      "entity_type": "Dataset",
+      "name": "DeepFashion",
+      "aliases": [
+        "DeepFashion"
+      ],
+      "definition": "Clothing image benchmark for fashion analysis and person appearance tasks."
+    },
+    {
+      "entity_id": "task:human-pose-transfer",
+      "entity_type": "Task",
+      "name": "Human Pose Transfer",
+      "aliases": [
+        "human pose transfer",
+        "pose-guided person image generation"
+      ],
+      "definition": "Generate a person image with a desired target pose while preserving source appearance."
+    },
+    {
+      "entity_id": "method:wavelet-transform",
+      "entity_type": "Method",
+      "name": "Wavelet Transform",
+      "aliases": [
+        "wavelet transform",
+        "wavelet transforms"
+      ],
+      "definition": "Represent a signal at multiple spatial or temporal scales using wavelet basis functions."
+    },
+    {
+      "entity_id": "dataset:cuhk-pedes",
+      "entity_type": "Dataset",
+      "name": "CUHK-PEDES",
+      "aliases": [
+        "CUHK-PEDES"
+      ],
+      "definition": "Text-based person search and re-identification benchmark."
+    },
+    {
+      "entity_id": "dataset:icfg-pedes",
+      "entity_type": "Dataset",
+      "name": "ICFG-PEDES",
+      "aliases": [
+        "ICFG-PEDES"
+      ],
+      "definition": "Person description benchmark for text-based person re-identification."
+    },
+    {
+      "entity_id": "dataset:rstpreid",
+      "entity_type": "Dataset",
+      "name": "RSTPReid",
+      "aliases": [
+        "RSTPReid"
+      ],
+      "definition": "Real-world text-based person re-identification benchmark."
+    },
+    {
+      "entity_id": "dataset:building3d",
+      "entity_type": "Dataset",
+      "name": "Building3D",
+      "aliases": [
+        "Building3D"
+      ],
+      "definition": "Named large-scale three-dimensional building reconstruction benchmark."
+    },
+    {
+      "entity_id": "task:incremental-object-detection",
+      "entity_type": "Task",
+      "name": "Incremental Object Detection",
+      "aliases": [
+        "incremental object detection"
+      ],
+      "definition": "Extend an object detector to new categories while retaining previously learned categories."
+    },
+    {
+      "entity_id": "task:open-set-object-detection",
+      "entity_type": "Task",
+      "name": "Open-set Object Detection",
+      "aliases": [
+        "open-set object detection",
+        "open set object detection"
+      ],
+      "definition": "Detect known object categories while identifying objects from unknown categories."
+    },
+    {
+      "entity_id": "dataset:cad120",
+      "entity_type": "Dataset",
+      "name": "CAD120",
+      "aliases": [
+        "CAD120",
+        "CAD-120"
+      ],
+      "definition": "RGB-D video benchmark with human activities and object affordances."
+    },
+    {
+      "entity_id": "dataset:vidhoi",
+      "entity_type": "Dataset",
+      "name": "VidHOI",
+      "aliases": [
+        "VidHOI"
+      ],
+      "definition": "Video benchmark for human-object interaction detection."
+    },
+    {
+      "entity_id": "task:open-set-video-human-object-interaction-detection",
+      "entity_type": "Task",
+      "name": "Open-set Video Human-Object Interaction Detection",
+      "aliases": [
+        "open-set video human-object interaction detection",
+        "open set video HOI detection",
+        "open-set video HOI detection"
+      ],
+      "definition": "Detect human-object interactions in video with interaction categories beyond a closed training set."
+    },
+    {
+      "entity_id": "task:transferability-measurement",
+      "entity_type": "Task",
+      "name": "Transferability Measurement",
+      "aliases": [
+        "transferability measurement"
+      ],
+      "definition": "Estimate how well a pretrained model or representation transfers to a target task."
+    },
+    {
+      "entity_id": "dataset:brats",
+      "entity_type": "Dataset",
+      "name": "BraTS",
+      "aliases": [
+        "BRATS",
+        "BraTS"
+      ],
+      "definition": "Brain tumor MRI segmentation challenge benchmark; unspecified editions remain at the named family level."
+    },
+    {
+      "entity_id": "dataset:btcv",
+      "entity_type": "Dataset",
+      "name": "BTCV",
+      "aliases": [
+        "BTCV"
+      ],
+      "definition": "Abdominal CT multi-organ segmentation benchmark."
+    },
+    {
+      "entity_id": "task:3d-scene-flow-prediction",
+      "entity_type": "Task",
+      "name": "3D Scene Flow Prediction",
+      "aliases": [
+        "3D scene flow prediction",
+        "3D scene flow estimation",
+        "scene flow prediction"
+      ],
+      "definition": "Predict three-dimensional motion vectors for scene points over time."
+    },
+    {
+      "entity_id": "task:3d-semantic-occupancy-prediction",
+      "entity_type": "Task",
+      "name": "3D Semantic Occupancy Prediction",
+      "aliases": [
+        "3D semantic occupancy prediction",
+        "3D semantic occupancy"
+      ],
+      "definition": "Predict three-dimensional scene occupancy together with semantic categories."
+    },
+    {
+      "entity_id": "dataset:coco-gender",
+      "entity_type": "Dataset",
+      "name": "COCO-gender",
+      "aliases": [
+        "COCO-gender",
+        "COCO gender"
+      ],
+      "definition": "Named COCO-derived benchmark for gender-related analysis; distinct from COCO and COCO-Stuff."
+    },
+    {
+      "entity_id": "dataset:facet",
+      "entity_type": "Dataset",
+      "name": "FACET",
+      "aliases": [
+        "FACET"
+      ],
+      "definition": "Fairness-oriented visual recognition benchmark with demographic annotations."
+    },
+    {
+      "entity_id": "dataset:miap",
+      "entity_type": "Dataset",
+      "name": "MIAP",
+      "aliases": [
+        "MIAP"
+      ],
+      "definition": "More Inclusive Annotations for People benchmark for evaluating demographic disparities."
+    },
+    {
+      "entity_id": "dataset:phase",
+      "entity_type": "Dataset",
+      "name": "PHASE",
+      "aliases": [
+        "PHASE"
+      ],
+      "definition": "Named human-attribute and social-bias evaluation benchmark in the adjudicated DEV reference."
+    },
+    {
+      "entity_id": "method:autoregressive-model",
+      "entity_type": "Method",
+      "name": "Autoregressive Model",
+      "aliases": [
+        "autoregressive model",
+        "autoregressive models",
+        "auto-regressive model",
+        "auto-regressive models"
+      ],
+      "definition": "Model a sequence through conditional prediction of each element given preceding elements."
+    },
+    {
+      "entity_id": "dataset:occ-scannet",
+      "entity_type": "Dataset",
+      "name": "Occ-ScanNet",
+      "aliases": [
+        "Occ-ScanNet"
+      ],
+      "definition": "ScanNet-derived occupancy and semantic scene completion benchmark; distinct from ScanNet."
+    },
+    {
+      "entity_id": "task:monocular-semantic-scene-completion",
+      "entity_type": "Task",
+      "name": "Monocular Semantic Scene Completion",
+      "aliases": [
+        "monocular semantic scene completion",
+        "monocular semantic scene completion (MonoSSC)",
+        "MonoSSC"
+      ],
+      "definition": "Infer complete three-dimensional geometry and semantic labels, including occluded regions, from a monocular observation."
+    },
+    {
+      "entity_id": "method:hypernetwork",
+      "entity_type": "Method",
+      "name": "Hypernetwork",
+      "aliases": [
+        "hypernetwork",
+        "hypernetworks"
+      ],
+      "definition": "Use a neural network to generate parameters for another neural network."
+    },
+    {
+      "entity_id": "method:kolmogorov-arnold-network",
+      "entity_type": "Method",
+      "name": "Kolmogorov-Arnold Network",
+      "aliases": [
+        "Kolmogorov-Arnold Network",
+        "Kolmogorov-Arnold Networks",
+        "Kolmogorov-Arnold Networks (KANs)",
+        "KAN",
+        "KANs"
+      ],
+      "definition": "Use learnable univariate functions on network edges in a Kolmogorov-Arnold-inspired architecture."
+    },
+    {
+      "entity_id": "task:model-merging",
+      "entity_type": "Task",
+      "name": "Model Merging",
+      "aliases": [
+        "model merging"
+      ],
+      "definition": "Combine multiple trained models or their parameters into one model."
+    },
+    {
+      "entity_id": "method:fourier-transform",
+      "entity_type": "Method",
+      "name": "Fourier Transform",
+      "aliases": [
+        "Fourier transform",
+        "Fourier transforms"
+      ],
+      "definition": "Decompose a signal or parameter representation into frequency components."
+    }
+  ],
+  "alias_changes": [
+    {
+      "entity_id": "dataset:nyu-depth-v2",
+      "added_aliases": [
+        "NYUD-v2"
+      ],
+      "reason": "Explicit orthographic alias for the same NYU Depth V2 benchmark in P6.",
+      "source": "B handoff P2 DEV observations"
+    },
+    {
+      "entity_id": "task:visual-localization",
+      "added_aliases": [
+        "geo-localization",
+        "geolocalization"
+      ],
+      "reason": "Visual geographic localization terminology in P93; does not include generic localization.",
+      "source": "B handoff P2 DEV observations"
+    },
+    {
+      "entity_id": "method:diffusion-model",
+      "added_aliases": [
+        "diffusion-based",
+        "diffusion-based model",
+        "diffusion-based models"
+      ],
+      "reason": "Explicit diffusion-method modifier; role and comparison guards remain the engine responsibility.",
+      "source": "B handoff P2 DEV observations"
+    },
+    {
+      "entity_id": "method:chain-of-thought",
+      "added_aliases": [
+        "reasoning chain",
+        "reasoning chains"
+      ],
+      "reason": "Chain-of-thought reasoning terminology in P59; requires a current method claim.",
+      "source": "B handoff P2 DEV observations"
+    },
+    {
+      "entity_id": "method:attention-mechanism",
+      "added_aliases": [
+        "slot attention",
+        "audio attention",
+        "attention sharing"
+      ],
+      "reason": "Named attention mechanisms in P53, P66 and P73.",
+      "source": "B handoff P2 DEV observations"
+    },
+    {
+      "entity_id": "method:convolutional-neural-network",
+      "added_aliases": [
+        "purely convolutional",
+        "convolutional architecture",
+        "convolutional architectures"
+      ],
+      "reason": "Explicit convolutional architecture descriptions in P83.",
+      "source": "B handoff P2 DEV observations"
+    },
+    {
+      "entity_id": "method:graph-neural-network",
+      "added_aliases": [
+        "Graph Transformer",
+        "Edge-Augmented Graph Transformer"
+      ],
+      "reason": "Subtype-surface aliases under the project broad graph-structured neural-network family; not an assertion that architectures are scientifically identical.",
+      "source": "B handoff P2; root semantic review"
+    },
+    {
+      "entity_id": "method:reinforcement-learning",
+      "added_aliases": [
+        "RLVR"
+      ],
+      "reason": "Subtype-surface alias for reinforcement learning with verifiable rewards under the project RL family; uppercase-only and requires RL/reward/training context or explicit expansion in the v5 engine.",
+      "source": "B handoff P2; root semantic review"
+    }
+  ],
+  "withheld_aliases": [],
+  "proposal_mappings": [
+    {
+      "record_id": "AB-ref-AB-dev-084",
+      "paper_id": "cvf:CVPR2024:Chen_SoundingActions_Learning_How_Actions_Sound_from_Narrated_Egocentric_Videos_CVPR_2024",
+      "paper_index": 1,
+      "entity_type": "Dataset",
+      "final_name": "EPIC-Sounds",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:epic-sounds",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-088",
+      "paper_id": "cvf:CVPR2024:Foo_Action_Detection_via_an_Image_Diffusion_Process_CVPR_2024",
+      "paper_index": 3,
+      "entity_type": "Task",
+      "final_name": "Temporal Action Detection",
+      "source_final_entity_id": null,
+      "entity_id": "task:temporal-action-detection",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-093",
+      "paper_id": "cvf:CVPR2024:Huang_Going_Beyond_Multi-Task_Dense_Prediction_with_Synergy_Embedding_Models_CVPR_2024",
+      "paper_index": 6,
+      "entity_type": "Dataset",
+      "final_name": "PASCAL-Context",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:pascal-context",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-095",
+      "paper_id": "cvf:CVPR2024:Huang_Going_Beyond_Multi-Task_Dense_Prediction_with_Synergy_Embedding_Models_CVPR_2024",
+      "paper_index": 6,
+      "entity_type": "Method",
+      "final_name": "Expectation Maximization",
+      "source_final_entity_id": null,
+      "entity_id": "method:expectation-maximization",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-101",
+      "paper_id": "cvf:CVPR2024:Ma_COTR_Compact_Occupancy_TRansformer_for_Vision-based_3D_Occupancy_Prediction_CVPR_2024",
+      "paper_index": 9,
+      "entity_type": "Task",
+      "final_name": "3D Occupancy Prediction",
+      "source_final_entity_id": null,
+      "entity_id": "task:3d-occupancy-prediction",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-103",
+      "paper_id": "cvf:CVPR2024:Mais_FISBe_A_Real-World_Benchmark_Dataset_for_Instance_Segmentation_of_Long-Range_CVPR_2024",
+      "paper_index": 10,
+      "entity_type": "Dataset",
+      "final_name": "FlyLight Instance Segmentation Benchmark (FISBe)",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "Newly released benchmark in P10; paper-local acronym is not promoted to a global trend entity without independent curation."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-105",
+      "paper_id": "cvf:CVPR2024:Pu_M3-UDA_A_New_Benchmark_for_Unsupervised_Domain_Adaptive_Fetal_Cardiac_CVPR_2024",
+      "paper_index": 12,
+      "entity_type": "Dataset",
+      "final_name": "CardiacUDA",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "Collected dataset in P12; paper-local name is not promoted without independent curation."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-106",
+      "paper_id": "cvf:CVPR2024:Pu_M3-UDA_A_New_Benchmark_for_Unsupervised_Domain_Adaptive_Fetal_Cardiac_CVPR_2024",
+      "paper_index": 12,
+      "entity_type": "Dataset",
+      "final_name": "Fetal Cardiac Structure (FCS)",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "Collected dataset in P12; generic acronym and paper-local evidence are insufficient for a global dataset entity."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-112",
+      "paper_id": "cvf:CVPR2024:Xia_Text2Loc_3D_Point_Cloud_Localization_from_Natural_Language_CVPR_2024",
+      "paper_index": 15,
+      "entity_type": "Dataset",
+      "final_name": "KITTI360Pose",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:kitti360pose",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-116",
+      "paper_id": "cvf:CVPR2024:Yuan_TEA_Test-time_Energy_Adaptation_CVPR_2024",
+      "paper_index": 17,
+      "entity_type": "Method",
+      "final_name": "Energy-Based Model",
+      "source_final_entity_id": null,
+      "entity_id": "method:energy-based-model",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-125",
+      "paper_id": "cvf:CVPR2024:Zubic_State_Space_Models_for_Event_Cameras_CVPR_2024",
+      "paper_index": 20,
+      "entity_type": "Dataset",
+      "final_name": "1 Mpx Event Camera Dataset",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:1mpx-event-camera",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-126",
+      "paper_id": "cvf:CVPR2024:Zubic_State_Space_Models_for_Event_Cameras_CVPR_2024",
+      "paper_index": 20,
+      "entity_type": "Dataset",
+      "final_name": "Gen1",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:gen1",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-130",
+      "paper_id": "cvf:CVPR2025:Cha_VerbDiff_Text-Only_Diffusion_Models_with_Enhanced_Interaction_Awareness_CVPR_2025",
+      "paper_index": 23,
+      "entity_type": "Dataset",
+      "final_name": "HICO-DET",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:hico-det",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-133",
+      "paper_id": "cvf:CVPR2025:Chen_Collaborative_Decoding_Makes_Visual_Auto-Regressive_Modeling_Efficient_CVPR_2025",
+      "paper_index": 24,
+      "entity_type": "Method",
+      "final_name": "Visual Auto-Regressive Modeling (VAR)",
+      "source_final_entity_id": null,
+      "entity_id": "method:visual-autoregressive-modeling",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-137",
+      "paper_id": "cvf:CVPR2025:Gao_PTDiffusion_Free_Lunch_for_Generating_Optical_Illusion_Hidden_Pictures_with_CVPR_2025",
+      "paper_index": 26,
+      "entity_type": "Task",
+      "final_name": "Image-to-image Translation",
+      "source_final_entity_id": null,
+      "entity_id": "task:image-to-image-translation",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-139",
+      "paper_id": "cvf:CVPR2025:Kamberov_Doppelgangers_and_Adversarial_Vulnerability_CVPR_2025",
+      "paper_index": 27,
+      "entity_type": "Task",
+      "final_name": "Adversarial Robustness",
+      "source_final_entity_id": null,
+      "entity_id": "task:adversarial-robustness",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-144",
+      "paper_id": "cvf:CVPR2025:Liu_The_Devil_is_in_Low-Level_Features_for_Cross-Domain_Few-Shot_Segmentation_CVPR_2025",
+      "paper_index": 31,
+      "entity_type": "Method",
+      "final_name": "Sharpness-aware Minimization",
+      "source_final_entity_id": null,
+      "entity_id": "method:sharpness-aware-minimization",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-148",
+      "paper_id": "cvf:CVPR2025:Liu_UMotion_Uncertainty-driven_Human_Motion_Estimation_from_Inertial_and_Ultra-wideband_Units_CVPR_2025",
+      "paper_index": 32,
+      "entity_type": "Method",
+      "final_name": "Unscented Kalman Filter",
+      "source_final_entity_id": null,
+      "entity_id": "method:unscented-kalman-filter",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-149",
+      "paper_id": "cvf:CVPR2025:Luo_Viewpoint_Rosetta_Stone_Unlocking_Unpaired_Ego-Exo_Videos_for_View-invariant_Representation_CVPR_2025",
+      "paper_index": 33,
+      "entity_type": "Dataset",
+      "final_name": "Ego-Exo4D",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:ego-exo4d",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-151",
+      "paper_id": "cvf:CVPR2025:Luo_Viewpoint_Rosetta_Stone_Unlocking_Unpaired_Ego-Exo_Videos_for_View-invariant_Representation_CVPR_2025",
+      "paper_index": 33,
+      "entity_type": "Task",
+      "final_name": "Skill Assessment",
+      "source_final_entity_id": null,
+      "entity_id": "task:skill-assessment",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-154",
+      "paper_id": "cvf:CVPR2025:Nguyen_Occlusion-aware_Text-Image-Point_Cloud_Pretraining_for_Open-World_3D_Object_Recognition_CVPR_2025",
+      "paper_index": 34,
+      "entity_type": "Task",
+      "final_name": "3D Object Recognition",
+      "source_final_entity_id": null,
+      "entity_id": "task:3d-object-recognition",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-156",
+      "paper_id": "cvf:CVPR2025:Ryu_Towards_Scalable_Human-aligned_Benchmark_for_Text-guided_Image_Editing_CVPR_2025",
+      "paper_index": 35,
+      "entity_type": "Dataset",
+      "final_name": "HATIE",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "New benchmark introduced in P35; only paper-local name evidence in this DEV curation."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-166",
+      "paper_id": "cvf:CVPR2025:Zou_PromptHashAffinity-Prompted_Collaborative_Cross-Modal_Learning_for_Adaptive_Hashing_Retrieval_CVPR_2025",
+      "paper_index": 40,
+      "entity_type": "Dataset",
+      "final_name": "NUS-WIDE",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:nus-wide",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-169",
+      "paper_id": "cvf:CVPR2026:Fan_M4Human_A_Large-Scale_Multimodal_mmWave_Radar_Benchmark_for_Human_Mesh_CVPR_2026",
+      "paper_index": 41,
+      "entity_type": "Dataset",
+      "final_name": "M4Human",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "New dataset introduced in P41; only paper-local acronym evidence in this DEV curation."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-170",
+      "paper_id": "cvf:CVPR2026:Kang_UETrack_A_Unified_and_Efficient_Framework_for_Single_Object_Tracking_CVPR_2026",
+      "paper_index": 42,
+      "entity_type": "Dataset",
+      "final_name": "LaSOT",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:lasot",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-180",
+      "paper_id": "cvf:CVPR2026:Li_TRCoRSurg_Temporal-Relational_Co-Reasoning_for_Surgical_Video_Triplet_Recognition_CVPR_2026",
+      "paper_index": 47,
+      "entity_type": "Dataset",
+      "final_name": "CholecT45",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:cholect45",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-181",
+      "paper_id": "cvf:CVPR2026:Li_TRCoRSurg_Temporal-Relational_Co-Reasoning_for_Surgical_Video_Triplet_Recognition_CVPR_2026",
+      "paper_index": 47,
+      "entity_type": "Dataset",
+      "final_name": "ProStaTD",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:prostatd",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-184",
+      "paper_id": "cvf:CVPR2026:Lin_DF2-VB_Dual-level_Fuzzy_Fusion_with_View-specific_Boosting_for_Multi-view_Multi-label_CVPR_2026",
+      "paper_index": 48,
+      "entity_type": "Task",
+      "final_name": "Multi-view Multi-label Classification",
+      "source_final_entity_id": null,
+      "entity_id": "task:multi-view-multi-label-classification",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-186",
+      "paper_id": "cvf:CVPR2026:Luo_From_Feature_Learning_to_Spectral_Basis_Learning_A_Unifying_and_CVPR_2026",
+      "paper_index": 49,
+      "entity_type": "Task",
+      "final_name": "Non-rigid 3D Shape Matching",
+      "source_final_entity_id": null,
+      "entity_id": "task:non-rigid-3d-shape-matching",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-191",
+      "paper_id": "cvf:CVPR2026:Qu_A_Self-Conditioned_Representation_Guided_Diffusion_Model_for_Realistic_Text-to-LiDAR_Scene_CVPR_2026",
+      "paper_index": 51,
+      "entity_type": "Dataset",
+      "final_name": "T2nuScenes",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "New Text-LiDAR benchmark constructed in P51; do not collapse to nuScenes or promote the paper-local name."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-195",
+      "paper_id": "cvf:CVPR2026:Ryan_Forecasting_3D_Scanpaths_in_Egocentric_Video_CVPR_2026",
+      "paper_index": 52,
+      "entity_type": "Dataset",
+      "final_name": "Aria Digital Twin",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:aria-digital-twin",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-209",
+      "paper_id": "cvf:CVPR2026:Yang_Discriminative_Perception_via_Anchored_Description_for_Reasoning_Segmentation_CVPR_2026",
+      "paper_index": 59,
+      "entity_type": "Dataset",
+      "final_name": "ReasonSeg",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:reasonseg",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-210",
+      "paper_id": "cvf:CVPR2026:Yang_Discriminative_Perception_via_Anchored_Description_for_Reasoning_Segmentation_CVPR_2026",
+      "paper_index": 59,
+      "entity_type": "Task",
+      "final_name": "Reasoning Segmentation",
+      "source_final_entity_id": null,
+      "entity_id": "task:reasoning-segmentation",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-212",
+      "paper_id": "cvf:CVPR2026:Zhu_DLWM_Dual_Latent_World_Models_enable_Holistic_Gaussian-centric_Pre-training_in_CVPR_2026",
+      "paper_index": 60,
+      "entity_type": "Dataset",
+      "final_name": "SurroundOcc",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:surroundocc",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-213",
+      "paper_id": "cvf:CVPR2026:Zhu_DLWM_Dual_Latent_World_Models_enable_Holistic_Gaussian-centric_Pre-training_in_CVPR_2026",
+      "paper_index": 60,
+      "entity_type": "Task",
+      "final_name": "3D Occupancy Perception",
+      "source_final_entity_id": null,
+      "entity_id": "task:3d-occupancy-perception",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-214",
+      "paper_id": "cvf:CVPR2026:Zhu_DLWM_Dual_Latent_World_Models_enable_Holistic_Gaussian-centric_Pre-training_in_CVPR_2026",
+      "paper_index": 60,
+      "entity_type": "Task",
+      "final_name": "4D Occupancy Forecasting",
+      "source_final_entity_id": null,
+      "entity_id": "task:4d-occupancy-forecasting",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-217",
+      "paper_id": "cvf:ICCV2023:Agarwal_Ordered_Atomic_Activity_for_Fine-grained_Interactive_Traffic_Scenario_Understanding_ICCV_2023",
+      "paper_index": 61,
+      "entity_type": "Dataset",
+      "final_name": "OATS",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "Only paper-local acronym evidence in P61; ambiguous acronym withheld pending independent dataset curation."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-220",
+      "paper_id": "cvf:ICCV2023:Agarwal_Ordered_Atomic_Activity_for_Fine-grained_Interactive_Traffic_Scenario_Understanding_ICCV_2023",
+      "paper_index": 61,
+      "entity_type": "Task",
+      "final_name": "Interactive Traffic Scenario Understanding",
+      "source_final_entity_id": null,
+      "entity_id": "task:interactive-traffic-scenario-understanding",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-221",
+      "paper_id": "cvf:ICCV2023:Agarwal_Ordered_Atomic_Activity_for_Fine-grained_Interactive_Traffic_Scenario_Understanding_ICCV_2023",
+      "paper_index": 61,
+      "entity_type": "Task",
+      "final_name": "Traffic Scenario Understanding",
+      "source_final_entity_id": null,
+      "entity_id": "task:traffic-scenario-understanding",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-222",
+      "paper_id": "cvf:ICCV2023:Bi_VL-Match_Enhancing_Vision-Language_Pretraining_with_Token-Level_and_Instance-Level_Matching_ICCV_2023",
+      "paper_index": 62,
+      "entity_type": "Task",
+      "final_name": "Image-Text Matching",
+      "source_final_entity_id": null,
+      "entity_id": "task:image-text-matching",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-223",
+      "paper_id": "cvf:ICCV2023:Bi_VL-Match_Enhancing_Vision-Language_Pretraining_with_Token-Level_and_Instance-Level_Matching_ICCV_2023",
+      "paper_index": 62,
+      "entity_type": "Task",
+      "final_name": "Image-Text Retrieval",
+      "source_final_entity_id": null,
+      "entity_id": "task:image-text-retrieval",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-226",
+      "paper_id": "cvf:ICCV2023:Chassat_Shape_Analysis_of_Euclidean_Curves_under_Frenet-Serret_Framework_ICCV_2023",
+      "paper_index": 63,
+      "entity_type": "Task",
+      "final_name": "Curve Shape Analysis",
+      "source_final_entity_id": null,
+      "entity_id": "task:curve-shape-analysis",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-227",
+      "paper_id": "cvf:ICCV2023:Chassat_Shape_Analysis_of_Euclidean_Curves_under_Frenet-Serret_Framework_ICCV_2023",
+      "paper_index": 63,
+      "entity_type": "Task",
+      "final_name": "Shape Analysis",
+      "source_final_entity_id": null,
+      "entity_id": "task:shape-analysis",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-233",
+      "paper_id": "cvf:ICCV2023:He_Towards_Deeply_Unified_Depth-aware_Panoptic_Segmentation_with_Bi-directional_Guidance_Learning_ICCV_2023",
+      "paper_index": 65,
+      "entity_type": "Dataset",
+      "final_name": "Cityscapes-DVPS",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:cityscapes-dvps",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-234",
+      "paper_id": "cvf:ICCV2023:He_Towards_Deeply_Unified_Depth-aware_Panoptic_Segmentation_with_Bi-directional_Guidance_Learning_ICCV_2023",
+      "paper_index": 65,
+      "entity_type": "Dataset",
+      "final_name": "SemKITTI-DVPS",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:semkitti-dvps",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-238",
+      "paper_id": "cvf:ICCV2023:Liu_LoTE-Animal_A_Long_Time-span_Dataset_for_Endangered_Animal_Behavior_Understanding_ICCV_2023",
+      "paper_index": 68,
+      "entity_type": "Dataset",
+      "final_name": "LoTE-Animal",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "Newly presented dataset in P68; paper-local name withheld pending independent curation."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-240",
+      "paper_id": "cvf:ICCV2023:Liu_Seeing_Beyond_the_Patch_Scale-Adaptive_Semantic_Segmentation_of_High-resolution_Remote_ICCV_2023",
+      "paper_index": 69,
+      "entity_type": "Dataset",
+      "final_name": "WUSU",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "Explicitly newly constructed dataset in P69; paper-local acronym withheld."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-242",
+      "paper_id": "cvf:ICCV2023:Ma_WaveIPT_Joint_Attention_and_Flow_Alignment_in_the_Wavelet_domain_ICCV_2023",
+      "paper_index": 70,
+      "entity_type": "Dataset",
+      "final_name": "DeepFashion",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:deepfashion",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-243",
+      "paper_id": "cvf:ICCV2023:Ma_WaveIPT_Joint_Attention_and_Flow_Alignment_in_the_Wavelet_domain_ICCV_2023",
+      "paper_index": 70,
+      "entity_type": "Task",
+      "final_name": "Human Pose Transfer",
+      "source_final_entity_id": null,
+      "entity_id": "task:human-pose-transfer",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-246",
+      "paper_id": "cvf:ICCV2023:Ma_WaveIPT_Joint_Attention_and_Flow_Alignment_in_the_Wavelet_domain_ICCV_2023",
+      "paper_index": 70,
+      "entity_type": "Method",
+      "final_name": "Wavelet Transform",
+      "source_final_entity_id": null,
+      "entity_id": "method:wavelet-transform",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-247",
+      "paper_id": "cvf:ICCV2023:Peng_Diffusion-based_Image_Translation_with_Label_Guidance_for_Domain_Adaptive_Semantic_ICCV_2023",
+      "paper_index": 71,
+      "entity_type": "Task",
+      "final_name": "Image-to-Image Translation",
+      "source_final_entity_id": null,
+      "entity_id": "task:image-to-image-translation",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-257",
+      "paper_id": "cvf:ICCV2023:Shao_Unified_Pre-Training_with_Pseudo_Texts_for_Text-To-Image_Person_Re-Identification_ICCV_2023",
+      "paper_index": 74,
+      "entity_type": "Dataset",
+      "final_name": "CUHK-PEDES",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:cuhk-pedes",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-258",
+      "paper_id": "cvf:ICCV2023:Shao_Unified_Pre-Training_with_Pseudo_Texts_for_Text-To-Image_Person_Re-Identification_ICCV_2023",
+      "paper_index": 74,
+      "entity_type": "Dataset",
+      "final_name": "ICFG-PEDES",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:icfg-pedes",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-259",
+      "paper_id": "cvf:ICCV2023:Shao_Unified_Pre-Training_with_Pseudo_Texts_for_Text-To-Image_Person_Re-Identification_ICCV_2023",
+      "paper_index": 74,
+      "entity_type": "Dataset",
+      "final_name": "RSTPReid",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:rstpreid",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-264",
+      "paper_id": "cvf:ICCV2023:Wang_Building3D_A_Urban-Scale_Dataset_and_Benchmarks_for_Learning_Roof_Structures_ICCV_2023",
+      "paper_index": 76,
+      "entity_type": "Dataset",
+      "final_name": "Building3D",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:building3d",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-266",
+      "paper_id": "cvf:ICCV2023:Wu_Deep_Feature_Deblurring_Diffusion_for_Detecting_Out-of-Distribution_Objects_ICCV_2023",
+      "paper_index": 77,
+      "entity_type": "Task",
+      "final_name": "Incremental object detection",
+      "source_final_entity_id": null,
+      "entity_id": "task:incremental-object-detection",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-267",
+      "paper_id": "cvf:ICCV2023:Wu_Deep_Feature_Deblurring_Diffusion_for_Detecting_Out-of-Distribution_Objects_ICCV_2023",
+      "paper_index": 77,
+      "entity_type": "Task",
+      "final_name": "Open-set object detection",
+      "source_final_entity_id": null,
+      "entity_id": "task:open-set-object-detection",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-269",
+      "paper_id": "cvf:ICCV2023:Xi_Open_Set_Video_HOI_detection_from_Action-Centric_Chain-of-Look_Prompting_ICCV_2023",
+      "paper_index": 78,
+      "entity_type": "Dataset",
+      "final_name": "CAD120",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:cad120",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-270",
+      "paper_id": "cvf:ICCV2023:Xi_Open_Set_Video_HOI_detection_from_Action-Centric_Chain-of-Look_Prompting_ICCV_2023",
+      "paper_index": 78,
+      "entity_type": "Dataset",
+      "final_name": "VidHOI",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:vidhoi",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-271",
+      "paper_id": "cvf:ICCV2023:Xi_Open_Set_Video_HOI_detection_from_Action-Centric_Chain-of-Look_Prompting_ICCV_2023",
+      "paper_index": 78,
+      "entity_type": "Task",
+      "final_name": "Open-set video human-object interaction detection",
+      "source_final_entity_id": null,
+      "entity_id": "task:open-set-video-human-object-interaction-detection",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-274+273",
+      "paper_id": "cvf:ICCV2023:Xu_Fast_and_Accurate_Transferability_Measurement_by_Evaluating_Intra-class_Feature_Variance_ICCV_2023",
+      "paper_index": 79,
+      "entity_type": "Task",
+      "final_name": "Transferability Measurement",
+      "source_final_entity_id": null,
+      "entity_id": "task:transferability-measurement",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-281",
+      "paper_id": "cvf:ICCV2025:Bourigault_UKBOB_One_Billion_MRI_Labeled_Masks_for_Generalizable_3D_Medical_ICCV_2025",
+      "paper_index": 82,
+      "entity_type": "Dataset",
+      "final_name": "BRATS",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:brats",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-282",
+      "paper_id": "cvf:ICCV2025:Bourigault_UKBOB_One_Billion_MRI_Labeled_Masks_for_Generalizable_3D_Medical_ICCV_2025",
+      "paper_index": 82,
+      "entity_type": "Dataset",
+      "final_name": "BTCV",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:btcv",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-288",
+      "paper_id": "cvf:ICCV2025:Chen_ALOcc_Adaptive_Lifting-Based_3D_Semantic_Occupancy_and_Cost_Volume-Based_Flow_ICCV_2025",
+      "paper_index": 83,
+      "entity_type": "Task",
+      "final_name": "3D scene flow prediction",
+      "source_final_entity_id": null,
+      "entity_id": "task:3d-scene-flow-prediction",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-289+287",
+      "paper_id": "cvf:ICCV2025:Chen_ALOcc_Adaptive_Lifting-Based_3D_Semantic_Occupancy_and_Cost_Volume-Based_Flow_ICCV_2025",
+      "paper_index": 83,
+      "entity_type": "Task",
+      "final_name": "3D Semantic Occupancy Prediction",
+      "source_final_entity_id": null,
+      "entity_id": "task:3d-semantic-occupancy-prediction",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-293",
+      "paper_id": "cvf:ICCV2025:Hirota_Bias_in_Gender_Bias_Benchmarks_How_Spurious_Features_Distort_Evaluation_ICCV_2025",
+      "paper_index": 85,
+      "entity_type": "Dataset",
+      "final_name": "COCO-gender",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:coco-gender",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-294",
+      "paper_id": "cvf:ICCV2025:Hirota_Bias_in_Gender_Bias_Benchmarks_How_Spurious_Features_Distort_Evaluation_ICCV_2025",
+      "paper_index": 85,
+      "entity_type": "Dataset",
+      "final_name": "FACET",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:facet",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-295",
+      "paper_id": "cvf:ICCV2025:Hirota_Bias_in_Gender_Bias_Benchmarks_How_Spurious_Features_Distort_Evaluation_ICCV_2025",
+      "paper_index": 85,
+      "entity_type": "Dataset",
+      "final_name": "MIAP",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:miap",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-296",
+      "paper_id": "cvf:ICCV2025:Hirota_Bias_in_Gender_Bias_Benchmarks_How_Spurious_Features_Distort_Evaluation_ICCV_2025",
+      "paper_index": 85,
+      "entity_type": "Dataset",
+      "final_name": "PHASE",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:phase",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-299",
+      "paper_id": "cvf:ICCV2025:Hu_Auto-Regressively_Generating_Multi-View_Consistent_Images_ICCV_2025",
+      "paper_index": 86,
+      "entity_type": "Method",
+      "final_name": "Autoregressive model",
+      "source_final_entity_id": null,
+      "entity_id": "method:autoregressive-model",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-305",
+      "paper_id": "cvf:ICCV2025:Li_Global-Aware_Monocular_Semantic_Scene_Completion_with_State_Space_Models_ICCV_2025",
+      "paper_index": 89,
+      "entity_type": "Dataset",
+      "final_name": "Occ-ScanNet",
+      "source_final_entity_id": null,
+      "entity_id": "dataset:occ-scannet",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-306",
+      "paper_id": "cvf:ICCV2025:Li_Global-Aware_Monocular_Semantic_Scene_Completion_with_State_Space_Models_ICCV_2025",
+      "paper_index": 89,
+      "entity_type": "Task",
+      "final_name": "Monocular semantic scene completion",
+      "source_final_entity_id": null,
+      "entity_id": "task:monocular-semantic-scene-completion",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-314",
+      "paper_id": "cvf:ICCV2025:Nikonorov_Color_Matching_Using_Hypernetwork-Based_Kolmogorov-Arnold_Networks_ICCV_2025",
+      "paper_index": 92,
+      "entity_type": "Method",
+      "final_name": "Hypernetwork",
+      "source_final_entity_id": null,
+      "entity_id": "method:hypernetwork",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-315",
+      "paper_id": "cvf:ICCV2025:Nikonorov_Color_Matching_Using_Hypernetwork-Based_Kolmogorov-Arnold_Networks_ICCV_2025",
+      "paper_index": 92,
+      "entity_type": "Method",
+      "final_name": "Kolmogorov-Arnold Networks",
+      "source_final_entity_id": null,
+      "entity_id": "method:kolmogorov-arnold-network",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-319",
+      "paper_id": "cvf:ICCV2025:Shatwell_GT-Loc_Unifying_When_and_Where_in_Images_Through_a_Joint_ICCV_2025",
+      "paper_index": 93,
+      "entity_type": "Task",
+      "final_name": "Text-based image retrieval",
+      "source_final_entity_id": null,
+      "entity_id": "task:image-text-retrieval",
+      "action": "map_new_entity",
+      "reason": "Text-based image retrieval is a directional form of the Image-Text Retrieval task; matching remains a separate entity."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-323",
+      "paper_id": "cvf:ICCV2025:Wang_LightCity_An_Urban_Dataset_for_Outdoor_Inverse_Rendering_and_Reconstruction_ICCV_2025",
+      "paper_index": 95,
+      "entity_type": "Dataset",
+      "final_name": "LightCity",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "New benchmark introduced in P95; paper-local dataset withheld pending independent curation."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-333",
+      "paper_id": "cvf:ICCV2025:Yao_MMReason_An_Open-Ended_Multi-Modal_Multi-Step_Reasoning_Benchmark_for_MLLMs_Toward_ICCV_2025",
+      "paper_index": 98,
+      "entity_type": "Dataset",
+      "final_name": "MMReason",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "New benchmark introduced in P98; paper-local acronym withheld pending independent curation."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-339+338",
+      "paper_id": "cvf:ICCV2025:Zheng_FREE-Merging_Fourier_Transform_for_Efficient_Model_Merging_ICCV_2025",
+      "paper_index": 100,
+      "entity_type": "Task",
+      "final_name": "Model Merging",
+      "source_final_entity_id": null,
+      "entity_id": "task:model-merging",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-342",
+      "paper_id": "cvf:ICCV2025:Zheng_FREE-Merging_Fourier_Transform_for_Efficient_Model_Merging_ICCV_2025",
+      "paper_index": 100,
+      "entity_type": "Method",
+      "final_name": "Fourier transform",
+      "source_final_entity_id": null,
+      "entity_id": "method:fourier-transform",
+      "action": "map_new_entity",
+      "reason": "Typed standard task/method or explicitly named benchmark candidate from B DEV P3; no similarity-based merging."
+    }
+  ],
+  "name_mappings": [
+    {
+      "entity_type": "Dataset",
+      "source_name": "1 Mpx Event Camera Dataset",
+      "source_name_casefold": "1 mpx event camera dataset",
+      "entity_id": "dataset:1mpx-event-camera"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "Aria Digital Twin",
+      "source_name_casefold": "aria digital twin",
+      "entity_id": "dataset:aria-digital-twin"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "BRATS",
+      "source_name_casefold": "brats",
+      "entity_id": "dataset:brats"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "BTCV",
+      "source_name_casefold": "btcv",
+      "entity_id": "dataset:btcv"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "Building3D",
+      "source_name_casefold": "building3d",
+      "entity_id": "dataset:building3d"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "CAD120",
+      "source_name_casefold": "cad120",
+      "entity_id": "dataset:cad120"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "CholecT45",
+      "source_name_casefold": "cholect45",
+      "entity_id": "dataset:cholect45"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "Cityscapes-DVPS",
+      "source_name_casefold": "cityscapes-dvps",
+      "entity_id": "dataset:cityscapes-dvps"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "COCO-gender",
+      "source_name_casefold": "coco-gender",
+      "entity_id": "dataset:coco-gender"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "CUHK-PEDES",
+      "source_name_casefold": "cuhk-pedes",
+      "entity_id": "dataset:cuhk-pedes"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "DeepFashion",
+      "source_name_casefold": "deepfashion",
+      "entity_id": "dataset:deepfashion"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "Ego-Exo4D",
+      "source_name_casefold": "ego-exo4d",
+      "entity_id": "dataset:ego-exo4d"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "EPIC-Sounds",
+      "source_name_casefold": "epic-sounds",
+      "entity_id": "dataset:epic-sounds"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "FACET",
+      "source_name_casefold": "facet",
+      "entity_id": "dataset:facet"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "Gen1",
+      "source_name_casefold": "gen1",
+      "entity_id": "dataset:gen1"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "HICO-DET",
+      "source_name_casefold": "hico-det",
+      "entity_id": "dataset:hico-det"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "ICFG-PEDES",
+      "source_name_casefold": "icfg-pedes",
+      "entity_id": "dataset:icfg-pedes"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "KITTI360Pose",
+      "source_name_casefold": "kitti360pose",
+      "entity_id": "dataset:kitti360pose"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "LaSOT",
+      "source_name_casefold": "lasot",
+      "entity_id": "dataset:lasot"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "MIAP",
+      "source_name_casefold": "miap",
+      "entity_id": "dataset:miap"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "NUS-WIDE",
+      "source_name_casefold": "nus-wide",
+      "entity_id": "dataset:nus-wide"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "Occ-ScanNet",
+      "source_name_casefold": "occ-scannet",
+      "entity_id": "dataset:occ-scannet"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "PASCAL-Context",
+      "source_name_casefold": "pascal-context",
+      "entity_id": "dataset:pascal-context"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "PHASE",
+      "source_name_casefold": "phase",
+      "entity_id": "dataset:phase"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "ProStaTD",
+      "source_name_casefold": "prostatd",
+      "entity_id": "dataset:prostatd"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "ReasonSeg",
+      "source_name_casefold": "reasonseg",
+      "entity_id": "dataset:reasonseg"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "RSTPReid",
+      "source_name_casefold": "rstpreid",
+      "entity_id": "dataset:rstpreid"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "SemKITTI-DVPS",
+      "source_name_casefold": "semkitti-dvps",
+      "entity_id": "dataset:semkitti-dvps"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "SurroundOcc",
+      "source_name_casefold": "surroundocc",
+      "entity_id": "dataset:surroundocc"
+    },
+    {
+      "entity_type": "Dataset",
+      "source_name": "VidHOI",
+      "source_name_casefold": "vidhoi",
+      "entity_id": "dataset:vidhoi"
+    },
+    {
+      "entity_type": "Method",
+      "source_name": "Autoregressive model",
+      "source_name_casefold": "autoregressive model",
+      "entity_id": "method:autoregressive-model"
+    },
+    {
+      "entity_type": "Method",
+      "source_name": "Energy-Based Model",
+      "source_name_casefold": "energy-based model",
+      "entity_id": "method:energy-based-model"
+    },
+    {
+      "entity_type": "Method",
+      "source_name": "Expectation Maximization",
+      "source_name_casefold": "expectation maximization",
+      "entity_id": "method:expectation-maximization"
+    },
+    {
+      "entity_type": "Method",
+      "source_name": "Fourier transform",
+      "source_name_casefold": "fourier transform",
+      "entity_id": "method:fourier-transform"
+    },
+    {
+      "entity_type": "Method",
+      "source_name": "Hypernetwork",
+      "source_name_casefold": "hypernetwork",
+      "entity_id": "method:hypernetwork"
+    },
+    {
+      "entity_type": "Method",
+      "source_name": "Kolmogorov-Arnold Networks",
+      "source_name_casefold": "kolmogorov-arnold networks",
+      "entity_id": "method:kolmogorov-arnold-network"
+    },
+    {
+      "entity_type": "Method",
+      "source_name": "Sharpness-aware Minimization",
+      "source_name_casefold": "sharpness-aware minimization",
+      "entity_id": "method:sharpness-aware-minimization"
+    },
+    {
+      "entity_type": "Method",
+      "source_name": "Unscented Kalman Filter",
+      "source_name_casefold": "unscented kalman filter",
+      "entity_id": "method:unscented-kalman-filter"
+    },
+    {
+      "entity_type": "Method",
+      "source_name": "Visual Auto-Regressive Modeling (VAR)",
+      "source_name_casefold": "visual auto-regressive modeling (var)",
+      "entity_id": "method:visual-autoregressive-modeling"
+    },
+    {
+      "entity_type": "Method",
+      "source_name": "Wavelet Transform",
+      "source_name_casefold": "wavelet transform",
+      "entity_id": "method:wavelet-transform"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "3D Object Recognition",
+      "source_name_casefold": "3d object recognition",
+      "entity_id": "task:3d-object-recognition"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "3D Occupancy Perception",
+      "source_name_casefold": "3d occupancy perception",
+      "entity_id": "task:3d-occupancy-perception"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "3D Occupancy Prediction",
+      "source_name_casefold": "3d occupancy prediction",
+      "entity_id": "task:3d-occupancy-prediction"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "3D scene flow prediction",
+      "source_name_casefold": "3d scene flow prediction",
+      "entity_id": "task:3d-scene-flow-prediction"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "3D Semantic Occupancy Prediction",
+      "source_name_casefold": "3d semantic occupancy prediction",
+      "entity_id": "task:3d-semantic-occupancy-prediction"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "4D Occupancy Forecasting",
+      "source_name_casefold": "4d occupancy forecasting",
+      "entity_id": "task:4d-occupancy-forecasting"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Adversarial Robustness",
+      "source_name_casefold": "adversarial robustness",
+      "entity_id": "task:adversarial-robustness"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Curve Shape Analysis",
+      "source_name_casefold": "curve shape analysis",
+      "entity_id": "task:curve-shape-analysis"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Human Pose Transfer",
+      "source_name_casefold": "human pose transfer",
+      "entity_id": "task:human-pose-transfer"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Image-Text Matching",
+      "source_name_casefold": "image-text matching",
+      "entity_id": "task:image-text-matching"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Image-Text Retrieval",
+      "source_name_casefold": "image-text retrieval",
+      "entity_id": "task:image-text-retrieval"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Image-to-image Translation",
+      "source_name_casefold": "image-to-image translation",
+      "entity_id": "task:image-to-image-translation"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Incremental object detection",
+      "source_name_casefold": "incremental object detection",
+      "entity_id": "task:incremental-object-detection"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Interactive Traffic Scenario Understanding",
+      "source_name_casefold": "interactive traffic scenario understanding",
+      "entity_id": "task:interactive-traffic-scenario-understanding"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Model Merging",
+      "source_name_casefold": "model merging",
+      "entity_id": "task:model-merging"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Monocular semantic scene completion",
+      "source_name_casefold": "monocular semantic scene completion",
+      "entity_id": "task:monocular-semantic-scene-completion"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Multi-view Multi-label Classification",
+      "source_name_casefold": "multi-view multi-label classification",
+      "entity_id": "task:multi-view-multi-label-classification"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Non-rigid 3D Shape Matching",
+      "source_name_casefold": "non-rigid 3d shape matching",
+      "entity_id": "task:non-rigid-3d-shape-matching"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Open-set object detection",
+      "source_name_casefold": "open-set object detection",
+      "entity_id": "task:open-set-object-detection"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Open-set video human-object interaction detection",
+      "source_name_casefold": "open-set video human-object interaction detection",
+      "entity_id": "task:open-set-video-human-object-interaction-detection"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Reasoning Segmentation",
+      "source_name_casefold": "reasoning segmentation",
+      "entity_id": "task:reasoning-segmentation"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Shape Analysis",
+      "source_name_casefold": "shape analysis",
+      "entity_id": "task:shape-analysis"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Skill Assessment",
+      "source_name_casefold": "skill assessment",
+      "entity_id": "task:skill-assessment"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Temporal Action Detection",
+      "source_name_casefold": "temporal action detection",
+      "entity_id": "task:temporal-action-detection"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Text-based image retrieval",
+      "source_name_casefold": "text-based image retrieval",
+      "entity_id": "task:image-text-retrieval"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Traffic Scenario Understanding",
+      "source_name_casefold": "traffic scenario understanding",
+      "entity_id": "task:traffic-scenario-understanding"
+    },
+    {
+      "entity_type": "Task",
+      "source_name": "Transferability Measurement",
+      "source_name_casefold": "transferability measurement",
+      "entity_id": "task:transferability-measurement"
+    }
+  ],
+  "withheld_proposals": [
+    {
+      "record_id": "AB-ref-AB-dev-103",
+      "paper_id": "cvf:CVPR2024:Mais_FISBe_A_Real-World_Benchmark_Dataset_for_Instance_Segmentation_of_Long-Range_CVPR_2024",
+      "paper_index": 10,
+      "entity_type": "Dataset",
+      "final_name": "FlyLight Instance Segmentation Benchmark (FISBe)",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "Newly released benchmark in P10; paper-local acronym is not promoted to a global trend entity without independent curation."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-105",
+      "paper_id": "cvf:CVPR2024:Pu_M3-UDA_A_New_Benchmark_for_Unsupervised_Domain_Adaptive_Fetal_Cardiac_CVPR_2024",
+      "paper_index": 12,
+      "entity_type": "Dataset",
+      "final_name": "CardiacUDA",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "Collected dataset in P12; paper-local name is not promoted without independent curation."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-106",
+      "paper_id": "cvf:CVPR2024:Pu_M3-UDA_A_New_Benchmark_for_Unsupervised_Domain_Adaptive_Fetal_Cardiac_CVPR_2024",
+      "paper_index": 12,
+      "entity_type": "Dataset",
+      "final_name": "Fetal Cardiac Structure (FCS)",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "Collected dataset in P12; generic acronym and paper-local evidence are insufficient for a global dataset entity."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-156",
+      "paper_id": "cvf:CVPR2025:Ryu_Towards_Scalable_Human-aligned_Benchmark_for_Text-guided_Image_Editing_CVPR_2025",
+      "paper_index": 35,
+      "entity_type": "Dataset",
+      "final_name": "HATIE",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "New benchmark introduced in P35; only paper-local name evidence in this DEV curation."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-169",
+      "paper_id": "cvf:CVPR2026:Fan_M4Human_A_Large-Scale_Multimodal_mmWave_Radar_Benchmark_for_Human_Mesh_CVPR_2026",
+      "paper_index": 41,
+      "entity_type": "Dataset",
+      "final_name": "M4Human",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "New dataset introduced in P41; only paper-local acronym evidence in this DEV curation."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-191",
+      "paper_id": "cvf:CVPR2026:Qu_A_Self-Conditioned_Representation_Guided_Diffusion_Model_for_Realistic_Text-to-LiDAR_Scene_CVPR_2026",
+      "paper_index": 51,
+      "entity_type": "Dataset",
+      "final_name": "T2nuScenes",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "New Text-LiDAR benchmark constructed in P51; do not collapse to nuScenes or promote the paper-local name."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-217",
+      "paper_id": "cvf:ICCV2023:Agarwal_Ordered_Atomic_Activity_for_Fine-grained_Interactive_Traffic_Scenario_Understanding_ICCV_2023",
+      "paper_index": 61,
+      "entity_type": "Dataset",
+      "final_name": "OATS",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "Only paper-local acronym evidence in P61; ambiguous acronym withheld pending independent dataset curation."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-238",
+      "paper_id": "cvf:ICCV2023:Liu_LoTE-Animal_A_Long_Time-span_Dataset_for_Endangered_Animal_Behavior_Understanding_ICCV_2023",
+      "paper_index": 68,
+      "entity_type": "Dataset",
+      "final_name": "LoTE-Animal",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "Newly presented dataset in P68; paper-local name withheld pending independent curation."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-240",
+      "paper_id": "cvf:ICCV2023:Liu_Seeing_Beyond_the_Patch_Scale-Adaptive_Semantic_Segmentation_of_High-resolution_Remote_ICCV_2023",
+      "paper_index": 69,
+      "entity_type": "Dataset",
+      "final_name": "WUSU",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "Explicitly newly constructed dataset in P69; paper-local acronym withheld."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-323",
+      "paper_id": "cvf:ICCV2025:Wang_LightCity_An_Urban_Dataset_for_Outdoor_Inverse_Rendering_and_Reconstruction_ICCV_2025",
+      "paper_index": 95,
+      "entity_type": "Dataset",
+      "final_name": "LightCity",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "New benchmark introduced in P95; paper-local dataset withheld pending independent curation."
+    },
+    {
+      "record_id": "AB-ref-AB-dev-333",
+      "paper_id": "cvf:ICCV2025:Yao_MMReason_An_Open-Ended_Multi-Modal_Multi-Step_Reasoning_Benchmark_for_MLLMs_Toward_ICCV_2025",
+      "paper_index": 98,
+      "entity_type": "Dataset",
+      "final_name": "MMReason",
+      "source_final_entity_id": null,
+      "entity_id": null,
+      "action": "withhold_null",
+      "reason": "New benchmark introduced in P98; paper-local acronym withheld pending independent curation."
+    }
+  ],
+  "validation": {
+    "extractor_model": "blank",
+    "extractor_runtime": "spacy-3.8.18:blank-0.0.0:sentencizer-1",
+    "globally_ambiguous_tokenized_aliases": 0,
+    "v4_ids_names_definitions_preserved": true,
+    "v4_aliases_preserved": true,
+    "proposal_mapping_records": 79,
+    "dictionary_entities": 221,
+    "source_mapping_fields_unchanged": true,
+    "all_new_entity_examples_match_proposal_provenance": true,
+    "backlog_record_overlap": 0,
+    "base_dictionary_hash_unchanged": true
+  },
+  "c2_surface_alias_changes": [
+    {
+      "entity_id": "task:image-restoration",
+      "added_aliases": [
+        "UHD restoration"
+      ],
+      "reason": "C2 exact standard surface from locked DEV; retain canonical definition and all v4 aliases."
+    },
+    {
+      "entity_id": "task:image-super-resolution",
+      "added_aliases": [
+        "Super-Resolution"
+      ],
+      "reason": "C2 exact standard surface from locked DEV; retain canonical definition and all v4 aliases."
+    },
+    {
+      "entity_id": "task:human-pose-estimation",
+      "added_aliases": [
+        "3D human shape and pose estimation"
+      ],
+      "reason": "C2 exact standard surface from locked DEV; retain canonical definition and all v4 aliases."
+    },
+    {
+      "entity_id": "task:domain-adaptation",
+      "added_aliases": [
+        "domain adaptive",
+        "domain-adaptive"
+      ],
+      "reason": "C2 exact standard surface from locked DEV; retain canonical definition and all v4 aliases."
+    },
+    {
+      "entity_id": "task:visual-localization",
+      "added_aliases": [
+        "3D point cloud localization"
+      ],
+      "reason": "C2 exact standard surface from locked DEV; retain canonical definition and all v4 aliases."
+    },
+    {
+      "entity_id": "task:camera-pose-estimation",
+      "added_aliases": [
+        "camera pose estimations"
+      ],
+      "reason": "C2 exact standard surface from locked DEV; retain canonical definition and all v4 aliases."
+    },
+    {
+      "entity_id": "method:self-supervised-learning",
+      "added_aliases": [
+        "self-supervised"
+      ],
+      "reason": "C2 exact standard surface from locked DEV; retain canonical definition and all v4 aliases."
+    },
+    {
+      "entity_id": "method:vision-language-model",
+      "added_aliases": [
+        "Multimodal LLM",
+        "Multimodal LLMs"
+      ],
+      "reason": "C2 exact standard surface from locked DEV; retain canonical definition and all v4 aliases."
+    },
+    {
+      "entity_id": "method:multi-task-learning",
+      "added_aliases": [
+        "multi-task"
+      ],
+      "reason": "C2 exact standard surface from locked DEV; retain canonical definition and all v4 aliases."
+    },
+    {
+      "entity_id": "method:in-context-learning",
+      "added_aliases": [
+        "In-Context Analogy Learning"
+      ],
+      "reason": "C2 exact standard surface from locked DEV; retain canonical definition and all v4 aliases."
+    },
+    {
+      "entity_id": "method:wavelet-transform",
+      "added_aliases": [
+        "wavelet domain"
+      ],
+      "reason": "C2 exact standard surface from locked DEV; retain canonical definition and all v4 aliases."
+    }
+  ],
+  "reviewed_reference_commit": "5b09bf6a8e716001d48477827c390e10aa96577a",
+  "reviewed_reference_sha256_lf": "a55dc86b97008c9d999e722d42886b83136518328cb392fb5f9de9d01aca7359",
+  "proposal_rows_verified_against_reviewed_reference": true,
+  "dictionary_sha256_lf": "29093f7f14f8bc198e1eb2228b33b2bc6e8ffb34579b7a8e396dc84a0b66d656"
+}
