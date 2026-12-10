@@ -11,7 +11,7 @@
   "editions": [
     {"name": "CVPR2024", "venue_id": "venue:CVPR:2024:main", "snapshots_dir": "data/processed/cvpr2024/a5_350/paper_snapshots", "h5_dir": "data/processed/cvpr2024/a5_350"},
     {"name": "CVPR2025", "venue_id": "venue:CVPR:2025:main", "snapshots_dir": "data/processed/cvpr2025/snapshots", "h5_dir": "data/processed/cvpr2025/h5"},
-    {"name": "CVPR2026", "venue_id": "venue:CVPR:2026:main", "snapshots_dir": "data/processed/cvpr2026/snapshots", "h5_dir": "data/processed/cvpr2026/h5_v5"},
+    {"name": "CVPR2026", "venue_id": "venue:CVPR:2026:main", "snapshots_dir": "data/processed/cvpr2026/h5_metadata_v2_r2/paper_snapshots", "h5_dir": "data/processed/cvpr2026/h5_metadata_v2_r2"},
     {"name": "ICCV2023", "venue_id": "venue:ICCV:2023:main", "snapshots_dir": "data/processed/iccv2023/trend/snapshots", "h5_dir": "data/processed/iccv2023/trend/h5"},
     {"name": "ICCV2025", "venue_id": "venue:ICCV:2025:main", "snapshots_dir": "data/processed/iccv2025/snapshots", "h5_dir": "data/processed/iccv2025/h5"}
   ]

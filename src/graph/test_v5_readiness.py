@@ -48,7 +48,8 @@ class V5ReadinessTests(unittest.TestCase):
         self.assertEqual(graph_cfg["output_dir"], "data/processed/mxh_cv_trend_v5/graph")
         self.assertEqual(graph_cfg["nlp_manifest"], "data/processed/mxh_cv_trend_v5/nlp/snapshot_manifest.json")
         by_ed = {e["name"]: e for e in graph_cfg["editions"]}
-        self.assertEqual(by_ed["CVPR2026"]["h5_dir"], "data/processed/cvpr2026/h5_v5")
+        self.assertEqual(by_ed["CVPR2026"]["h5_dir"], "data/processed/cvpr2026/h5_metadata_v2_r2")
+        self.assertEqual(by_ed["CVPR2026"]["snapshots_dir"], "data/processed/cvpr2026/h5_metadata_v2_r2/paper_snapshots")
 
         sna_cfg = json.loads((REPO_ROOT / "config/b_sna_v5.json").read_text(encoding="utf-8"))
         self.assertEqual(sna_cfg["snapshot"], "data/processed/mxh_cv_trend_v5/graph")
