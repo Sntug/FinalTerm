@@ -23,6 +23,7 @@ def run(url, out):
 
     def capture(page, name):
         idle(page)
+        assert page.get_by_test_id("stSidebar").locator("input, [role=combobox], [role=slider], [role=switch]").count() == 0, name + ": sidebar has filters"
         page.screenshot(path=str(out / (name + ".png")), full_page=True)
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 2"), name + ": horizontal overflow"
         checks.append(name)
@@ -52,8 +53,8 @@ def run(url, out):
         assert frame.evaluate("network.body.data.nodes.length") > 0
         assert frame.evaluate("network.body.data.edges.get().every(e => !e.arrows)")
         capture(page, "network_desktop")
-        sidebar.get_by_text("Lọc nhóm kết nối chặt chẽ", exact=True).click()
-        expect(sidebar.get_by_text("Số kết nối tối thiểu trong lõi (k-core)", exact=True)).to_be_visible()
+        page.get_by_text("Tùy chọn hiển thị & lõi kết nối", exact=True).click()
+        expect(page.get_by_text("Số kết nối tối thiểu trong lõi (k-core)", exact=True)).to_be_visible()
         page.get_by_text("Cách xếp hạng · PageRank", exact=True).click()
         expect(page.get_by_text("PageRank tính vị trí", exact=False)).to_be_visible()
         checks.append("advanced_network_controls_and_method")
@@ -69,6 +70,16 @@ def run(url, out):
         expect(page.get_by_role("heading", name="Xu hướng nghiên cứu", exact=True)).to_be_visible()
         expect(page.get_by_text("350/350", exact=True)).to_be_visible()
         capture(page, "trends_desktop")
+        expect(page.get_by_role("combobox", name="Cặp kỳ so sánh", exact=True)).to_have_count(0)
+        for label, name in [("Tăng / giảm", "changes"), ("Mới nổi", "emerging"), ("CVPR và ICCV 2025", "venue_gap")]:
+            page.get_by_role("tab", name=label, exact=True).click()
+            expect(page.get_by_role("combobox", name="Kỳ xem mức phổ biến", exact=True)).to_have_count(0)
+            if name == "venue_gap":
+                expect(page.get_by_role("combobox", name="Hội nghị", exact=True)).to_have_count(0)
+            else:
+                expect(page.get_by_role("combobox", name="Cặp kỳ so sánh", exact=True)).to_be_visible()
+            capture(page, name + "_filters_desktop")
+        page.get_by_role("tab", name="Phổ biến", exact=True).click()
         page.get_by_role("tab", name="Tăng / giảm", exact=True).click()
         expect(page.get_by_text("↑ Xanh:", exact=False)).to_be_visible()
         page.get_by_text("Đọc kết quả tăng / giảm như thế nào?", exact=True).click()
@@ -77,8 +88,8 @@ def run(url, out):
         page.get_by_text("Xem bảng và chọn kết quả khác", exact=True).first.click()
         expect(page.get_by_test_id("stDataFrame").first).to_be_visible()
         checks.append("trend_methods_and_full_table")
-        sidebar.get_by_role("textbox", name="Tìm chủ đề", exact=True).fill("method:diffusion-model")
-        sidebar.get_by_role("textbox", name="Tìm chủ đề", exact=True).press("Enter")
+        page.get_by_role("textbox", name="Tìm chủ đề", exact=True).fill("method:diffusion-model")
+        page.get_by_role("textbox", name="Tìm chủ đề", exact=True).press("Enter")
         page.get_by_role("link", name="Xem chủ đề phổ biến: Diffusion Model").click()
         expect(page.get_by_role("heading", name="Diffusion Model", exact=True)).to_be_visible()
         capture(page, "topic_desktop")
@@ -114,6 +125,14 @@ def run(url, out):
             mobile.goto(url.rstrip("/") + path)
             expect(mobile.get_by_role("heading", name=heading, exact=True)).to_be_visible()
             capture(mobile, name)
+            if name == "trends_mobile":
+                for label, shot in [("Tăng / giảm", "changes"), ("Mới nổi", "emerging"), ("CVPR và ICCV 2025", "venue_gap")]:
+                    mobile.get_by_role("tab", name=label, exact=True).click()
+                    capture(mobile, shot + "_filters_mobile")
+            if name == "topic_mobile":
+                mobile.get_by_role("tab", name="Hợp tác quốc gia", exact=True).click()
+                expect(mobile.get_by_test_id("stSlider").filter(visible=True)).to_have_count(1)
+                capture(mobile, "country_filters_mobile")
             if name == "network_mobile":
                 mobile.get_by_role("heading", name="Ai có vị trí nổi bật trong mạng?").scroll_into_view_if_needed()
                 mobile.frames[1].locator("canvas").wait_for()
@@ -130,10 +149,13 @@ def run(url, out):
                 checks.append("mobile_navigation")
                 mobile.get_by_test_id("stSidebar").get_by_role("link", name="Xu hướng nghiên cứu", exact=True).click()
                 expect(mobile.get_by_role("heading", name="Xu hướng nghiên cứu", exact=True)).to_be_visible()
-                mobile.get_by_test_id("stSidebar").get_by_role("textbox", name="Tìm chủ đề", exact=True).fill("no-such-topic")
-                mobile.get_by_test_id("stSidebar").get_by_role("textbox", name="Tìm chủ đề", exact=True).press("Enter")
-                mobile.get_by_test_id("stSidebar").get_by_role("button", name="Xóa bộ lọc chủ đề", exact=True).click()
-                expect(mobile.get_by_test_id("stSidebar").get_by_role("textbox", name="Tìm chủ đề", exact=True)).to_have_value("")
+                mobile.get_by_test_id("stSidebar").get_by_role("button", name="Collapse sidebar", exact=True).click()
+                expect(mobile.get_by_test_id("stSidebar")).to_have_attribute("data-collapsed", "true")
+                idle(mobile)
+                mobile.get_by_role("textbox", name="Tìm chủ đề", exact=True).fill("no-such-topic")
+                mobile.get_by_role("textbox", name="Tìm chủ đề", exact=True).press("Enter")
+                mobile.get_by_role("button", name="Xóa bộ lọc chủ đề", exact=True).click()
+                expect(mobile.get_by_role("textbox", name="Tìm chủ đề", exact=True)).to_have_value("")
                 checks.append("mobile_filter_and_reset")
             mobile_context.close()
         browser.close()

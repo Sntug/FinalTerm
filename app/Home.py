@@ -54,10 +54,3 @@ if sna:
     network, distances = sna["coauthor"], sna["distances"]
     st.info(f"Trong mẫu này, {distances['reachable_share']:.1%} cặp tác giả có đường kết nối. "
             "Các nhóm hợp tác còn tách biệt; chưa đủ bằng chứng để kết luận mạng có tính chất thế giới nhỏ.")
-
-with st.expander("Cách đọc số liệu và phạm vi kết luận"):
-    st.write("**Tỷ trọng chủ đề = số bài có chủ đề / số bài đủ điều kiện của kỳ.** Một bài có thể có nhiều chủ đề; tổng tỷ trọng không nhất thiết bằng 100%.")
-    st.write("**PageRank** đo vị trí trong mạng hợp tác của mẫu này; không phải chất lượng công trình hoặc mức nổi tiếng toàn ngành.")
-    st.write("Chủ đề được trích từ tiêu đề và abstract. Thiếu thông tin tác giả, tổ chức hoặc chủ đề có thể làm giảm độ phủ phân tích.")
-    st.caption("Nguồn: bảng xu hướng đã kiểm hash và kết quả SNA đã lưu có cùng snapshot. Trang tổng quan không cần kết nối Neo4j.")
-    st.code(bundle["config"]["snapshot_id"], language=None)

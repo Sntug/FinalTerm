@@ -94,19 +94,22 @@ with st.expander("Cách tìm câu trả lời · GraphRAG & mô hình ngôn ng�
     settings = engine.slm_config(config)
     st.caption("Mô hình cấu hình: " + str(settings.get("model", "xem cấu hình SLM")) + ". Bật diễn giải trong Tùy chọn trả lời khi Ollama sẵn sàng. Số liệu được đối chiếu trước khi hiển thị.")
 turns = st.session_state.setdefault("rag_turns", [])
-with st.sidebar.expander("Tùy chọn trả lời"):
-    use_slm = st.toggle("Thêm diễn giải bằng mô hình ngôn ngữ (SLM)", value=False,
+with st.container(border=True, key="chat-options"):
+    options, actions = st.columns([3, 1], vertical_alignment="bottom")
+    with options.expander("Tùy chọn trả lời"):
+        use_slm = st.toggle("Thêm diễn giải bằng mô hình ngôn ngữ (SLM)", value=False,
                             help="Bật khi Ollama đã sẵn sàng. Khi tắt, câu trả lời vẫn truy xuất bảng và đồ thị theo luật.")
-if st.sidebar.button("Xóa hội thoại"):
-    turns.clear()
+    if actions.button("Xóa hội thoại", width="stretch"):
+        turns.clear()
+    context_display = st.container()
 context = turns[-1]["context"] if turns else {}
 parts = [context.get("conference"),
          f"{context['edition_from']} → {context['edition_to']}" if context.get("edition_from") else None,
          f"kỳ {context['venue_edition']}" if context.get("venue_edition") else None,
          f"chủ đề {context['topic_id']}" if context.get("topic_id") else None,
          f"nhóm {context['community_id']}" if context.get("community_id") else None]
-st.sidebar.markdown("**Ngữ cảnh đang xét**")
-st.sidebar.write(" · ".join(part for part in parts if part) or "chưa có")
+with context_display:
+    st.caption("Ngữ cảnh đang xét: " + (" · ".join(part for part in parts if part) or "chưa có"))
 
 asked = None
 if not turns:

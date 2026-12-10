@@ -54,40 +54,43 @@ c.metric("Nhóm trong cụm lớn nhất", louvain["communities"], help="Louvain
 d.metric("Tác giả trong cụm lớn nhất / tổng (LCC)", f"{network['lcc_nodes']:,}/{network['nodes']:,}")
 st.caption("Số liệu toàn mẫu · Bộ lọc chỉ đổi danh sách và hình kết nối ở tab đầu tiên.")
 
-st.sidebar.header("Lọc xếp hạng & kết nối")
-kind = st.sidebar.radio("Mạng", ["Tác giả", "Tổ chức"])
-choice = st.sidebar.selectbox("Kỳ", ["Tất cả"] + editions, disabled=graph is None)
-edition = None if choice == "Tất cả" or graph is None else choice
-with st.sidebar.expander("Số kết quả hiển thị"):
-    top_n = st.slider("Số tác giả / tổ chức", 5, 100, 20)
-if kind == "Tác giả":
-    id_column = "author_id"
-    table = author_pagerank.merge(kcore.drop(columns="name"), on="author_id", how="left")
-    max_core = int(kcore.core_number.max()) if len(kcore) else 0
-    with st.sidebar.expander("Lọc nhóm kết nối chặt chẽ"):
-        min_core = st.slider("Số kết nối tối thiểu trong lõi (k-core)", 0, max(1, max_core), 0, key="min_core",
-                                help="Giữ tác giả thuộc lõi k: mỗi người có ít nhất k kết nối trong lõi.")
-    table = table[table.core_number >= min_core]
-    in_edition = ranked_groups(ranking, edition).community_id if edition else sizes.index
-    community = st.sidebar.selectbox("Nhóm hợp tác", ["Tất cả"] + list(in_edition), key="network_group",
-        format_func=lambda cid: cid if cid == "Tất cả" else f"{cid} · {sizes[cid]} tác giả · {hubs.get(cid, '?')}")
-    if community != "Tất cả":
-        table = table[table.community_id == community]
-else:
-    id_column, community = "institution_id", "Tất cả"
-    table = load_table("pagerank_institution")
-search = st.sidebar.text_input("Tìm tác giả / tổ chức", placeholder="Nhập tên cần tìm", key="network_search")
-if edition:
-    counts = edition_members(graph, edition)
-    table = table[table[id_column].isin(counts)]
-    table = table.assign(n_edition_papers=table[id_column].map(counts))
-if search.strip():
-    table = table[table["name"].str.contains(search.strip(), case=False, regex=False, na=False)]
-top = table.sort_values("rank").head(top_n)
-
 rank_tab, groups_tab, distance_tab, coverage_tab = st.tabs(
     ["Ai nổi bật?", "Nhóm hợp tác", "Khoảng cách kết nối", "Dữ liệu & giới hạn"])
 with rank_tab:
+    with st.container(border=True, key="network-filters"):
+        st.markdown("**Lọc xếp hạng & kết nối**")
+        fields = st.columns(3)
+        kind = fields[0].radio("Mạng", ["Tác giả", "Tổ chức"], horizontal=True)
+        choice = fields[1].selectbox("Kỳ", ["Tất cả"] + editions, disabled=graph is None)
+        edition = None if choice == "Tất cả" or graph is None else choice
+        if kind == "Tác giả":
+            id_column = "author_id"
+            table = author_pagerank.merge(kcore.drop(columns="name"), on="author_id", how="left")
+            max_core = int(kcore.core_number.max()) if len(kcore) else 0
+            in_edition = ranked_groups(ranking, edition).community_id if edition else sizes.index
+            community = fields[2].selectbox("Nhóm hợp tác", ["Tất cả"] + list(in_edition), key="network_group",
+                format_func=lambda cid: cid if cid == "Tất cả" else f"{cid} · {sizes[cid]} tác giả · {hubs.get(cid, '?')}")
+            if community != "Tất cả":
+                table = table[table.community_id == community]
+        else:
+            id_column, community = "institution_id", "Tất cả"
+            table = load_table("pagerank_institution")
+        search = st.text_input("Tìm tác giả / tổ chức", placeholder="Nhập tên cần tìm", key="network_search")
+        with st.expander("Tùy chọn hiển thị & lõi kết nối"):
+            options = st.columns(2)
+            top_n = options[0].slider("Số tác giả / tổ chức", 5, 100, 20)
+            if kind == "Tác giả":
+                min_core = options[1].slider("Số kết nối tối thiểu trong lõi (k-core)", 0, max(1, max_core), 0, key="min_core",
+                                              help="Giữ tác giả thuộc lõi k: mỗi người có ít nhất k kết nối trong lõi.")
+                table = table[table.core_number >= min_core]
+        if edition:
+            counts = edition_members(graph, edition)
+            table = table[table[id_column].isin(counts)]
+            table = table.assign(n_edition_papers=table[id_column].map(counts))
+        if search.strip():
+            table = table[table["name"].str.contains(search.strip(), case=False, regex=False, na=False)]
+        top = table.sort_values("rank").head(top_n)
+
     st.subheader("Ai có vị trí nổi bật trong mạng?")
     st.caption(f"Đang xem: {kind} · {edition or 'Tất cả kỳ'} · {len(top)}/{len(table)} kết quả khớp bộ lọc.")
     if top.empty:
