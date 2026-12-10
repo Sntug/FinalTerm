@@ -1,0 +1,287 @@
+{
+  "version": "v5-1750-NLP-package-1",
+  "candidate_commit": "fb00a3f15956f52e50769efe34f25a8213ffe73f",
+  "snapshot_id": "snapshot:v2:23eb490f73369c2352419732fa8e4c8c66a4dbfd831beb04583533d235e84c32",
+  "metadata_dependency": "data/processed/cvpr2026/h5_metadata_v2_r2/snapshot_manifest.json",
+  "files": [
+    {
+      "path": "config/a_h7_freeze_v1.json",
+      "bytes": 2786,
+      "sha256": "796ec5ddd66f749679183fff00cb25f14fa86b5d3779729ec53a99de611a7fcf",
+      "sha256_lf": "796ec5ddd66f749679183fff00cb25f14fa86b5d3779729ec53a99de611a7fcf"
+    },
+    {
+      "path": "config/a_h7_v5_corpus.json",
+      "bytes": 918,
+      "sha256": "b3dd0411d66f57616c3b2e018bcdcc823cc983c1a752e0ff0efa4927258510e6",
+      "sha256_lf": "b3dd0411d66f57616c3b2e018bcdcc823cc983c1a752e0ff0efa4927258510e6"
+    },
+    {
+      "path": "config/a_h7_v5_release.json",
+      "bytes": 1694,
+      "sha256": "261ab85f6925ee1ed23df34b37554a3edf6ac10fc087dba6386ac2c67c61db8c",
+      "sha256_lf": "261ab85f6925ee1ed23df34b37554a3edf6ac10fc087dba6386ac2c67c61db8c"
+    },
+    {
+      "path": "config/a_slm_inference_v1.json",
+      "bytes": 18336,
+      "sha256": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab",
+      "sha256_lf": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab"
+    },
+    {
+      "path": "config/a_trend_dictionary_v4.json",
+      "bytes": 83740,
+      "sha256": "7efccdecdd2e415f566fc7176415882693966c2d5228f107f9360a2d6520dede",
+      "sha256_lf": "7efccdecdd2e415f566fc7176415882693966c2d5228f107f9360a2d6520dede"
+    },
+    {
+      "path": "config/a_trend_dictionary_v5.json",
+      "bytes": 137899,
+      "sha256": "29093f7f14f8bc198e1eb2228b33b2bc6e8ffb34579b7a8e396dc84a0b66d656",
+      "sha256_lf": "29093f7f14f8bc198e1eb2228b33b2bc6e8ffb34579b7a8e396dc84a0b66d656"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v5/nlp/edges.csv",
+      "bytes": 1047617,
+      "sha256": "d1cf3cd2267a4cbeee25718f8f12eebf8a6b8a80dda500903ee66a38fb3946e8",
+      "sha256_lf": "d1cf3cd2267a4cbeee25718f8f12eebf8a6b8a80dda500903ee66a38fb3946e8"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v5/nlp/evidence.jsonl",
+      "bytes": 24853198,
+      "sha256": "adcce6557e6e3321116f70c1a0bd8c5cc5a50ba2e2a6028959ec749dc62a0bc1",
+      "sha256_lf": "adcce6557e6e3321116f70c1a0bd8c5cc5a50ba2e2a6028959ec749dc62a0bc1"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v5/nlp/inference_provenance.jsonl",
+      "bytes": 2379489,
+      "sha256": "6d3917b1378404809e5291844a14a4d16c0f85cd8ec1d9b7757b86610688311c",
+      "sha256_lf": "6d3917b1378404809e5291844a14a4d16c0f85cd8ec1d9b7757b86610688311c"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v5/nlp/needs_review.csv",
+      "bytes": 7198543,
+      "sha256": "718b8de6e099d2c5e8591d84cb422aee4418fe760d30600d54361889b6131037",
+      "sha256_lf": "718b8de6e099d2c5e8591d84cb422aee4418fe760d30600d54361889b6131037"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v5/nlp/ner_predictions.jsonl",
+      "bytes": 18478317,
+      "sha256": "defce44f98841e440920922978292cfadd9552d63b0e88424142210e0155c5cd",
+      "sha256_lf": "defce44f98841e440920922978292cfadd9552d63b0e88424142210e0155c5cd"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v5/nlp/nodes.csv",
+      "bytes": 246914,
+      "sha256": "3f99c031a8ff2fd52b14aae32e40c0fddda6ec7b807d63643d5981a9c72a32ad",
+      "sha256_lf": "3f99c031a8ff2fd52b14aae32e40c0fddda6ec7b807d63643d5981a9c72a32ad"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v5/nlp/postprocess_audit.jsonl",
+      "bytes": 3163697,
+      "sha256": "13044f96c8b81b3321ffaf93b69b612f63500ff378b492fdff40b73acde6f969",
+      "sha256_lf": "13044f96c8b81b3321ffaf93b69b612f63500ff378b492fdff40b73acde6f969"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v5/nlp/relation_predictions.jsonl",
+      "bytes": 1700779,
+      "sha256": "d78632edde792f713677969fc1ad194c3f1b3e372898bb2db706ef9c8d88f006",
+      "sha256_lf": "d78632edde792f713677969fc1ad194c3f1b3e372898bb2db706ef9c8d88f006"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v5/nlp/snapshot_manifest.json",
+      "bytes": 4827,
+      "sha256": "67ec8d2b6996fddd71487c1960f6b247c6e8ef00bd8ef18e7314fdfb5dfaec07",
+      "sha256_lf": "67ec8d2b6996fddd71487c1960f6b247c6e8ef00bd8ef18e7314fdfb5dfaec07"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v5/nlp/summary.json",
+      "bytes": 3899,
+      "sha256": "4c4377b2fc38ce407130fb4a9efc32e1f52eae8e1cb7ac40acd45ac218b147f6",
+      "sha256_lf": "4c4377b2fc38ce407130fb4a9efc32e1f52eae8e1cb7ac40acd45ac218b147f6"
+    },
+    {
+      "path": "handoff/a/v5/A_V5_DATA_FOR_B.md",
+      "bytes": 5907,
+      "sha256": "5d6e6b146a68a7d09c4020c0e5f6d7aaebb5b22b9d8de7ca0a9893f406b1496c",
+      "sha256_lf": "5d6e6b146a68a7d09c4020c0e5f6d7aaebb5b22b9d8de7ca0a9893f406b1496c"
+    },
+    {
+      "path": "outputs/trend/v5/audit/c1_dev_A/dev_inventory_A.csv",
+      "bytes": 39580,
+      "sha256": "337fca847efa35ca2fc7b5a1ed8939e5145c24832d24ba6538202fb6a36a35da",
+      "sha256_lf": "337fca847efa35ca2fc7b5a1ed8939e5145c24832d24ba6538202fb6a36a35da"
+    },
+    {
+      "path": "outputs/trend/v5/audit/c2_lock_fb00a3f1_practical.json",
+      "bytes": 3926,
+      "sha256": "deb26888a9d692f38b90a8354535d6ee0b2bce94030aaaa953456796f2e78f1c",
+      "sha256_lf": "deb26888a9d692f38b90a8354535d6ee0b2bce94030aaaa953456796f2e78f1c"
+    },
+    {
+      "path": "outputs/trend/v5/c2_A_dev/predictions_v5_dev.jsonl",
+      "bytes": 133421,
+      "sha256": "5254c2b71eaa877dbe15286bcd52d3258d454a3a1cbc430d768a9e7092647aaf",
+      "sha256_lf": "5254c2b71eaa877dbe15286bcd52d3258d454a3a1cbc430d768a9e7092647aaf"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/holdout_inventory_A.csv",
+      "bytes": 11921,
+      "sha256": "55437a7a7cad70c2c561ad676e23da29948d328e11794e4b9b7c909dd51fdff9",
+      "sha256_lf": "55437a7a7cad70c2c561ad676e23da29948d328e11794e4b9b7c909dd51fdff9"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/predictions_v5_holdout_A.jsonl",
+      "bytes": 16606,
+      "sha256": "d31443bb136c7f025bd038d5f26a11864971b4b9e64c96557a97122eccf7216e",
+      "sha256_lf": "d31443bb136c7f025bd038d5f26a11864971b4b9e64c96557a97122eccf7216e"
+    },
+    {
+      "path": "outputs/trend/v5/data_delivery_verification.json",
+      "bytes": 3647,
+      "sha256": "8f0b04a6332f79e31cc4d40bce1e85fd621990f7549f07fa830c69ed28094e8a",
+      "sha256_lf": "8f0b04a6332f79e31cc4d40bce1e85fd621990f7549f07fa830c69ed28094e8a"
+    },
+    {
+      "path": "src/gold/topic_coverage_holdout_a.py",
+      "bytes": 9737,
+      "sha256": "ea154ad86a25dce8499e53458558a1dc865af556158684216ba636e75e117404",
+      "sha256_lf": "ea154ad86a25dce8499e53458558a1dc865af556158684216ba636e75e117404"
+    },
+    {
+      "path": "src/nlp/__init__.py",
+      "bytes": 288,
+      "sha256": "afeeeb391272aae4f5c99077d2b60c4ec8869e0a63ea996e0eadbd5391d5c2c5",
+      "sha256_lf": "afeeeb391272aae4f5c99077d2b60c4ec8869e0a63ea996e0eadbd5391d5c2c5"
+    },
+    {
+      "path": "src/nlp/__main__.py",
+      "bytes": 549,
+      "sha256": "9c7f14d93a732ebfc584bac849602a2b4290e507f55f52dd89b600bd43cc9602",
+      "sha256_lf": "9c7f14d93a732ebfc584bac849602a2b4290e507f55f52dd89b600bd43cc9602"
+    },
+    {
+      "path": "src/nlp/adapter.py",
+      "bytes": 3005,
+      "sha256": "dc0fab267242b2d88e8bc48ecc4a98d0d873a33ec4b8400cf1eb4242a01d336a",
+      "sha256_lf": "dc0fab267242b2d88e8bc48ecc4a98d0d873a33ec4b8400cf1eb4242a01d336a"
+    },
+    {
+      "path": "src/nlp/dev_error_analysis.py",
+      "bytes": 6097,
+      "sha256": "8547a0242b2f198550ead1f7315663c66f9fff53b77b6de24cd3f24aeae83c6f",
+      "sha256_lf": "8547a0242b2f198550ead1f7315663c66f9fff53b77b6de24cd3f24aeae83c6f"
+    },
+    {
+      "path": "src/nlp/dev_precision.py",
+      "bytes": 4346,
+      "sha256": "d4027bec0c599368f0936a8196d60468f4dedf1418a17ff98c4782a7b475d36e",
+      "sha256_lf": "d4027bec0c599368f0936a8196d60468f4dedf1418a17ff98c4782a7b475d36e"
+    },
+    {
+      "path": "src/nlp/dev_slm.py",
+      "bytes": 16598,
+      "sha256": "df2b741f528ddaf212c06b51789531ccb94f0a56f4ec8414092dbb5e094fb5ef",
+      "sha256_lf": "df2b741f528ddaf212c06b51789531ccb94f0a56f4ec8414092dbb5e094fb5ef"
+    },
+    {
+      "path": "src/nlp/evaluate_dev.py",
+      "bytes": 12857,
+      "sha256": "9beec645e3f759d042c440d80738ebe0a86d1c3d2c24621ae9eefdcde96779f6",
+      "sha256_lf": "9beec645e3f759d042c440d80738ebe0a86d1c3d2c24621ae9eefdcde96779f6"
+    },
+    {
+      "path": "src/nlp/h7_export.py",
+      "bytes": 14548,
+      "sha256": "a7461de18fe7c864135fc540f61fd3af91bd173a128ecd912f46978335093f33",
+      "sha256_lf": "a7461de18fe7c864135fc540f61fd3af91bd173a128ecd912f46978335093f33"
+    },
+    {
+      "path": "src/nlp/h7_inputs.py",
+      "bytes": 5205,
+      "sha256": "e2c84a8e040a13a154a5f88deb530b53b10567e4a3559388d647f3324621eda5",
+      "sha256_lf": "e2c84a8e040a13a154a5f88deb530b53b10567e4a3559388d647f3324621eda5"
+    },
+    {
+      "path": "src/nlp/pipeline.py",
+      "bytes": 12604,
+      "sha256": "7956eea708883ea4be94f200dcb0ed342d026e85db09cf11b08b1a53c56eaf97",
+      "sha256_lf": "7956eea708883ea4be94f200dcb0ed342d026e85db09cf11b08b1a53c56eaf97"
+    },
+    {
+      "path": "src/nlp/postprocess_v1.py",
+      "bytes": 6057,
+      "sha256": "2067d43b1e96bfda00eeef53bfdc211cf154c77f71c84527db33c9920f2b9ffb",
+      "sha256_lf": "2067d43b1e96bfda00eeef53bfdc211cf154c77f71c84527db33c9920f2b9ffb"
+    },
+    {
+      "path": "src/nlp/rules.py",
+      "bytes": 11978,
+      "sha256": "1d5ad76a9a1947cb554f3fba768c7659f9ab524cea2bd50c94e4d72d47aac40b",
+      "sha256_lf": "1d5ad76a9a1947cb554f3fba768c7659f9ab524cea2bd50c94e4d72d47aac40b"
+    },
+    {
+      "path": "src/nlp/slm_shards.py",
+      "bytes": 19732,
+      "sha256": "ae4cc4de7f17936d166c93c990a27cdcf21bb3f525e95b64081997607a34d05b",
+      "sha256_lf": "ae4cc4de7f17936d166c93c990a27cdcf21bb3f525e95b64081997607a34d05b"
+    },
+    {
+      "path": "src/nlp/test_v5_export.py",
+      "bytes": 4646,
+      "sha256": "5a4e8db7ab85c36f5dfc2bfcb2bbd5c93d2391ecbcd09d3b8cbda708245eb848",
+      "sha256_lf": "5a4e8db7ab85c36f5dfc2bfcb2bbd5c93d2391ecbcd09d3b8cbda708245eb848"
+    },
+    {
+      "path": "src/nlp/v3_review.py",
+      "bytes": 19696,
+      "sha256": "0b215520dc8a033196c0309be3506bc0acfef3f41631b1d97af915554d2ed655",
+      "sha256_lf": "0b215520dc8a033196c0309be3506bc0acfef3f41631b1d97af915554d2ed655"
+    },
+    {
+      "path": "src/nlp/v3_terms.py",
+      "bytes": 7556,
+      "sha256": "692a76f2ed76ac976afada7f6e16c14f323e178f008ff99bbed951469ac81353",
+      "sha256_lf": "692a76f2ed76ac976afada7f6e16c14f323e178f008ff99bbed951469ac81353"
+    },
+    {
+      "path": "src/nlp/v4_experimental.py",
+      "bytes": 56730,
+      "sha256": "8eff9f0c71f3420342db15f235d37cd9e8a8190f7adf959b9fcf61e6c69be3af",
+      "sha256_lf": "8eff9f0c71f3420342db15f235d37cd9e8a8190f7adf959b9fcf61e6c69be3af"
+    },
+    {
+      "path": "src/nlp/v5_coverage.py",
+      "bytes": 17370,
+      "sha256": "8b6ff4ac6b1962818e18868ec8dd87d5235380d66ae8f4202ea31a5e8728fb49",
+      "sha256_lf": "20ae7cb5f36325dee88c6c00a51b7e9d919761edbd224d00feeec41ba0912374"
+    },
+    {
+      "path": "src/nlp/v5_dev.py",
+      "bytes": 16913,
+      "sha256": "7a1d6bdf5c34457ed358b42c67fc2d18dd1877c7f6912670ae1545e4376d48fe",
+      "sha256_lf": "7a1d6bdf5c34457ed358b42c67fc2d18dd1877c7f6912670ae1545e4376d48fe"
+    },
+    {
+      "path": "src/nlp/v5_export.py",
+      "bytes": 16744,
+      "sha256": "f9414c7f68b7e2c35fb49b3ad203001f58096a33043d5c57821ef0ef33724041",
+      "sha256_lf": "f9414c7f68b7e2c35fb49b3ad203001f58096a33043d5c57821ef0ef33724041"
+    },
+    {
+      "path": "src/nlp/validation.py",
+      "bytes": 13113,
+      "sha256": "edb966abb39df4a4a9b1a612a8bf5011f04745e8ec285067c15aa2b53c066a40",
+      "sha256_lf": "edb966abb39df4a4a9b1a612a8bf5011f04745e8ec285067c15aa2b53c066a40"
+    },
+    {
+      "path": "src/nlp/verify.py",
+      "bytes": 3234,
+      "sha256": "920356dee8a4f0cbf9104a30e307d8afcb6b7808d4551224468517c2ca686a36",
+      "sha256_lf": "920356dee8a4f0cbf9104a30e307d8afcb6b7808d4551224468517c2ca686a36"
+    }
+  ],
+  "metadata_archive": "outputs/trend/quality/cvpr2026_metadata_v2/cvpr2026_metadata_A_for_B_v2.zip",
+  "baseline_dependency": "Use existing project checkout with frozen h7_for_B_2026-12-01.zip and four unchanged H5 editions.",
+  "active_release_changed": false
+}

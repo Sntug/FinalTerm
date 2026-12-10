@@ -1,0 +1,17 @@
+{
+  "B_labels_read": false,
+  "ICCV_holdout_text_read": false,
+  "annotation_source": "model_proposal",
+  "candidate_commit": "fb00a3f15956f52e50769efe34f25a8213ffe73f",
+  "candidate_lock": "outputs/trend/v5/audit/c2_lock_fb00a3f1_practical.json",
+  "files_sha256_lf": {
+    "holdout_inventory_A.csv": "55437a7a7cad70c2c561ad676e23da29948d328e11794e4b9b7c909dd51fdff9",
+    "reading_A_holdout.html": "5930297b2cea8578756b7672c16598ce675882c9a000a8a5f847093b8ca75264",
+    "texts_A_holdout.jsonl": "9ac500290b44113a0a84150ec3fab149501fa3440073dce3af59106950f54d22"
+  },
+  "lock_sha256_lf": "deb26888a9d692f38b90a8354535d6ee0b2bce94030aaaa953456796f2e78f1c",
+  "official_gold": false,
+  "papers": 30,
+  "prediction_content_read": false,
+  "text_records": 60
+}

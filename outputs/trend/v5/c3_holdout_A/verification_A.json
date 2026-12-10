@@ -1,0 +1,34 @@
+{
+  "status": "passed",
+  "tests_passed": 70,
+  "tests_failed": 0,
+  "synthetic_scope_tests": 4,
+  "candidate_commit": "fb00a3f15956f52e50769efe34f25a8213ffe73f",
+  "candidate_files_verified": 25,
+  "annotation_spans_valid": 165,
+  "tracking_complete_assisted": 30,
+  "text_bindings_valid": 60,
+  "cache_receipts_valid": 30,
+  "prediction_spans_valid": {
+    "v4": 19,
+    "v5": 23
+  },
+  "reference_frozen_before_prediction_replay": true,
+  "annotation_freeze_hashes_unchanged": true,
+  "candidate_NLP_unchanged": true,
+  "ICCV_holdout_content_read": false,
+  "B_labels_read": false,
+  "source": "model_proposal",
+  "official_gold": false,
+  "read_only_review": "No important scope/lock/provenance/scoring mechanics findings.",
+  "actual_commands": [
+    "python -m unittest quality.checks.test_holdout_a_scope src.nlp.test_v5_coverage src.nlp.test_v5_dev src.nlp.test_v4_experimental quality.checks.test_topic_coverage -q",
+    "python -m src.gold.topic_coverage_holdout_a",
+    "python -m src.gold.topic_coverage_holdout_a_score"
+  ],
+  "limits": [
+    "B 20 ICCV results pending; no full50 score",
+    "No full-corpus NLP or graph/app release",
+    "Single assisted reference, not human AB gold"
+  ]
+}

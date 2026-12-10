@@ -1,0 +1,61 @@
+{
+  "B_review": {
+    "ICCV_dev_precision": 1.0,
+    "ICCV_dev_recall": 0.729,
+    "replay": "matches",
+    "source": "user_forwarded_B_report",
+    "tests": "66/66"
+  },
+  "authorization": "User explicitly approved simplified workflow and requested opening 30 CVPR hold-out papers for A on 2026-12-11.",
+  "c0_protocol_sha256": "4108296ac776ad00a22cd8a71be2b27fd73c000b265d5a222fcd915efe56019a",
+  "checkpoint": "C2",
+  "code_commit": "fb00a3f15956f52e50769efe34f25a8213ffe73f",
+  "evaluation_profile": "practical_v2_single_assisted_review",
+  "files_sha256_lf": {
+    "config/a_h7_freeze_v1.json": "796ec5ddd66f749679183fff00cb25f14fa86b5d3779729ec53a99de611a7fcf",
+    "config/a_h7_v5_release.json": "261ab85f6925ee1ed23df34b37554a3edf6ac10fc087dba6386ac2c67c61db8c",
+    "config/a_slm_inference_v1.json": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab",
+    "config/a_trend_dictionary_v4.json": "7efccdecdd2e415f566fc7176415882693966c2d5228f107f9360a2d6520dede",
+    "config/a_trend_dictionary_v5.json": "29093f7f14f8bc198e1eb2228b33b2bc6e8ffb34579b7a8e396dc84a0b66d656",
+    "src/nlp/__init__.py": "afeeeb391272aae4f5c99077d2b60c4ec8869e0a63ea996e0eadbd5391d5c2c5",
+    "src/nlp/__main__.py": "9c7f14d93a732ebfc584bac849602a2b4290e507f55f52dd89b600bd43cc9602",
+    "src/nlp/adapter.py": "dc0fab267242b2d88e8bc48ecc4a98d0d873a33ec4b8400cf1eb4242a01d336a",
+    "src/nlp/dev_error_analysis.py": "8547a0242b2f198550ead1f7315663c66f9fff53b77b6de24cd3f24aeae83c6f",
+    "src/nlp/dev_precision.py": "d4027bec0c599368f0936a8196d60468f4dedf1418a17ff98c4782a7b475d36e",
+    "src/nlp/dev_slm.py": "df2b741f528ddaf212c06b51789531ccb94f0a56f4ec8414092dbb5e094fb5ef",
+    "src/nlp/evaluate_dev.py": "9beec645e3f759d042c440d80738ebe0a86d1c3d2c24621ae9eefdcde96779f6",
+    "src/nlp/h7_export.py": "a7461de18fe7c864135fc540f61fd3af91bd173a128ecd912f46978335093f33",
+    "src/nlp/h7_inputs.py": "e2c84a8e040a13a154a5f88deb530b53b10567e4a3559388d647f3324621eda5",
+    "src/nlp/pipeline.py": "7956eea708883ea4be94f200dcb0ed342d026e85db09cf11b08b1a53c56eaf97",
+    "src/nlp/postprocess_v1.py": "2067d43b1e96bfda00eeef53bfdc211cf154c77f71c84527db33c9920f2b9ffb",
+    "src/nlp/rules.py": "1d5ad76a9a1947cb554f3fba768c7659f9ab524cea2bd50c94e4d72d47aac40b",
+    "src/nlp/slm_shards.py": "ae4cc4de7f17936d166c93c990a27cdcf21bb3f525e95b64081997607a34d05b",
+    "src/nlp/v3_review.py": "0b215520dc8a033196c0309be3506bc0acfef3f41631b1d97af915554d2ed655",
+    "src/nlp/v3_terms.py": "692a76f2ed76ac976afada7f6e16c14f323e178f008ff99bbed951469ac81353",
+    "src/nlp/v4_experimental.py": "8eff9f0c71f3420342db15f235d37cd9e8a8190f7adf959b9fcf61e6c69be3af",
+    "src/nlp/v5_coverage.py": "20ae7cb5f36325dee88c6c00a51b7e9d919761edbd224d00feeec41ba0912374",
+    "src/nlp/v5_dev.py": "7a1d6bdf5c34457ed358b42c67fc2d18dd1877c7f6912670ae1545e4376d48fe",
+    "src/nlp/validation.py": "edb966abb39df4a4a9b1a612a8bf5011f04745e8ec285067c15aa2b53c066a40",
+    "src/nlp/verify.py": "920356dee8a4f0cbf9104a30e307d8afcb6b7808d4551224468517c2ca686a36"
+  },
+  "locked_at": "2026-12-10T17:05:36.108876+00:00",
+  "model": {
+    "id": "qwen3:4b",
+    "weights_sha256": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7"
+  },
+  "official_gold": false,
+  "prompt_sha256": "41e1387fee836cdb432015f0845ace8a1ff660b419f6cd4d404fa255047b7e8c",
+  "rules": [
+    "No candidate NLP/config/dictionary edits after opening.",
+    "A and B annotate their own editions; escalate important cases only.",
+    "A assistant annotations retain model_proposal source and no fabricated human/AB confirmations.",
+    "Freeze A annotations before reading candidate/baseline predictions.",
+    "The historical strict human AB gold gate is not invoked or weakened."
+  ],
+  "sampling_manifest_sha256_lf": "b27f6bb9474ea7bacca2fc288958f1c5eb79b6d80dc4cc361861f89a014ff892",
+  "scope": {
+    "A_cvpr_holdout": 30,
+    "B_iccv_holdout": 20
+  },
+  "status": "locked"
+}
