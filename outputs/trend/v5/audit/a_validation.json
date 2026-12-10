@@ -1,0 +1,158 @@
+{
+  "artifacts": {
+    "config/a_topic_coverage_v5.json": {
+      "bytes_lf": 10552,
+      "sha256_lf": "e9190df81d3e41303788a9a91dd5a7370d4b05c9c52f9b591b8a16f178204d0b"
+    },
+    "docs/PLAN_TOPIC_COVERAGE_AB.md": {
+      "bytes_lf": 20585,
+      "sha256_lf": "ab80e7c47763a370eea9974797baeab7c2d6e68d81a2aba65ed40379d0362b85"
+    },
+    "docs/TOPIC_COVERAGE_A.md": {
+      "bytes_lf": 11113,
+      "sha256_lf": "0ee5f6592aef1630e1fed12e0be4f050d75bbb5f84d8149ad942f840570471a7"
+    },
+    "outputs/trend/v5/audit/exposure_exclusions.csv": {
+      "bytes_lf": 1281341,
+      "sha256_lf": "7f6c511f41c4b4fa845a3f02ae356ad781d31935b12494d24e3a63b25648528c"
+    },
+    "outputs/trend/v5/audit/exposure_history_ids.csv": {
+      "bytes_lf": 1116446,
+      "sha256_lf": "e2d0aea53ed8a5ae2bdbdf8517ac9db5ea0a3d7d311ca5b1fa33b2d31714f133"
+    },
+    "outputs/trend/v5/audit/inventory_a.csv": {
+      "bytes_lf": 683760,
+      "sha256_lf": "ddac43272a03691038c8590b5328e07a4523ef223bdcec683828708bd0d90aa2"
+    },
+    "outputs/trend/v5/audit/protocol.json": {
+      "bytes_lf": 5546,
+      "sha256_lf": "e38a43ff26b6255a0310938f98dda1a680769948ec507a18a3e93bc9628ef40a"
+    },
+    "outputs/trend/v5/audit/tests_topic_coverage.log": {
+      "bytes_lf": 123,
+      "sha256_lf": "be2339f368b850411d3119490b2f9c1917b7158d1a0ede2be8579f6edb9dd0ec"
+    },
+    "quality/checks/test_topic_coverage.py": {
+      "bytes_lf": 26803,
+      "sha256_lf": "fb984143b16700727b34c4b83d62e6f2602ad334534bc245d224e25699c93d64"
+    },
+    "src/gold/topic_coverage.py": {
+      "bytes_lf": 34963,
+      "sha256_lf": "8baadfeb1283040a1c545bf77506cd22ad8064e6d81386a54333027f54050041"
+    },
+    "src/gold/topic_coverage_eval.py": {
+      "bytes_lf": 7678,
+      "sha256_lf": "40dbcf55e0124f4ced2261e3227f70b405d3d51cf25c743c62fa29be77765b28"
+    }
+  },
+  "base": "origin/main; UI commit 0bc777ee is not in task branch history",
+  "base_commit": "38030d261fd15b96eca3d89634fc916e1d231633",
+  "baseline_snapshot": "snapshot:v2:882dea0cef379bf13b38f83d4867aff9e98b5ae8715ac23bce49652ddbc2cdc0",
+  "branch": "nlp/coverage-v5-protocol",
+  "checkpoint": {
+    "A_C0_tools": "implemented_and_tested",
+    "C1": "not_started_waiting_locked_sample",
+    "C2": "not_started_waiting_dev_findings_and_AB_review",
+    "C3_C4_C5": "not_started_gated",
+    "joint_C0": "pending_A_B_exposure_attestation_and_B_sample_lock"
+  },
+  "date": "2026-12-10",
+  "eligible_papers_provisional": 1044,
+  "excluded_unique_papers": 706,
+  "exclusion_provenance_rows": 4696,
+  "git_commit_status": "Implementation commit is the commit containing this report; user-supplied Git identity, no coauthors, no push or PR.",
+  "independent_review": {
+    "fixed_with_regression_tests": [
+      "LF_CRLF_portability",
+      "H5_snapshot_and_hash_binding",
+      "C2_AB_committed_model_prompt_config_C0_binding",
+      "complete_inference_and_comparator_identity",
+      "all_text_fields_including_zero_relation_papers"
+    ],
+    "important_findings": 5,
+    "minor_deferred": "A/B agreement on dataset alias/version examples remains pending before C0",
+    "verification": "24/24 synthetic tests after RED-to-GREEN fixes; no second review claimed"
+  },
+  "inventory_papers": 1750,
+  "limitations": [
+    "706 conservative exclusions are a sourced lower bound, not a certified complete viewing log.",
+    "No quality metrics for real v5 NLP exist; synthetic evaluation is tool verification only.",
+    "Broad legacy quality suite fails; live checks and app/RAG acceptance are not complete.",
+    "C2 gate currently supports the frozen abstract inference protocol plus title rules; new inference schema requires explicit integration/tests."
+  ],
+  "no_NLP_rules_changed": true,
+  "no_holdout_content_opened": true,
+  "no_human_gold_created": true,
+  "no_model_calls": true,
+  "no_push_or_PR": true,
+  "no_real_sample_selected": true,
+  "no_release_promotion": true,
+  "pending_for_B": [
+    "Review supplemental exposure history with A before marking receipt complete.",
+    "Replay preflight and tests, then sample only after the joint receipt exists.",
+    "Return sampling_manifest.json, dev_ids.csv, holdout_ids.csv, per-stratum counts and hashes; keep holdout text/predictions sealed.",
+    "C1 requires independent human A/B annotations and adjudicated dev; model proposals are not gold."
+  ],
+  "preservation": {
+    "changed": 0,
+    "original_UI_and_document_changes_preserved": true,
+    "original_workspace_protected_files_checked": 59,
+    "source_PLAN_content_unchanged": true
+  },
+  "receipt_hashes": {
+    "exclusions_sha256": "7f6c511f41c4b4fa845a3f02ae356ad781d31935b12494d24e3a63b25648528c",
+    "inventory_sha256": "ddac43272a03691038c8590b5328e07a4523ef223bdcec683828708bd0d90aa2",
+    "protocol_sha256": "e38a43ff26b6255a0310938f98dda1a680769948ec507a18a3e93bc9628ef40a"
+  },
+  "staged_task_files": 12,
+  "tests": [
+    {
+      "command": "python -m unittest quality.checks.test_topic_coverage",
+      "errors": [],
+      "failures": [],
+      "log_sha256_lf": "be2339f368b850411d3119490b2f9c1917b7158d1a0ede2be8579f6edb9dd0ec",
+      "result": "pass",
+      "seconds": 2.224,
+      "skipped": 0,
+      "tests_run": 24
+    },
+    {
+      "command": "python -m unittest src.nlp.test_dev_precision src.nlp.test_dev_slm src.nlp.test_evaluate_dev src.nlp.test_h7_export src.nlp.test_h7_inputs src.nlp.test_slm_shards src.nlp.test_v3_terms src.nlp.test_v4_experimental src.gold.test_annotation_kit src.gold.test_r5 src.gold.test_subset src.gold.test_test_subset",
+      "errors": [],
+      "failures": [],
+      "log_sha256_lf": "9a9aeb56ead76fd865b9cd7cf7289b67a57b2a1b85586846bd2969051f7d60d5",
+      "pythonpath": "repository root plus quality/checks (legacy fixture imports)",
+      "result": "pass",
+      "seconds": 13.121,
+      "skipped": 0,
+      "tests_run": 106
+    },
+    {
+      "command": "python -m unittest discover -s quality/checks -p 'test_*.py'",
+      "errors": [
+        "test_a_pages (unittest.loader._FailedTest.test_a_pages)",
+        "setUpClass (test_rag_acceptance.PackTests)",
+        "test_group_oracle_excludes_other_leader_types_before_top_k (test_trend_leaders.ConsumerTests.test_group_oracle_excludes_other_leader_types_before_top_k)",
+        "setUpClass (test_trend_leaders.RealH8Tests)",
+        "test_v4_release (unittest.loader._FailedTest.test_v4_release)"
+      ],
+      "failure_notes": {
+        "skips": "6 opt-in/live tests skipped; not evidence of live acceptance.",
+        "test_a_pages and test_v4_release": "streamlit unavailable in current Python 3.12 environment.",
+        "test_group_oracle_excludes_other_leader_types_before_top_k": "pandas unavailable.",
+        "test_pending_human_reviews_remain_null_and_read_only": "Historical A7 fixture reports stale rather than available; also failed in initial workspace baseline.",
+        "test_rag_acceptance.PackTests and test_trend_leaders.RealH8Tests setUpClass": "Clean checkout lacks historical v3 graph/alias_map.csv; original workspace has untracked restored v3 graph files. Not repaired or added by this task."
+      },
+      "failures": [
+        "test_pending_human_reviews_remain_null_and_read_only (test_a7_report.A7ReportingTests.test_pending_human_reviews_remain_null_and_read_only)"
+      ],
+      "log_sha256_lf": "2999b2416decee59ed9ea9857855c1fddba3a3312a846c15ef37d48f4cfd3925",
+      "result": "fail",
+      "seconds": 41.755,
+      "skipped": 6,
+      "tests_run": 255
+    }
+  ],
+  "timezone": "Asia/Bangkok",
+  "version": "topic-coverage-A-validation-v1"
+}

@@ -1,0 +1,88 @@
+# Bàn giao A — giao thức độ phủ chủ đề v5
+
+Tài liệu thực thi phía A cho [PLAN_TOPIC_COVERAGE_AB.md](PLAN_TOPIC_COVERAGE_AB.md). Phạm vi hiện tại: công cụ C0, kiểm nhãn và chấm RE; **C0 chung chưa qua cổng**. Chưa có mẫu do B khóa, gold dev/hold-out, luật v5 hay release v5. PLAN gốc, gold/freeze, v3/v4 và cấu hình active giữ nguyên.
+
+## Đầu vào và kết quả C0 phía A
+
+Nền vẫn là v4: snapshot `snapshot:v2:882dea0cef379bf13b38f83d4867aff9e98b5ae8715ac23bce49652ddbc2cdc0`, 1.750 bài, 144 nhãn và 1.693 cạnh; 1.106/1.750 bài có chủ đề, 644/1.750 bài chưa có quan hệ chủ đề được chấp nhận. Loader đối chiếu H7/H8, manifest/hash H5 và số lượng từng kỳ trước khi xuất inventory.
+
+| Kỳ | Có chủ đề v4 / 350 | Chưa có / 350 | Đủ điều kiện tạm: có / chưa có |
+|---|---:|---:|---:|
+| CVPR2024 | 216 | 134 | 111 / 95 |
+| CVPR2025 | 222 | 128 | 114 / 101 |
+| CVPR2026 | 209 | 141 | 110 / 108 |
+| ICCV2023 | 236 | 114 | 114 / 89 |
+| ICCV2025 | 223 | 127 | 112 / 90 |
+
+Loại bảo thủ 706/1.750 ID từ gold lịch sử, hồ sơ audit và ca review; còn 1.044/1.750 ID. Mỗi tầng tạm còn ít nhất 89 bài, đủ điều kiện tối thiểu 15. Đây chưa phải xác nhận toàn bộ lịch sử đã xem: A/B phải bổ sung các bài dùng khi đọc UI/RAG, chỉnh luật, pilot hoặc ghi chú ngoài các nguồn đã kê. Không loại cả corpus chỉ vì đã chạy inference máy.
+
+| File mới | Nội dung / người ghi cuối |
+|---|---|
+| `src/gold/topic_coverage.py` | CLI preflight, sample/replay, allowlist khám phá và đối chiếu hai H7; A |
+| `src/gold/topic_coverage_eval.py` | Kiểm span/nguồn nhãn; điểm raw và trọng số; A |
+| `quality/checks/test_topic_coverage.py` | Fixture giả, không mở hold-out thật; A |
+| `config/a_topic_coverage_v5.json` | Baseline, seed, loại trừ, quy tắc ID/null/chấm và ngưỡng C5; A |
+| `outputs/trend/v5/audit/exposure_history_ids.csv` | Trích ID từ 15 nguồn lịch sử local, giữ hash nguồn, dòng và cột; A |
+| `outputs/trend/v5/audit/exposure_exclusions.csv` | Hợp ledger trên với nguồn lịch sử có trong Git; A |
+| `outputs/trend/v5/audit/inventory_a.csv` | 1.750 ID, trạng thái v4 và hash/text_version_id hai trường; không có nội dung bài; bản tiền kiểm của A |
+| `outputs/trend/v5/audit/protocol.json` | Hash đầu vào, quần thể từng tầng và trạng thái chờ xác nhận; A |
+| `outputs/trend/v5/audit/a_validation.json` | Lệnh, kết quả kiểm thử, hash đầu ra và giới hạn; A |
+
+Ledger ID đi kèm để replay không cần các thư mục review local ngoài Git. Hash nguồn gốc và số dòng chỉ chứng minh nguồn trích; không tự chứng nhận người đã đọc hay tính đầy đủ. B đối chiếu hồ sơ gốc khi có và trả phần exposure còn thiếu cho A.
+
+## Lệnh đã chạy và lệnh bàn giao
+
+Công cụ C0 chỉ dùng thư viện chuẩn Python 3.12. Môi trường thực kiểm trên Windows: Python 3.12.10 ở đường dẫn dưới. B thay `$py` bằng interpreter 3.12 của mình, chạy từ root checkout.
+
+```powershell
+$py = 'D:\UET_Projects\PTMXH\FinalTerm\.venv-a4\python.exe'
+& $py -m unittest quality.checks.test_topic_coverage
+& $py -m src.gold.topic_coverage preflight --output-dir outputs/trend/v5/audit
+```
+
+Hai lệnh trên đã chạy trên worktree từ `origin/main`. Preflight không chọn mẫu; chạy lại cho cùng bytes LF. Khác biệt CRLF/LF do Git được xử lý ở hash file giao thức. Hash nội dung `normalized_text` và offset không được chuẩn hóa lại. Manifest lịch sử vẫn phải khớp digest đã khóa; không sửa dữ liệu để làm hash khớp.
+
+Sau khi A/B hoàn tất exposure, B lập `exposure_receipt.json` gồm `status="complete"`, `confirmed_by=["A","B"]`, `inventory_sha256`, `exclusions_sha256`, `protocol_sha256` khớp các hash LF trong `a_validation.json`. Không có receipt thật trong gói này. Không ghi tên A/B vào receipt khi chưa xác nhận. Nếu có ID bổ sung, A xuất revision preflight mới, B dùng revision đó; không thay bài sau khi đọc mẫu.
+
+CLI sau đã triển khai và kiểm bằng fixture giả; **chưa chạy lấy mẫu thật**, vì còn thiếu xác nhận trên:
+
+```powershell
+& $py -m src.gold.topic_coverage sample --preflight-dir outputs/trend/v5/audit --exposure-receipt outputs/trend/v5/audit/exposure_receipt.json --sampling-dir outputs/trend/v5/audit
+& $py -m src.gold.topic_coverage verify-sample --preflight-dir outputs/trend/v5/audit --exposure-receipt outputs/trend/v5/audit/exposure_receipt.json --sampling-dir outputs/trend/v5/audit
+& $py -m src.gold.topic_coverage discovery-ids --preflight-dir outputs/trend/v5/audit --exposure-receipt outputs/trend/v5/audit/exposure_receipt.json --sampling-dir outputs/trend/v5/audit --output-dir outputs/trend/v5/discovery/input_guard
+```
+
+B ghi cuối `sampling_manifest.json`, `dev_ids.csv`, `holdout_ids.csv` và thư mục discovery. B giữ danh sách hold-out. Trả cho A bằng chứng replay, hash, tổng 150 ID duy nhất, 100 dev/50 hold-out và 10 dev+5 hold-out mỗi kỳ × trạng thái v4. A chỉ kiểm ID/hash/số lượng trước khi qua C0. B phải áp allowlist **trước khi tải văn bản/embedding**, loại cả hold-out và exposure lịch sử; không chỉ bỏ cụm ở bước cuối.
+
+## Nhãn và đánh giá
+
+Quy ước chi tiết ở config và PLAN §3.3. ID giữ nguyên, phân biệt hoa/thường, không trim/đổi URL tự động. CSV `entity_id` rỗng tương ứng JSON null; khái niệm ngoài từ điển cần `canonical_name`, `entity_type` và bằng chứng, không tạo ID để khớp dự đoán. Offset là Unicode code point, bắt đầu 0, nửa mở `[start,end)`, trên văn bản đã khóa.
+
+A/B nộp file riêng; `source=model_proposal` chỉ là đề xuất. Validator gold nhận `source=human`; sau hòa giải, dùng `annotator=AB` cùng tracking từng bài có `fields=["title","abstract"]`, `complete=true`, `confirmed_by=["A","B"]`, `source=human`. Tracking bắt buộc cả bài có 0 quan hệ. Đây là khai báo có trách nhiệm của A/B; công cụ không chứng thực danh tính hay sự độc lập của người chấm. Còn `uncertain` thì dừng tính điểm, không bỏ ca để làm đẹp tỷ lệ.
+
+Evaluator nhận request JSON chỉ chứa đường dẫn, với các khóa:
+
+- `split`: `dev` hoặc `holdout`; `candidate_lock`: đường dẫn receipt C2 cho hold-out.
+- `preflight_dir`, `sampling_dir`, `exposure_receipt`: gói C0 đã replay.
+- `dictionary`, `candidate_config`: cùng từ điển mục tiêu và cấu hình ứng viên.
+- `texts`: JSONL có `paper_id,field_name,normalized_text,text_version_id,normalized_text_sha256`, đủ hai trường cho mọi bài trong split; kiểm cả bài 0 quan hệ.
+- `gold`: CSV/JSONL các quan hệ hòa giải theo schema config; `review_status`: JSONL tracking nêu trên.
+- `v4_nlp`: bắt buộc `data/processed/mxh_cv_trend_v4/nlp`; `candidate_nlp`: thư mục H7 ứng viên riêng.
+
+Lệnh `python -m src.gold.topic_coverage evaluate --request <request.json> --output-dir <thư-mục-mới>` chỉ đã kiểm trên hai H7 giả. Chưa có request/điểm thật. H7 phải có manifest/hash hợp lệ, `graph_ready=true`, `fixture=false`, evidence khớp span và inference receipt thành công cho **mọi** ID cần chấm. Thiếu shard không được hiểu thành dự đoán rỗng. Config ứng viên phải khai `dictionary_path`, `inference_config_path`, `configuration`; manifest/summary phải liên kết đúng model, protocol, config và dictionary. Adapter hiện hỗ trợ protocol inference abstract đã frozen cộng luật title như v4; protocol mới cần thống nhất giao diện và test trước khi dùng.
+
+Cổng hold-out kiểm C2 trước khi đọc nội dung/nhãn/dự đoán: receipt có A/B xác nhận, hash protocol C0, commit 40 ký tự và `files_sha256_lf` khớp cả file hiện tại lẫn Git blob. Pin toàn bộ module NLP đã commit, hai module công cụ này, config/từ điển v5 và inference config. `inference_config`, `model.id/revision/weights_sha256`, `prompt_sha256` phải khớp config inference committed; prompt hash được tính lại từ system/prefix. Chưa có C2 receipt, module/từ điển v5 hay ứng viên được khóa trong đợt này.
+
+Điểm RE đếm một lần cho `(paper_id, relation_type, entity_id)` dù nhắc ở nhiều span/title/abstract. Báo TP/FP/FN, P/R/F1 theo quan hệ, kỳ và tầng. Dùng `N_h` sau loại trừ và `n_h` của split để trọng số TP/FP/FN rồi tính tỷ lệ; không lấy trung bình tỷ lệ. Mẫu cân bằng chỉ cho điểm thô trên chính mẫu, không đại diện toàn 1.750 bài. Null ngoài từ điển báo số quan hệ và số bài riêng. Mẫu số 0 là null. Chưa có điểm chất lượng NLP thật hoặc kết luận vượt ngưỡng nghiệm thu.
+
+## Checkpoint và phần cần trả lại
+
+C0 phía A đã có công cụ/giao thức và kiểm kê; **C0 chung chờ A/B bổ sung exposure, thống nhất ngữ nghĩa và B khóa mẫu**. Các ví dụ giả về sử dụng/tấn công, baseline, phủ định, huấn luyện/đánh giá và dự định có trong config; A/B còn chốt tên gọi/phiên bản dataset. Đây cũng là góp ý nhỏ còn mở từ lượt review độc lập.
+
+B nhận các file trên, chạy lại 24 test và preflight, gửi sai khác nếu có; bổ sung exposure; sau xác nhận chung, gửi gói mẫu/hash/replay. Không cần chờ embedding để chấm dev sau C0. A chỉ bắt đầu 60 dev CVPR + 40 dev ICCV khi có mẫu khóa; chưa có nhãn người xác nhận nào được tạo bởi công cụ.
+
+C1 chờ hai lượt chấm và gold dev hòa giải; C2 chờ findings có bằng chứng hai hội nghị, test dương/âm, review B và một ứng viên được commit/hash. Vì vậy chưa tạo luật/từ điển v5, chưa chạy CVPR toàn tập, H7/H10a/H10b v5 hoặc chuyển release. Ngưỡng C5 giữ đúng PLAN; không hạ ngưỡng theo kết quả. B vẫn sở hữu embedding, H8/H9/H12, app/RAG, đóng gói và rollback.
+
+Xem kết quả pass/fail/skip thực tế, bằng chứng review và hash ở `a_validation.json`; không coi lỗi thiếu dependency hoặc ca live skip là đã kiểm chứng thành công.
+
+Nhánh `nlp/coverage-v5-protocol` xuất phát từ `origin/main`, tách khỏi commit UI. PLAN độ phủ trước đó chưa được theo dõi đã được đưa nguyên nội dung vào gói. Chỉ 12 file nhiệm vụ nằm trong commit, dùng danh tính Git người dùng đã cung cấp, không thêm đồng tác giả. Chưa push hoặc mở PR; commit cụ thể xem `git log -1` của nhánh.
