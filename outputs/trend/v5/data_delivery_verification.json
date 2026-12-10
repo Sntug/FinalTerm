@@ -1,0 +1,102 @@
+{
+  "status": "ready_for_B_graph_input",
+  "candidate_commit": "fb00a3f15956f52e50769efe34f25a8213ffe73f",
+  "NLP": {
+    "snapshot_id": "snapshot:v2:23eb490f73369c2352419732fa8e4c8c66a4dbfd831beb04583533d235e84c32",
+    "papers": 1750,
+    "matched": 1319,
+    "unmatched": 431,
+    "edges": 2374,
+    "nodes": 205,
+    "frozen_cache_receipts_valid": 1750,
+    "selected_text_fields": 3500,
+    "deterministic_replay": true,
+    "B_h7_reader_passed": true,
+    "candidate_files_unchanged": 25,
+    "frozen_subset_checks": {
+      "dev100": {
+        "checked": true,
+        "prediction_keys_match": true,
+        "relations": 174,
+        "papers_checked": 100,
+        "papers_with_predictions": 83
+      },
+      "A_cvpr_holdout30": {
+        "checked": true,
+        "prediction_keys_match": true,
+        "relations": 23,
+        "papers_checked": 30,
+        "papers_with_predictions": 18
+      }
+    },
+    "manifest": "data/processed/mxh_cv_trend_v5/nlp/snapshot_manifest.json"
+  },
+  "metadata": {
+    "snapshot_id": "snapshot:v2:dbbb5daa7e1311221309fed6faf309b5edcacb7fc641f02116b55645165923b9",
+    "papers": 350,
+    "with_authors": 319,
+    "with_institutions": 285,
+    "contract_validation": {
+      "schema_version": "2.0.0",
+      "snapshot_id": "snapshot:v2:dbbb5daa7e1311221309fed6faf309b5edcacb7fc641f02116b55645165923b9",
+      "passed": true,
+      "tables_checked": 12,
+      "records_checked": 31948,
+      "raw_sources_checked": 1169,
+      "text_versions_checked": 700,
+      "graph_ready": false,
+      "limitation": "Validates export integrity; does not prove entity/edge semantic accuracy or execute Neo4j."
+    },
+    "deterministic_replay": true,
+    "additional_direct_load_raw_files": 172,
+    "complete_new_snapshot_files": 15,
+    "archive_sha256": "4659d039a1f3d7ba36bcb9ea923315aa3822da1674f4cdbd1ab03f765d47d286",
+    "archive_crc_passed": true,
+    "archive_restore_passed": true,
+    "manifest": "data/processed/cvpr2026/h5_metadata_v2_r2/snapshot_manifest.json"
+  },
+  "B_config_readiness": {
+    "passed": true,
+    "B_config_commit": "13ee4291cc59ac63730f1d02fe377ce14c92f0cb",
+    "B_H5_with_identity_loaded": true,
+    "B_H7_reader_passed": true,
+    "papers": 1750,
+    "H5_snapshots": [
+      "snapshot:v2:00c0b44564ba32e43b1c8b3c6b229a827ae84089fdb41654a7020a32a84dc8d5",
+      "snapshot:v2:b3b9a2a616cbfb57c6ce9836469bba3f62e7065ec6dc597ebf67d8e2178a92c5",
+      "snapshot:v2:dbbb5daa7e1311221309fed6faf309b5edcacb7fc641f02116b55645165923b9",
+      "snapshot:v2:18901e507ca40b1b20bb8426008eb854aa1fb2a93aa6b50891bfe0283b540d1f",
+      "snapshot:v2:14f0dc76734e3132751de5e179747c10e321f285bef12d82ed0bc73464b81141"
+    ],
+    "H7_snapshot": "snapshot:v2:23eb490f73369c2352419732fa8e4c8c66a4dbfd831beb04583533d235e84c32",
+    "H7_edges": 2374,
+    "graph_or_SNA_built": false,
+    "active_release_changed": false
+  },
+  "focused_tests": {
+    "NLP_and_scope": 75,
+    "metadata_A3_A5": 64,
+    "errors": 0,
+    "failures": 0
+  },
+  "direct_clone_dependency_closure": {
+    "required_manifest_table_raw_paths": 5406,
+    "missing_from_Git_index": 0
+  },
+  "C3_A": {
+    "papers": 30,
+    "reference_kind": "single_assisted_holdout_A",
+    "source": "model_proposal",
+    "official_gold": false,
+    "precision_conservative": "21/23",
+    "recall_known_reference": "21/64",
+    "important_cases": 3
+  },
+  "graph_or_SNA_built": false,
+  "active_release_changed": false,
+  "limits": [
+    "Machine topic coverage is not a new semantic accuracy estimate.",
+    "B20 ICCV labels not included or adjudicated here; no full50 holdout score.",
+    "Unmapped names remain null and outside topic graph."
+  ]
+}

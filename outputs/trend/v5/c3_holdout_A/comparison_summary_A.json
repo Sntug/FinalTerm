@@ -1,0 +1,238 @@
+{
+  "status": "A_assisted_holdout_complete",
+  "evaluation_profile": "practical_v2_single_assisted_review",
+  "candidate_commit": "fb00a3f15956f52e50769efe34f25a8213ffe73f",
+  "scored_at": "2026-12-10T17:15:12.245833+00:00",
+  "papers": 30,
+  "text_records": 60,
+  "reference_kind": "single_assisted_holdout_A",
+  "official_gold": false,
+  "source": "model_proposal",
+  "decisions": {
+    "accept": 149,
+    "uncertain": 4,
+    "reject": 12
+  },
+  "reference_scored_relations": 64,
+  "null_accept_relations": 85,
+  "null_accept_papers": 30,
+  "uncertain_reference_relations": 4,
+  "metrics": {
+    "v4": {
+      "tp": 17,
+      "fp": 1,
+      "fn": 47,
+      "predicted": 18,
+      "precision": 0.9444444444444444,
+      "recall": 0.265625,
+      "f1": 0.4146341463414634,
+      "reference_relations": 64,
+      "uncertain_predictions": 1,
+      "precision_including_uncertain_as_errors": 0.8947368421052632,
+      "by_relation": {
+        "STUDIES_TASK": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 22,
+          "predicted": 10,
+          "precision": 1.0,
+          "recall": 0.3125,
+          "f1": 0.47619047619047616,
+          "reference_relations": 32
+        },
+        "USES_METHOD": {
+          "tp": 6,
+          "fp": 1,
+          "fn": 25,
+          "predicted": 7,
+          "precision": 0.8571428571428571,
+          "recall": 0.1935483870967742,
+          "f1": 0.3157894736842105,
+          "reference_relations": 31
+        },
+        "EVALUATED_ON": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "reference_relations": 1
+        }
+      }
+    },
+    "v5": {
+      "tp": 21,
+      "fp": 1,
+      "fn": 43,
+      "predicted": 22,
+      "precision": 0.9545454545454546,
+      "recall": 0.328125,
+      "f1": 0.4883720930232558,
+      "reference_relations": 64,
+      "uncertain_predictions": 1,
+      "precision_including_uncertain_as_errors": 0.9130434782608695,
+      "by_relation": {
+        "STUDIES_TASK": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 21,
+          "predicted": 11,
+          "precision": 1.0,
+          "recall": 0.34375,
+          "f1": 0.5116279069767442,
+          "reference_relations": 32
+        },
+        "USES_METHOD": {
+          "tp": 9,
+          "fp": 1,
+          "fn": 22,
+          "predicted": 10,
+          "precision": 0.9,
+          "recall": 0.2903225806451613,
+          "f1": 0.43902439024390244,
+          "reference_relations": 31
+        },
+        "EVALUATED_ON": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "predicted": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "reference_relations": 1
+        }
+      }
+    }
+  },
+  "coverage": [
+    {
+      "version": "v4",
+      "venue_edition": "CVPR2024",
+      "papers": 10,
+      "with_any_relation": 5,
+      "with_task": 3,
+      "relations": 6,
+      "metrics": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 18,
+        "predicted": 5,
+        "precision": 1.0,
+        "recall": 0.21739130434782608,
+        "f1": 0.35714285714285715,
+        "reference_relations": 23
+      }
+    },
+    {
+      "version": "v4",
+      "venue_edition": "CVPR2025",
+      "papers": 10,
+      "with_any_relation": 5,
+      "with_task": 4,
+      "relations": 8,
+      "metrics": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 16,
+        "predicted": 8,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5,
+        "reference_relations": 24
+      }
+    },
+    {
+      "version": "v4",
+      "venue_edition": "CVPR2026",
+      "papers": 10,
+      "with_any_relation": 5,
+      "with_task": 4,
+      "relations": 5,
+      "metrics": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 13,
+        "predicted": 5,
+        "precision": 0.8,
+        "recall": 0.23529411764705882,
+        "f1": 0.36363636363636365,
+        "reference_relations": 17
+      }
+    },
+    {
+      "version": "v5",
+      "venue_edition": "CVPR2024",
+      "papers": 10,
+      "with_any_relation": 8,
+      "with_task": 4,
+      "relations": 10,
+      "metrics": {
+        "tp": 9,
+        "fp": 0,
+        "fn": 14,
+        "predicted": 9,
+        "precision": 1.0,
+        "recall": 0.391304347826087,
+        "f1": 0.5625,
+        "reference_relations": 23
+      }
+    },
+    {
+      "version": "v5",
+      "venue_edition": "CVPR2025",
+      "papers": 10,
+      "with_any_relation": 5,
+      "with_task": 4,
+      "relations": 8,
+      "metrics": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 16,
+        "predicted": 8,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5,
+        "reference_relations": 24
+      }
+    },
+    {
+      "version": "v5",
+      "venue_edition": "CVPR2026",
+      "papers": 10,
+      "with_any_relation": 5,
+      "with_task": 4,
+      "relations": 5,
+      "metrics": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 13,
+        "predicted": 5,
+        "precision": 0.8,
+        "recall": 0.23529411764705882,
+        "f1": 0.36363636363636365,
+        "reference_relations": 17
+      }
+    }
+  ],
+  "annotations_unchanged_since_blind_freeze": true,
+  "candidate_unchanged": true,
+  "prediction_evidence_valid": {
+    "v4": 19,
+    "v5": 23
+  },
+  "frozen_cache_receipts_valid": 30,
+  "A_CVPR_holdout_content_opened": true,
+  "B_labels_read": false,
+  "ICCV_holdout_content_read": false,
+  "limitations": [
+    "Single assisted annotation pass, not human/adjudicated gold or independent double annotation.",
+    "Precision/recall measure agreement against this text-first assisted reference only.",
+    "Uncertain IDs excluded from point scores; conservative precision includes them as errors.",
+    "Null accepts outside the locked dictionary excluded from scored recall, reported separately.",
+    "Thirty balanced-stratum CVPR papers do not represent all 1750 papers or B ICCV results.",
+    "No NLP changes after opening; no full-corpus release or H8/H9/app changes."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "archive_sha256": "4659d039a1f3d7ba36bcb9ea923315aa3822da1674f4cdbd1ab03f765d47d286",
+  "archive_files": 1741,
+  "archive_bytes": 17937835,
+  "isolated_restore": true,
+  "deterministic_replay": true,
+  "contract_validation": {
+    "schema_version": "2.0.0",
+    "snapshot_id": "snapshot:v2:dbbb5daa7e1311221309fed6faf309b5edcacb7fc641f02116b55645165923b9",
+    "passed": true,
+    "tables_checked": 12,
+    "records_checked": 31948,
+    "raw_sources_checked": 1169,
+    "text_versions_checked": 700,
+    "graph_ready": false,
+    "limitation": "Validates export integrity; does not prove entity/edge semantic accuracy or execute Neo4j."
+  },
+  "new_snapshot_id": "snapshot:v2:dbbb5daa7e1311221309fed6faf309b5edcacb7fc641f02116b55645165923b9",
+  "no_network_for_replay": true,
+  "old_snapshots_preserved": true,
+  "prepared_not_sent": true
+}

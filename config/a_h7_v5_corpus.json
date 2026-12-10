@@ -1,0 +1,19 @@
+{
+  "status": "candidate_full_corpus",
+  "candidate_commit": "fb00a3f15956f52e50769efe34f25a8213ffe73f",
+  "candidate_config": "config/a_h7_v5_release.json",
+  "dictionary_path": "config/a_trend_dictionary_v5.json",
+  "inference_config_path": "config/a_slm_inference_v1.json",
+  "cache_archive": "outputs/trend/h7_for_B_2026-12-01.zip",
+  "output_dir": "data/processed/mxh_cv_trend_v5/nlp",
+  "replaces_official_snapshot": false,
+  "expected_papers_per_edition": 350,
+  "input_manifests": [
+    "data/processed/cvpr2024/a5_350/snapshot_manifest.json",
+    "data/processed/cvpr2025/h5/snapshot_manifest.json",
+    "data/processed/cvpr2026/h5_metadata_v2_r2/snapshot_manifest.json",
+    "data/processed/iccv2023/trend/h5/snapshot_manifest.json",
+    "data/processed/iccv2025/h5/snapshot_manifest.json"
+  ],
+  "metadata_cvpr2026_snapshot": "snapshot:v2:dbbb5daa7e1311221309fed6faf309b5edcacb7fc641f02116b55645165923b9"
+}

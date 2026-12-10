@@ -1,0 +1,130 @@
+{
+  "status": "candidate_full_corpus",
+  "replaces_official_snapshot": false,
+  "configuration": "C2_fb00a3f1_title_abstract_v5",
+  "candidate_commit": "fb00a3f15956f52e50769efe34f25a8213ffe73f",
+  "candidate_NLP_unchanged": true,
+  "abstract_only": false,
+  "network_requests": 0,
+  "papers": 1750,
+  "matched": 1319,
+  "unmatched": 431,
+  "matched_by_edition": {
+    "CVPR2024": 258,
+    "CVPR2025": 260,
+    "CVPR2026": 255,
+    "ICCV2023": 273,
+    "ICCV2025": 273
+  },
+  "coverage_by_edition": {
+    "CVPR2024": {
+      "papers": 350,
+      "matched": 258,
+      "unmatched": 92
+    },
+    "CVPR2025": {
+      "papers": 350,
+      "matched": 260,
+      "unmatched": 90
+    },
+    "CVPR2026": {
+      "papers": 350,
+      "matched": 255,
+      "unmatched": 95
+    },
+    "ICCV2023": {
+      "papers": 350,
+      "matched": 273,
+      "unmatched": 77
+    },
+    "ICCV2025": {
+      "papers": 350,
+      "matched": 273,
+      "unmatched": 77
+    }
+  },
+  "nodes": 205,
+  "edges": 2374,
+  "ner_mentions": 35051,
+  "unresolved_mentions": 22585,
+  "counts_by_label": {
+    "Dataset": 59,
+    "Method": 66,
+    "Task": 80
+  },
+  "counts_by_type": {
+    "EVALUATED_ON": 250,
+    "USES_METHOD": 1192,
+    "STUDIES_TASK": 932
+  },
+  "papers_by_edition": {
+    "CVPR2024": 350,
+    "CVPR2025": 350,
+    "CVPR2026": 350,
+    "ICCV2023": 350,
+    "ICCV2025": 350
+  },
+  "edges_by_edition": {
+    "CVPR2025": 483,
+    "CVPR2024": 448,
+    "ICCV2023": 527,
+    "CVPR2026": 428,
+    "ICCV2025": 488
+  },
+  "machines": {
+    "a-cuda": 875,
+    "b-m1": 875
+  },
+  "inference_sha256": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab",
+  "dictionary_sha256": "29093f7f14f8bc198e1eb2228b33b2bc6e8ffb34579b7a8e396dc84a0b66d656",
+  "config_sha256": "b3dd0411d66f57616c3b2e018bcdcc823cc983c1a752e0ff0efa4927258510e6",
+  "exporter_sha256": "f9414c7f68b7e2c35fb49b3ad203001f58096a33043d5c57821ef0ef33724041",
+  "frozen_subset_checks": {
+    "dev100": {
+      "checked": true,
+      "prediction_keys_match": true,
+      "relations": 174,
+      "papers_checked": 100,
+      "papers_with_predictions": 83
+    },
+    "A_cvpr_holdout30": {
+      "checked": true,
+      "prediction_keys_match": true,
+      "relations": 23,
+      "papers_checked": 30,
+      "papers_with_predictions": 18
+    }
+  },
+  "input_manifests": [
+    {
+      "path": "data/processed/cvpr2024/a5_350/snapshot_manifest.json",
+      "snapshot_id": "snapshot:v2:00c0b44564ba32e43b1c8b3c6b229a827ae84089fdb41654a7020a32a84dc8d5",
+      "sha256": "7f5b50716bec5ee0a80164ffc5fa7ab431b12a597d6f908eaecc8b2e3af8cba2"
+    },
+    {
+      "path": "data/processed/cvpr2025/h5/snapshot_manifest.json",
+      "snapshot_id": "snapshot:v2:b3b9a2a616cbfb57c6ce9836469bba3f62e7065ec6dc597ebf67d8e2178a92c5",
+      "sha256": "f3c3224da72034aea13dcbcefa6611812461de0a4bf376c3055b6b3e4c0f88c1"
+    },
+    {
+      "path": "data/processed/cvpr2026/h5_metadata_v2_r2/snapshot_manifest.json",
+      "snapshot_id": "snapshot:v2:dbbb5daa7e1311221309fed6faf309b5edcacb7fc641f02116b55645165923b9",
+      "sha256": "7e842c75d9df295878bc158fef39687b9b3f55c3d40927cc21916667f7877cc0"
+    },
+    {
+      "path": "data/processed/iccv2023/trend/h5/snapshot_manifest.json",
+      "snapshot_id": "snapshot:v2:18901e507ca40b1b20bb8426008eb854aa1fb2a93aa6b50891bfe0283b540d1f",
+      "sha256": "63b620254935c3a305a9f99498c6b9ec2a4f916495e3eea7461ef1b354bc908f"
+    },
+    {
+      "path": "data/processed/iccv2025/h5/snapshot_manifest.json",
+      "snapshot_id": "snapshot:v2:14f0dc76734e3132751de5e179747c10e321f285bef12d82ed0bc73464b81141",
+      "sha256": "153df7975fbc2389b4f6bc6a463a4e07550be8e822901b02c3d1630983493be3"
+    }
+  ],
+  "limitations": [
+    "Graph-ready export is a technical compatibility result, not independent semantic accuracy.",
+    "Null/unmapped mentions stay out of accepted topic graph.",
+    "No active release, graph/SNA or app update."
+  ]
+}

@@ -192,3 +192,13 @@
 /config/a_pages_v4.json text eol=lf
 /config/b_rag_v4.json text eol=lf
 /config/active_release.json text eol=lf
+
+# New v5 data handoff retains exact manifest-bound bytes on every checkout.
+/data/processed/cvpr2026/h5_metadata_v2_r2/** -text
+/data/processed/mxh_cv_trend_v5/nlp/** -text
+/outputs/trend/v5/c3_holdout_A/** -text
+/outputs/trend/quality/cvpr2026_metadata_v2/** -text whitespace=cr-at-eol
+/config/a_h7_v5_corpus.json text eol=lf
+/outputs/trend/v5/data_delivery_verification.json -text
+/outputs/trend/v5/nlp_v5_1750_package_manifest.json -text
+/outputs/trend/v5/nlp_v5_1750_for_B.zip.sha256 text eol=lf

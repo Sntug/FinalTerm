@@ -1,0 +1,68 @@
+{
+  "C0_lock_commit": "ff8d0fcf",
+  "abstract_records": 100,
+  "annotations": 0,
+  "artifact_hashes_lf": {
+    "docs/TOPIC_COVERAGE_A.md": "a3cee188268f09a9b6fe8309ff98e970f82eb11800ea605f180bc74f07ee7533",
+    "outputs/trend/v5/audit/c1_dev_A/package_manifest.json": "79bd2bc1680e095958f2133aab6f68fa73d92af1ea1228edfd6276ff9c29b31c",
+    "quality/checks/test_topic_coverage_kit.py": "4a57130faaa66be85061c7bb130e32de15cae71c920e9f245e86486067370317",
+    "src/gold/topic_coverage_kit.py": "d1e87c016320d6b4f10efc8339a5900db03f58473e31c6f382a32b92fb02a32f"
+  },
+  "cross_review_ICCV": 40,
+  "exported_holdout_text_records": 0,
+  "findings": 0,
+  "human_gold_created": false,
+  "model_calls": 0,
+  "model_or_human_holdout_exposure": false,
+  "papers": 100,
+  "predictions_read": false,
+  "primary_CVPR": 60,
+  "remaining": "Actual independent human A/B dev annotation and reconciliation; holdout remains closed until C2; discovery guards belong to B",
+  "replay_bytes_match": true,
+  "review": {
+    "earlier_trial": "Original local builder machine-decoded mixed H5 rows before filtering; no non-dev text was exported, printed to model/user or used to tune NLP; final package regenerated with selective reader",
+    "important_fixed": "Full-row decoding now follows selective top-level ID filtering; sentinel test RED-to-GREEN",
+    "minor_fixed": "Hash and extract from same byte stream"
+  },
+  "source_commit_before_kit": "ff8d0fcfca1e34763d5e10a4632fd5c3c925cd3b",
+  "tests": {
+    "kit_final_tests.log": {
+      "errors": [],
+      "failures": [],
+      "result": "pass",
+      "seconds": 2.019,
+      "sha256_lf": "3a1fefe4932ef97aab6b3b2f91b9b4792c01f5ffa2228b3530b22688557698f2",
+      "skipped": 0,
+      "tests": 30
+    },
+    "kit_nlp_gold.log": {
+      "errors": [],
+      "failures": [],
+      "result": "pass",
+      "seconds": 18.404,
+      "sha256_lf": "c349a82adfc4704bbd87dbefe6c23e8d46160638dcd820e29ca56efda990bfe5",
+      "skipped": 0,
+      "tests": 106
+    },
+    "kit_quality.log": {
+      "errors": [
+        "test_a_pages (unittest.loader._FailedTest.test_a_pages)",
+        "setUpClass (test_rag_acceptance.PackTests)",
+        "test_group_oracle_excludes_other_leader_types_before_top_k (test_trend_leaders.ConsumerTests.test_group_oracle_excludes_other_leader_types_before_top_k)",
+        "setUpClass (test_trend_leaders.RealH8Tests)",
+        "test_v4_release (unittest.loader._FailedTest.test_v4_release)"
+      ],
+      "failures": [
+        "test_pending_human_reviews_remain_null_and_read_only (test_a7_report.A7ReportingTests.test_pending_human_reviews_remain_null_and_read_only)"
+      ],
+      "result": "fail",
+      "seconds": 53.849,
+      "sha256_lf": "a1f4cf0a32226651e74070921e9b7cae3ed5d9a095cf4fea1219f3135a99d04c",
+      "skipped": 6,
+      "tests": 261
+    }
+  },
+  "title_records": 100,
+  "tracking_not_started": 100,
+  "version": "A-dev-kit-verification-v1"
+}
