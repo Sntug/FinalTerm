@@ -185,7 +185,16 @@ Kết quả mong đợi sau hai lệnh trên:
   - `snapshot_id`: `snapshot:v2:1d577e4fba12609cb19ce166b2258d4194b7d9e89a79cfa7bf520a8bdeb3b7c2`
   - `content_sha256`: `26dde3f96167b148f606417a9afcb0346130d344be04bf05af16bb11117507ba`
 
-Nếu chạy nghiệm thu trên máy đã bật Neo4j, truyền thêm `--lock-neo4j` cho `src.clean.build_v5_snapshot` để thực hiện double-load và recount thật.
+Nếu chạy nghiệm thu để **khóa Neo4j thật** trên máy đã bật Neo4j, `outputs/trend/v5/snapshot_check.json` sẽ đổi sang `mode: "lock"`, `locked: true`, nên phải chạy tiếp `src.trend.v5_app_build` để cập nhật `lock_report_sha256`, các manifest downstream và tắt `allow_offline_preview`:
+
+```bash
+.venv-a4/bin/python -m src.clean.build_v5_snapshot --lock-neo4j
+.venv-a4/bin/python -m src.trend.v5_app_build
+.venv-a4/bin/python -m unittest quality.checks.test_v5_preprocessing src.nlp.test_v4_experimental src.rag.test_rag
+MXH_RELEASE=v5 .venv-a4/bin/python -m streamlit run app/Home.py
+```
+
+Khi mở UI sau chuỗi lệnh khóa trên, xác nhận cảnh báo `Bản xem trước v5 …` không còn hiển thị và mục `Nguồn và phạm vi` ghi nhận cấu hình đã khóa.
 
 Chạy ứng dụng với bản v5 và chạy lại ba suite test trọng tâm:
 

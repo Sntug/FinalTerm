@@ -31,6 +31,14 @@ def _write_json(path: Path, payload: object) -> bytes:
     return body
 
 
+def _clear_dir(path: Path) -> None:
+    """Remove prior generated files so publish() can write updated manifest/receipt hashes cleanly."""
+    if path.is_dir():
+        for entry in path.iterdir():
+            if entry.is_file():
+                entry.unlink()
+
+
 def run(root: Path = REPO_ROOT) -> dict:
     root = Path(root).resolve()
     graph_manifest_rel = "data/processed/mxh_cv_trend_v5/graph/snapshot_manifest.json"
@@ -129,6 +137,7 @@ def run(root: Path = REPO_ROOT) -> dict:
         "output_dir": metrics_out_rel,
     }
     metrics_cfg_bytes = _write_json(root / metrics_cfg_rel, metrics_cfg)
+    _clear_dir(root / metrics_out_rel)
     if is_preview:
         with patch("src.trend.inputs.validate_receipt", validate_preview_or_lock_receipt):
             h10a_res = h10a_mod.run(root, "export", metrics_cfg_rel)
@@ -151,6 +160,7 @@ def run(root: Path = REPO_ROOT) -> dict:
         "output_dir": queries_out_rel,
     }
     queries_cfg_bytes = _write_json(root / queries_cfg_rel, queries_cfg)
+    _clear_dir(root / queries_out_rel)
     if is_preview:
         with patch("src.trend.inputs.validate_receipt", validate_preview_or_lock_receipt):
             h11_res = v4_release.run_h11(root, "export", queries_cfg_rel)
@@ -186,6 +196,7 @@ def run(root: Path = REPO_ROOT) -> dict:
         "stability_source": "Same deterministic FastRP + UMAP parameters on v5 H8 snapshot.",
     }
     _write_json(root / embed_cfg_rel, embed_cfg)
+    _clear_dir(root / embed_out_rel)
     h12_res = v4_release.run_embed_v4(root, embed_cfg_rel)
 
     # 6. App configs + active_release.json (keep default = "v4")
