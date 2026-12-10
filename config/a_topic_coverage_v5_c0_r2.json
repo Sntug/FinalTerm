@@ -1,0 +1,338 @@
+{
+  "acceptance": {
+    "contract_hash_provenance_all_pass": true,
+    "known_false_positives_have_regressions": true,
+    "no_edition_coverage_decreases": true,
+    "no_release_promotion_before_C5": true,
+    "requires_C3_AB_gold": true,
+    "requires_C4_B_integration": true,
+    "weighted_re_precision_gt": 0.9,
+    "weighted_re_recall_gt_same_gold_v4": true,
+    "whole_corpus_coverage_increases": true
+  },
+  "annotation": {
+    "decisions": [
+      "accept",
+      "reject",
+      "uncertain"
+    ],
+    "fields_required": [
+      "paper_id",
+      "relation_type",
+      "entity_id",
+      "field_name",
+      "start_char",
+      "end_char",
+      "evidence_text",
+      "text_version_id",
+      "normalized_text_sha256",
+      "annotator",
+      "source",
+      "decision",
+      "reason"
+    ],
+    "independent_files": true,
+    "offsets": "zero-based half-open Unicode code points on locked normalized_text; no further normalization",
+    "sources": [
+      "human",
+      "model_proposal"
+    ],
+    "unresolved": "withhold scoring until adjudication; retain counts/reasons outside the gold report",
+    "zero_relation_papers": "require complete title+abstract review status; do not infer empty gold from absent rows"
+  },
+  "baseline": {
+    "file_hashes": {
+      "config/a_trend_dictionary_v4.json": "7efccdecdd2e415f566fc7176415882693966c2d5228f107f9360a2d6520dede",
+      "config/active_release.json": "1089d77fbded7cf5755fd116bd906cb13c4f3fbdd8454919ad6e2bb3c21190dc",
+      "config/trend_graph.json": "932f4e6ad332fd50f0010bafcb17af7eb96e175885c4ecf5d758d36478c53c72",
+      "data/processed/mxh_cv_trend_v4/graph/snapshot_manifest.json": "ad9d27515c04b24f8911a8f1be3b39dc99223b896d1eef55872bc1c6193404e6",
+      "data/processed/mxh_cv_trend_v4/nlp/snapshot_manifest.json": "c409e29d8a672aae6a34b4c90203ea6bec53aff35b543030a6c823f9dd2cc370",
+      "data/processed/mxh_cv_trend_v4/nlp/summary.json": "5d20218e2efd4a6f3cba0390263767178ca576355524c1dfe6199e87ef0b6948",
+      "outputs/trend/v4/metrics/summary.json": "da67c4f27b314ed71b9c3f8188bce8384a18e83102e3835df64d5e859ffb1d64"
+    },
+    "graph_manifest": "data/processed/mxh_cv_trend_v4/graph/snapshot_manifest.json",
+    "matched_by_edition": {
+      "CVPR2024": 216,
+      "CVPR2025": 222,
+      "CVPR2026": 209,
+      "ICCV2023": 236,
+      "ICCV2025": 223
+    },
+    "metrics_summary": "outputs/trend/v4/metrics/summary.json",
+    "nlp_manifest": "data/processed/mxh_cv_trend_v4/nlp/snapshot_manifest.json",
+    "nlp_summary": "data/processed/mxh_cv_trend_v4/nlp/summary.json",
+    "snapshot_id": "snapshot:v2:882dea0cef379bf13b38f83d4867aff9e98b5ae8715ac23bce49652ddbc2cdc0"
+  },
+  "canonical_ids": "Exact existing cvf:<edition>:<slug> and dictionary IDs; no case folding, URL remapping or trimming. CSV empty entity_id means JSON null.",
+  "dataset_version_policy": {
+    "rules": [
+      {
+        "aliases": [
+          "COCO",
+          "MS COCO",
+          "COCO-2017"
+        ],
+        "canonical": "COCO",
+        "condition": "same object detection/captioning benchmark; do not merge distinct tasks/benchmarks",
+        "separate": [
+          "COCO-Stuff"
+        ]
+      },
+      {
+        "aliases": [
+          "ImageNet",
+          "ImageNet-1K"
+        ],
+        "canonical": "ImageNet",
+        "separate": [
+          "ImageNet-21K",
+          "ImageNet-C"
+        ]
+      },
+      {
+        "canonical": "KITTI",
+        "separate": [
+          "KITTI-360"
+        ]
+      },
+      {
+        "canonical": "nuScenes",
+        "separate": [
+          "nuScenes-QA"
+        ]
+      }
+    ],
+    "scope": "annotation entity resolution only; no dictionary/ID changes or human-gold creation",
+    "status": "agreed_in_user_request_and_accepted_by_A_for_C0",
+    "unknown_entity_policy": "Keep entity_id=null with canonical name, type and evidence when absent from locked dictionary; A assigns IDs only after adjudication."
+  },
+  "exclusion_sources": [
+    {
+      "id_columns": [
+        "paper_id"
+      ],
+      "path": "data/gold/gold_set.csv",
+      "reason": "historical_gold_dev_test"
+    },
+    {
+      "id_columns": [
+        "paper_id"
+      ],
+      "path": "outputs/trend/v4/audit/new_edges_audit_60.csv",
+      "reason": "v4_reviewed_edge_audit"
+    },
+    {
+      "id_columns": [
+        "src",
+        "dst",
+        "paper_ids"
+      ],
+      "path": "outputs/trend/quality/h8_audit_v1/edge_sample.csv",
+      "reason": "historical_edge_audit_conservative"
+    },
+    {
+      "id_columns": [
+        "paper_ids"
+      ],
+      "path": "outputs/trend/quality/h8_audit_v1/node_sample.csv",
+      "reason": "historical_identity_audit_conservative"
+    },
+    {
+      "id_columns": [
+        "paper_id"
+      ],
+      "path": "outputs/trend/dev_evaluation/reviewed_examples.csv",
+      "reason": "historical_dev_error_review"
+    }
+  ],
+  "exposure_history_ledger": {
+    "original_sources": [
+      {
+        "extracted_rows": 393,
+        "path": "outputs/trend/pre_h7_review/v3/cases_for_B.csv",
+        "rows": 393,
+        "sha256": "b93fe7d1c09e72c594318d07f91805b0b6b40739e96cc0d70eff781b220f610d"
+      },
+      {
+        "extracted_rows": 384,
+        "path": "outputs/trend/review_round2_A/v3/cases_for_B.csv",
+        "rows": 384,
+        "sha256": "b79bb0e05b4a54f2d72fa8a95f859da25a37559b3298dcb90a3cf1599ea2015b"
+      },
+      {
+        "extracted_rows": 384,
+        "path": "outputs/trend/v3_draft/cases_for_B.csv",
+        "rows": 384,
+        "sha256": "6753d6a7f971635ac49629ff7e8e18b9b4902b261309cbba59bc15ce31c60d3f"
+      },
+      {
+        "extracted_rows": 450,
+        "path": "outputs/trend/quality/r3_check_7ec03585_v1/inputs/B/edge_sample.csv",
+        "rows": 215,
+        "sha256": "b38b98d1e00720e3cb0bf7c87238d86fe6e5a36fc52a193207926385bedec44a"
+      },
+      {
+        "extracted_rows": 450,
+        "path": "outputs/trend/quality/r3_merge_6031268d_v2/inputs/A/edge_sample.csv",
+        "rows": 215,
+        "sha256": "7bd6aa0c5687f1b9d7612176921af0efa7236b7ea7cb037a92d04c02c37c5d84"
+      },
+      {
+        "extracted_rows": 450,
+        "path": "outputs/trend/quality/r3_merge_61ba6443_v1/edge_sample.csv",
+        "rows": 215,
+        "sha256": "aa99f80f73eaf2a94090648fcd149b4afb4190f1015ebaf910b519b330100dd0"
+      },
+      {
+        "extracted_rows": 450,
+        "path": "outputs/trend/quality/r3_merge_61ba6443_v1/inputs/B/edge_sample.csv",
+        "rows": 215,
+        "sha256": "58e515f79c78b18514036047bb462ba051377594a4792ad40bc4a4ed5320fd2e"
+      },
+      {
+        "extracted_rows": 450,
+        "path": "outputs/trend/quality/r3_merge_61ba6443_v1/inputs/pristine/edge_sample.csv",
+        "rows": 215,
+        "sha256": "d2d8e9b18da455b09546234035ffd27d40f5f040e36ffbaa716251b171bf287c"
+      },
+      {
+        "extracted_rows": 31,
+        "path": "outputs/trend/quality/r3_check_7ec03585_v1/inputs/B/node_sample.csv",
+        "rows": 30,
+        "sha256": "b5934eaa10ef8f357fe19683362b7d02b85e6124dfa220a8ea2d293729c81caf"
+      },
+      {
+        "extracted_rows": 31,
+        "path": "outputs/trend/quality/r3_merge_6031268d_v2/inputs/A/node_sample.csv",
+        "rows": 30,
+        "sha256": "795a09abdc0cef9571f9f2545310e27f1aac27d0561f7666fe0a0ac535e94bc6"
+      },
+      {
+        "extracted_rows": 31,
+        "path": "outputs/trend/quality/r3_merge_6031268d_v2/inputs/B/node_sample.csv",
+        "rows": 30,
+        "sha256": "520d03d72febed3931df28b5b2f8f353c771e63d3c185dfb56e820c53f1f1178"
+      },
+      {
+        "extracted_rows": 31,
+        "path": "outputs/trend/quality/r3_merge_6031268d_v2/node_sample.csv",
+        "rows": 30,
+        "sha256": "3b2994a3262cac4f808049d7a1def3531aaa3b449e3a7e3ab52b0a4c016c075e"
+      },
+      {
+        "extracted_rows": 31,
+        "path": "outputs/trend/quality/r3_merge_61ba6443_v1/inputs/pristine/node_sample.csv",
+        "rows": 30,
+        "sha256": "864a6a1a86484ff5f51f6ede5aa1b7b5361c6a8e3577ba201f19a22380ba439b"
+      },
+      {
+        "extracted_rows": 450,
+        "path": "outputs/trend/audit_dryrun/forms/edge_sample.csv",
+        "rows": 215,
+        "sha256": "ac8e0881f3f74c2499acc118ea9be0549e78fd92811d6d358a668b51130315bf"
+      },
+      {
+        "extracted_rows": 31,
+        "path": "outputs/trend/audit_dryrun/forms/node_sample.csv",
+        "rows": 30,
+        "sha256": "baa0a199bcc3505ddc9f2fb0145842e570be3096e86bf5868eaa81e3b82f1aeb"
+      }
+    ],
+    "path": "outputs/trend/v5/audit/c0_r2/exposure_history_ids.csv",
+    "sha256": "a8573cd79f595643ad4e23e8250b408d721a4f738dcc42be21bb4d945bf265d8",
+    "supplement_B": {
+      "new_unique_ids": 83,
+      "original_source_row_numbers": "not supplied; original source paths/hashes retained in supplement, source_row in merged ledger addresses supplement CSV",
+      "path": "outputs/trend/v5/audit/c0_r2/exposure_supplement_B.csv",
+      "rows": 194,
+      "sha256_lf": "f41ff32984a54c4c98d6ca0cf654b10d6876d22731e021d9decbdb926747c4e2",
+      "sha256_raw": "f41ff32984a54c4c98d6ca0cf654b10d6876d22731e021d9decbdb926747c4e2"
+    }
+  },
+  "exposure_status": "B supplement ingested; pending joint receipt on this r2 protocol hash and B sample lock",
+  "hash_policy": "Protocol/config text: SHA256 UTF-8 bytes with CRLF converted to LF; locked manifest tables accept exact bytes or LF bytes matching the original digest. Text content hashes are never normalized again.",
+  "pending_exposure_review": [
+    "A/B manual browsing, UI/RAG demonstrations, rule-tuning examples and local notes not represented in CSVs",
+    "Review whether candidate-review evidence examples were actually read; do not mark the entire inference corpus as human-exposed merely because it was processed"
+  ],
+  "revision": "C0-r2",
+  "sampling": {
+    "algorithm": "sort sha256(utf8(str(seed) + newline + paper_id)), tie paper_id; first 10 dev, next 5 holdout in each edition x original v4 accepted-topic-status stratum",
+    "dev_per_status": 10,
+    "holdout_per_status": 5,
+    "min_eligible_per_status": 15,
+    "no_replacements": true,
+    "per_edition": 30
+  },
+  "scope": {
+    "annotate_all_in_scope_relations": true,
+    "fields": [
+      "title",
+      "abstract"
+    ],
+    "model_labels": "proposal_only; never human-confirmed gold",
+    "relations": {
+      "EVALUATED_ON": "Dataset",
+      "STUDIES_TASK": "Task",
+      "USES_METHOD": "Method"
+    },
+    "unknown_entity_id": null,
+    "unknown_requires": [
+      "canonical_name",
+      "entity_type",
+      "evidence_text"
+    ]
+  },
+  "scoring": {
+    "out_of_dictionary": "report relations and distinct paper counts separately",
+    "population": "eligible frame after all exclusions; not whole corpus",
+    "raw": "balanced sample only",
+    "unit": [
+      "paper_id",
+      "relation_type",
+      "entity_id"
+    ],
+    "weighted": "sum TP/FP/FN * N_h/n_h in edition x original v4 status, then compute P/R/F1",
+    "zero_denominator": null
+  },
+  "seed": 20261210,
+  "semantic_examples": [
+    {
+      "decision": "reject",
+      "entity": "Diffusion Models",
+      "reason": "object of attack, not an instrument",
+      "relation": "USES_METHOD",
+      "text": "We attack diffusion models without using them as a component."
+    },
+    {
+      "decision": "accept",
+      "entity": "Diffusion Models",
+      "reason": "current method explicitly uses the component",
+      "relation": "USES_METHOD",
+      "text": "Our approach uses diffusion models to generate images."
+    },
+    {
+      "decision": "reject",
+      "entity": "Transformers",
+      "reason": "prior work and explicit negation",
+      "relation": "USES_METHOD",
+      "text": "Previous baselines use transformers; our method does not."
+    },
+    {
+      "decision": "reject",
+      "entity": "Dataset A",
+      "reason": "training only; Dataset B is evaluation",
+      "relation": "EVALUATED_ON",
+      "text": "We train on Dataset A and evaluate on Dataset B."
+    },
+    {
+      "decision": "reject",
+      "entity": "COCO",
+      "reason": "intention is not completed evaluation",
+      "relation": "EVALUATED_ON",
+      "text": "We plan to evaluate on COCO in future work."
+    }
+  ],
+  "supersedes_config": "config/a_topic_coverage_v5.json",
+  "version": "topic-coverage-v5-c0-v1"
+}

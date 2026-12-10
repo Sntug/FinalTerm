@@ -2,7 +2,26 @@
 
 Tài liệu thực thi phía A cho [PLAN_TOPIC_COVERAGE_AB.md](PLAN_TOPIC_COVERAGE_AB.md). Phạm vi hiện tại: công cụ C0, kiểm nhãn và chấm RE; **C0 chung chưa qua cổng**. Chưa có mẫu do B khóa, gold dev/hold-out, luật v5 hay release v5. PLAN gốc, gold/freeze, v3/v4 và cấu hình active giữ nguyên.
 
-## Đầu vào và kết quả C0 phía A
+## Revision hiện hành — C0-r2
+
+A xác nhận quy ước dataset/phiên bản B gửi qua người dùng và đã kiểm bộ r2 có sẵn trong worktree, không ghi đè gói r1 tại `6a90abb7`.
+
+- B replay r1 trên Python 3.12.7: 24/24 test và 3/3 hash LF khớp (theo bàn giao B).
+- Bổ sung 194 dòng provenance / 83 ID mới; tổng 789/1.750 ID loại trừ, còn 961/1.750 ID đủ điều kiện tạm. Tầng nhỏ nhất ICCV2023 × chưa có chủ đề v4: 81 ≥ 15.
+- `source_row` của 194 dòng mới trỏ vào bản CSV B gửi, không giả định là dòng ở nguồn gốc. Bản CSV giữ nguyên path/hash nguồn gốc; 4/7 nguồn khớp hash local, 3 nguồn `v4_cov` cần B xác nhận trên máy B.
+- Gộp COCO/MS COCO/COCO-2017 về COCO khi cùng benchmark object detection/captioning; tách COCO-Stuff. ImageNet/ImageNet-1K cùng chuẩn, tách ImageNet-21K và ImageNet-C. KITTI tách KITTI-360; nuScenes tách nuScenes-QA. Không đổi dictionary/ID ở C0; ngoài từ điển vẫn null kèm tên, loại và bằng chứng.
+
+B dùng `config/a_topic_coverage_v5_c0_r2.json` và `outputs/trend/v5/audit/c0_r2/`. Hash receipt, kiểm provenance và số lượng từng tầng nằm trong `c0_r2/a_revision_check.json`. A xác nhận nội dung revision và quy ước trên; chưa tạo receipt thay B, chưa chứng nhận toàn bộ lịch sử đọc, chưa có gold người xác nhận. **C0 chung vẫn chờ receipt exposure A/B thực tế và B khóa mẫu**.
+
+```powershell
+& $py -m src.gold.topic_coverage preflight --config config/a_topic_coverage_v5_c0_r2.json --output-dir outputs/trend/v5/audit/c0_r2
+& $py -m src.gold.topic_coverage sample --preflight-dir outputs/trend/v5/audit/c0_r2 --exposure-receipt outputs/trend/v5/audit/c0_r2/exposure_receipt.json --sampling-dir outputs/trend/v5/audit/c0_r2
+& $py -m src.gold.topic_coverage verify-sample --preflight-dir outputs/trend/v5/audit/c0_r2 --exposure-receipt outputs/trend/v5/audit/c0_r2/exposure_receipt.json --sampling-dir outputs/trend/v5/audit/c0_r2
+```
+
+Preflight r2 đã replay; hai lệnh sample/verify-sample ở trên dành cho B sau receipt, chưa chạy trên dữ liệu thật. Định nghĩa `$py`, schema nhãn và điều kiện C2 ở dưới vẫn áp dụng. Phần số liệu/lệnh r1 bên dưới là bằng chứng tại `6a90abb7`, không phải gói hiện hành để B khóa mẫu.
+
+## Đầu vào và kết quả C0-r1 phía A (lịch sử tại 6a90abb7)
 
 Nền vẫn là v4: snapshot `snapshot:v2:882dea0cef379bf13b38f83d4867aff9e98b5ae8715ac23bce49652ddbc2cdc0`, 1.750 bài, 144 nhãn và 1.693 cạnh; 1.106/1.750 bài có chủ đề, 644/1.750 bài chưa có quan hệ chủ đề được chấp nhận. Loader đối chiếu H7/H8, manifest/hash H5 và số lượng từng kỳ trước khi xuất inventory.
 
@@ -77,7 +96,7 @@ Cổng hold-out kiểm C2 trước khi đọc nội dung/nhãn/dự đoán: rece
 
 ## Checkpoint và phần cần trả lại
 
-C0 phía A đã có công cụ/giao thức và kiểm kê; **C0 chung chờ A/B bổ sung exposure, thống nhất ngữ nghĩa và B khóa mẫu**. Các ví dụ giả về sử dụng/tấn công, baseline, phủ định, huấn luyện/đánh giá và dự định có trong config; A/B còn chốt tên gọi/phiên bản dataset. Đây cũng là góp ý nhỏ còn mở từ lượt review độc lập.
+C0 phía A đã có công cụ/giao thức, kiểm kê và revision r2. Quy ước dataset/phiên bản đã được A xác nhận theo bàn giao B; **C0 chung chờ receipt exposure A/B và B khóa mẫu r2**. Các ví dụ sử dụng/tấn công, baseline, phủ định, huấn luyện/đánh giá và dự định có trong config r1/r2.
 
 B nhận các file trên, chạy lại 24 test và preflight, gửi sai khác nếu có; bổ sung exposure; sau xác nhận chung, gửi gói mẫu/hash/replay. Không cần chờ embedding để chấm dev sau C0. A chỉ bắt đầu 60 dev CVPR + 40 dev ICCV khi có mẫu khóa; chưa có nhãn người xác nhận nào được tạo bởi công cụ.
 
@@ -85,4 +104,4 @@ C1 chờ hai lượt chấm và gold dev hòa giải; C2 chờ findings có bằ
 
 Xem kết quả pass/fail/skip thực tế, bằng chứng review và hash ở `a_validation.json`; không coi lỗi thiếu dependency hoặc ca live skip là đã kiểm chứng thành công.
 
-Nhánh `nlp/coverage-v5-protocol` xuất phát từ `origin/main`, tách khỏi commit UI. PLAN độ phủ trước đó chưa được theo dõi đã được đưa nguyên nội dung vào gói. Chỉ 12 file nhiệm vụ nằm trong commit, dùng danh tính Git người dùng đã cung cấp, không thêm đồng tác giả. Chưa push hoặc mở PR; commit cụ thể xem `git log -1` của nhánh.
+Nhánh `nlp/coverage-v5-protocol` xuất phát từ `origin/main`, tách khỏi commit UI. PLAN độ phủ trước đó chưa được theo dõi đã được đưa nguyên nội dung vào gói. Chỉ 12 file nhiệm vụ nằm trong commit, dùng danh tính Git người dùng đã cung cấp, không thêm đồng tác giả. R1 đã push tại PR #50; revision hiện hành giữ trên cùng nhánh. Xem commit cụ thể bằng `git log -1`.
