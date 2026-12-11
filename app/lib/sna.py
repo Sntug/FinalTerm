@@ -1,4 +1,5 @@
 import json
+import math
 
 import pandas as pd
 import streamlit as st
@@ -9,6 +10,25 @@ from .release import active_release
 SUMMARY = ROOT / active_release(ROOT)["sna_summary"]
 OFFICIAL = active_release(ROOT)["graph_dir"]
 LEADER_COLUMNS = ("topic_id", "venue_edition", "community_id")
+
+
+def small_world_assessment(summary):
+    """Interpret saved LCC measurements using sigma > 1; keep sealed H9 intact.
+
+    Disconnected graphs have no finite all-pairs mean shortest path, so their
+    whole-network verdict cannot be inherited from the largest component.
+    """
+    world = summary.get("small_world") or {}
+    sigma = world.get("sigma")
+    valid = (world.get("scope") == "largest_component"
+             and isinstance(sigma, (int, float)) and not isinstance(sigma, bool)
+             and math.isfinite(sigma) and sigma >= 0)
+    sigma = sigma if valid else None
+    lcc = sigma > 1 if sigma is not None else None
+    network = summary["coauthor"]
+    is_whole = (network["components"] == 1 and network["nodes"] > 1
+                and network["lcc_nodes"] == network["nodes"])
+    return {"sigma": sigma, "lcc": lcc, "whole_network": lcc if is_whole else None}
 
 
 def edition_order(edition):

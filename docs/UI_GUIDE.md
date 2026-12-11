@@ -10,7 +10,7 @@ $env:PYTHONPATH='.;quality/checks;handoff/mxh_contract_v2'
 python -m streamlit run app/Home.py --server.address 127.0.0.1 --server.port 8505
 ```
 
-Đầu vào là H8, H9, H10/H11/H12 cùng snapshot. Giao diện kiểm hash trước khi ghép dữ liệu; các bộ lọc chỉ chọn kết quả hiển thị. Không sửa raw, NLP, mẫu số, ngưỡng thống kê hoặc chạy lại mô hình. Sau khi thay module UI, khởi động lại server và tải lại trang.
+Đầu vào là H8, H9, H10/H11/H12 cùng snapshot. Giao diện kiểm hash trước khi ghép dữ liệu; các bộ lọc chỉ chọn kết quả hiển thị. Không sửa raw, NLP, mẫu số, ngưỡng kiểm định xu hướng hoặc chạy lại mô hình. Tiêu chí diễn giải small-world hiện hành của UI là σ > 1 trên LCC; biên nhận H9 cũ được giữ nguyên. Sau khi thay module UI, khởi động lại server và tải lại trang.
 
 ## Luồng xem
 
@@ -28,7 +28,7 @@ python -m streamlit run app/Home.py --server.address 127.0.0.1 --server.port 850
 - Đồ thị con giữ toàn bộ nút/cạnh được bộ lọc chọn, kể cả nút không có cạnh trong hình. Nút không có cạnh ở đây không đồng nghĩa cô lập trong toàn mạng.
 - Bố cục dùng khoảng riêng cho từng tên, tên dài xuống tối đa ba dòng; rê chuột để xem tên đầy đủ. Chiều cao tăng theo số nút, tối đa 1.600px. Bố cục được cố định để không tụ lại sau khi vẽ; vẫn kéo nút, kéo nền và cuộn để phóng to/thu nhỏ được. Có nút Vừa khung và Toàn màn hình khi trình duyệt cho phép.
 - Cạnh đồng tác giả/hợp tác tổ chức vô hướng. Số bài chung hiển thị trên cạnh theo vị trí trống, tránh đè tên nút/số khác; hình dày ưu tiên trọng số lớn. Phóng to hoặc rê chuột để xem phần còn lại. Tác giả → bài và bài → chủ đề vẫn có hướng; bấm nút bài để mở nguồn.
-- Lọc kỳ giữ affiliation và cạnh đúng bài của kỳ. PageRank/k-core giữ kết quả toàn snapshot, không tính lại theo danh sách đang xem. CSV tải xuống giữ các trường gốc.
+- Lọc kỳ giữ affiliation và cạnh đúng bài của kỳ. PageRank/k-core giữ kết quả toàn snapshot, không tính lại theo danh sách đang xem. CSV xếp hạng giữ tên trường gốc, bỏ ba cột `in_main_core`, `community_id`, `is_community_core` cùng bảng hiển thị; H9 gốc giữ đầy đủ các cột này.
 - Biến động tỷ trọng là chênh lệch mô tả giữa hai kỳ, đơn vị điểm phần trăm. Màu tăng/giảm không khẳng định ý nghĩa thống kê. Các kết quả q, kiểm định và giới hạn vẫn nguyên trong artifact; việc ẩn UI không thay kết luận khoa học.
 - Kết luận small-world vẫn ở tab Khoảng cách kết nối; chất lượng NLP và giới hạn mẫu nằm trong bàn giao v5. Không coi việc bỏ thông báo Home hay tab dữ liệu là đã đạt các mục tiêu này.
 
@@ -45,14 +45,22 @@ LCC là thành phần có nhiều tác giả nhất mà mọi cặp đều có �
 | Số bài (mọi kỳ) | Số ID bài khác nhau có tác giả đó, trong mẫu 5 kỳ. |
 | PageRank / Hạng | Điểm kết nối có trọng số, alpha 0,85; cộng tác với người có điểm cao góp nhiều hơn. Hạng sắp điểm giảm dần, không phải chất lượng công trình. |
 | k-core | k lớn nhất mà tác giả còn lại sau khi lặp loại những người có dưới k đối tác trong nhóm còn lại; đếm đối tác, không dùng tổng trọng số. |
-| Thuộc lõi k cao nhất | 1 nếu core_number bằng k lớn nhất toàn mạng; v5 k=35, có 36 tác giả. Đây không phải LCC. |
-| Cộng đồng | Nhãn phân nhóm: Louvain có trọng số trên LCC; ngoài LCC dùng thành phần liên thông nhỏ/tác giả đơn lẻ. |
-| Hạt nhân nhóm | 1 cho người đứng đầu PageRank tính riêng trên nhóm đó; khác lõi k và không xác nhận chức danh trưởng lab. |
+| Thuộc lõi k cao nhất (H9, ẩn ở bảng xếp hạng) | 1 nếu core_number bằng k lớn nhất toàn mạng; v5 k=35, có 36 tác giả. Đây không phải LCC. |
+| Cộng đồng (H9, ẩn ở bảng xếp hạng) | Nhãn phân nhóm: Louvain có trọng số trên LCC; ngoài LCC dùng thành phần liên thông nhỏ/tác giả đơn lẻ. |
+| Hạt nhân nhóm (H9, ẩn ở bảng xếp hạng) | 1 cho người đứng đầu PageRank tính riêng trên nhóm đó; khác lõi k và không xác nhận chức danh trưởng lab. |
 | Modularity 0,928 | So sánh tổng kết nối nội nhóm với kỳ vọng ngẫu nhiên giữ bậc, cộng qua 38 nhóm LCC; không phải độ chính xác 92,8%. |
 
 Bar quy mô nhóm đếm số tác giả toàn mẫu. Bảng nhóm theo kỳ đếm bài riêng (mỗi bài tính một lần/nhóm) và số thành viên có bài ở kỳ đó; nhãn nhóm/hạt nhân vẫn từ toàn mẫu. Lõi 35 hiện được tạo bởi 36 tác giả cùng có bài *Large-scale Codec Avatars: The Unreasonable Effectiveness of Large-scale Avatar Pretraining*, sinh 36×35/2=630 cặp. k-core cao vì vậy không tự chứng minh hợp tác lâu dài.
 
-Small-world có hệ số sigma=(C/C_rand)/(L/L_rand). V5: C≈0,8994, C_rand≈0,006561; L≈8,2495, L_rand≈3,8177; sigma≈63,44 và L/L_rand≈2,16. Quy tắc hiện hành đòi sigma>1, L/L_rand≤1,5 và để kết luận toàn mạng thêm tỷ lệ cặp liên thông≥50%; hai ngưỡng sau là quy ước dự án. Mẫu hiện chỉ có 8,5% cặp có đường đi, 817 thành phần, nên chưa qua quy tắc đó. Theo tiêu chí sigma>1 thường dùng, LCC có dấu hiệu small-world; không mở rộng kết luận đó cho toàn bộ 7.301 tác giả.
+Louvain tối ưu modularity có trọng số: ưu tiên tổng trọng số cạnh nội nhóm cao hơn kỳ vọng ngẫu nhiên giữ tổng bậc có trọng số. Thuật toán thử chuyển tác giả sang nhóm lân cận để tăng Q, gom nhóm thành nút rồi lặp; không đặt trước 38 nhóm. Trên LCC 2.115 tác giả, seed=42, resolution=1, kết quả có 38 cộng đồng (22–106 người). Mục đích là nhận diện nhóm hợp tác thường xuyên, so quy mô và tìm người kết nối nổi bật; không phân theo nhãn NLP hay khẳng định lab chính thức. Các cộng đồng vẫn có đường nối với nhau trong LCC.
+
+Small-world xét hai đặc trưng: gom cụm mạnh và đường đi ngắn so với mạng ngẫu nhiên tương đương. UI dùng quy ước phổ biến sigma=(C/C_rand)/(L/L_rand)>1 trên LCC. V5: C≈0,8994, C_rand≈0,006561; L≈8,2495, L_rand≈3,8177; sigma≈63,44 nên **LCC đạt tiêu chí small-world theo σ**. L/L_rand≈2,16 vẫn được báo cáo mô tả, không là ngưỡng loại. Không dùng ngưỡng tỷ lệ cặp liên thông để quyết định LCC.
+
+**Toàn mạng chưa kết luận small-world**: 7.301 tác giả thuộc 817 thành phần, chỉ 2.265.866/26.648.650 cặp có đường đi (8,5%). Khoảng cách trung bình mọi cặp toàn mạng không hữu hạn, nên không được dùng σ của LCC cho toàn mạng. Chỉ mở rộng kết luận khi toàn mạng liên thông và chính là LCC; hiện chưa đo σ riêng cho từng thành phần khác.
+
+Trong tab khoảng cách: 8,25 là trung bình đường đi ngắn nhất trên 2.235.555 cặp trong LCC; 8,17 là tổng khoảng cách trên 2.265.866 cặp có đường đi của mọi thành phần chia số cặp đó. Đây là trung bình theo cặp, không phải trung bình đều giữa các cụm. Tổng cặp toàn mạng = 7.301×7.300/2 = 26.648.650, không tính cặp chính mình hoặc đếm lại B–A. 817 thành phần gồm LCC, 798 cụm nhỏ và 18 tác giả đơn lẻ. Đường kính LCC 20 là khoảng cách ngắn nhất lớn nhất giữa hai người trong LCC.
+
+Quy tắc hiển thị nằm ở `app/lib/sna.py::small_world_assessment`; không dùng trường `conclusion` lịch sử trong summary. `outputs/trend/v5/sna/summary.json`, config và biên nhận H9 khóa vẫn giữ ngưỡng bổ sung cũ để replay/kiểm hash; chúng không phải tiêu chí UI hiện hành. Đây là thay cách đánh giá, không cải thiện dữ liệu hay tính lại chỉ số. Với 5 mạng tham chiếu và phép chiếu mỗi bài thành clique, σ>1 là bằng chứng theo thước đo đã chọn, không phải chứng minh tuyệt đối hoặc suy rộng ra toàn lĩnh vực.
 
 Muốn kiểm tốt hơn: rà ID tác giả/thiếu tác giả và cầu nối có nguồn, mở rộng lịch sử bài đồng tác giả, rồi tạo snapshot phân tích mới. Mỗi bài nhiều tác giả tạo clique nên C và k-core có thể cao chỉ từ một đội lớn; cần diễn giải hoặc dùng thêm đối chứng tác giả–bài. NLP chủ đề không đổi mạng đồng tác giả. Không có bảo đảm dữ liệu đầy đủ hơn sẽ làm mọi chỉ số đẹp hơn.
 

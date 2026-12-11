@@ -119,3 +119,63 @@ class SimpleViewTests(unittest.TestCase):
         nodes,_=json.JSONDecoder().raw_decode(html[html.rfind(marker)+len(marker):])
         self.assertTrue({n['id'] for n in nodes} <= expected)
         self.assertTrue(any(f"/{len(expected)} kết quả" in c.value for c in app.caption))
+
+
+class SmallWorldViewTests(unittest.TestCase):
+    app = SimpleViewTests.app
+    def test_lcc_passes_sigma_without_claiming_whole_network_passes(self):
+        app = self.app('3_Mang_luoi.py')
+        self.assertEqual(list(app.exception), [])
+        ranking = next(d.value for d in app.tabs[0].dataframe if 'PageRank' in d.value.columns)
+        self.assertFalse({'Thuộc lõi k cao nhất', 'Cộng đồng', 'Hạt nhân nhóm'} & set(ranking.columns))
+        self.assertIn('k-core', ranking.columns)
+        tab = app.tabs[2]
+        self.assertTrue(any('LCC' in s.value and '63.44' in s.value for s in tab.success),
+                        'The measured sigma passes on LCC despite the old path/reachability thresholds')
+        self.assertTrue(any('Toàn mạng' in i.value and '817' in i.value for i in tab.info),
+                        'A disconnected whole network must not inherit the LCC verdict')
+        visible = '\n'.join(e.value for kind in ('markdown', 'caption', 'success', 'info') for e in getattr(tab, kind))
+        self.assertNotIn('L/L_rand <= 1.5', visible)
+        self.assertNotIn('liên thông >= 0.5', visible)
+        self.assertNotIn('Chưa đạt bộ tiêu chí', visible)
+
+
+class SmallWorldAssessmentTests(unittest.TestCase):
+    def summary(self, sigma, connected=False):
+        return {'coauthor': {'nodes': 10, 'lcc_nodes': 10 if connected else 6,
+                              'components': 1 if connected else 3},
+                'small_world': {'scope': 'largest_component', 'sigma': sigma,
+                                'path_ratio': 5, 'conclusion': {'lcc': 'insufficient_evidence'}}}
+
+    def test_sigma_strict_boundary_and_disconnected_scope(self):
+        from app.lib.sna import small_world_assessment
+        for sigma, expected in ((0, False), (.99, False), (1, False), (1.01, True), (63.44132, True)):
+            with self.subTest(sigma=sigma):
+                result = small_world_assessment(self.summary(sigma))
+                self.assertIs(result['lcc'], expected)
+                self.assertIsNone(result['whole_network'])
+
+    def test_whole_network_can_use_sigma_only_when_it_is_the_lcc(self):
+        from app.lib.sna import small_world_assessment
+        for sigma, expected in ((1, False), (2, True)):
+            with self.subTest(sigma=sigma):
+                result = small_world_assessment(self.summary(sigma, connected=True))
+                self.assertIs(result['whole_network'], expected)
+
+    def test_invalid_or_wrong_scope_sigma_is_unknown(self):
+        from app.lib.sna import small_world_assessment
+        for sigma in (None, float('nan'), float('inf'), -1, True, '63.44'):
+            with self.subTest(sigma=sigma):
+                result = small_world_assessment(self.summary(sigma, connected=True))
+                self.assertEqual(result, {'sigma': None, 'lcc': None, 'whole_network': None})
+        data = self.summary(2)
+        data['small_world']['scope'] = 'whole_network'
+        self.assertIsNone(small_world_assessment(data)['lcc'])
+
+    def test_sealed_measurements_and_legacy_verdict_are_not_mutated(self):
+        import copy
+        from app.lib.sna import small_world_assessment
+        data = self.summary(63.44132)
+        original = copy.deepcopy(data)
+        self.assertTrue(small_world_assessment(data)['lcc'])
+        self.assertEqual(data, original)

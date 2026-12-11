@@ -9,7 +9,7 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from lib import load_table
-from lib.sna import edition_order, ranked_groups, snapshot_header
+from lib.sna import edition_order, ranked_groups, small_world_assessment, snapshot_header
 from app.a.graph_view import render_subgraph
 from app.lib.network_view import display_graph, edition_members, network_records
 from app.lib.theme import apply_theme, page_intro, bar_chart, finding
@@ -122,11 +122,12 @@ with rank_tab:
         else:
             st.info("Đồ thị đang chờ dữ liệu cùng snapshot; xem bảng xếp hạng bên dưới.")
         with st.expander("Bảng xếp hạng chi tiết & tải dữ liệu"):
-            hidden = [id_column, "community_pagerank"]
+            group_columns = ["in_main_core", "community_id", "is_community_core"]
+            hidden = [id_column, "community_pagerank", *group_columns]
             st.dataframe(top.drop(columns=[c for c in hidden if c in top]).rename(columns=HEADERS),
                          hide_index=True, width="stretch", column_config={
                              "PageRank": st.column_config.NumberColumn(format="%.6f")})
-            st.download_button("Tải toàn bộ kết quả khớp bộ lọc", table.sort_values("rank").to_csv(index=False).encode("utf-8-sig"),
+            st.download_button("Tải toàn bộ kết quả khớp bộ lọc", table.sort_values("rank").drop(columns=group_columns, errors="ignore").to_csv(index=False).encode("utf-8-sig"),
                                file_name="network_ranking.csv", mime="text/csv")
         if community != "Tất cả":
             st.page_link("pages/2b_Nhom.py", label=f"Khám phá nhóm {community}",
@@ -139,7 +140,9 @@ with groups_tab:
     st.subheader("Những cộng đồng nào cùng nghiên cứu?")
     st.write("Nhóm hợp tác được nhận diện từ các bài viết chung. Người nổi bật trong nhóm là người có vị trí kết nối cao nhất trong nhóm đó.")
     with st.expander("Phương pháp phân tích · Louvain, hạt nhân & k-core"):
-        st.write("Louvain phát hiện cộng đồng trong cụm liên thông lớn nhất (LCC). Hạt nhân là người có PageRank nội bộ cao nhất. Lõi k-core giữ những người có ít nhất k kết nối với nhau trong lõi. Modularity đo mức phân chia cộng đồng.")
+        st.write(f"Louvain chia {network['lcc_nodes']:,} tác giả trong LCC thành {louvain['communities']} cộng đồng: ưu tiên những người có nhiều bài chung trong nhóm hơn mức kỳ vọng ngẫu nhiên. Trọng số cạnh là số bài chung; thuật toán chuyển/gộp nhóm để tăng modularity. Số nhóm là kết quả tìm được, không đặt trước.")
+        st.write("Mục đích là tìm các nhóm có kết nối cộng tác tập trung để xem quy mô và người kết nối nổi bật. Các cộng đồng vẫn có thể nối với nhau; cộng đồng không đồng nghĩa cụm rời nhau, nhãn chủ đề hay lab chính thức.")
+        st.caption("Hạt nhân là người có PageRank nội bộ cao nhất. Lõi k-core giữ những người có ít nhất k đối tác ngay trong lõi; đây là cách đo khác với cộng đồng Louvain.")
     a, b, c = st.columns(3)
     a.metric("Mức phân chia nhóm · LCC", f"{louvain['modularity']:.3f}", help="Modularity trên LCC: kết nối trong nhóm nhiều hơn kỳ vọng ngẫu nhiên bao nhiêu; không phải độ chính xác.")
     b.metric("Bậc lõi cao nhất (k)", core["k_max"], help="k lớn nhất sao cho mỗi người trong lõi vẫn có ít nhất k đối tác ngay trong lõi; khác LCC.")
@@ -167,16 +170,33 @@ with distance_tab:
     st.subheader("Các tác giả cách nhau bao nhiêu bước?")
     st.caption("Một bước = hai người cùng viết bài. Tính trên toàn mẫu; trung bình chỉ gồm các cặp có đường nối.")
     a, b, c = st.columns(3)
-    a.metric("Số bước trung bình · cụm lớn nhất (LCC)", f"{distances['l_lcc']:.2f}")
-    b.metric("Trung bình mọi cặp có đường đi", f"{distances['l_reachable']:.2f}")
-    c.metric("Tỷ lệ cặp có đường đi", f"{distances['reachable_share']:.1%}")
+    a.metric("Số bước trung bình · cụm lớn nhất (LCC)", f"{distances['l_lcc']:.2f}",
+             help="Trung bình đường đi ngắn nhất của mọi cặp tác giả trong cụm liên thông lớn nhất. A–B–C là 2 bước.")
+    b.metric("Trung bình mọi cặp có đường đi", f"{distances['l_reachable']:.2f}",
+             help="Cộng số bước ngắn nhất trên các cặp có đường đi ở mọi thành phần rồi chia số cặp đó; bỏ các cặp không có đường đi.")
+    c.metric("Tỷ lệ cặp có đường đi", f"{distances['reachable_share']:.1%}",
+             help="Số cặp có đường đi / tổng số cặp tác giả khác nhau; không đếm hai lần A–B và B–A.")
     st.caption(f"{distances['reachable_pairs']:,}/{distances['total_pairs']:,} cặp có đường đi · "
                f"{network['components']:,} thành phần liên thông · đường kính LCC: {distances['lcc_diameter']} bước.")
     world = summary.get("small_world")
     if world:
-        confirmed = world["conclusion"]["whole_network"] != "insufficient_evidence"
-        finding("Kết quả kiểm tra tính chất thế giới nhỏ",
-                "Chưa đạt bộ tiêu chí hiện tại của dự án: nhiều nhóm chưa nối với nhau và đường đi trong LCC còn dài so với mạng tham chiếu." if not confirmed else world["conclusion"]["text"])
+        assessment = small_world_assessment(summary)
+        if assessment["lcc"] is True:
+            st.success(f"LCC · đạt tiêu chí small-world σ > 1: σ = {assessment['sigma']:.2f}. "
+                       f"Kết luận áp dụng cho {network['lcc_nodes']:,}/{network['nodes']:,} tác giả trong cụm lớn nhất.")
+        elif assessment["lcc"] is False:
+            st.info(f"LCC · chưa đạt tiêu chí small-world σ > 1: σ = {assessment['sigma']:.2f}.")
+        else:
+            st.info("LCC · chưa đủ số liệu σ hợp lệ để đánh giá small-world.")
+        if network["components"] > 1:
+            st.info(f"Toàn mạng · chưa kết luận small-world: có {network['components']:,} thành phần liên thông rời nhau. "
+                    "σ đang đo trên LCC; khoảng cách trung bình cho mọi cặp toàn mạng không hữu hạn vì có cặp không có đường đi.")
+        elif assessment["whole_network"] is True:
+            st.success("Toàn mạng · đạt tiêu chí small-world σ > 1 vì toàn mạng liên thông và trùng với LCC.")
+        elif assessment["whole_network"] is False:
+            st.info("Toàn mạng · chưa đạt tiêu chí small-world σ > 1; toàn mạng trùng với LCC.")
+        else:
+            st.info("Toàn mạng · chưa đủ số liệu để đánh giá small-world.")
     histogram = distances.get("histogram_reachable", {})
     if histogram:
         x = sorted(map(int, histogram))
@@ -193,7 +213,9 @@ with distance_tab:
                 {"Chỉ số": "Hệ số gom cụm C", "LCC thật": world["clustering_lcc"], "Tham chiếu (TB)": world["c_rand"]["mean"],
                  "Tham chiếu nhỏ nhất": world["c_rand"]["min"], "Tham chiếu lớn nhất": world["c_rand"]["max"]},
             ]), hide_index=True, width="stretch")
-            st.write(world["conclusion"]["text"])
-            st.write(world["conclusion"]["rule"])
-            st.caption("Ngưỡng L/L_rand ≤ 1.5 và tỷ lệ cặp có đường đi ≥ 50% là quy ước bổ sung của dự án, không phải định nghĩa duy nhất của small-world.")
+            st.latex(r"\sigma = \frac{C/C_{rand}}{L/L_{rand}}")
+            st.write("Tiêu chí hiện hành: σ > 1 trên LCC. C đo mức bạn đồng tác giả của một người cũng cộng tác với nhau; L là số bước ngắn nhất trung bình. C_rand và L_rand lấy trung bình từ các mạng tham chiếu.")
+            st.caption(f"σ = {assessment['sigma']:.2f}; L/L_rand = {world['path_ratio']:.2f} (số liệu mô tả, không dùng làm ngưỡng bổ sung)." if assessment['sigma'] is not None else "σ chưa xác định.")
+            st.caption("Chỉ kết luận cho LCC; khi toàn mạng liên thông và trùng với LCC mới mở rộng kết luận cho toàn mạng.")
+            st.markdown("Định nghĩa tham khảo: [hệ số small-world σ · NetworkX](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.smallworld.sigma.html).")
             st.caption("Mạng tham chiếu liên thông giữ dãy bậc, chỉ so trên LCC. Hệ số gom cụm bị đẩy cao vì mỗi bài tạo một clique (mọi đồng tác giả nối nhau).")
