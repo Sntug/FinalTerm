@@ -32,6 +32,49 @@ def graph_fixture():
 
 
 class GraphDisplayTests(unittest.TestCase):
+    def test_full_graph_html_has_no_remote_asset_dependencies(self):
+        from html.parser import HTMLParser
+        from app.lib.full_graph import full_graph_html
+
+        class Assets(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.urls = []
+
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                url = attrs.get("src") if tag == "script" else attrs.get("href") if tag == "link" else None
+                if url:
+                    self.urls.append(url)
+
+        html = full_graph_html(("offline-assets-test",), graph_fixture())
+        assets = Assets()
+        assets.feed(html)
+        self.assertFalse(any(url.startswith(("http://", "https://", "//")) for url in assets.urls), assets.urls)
+        self.assertIn("new vis.Network", html)
+        self.assertIn("fitVisibleGraph", html)
+
+    def test_full_graph_keeps_every_node_and_parallel_edge(self):
+        from app.lib.full_graph import build_full_network
+        graph = graph_fixture()
+        graph.nodes.update({f"isolated-{i}": {"label": "Task", "name": f"Task {i}"}
+                            for i in range(120)})
+        graph.outgoing["a", "AUTHORED"] = [
+            {"dst": "p1", "edge_id": "authored-1"},
+            {"dst": "p1", "edge_id": "authored-2"},
+            {"dst": "p2", "edge_id": "authored-3"},
+        ]
+        graph.outgoing["b", "AUTHORED"][0]["edge_id"] = "authored-4"
+        net = build_full_network(graph)
+        self.assertEqual({node["id"] for node in net.nodes}, set(graph.nodes))
+        self.assertEqual(len(net.edges), sum(map(len, graph.outgoing.values())))
+        authored = [edge for edge in net.edges if edge["title"] == "AUTHORED"]
+        self.assertEqual({edge["id"] for edge in authored},
+                         {"authored-1", "authored-2", "authored-3", "authored-4"})
+        self.assertTrue(all(edge["arrows"] == "to" for edge in authored))
+        collaboration = next(edge for edge in net.edges if "COAUTHORED_WITH" in edge["title"])
+        self.assertEqual(collaboration["arrows"], "")
+
     def test_period_members_distinct_and_affiliation_bound_to_paper(self):
         graph = graph_fixture()
         self.assertEqual(edition_members(graph, "CVPR2024"), {"a": 1, "b": 1})
@@ -76,6 +119,18 @@ class ExperienceTests(unittest.TestCase):
         self.assertTrue(any("Tác giả" in m.label for m in at.metric))
         self.assertTrue(any("chưa đủ bằng chứng" in m.value for m in at.info))
         self.assertEqual(len(at.sidebar.get("page_link")), 6)
+        self.assertNotIn("Bạn muốn khám phá điều gì?", [h.value for h in at.subheader])
+        self.assertIn("Toàn bộ graph nghiên cứu", [h.value for h in at.subheader])
+        self.assertEqual(len(at.get("iframe")), 1)
+        self.assertEqual(len(at.main.get("page_link")), 0)
+
+    def test_home_keeps_statistics_when_graph_is_unavailable(self):
+        with patch("app.lib.network_view.display_graph", side_effect=ValueError("Wrong snapshot")):
+            at = self.app()
+        self.assertEqual(list(at.exception), [])
+        self.assertEqual(at.metric[0].value, "1,750")
+        self.assertEqual(len(at.get("iframe")), 0)
+        self.assertTrue(any("Chưa thể hiển thị graph" in w.value for w in at.warning))
 
     def test_offline_network_filters_and_no_result_state(self):
         at = self.app("3_Mang_luoi.py")

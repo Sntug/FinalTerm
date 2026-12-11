@@ -7,9 +7,12 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.a.ui import load_page
+from app.a import data
 from app.lib.data import ROOT
+from app.lib.full_graph import render_full_graph
+from app.lib.network_view import display_graph
 from app.lib.release import active_release
-from app.lib.theme import apply_theme, page_intro
+from app.lib.theme import THEME, apply_theme, page_intro
 
 apply_theme()
 page_intro("Khám phá nghiên cứu Computer Vision",
@@ -28,18 +31,26 @@ try:
 except (OSError, ValueError, KeyError):
     pass
 
-st.subheader("Bạn muốn khám phá điều gì?")
-for column, key, title, description, path, link, icon in zip(
-        st.columns(3), ["trend", "network", "chat"],
-        ["📈 Chủ đề nào đang được quan tâm?", "👥 Ai đang nghiên cứu cùng nhau?", "💬 Bạn muốn hỏi điều gì?"],
-        ["Xem chủ đề phổ biến và thay đổi qua các kỳ.", "Tìm tác giả nổi bật và các nhóm hợp tác.", "Hỏi về chủ đề, nhóm hoặc tổ chức nghiên cứu."],
-        ["pages/1_Xu_huong.py", "pages/3_Mang_luoi.py", "pages/4_Hoi_dap.py"],
-        ["Khám phá xu hướng", "Khám phá kết nối", "Đặt câu hỏi"],
-        [":material/trending_up:", ":material/hub:", ":material/forum:"]):
-    with column, st.container(key="start-" + key):
-        st.markdown("#### " + title)
-        st.write(description)
-        st.page_link(path, label=link, icon=icon)
+st.subheader("Toàn bộ graph nghiên cứu")
+try:
+    with st.spinner("Đang tải toàn bộ graph…"):
+        graph = display_graph(dict(snapshot_id=bundle["config"]["snapshot_id"],
+                                   content_hash=bundle["config"]["content_sha256"],
+                                   project_id=bundle["config"]["project_id"]))
+        node_count = len(graph.nodes)
+        edge_count = sum(map(len, graph.outgoing.values()))
+        st.caption(f"{node_count:,}/{node_count:,} nút · {edge_count:,}/{edge_count:,} cạnh · Tất cả {len(editions)} kỳ hội nghị")
+        labels = {"Paper": "Bài nghiên cứu", "Author": "Tác giả", "Institution": "Tổ chức",
+                  "Country": "Quốc gia", "VenueEdition": "Kỳ hội nghị", "Task": "Bài toán",
+                  "Method": "Phương pháp", "Dataset": "Bộ dữ liệu"}
+        st.markdown(" &nbsp; ".join(
+            f'<span style="white-space:nowrap"><span style="color:{THEME["label_colors"][kind]}">●</span> {label}</span>'
+            for kind, label in labels.items()), unsafe_allow_html=True)
+        render_full_graph(graph, data.signature(graph=True))
+    st.caption("Kéo để di chuyển, cuộn để phóng to/thu nhỏ, rê chuột để xem tên và loại kết nối. "
+               "Bấm nút bài nghiên cứu để mở bài gốc. Dùng nút vừa khung để xem lại toàn bộ graph.")
+except (OSError, ValueError, KeyError):
+    st.warning("Chưa thể hiển thị graph đúng bản dữ liệu. Kiểm tra gói H8 đã khóa; các số liệu tổng quan bên dưới vẫn xem được.")
 
 st.subheader("Dữ liệu bạn đang khám phá")
 st.caption("350 bài mỗi kỳ · " + " · ".join(editions))

@@ -1,6 +1,7 @@
 """Local UI smoke checks; uses an installed Edge browser, no personal session."""
 import argparse
 import json
+import os
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -14,6 +15,24 @@ def run(url, out):
     out.mkdir(parents=True, exist_ok=True)
     checks, errors = [], []
     expect.set_options(timeout=30000)
+    root = Path(__file__).resolve().parents[2]
+    releases = json.loads((root / "config/active_release.json").read_text("utf-8"))
+    release = releases["releases"][os.environ.get("MXH_RELEASE") or releases["default"]]
+    manifest = json.loads((root / release["graph_dir"] / "snapshot_manifest.json").read_text("utf-8"))
+
+    def home_graph(page, name):
+        idle(page)
+        page.locator("iframe").first.wait_for()
+        frame = page.frames[1]
+        frame.locator("canvas").wait_for()
+        frame.wait_for_function("typeof network !== 'undefined' && network.physics.physicsEnabled === false", timeout=60000)
+        expect(frame.locator("#loadingBar")).to_be_hidden(timeout=60000)
+        assert frame.evaluate("network.body.data.nodes.length") == manifest["node_count"]
+        assert frame.evaluate("network.body.data.edges.length") == manifest["edge_count"]
+        assert frame.evaluate("Number.isFinite(network.getScale()) && network.getScale() > 0")
+        assets = frame.evaluate("Array.from(document.querySelectorAll('script[src], link[rel=stylesheet]')).map(e => e.src || e.href)")
+        assert not any(url.startswith(("http://", "https://", "//")) for url in assets), assets
+        checks.append(name + "_full_graph_complete_and_local")
 
     def idle(page):
         expect(page.get_by_test_id("stApp")).to_have_attribute("data-test-script-state", "notRunning")
@@ -41,7 +60,7 @@ def run(url, out):
         page.goto(url)
         expect(page.get_by_role("heading", name="Khám phá nghiên cứu Computer Vision")).to_be_visible()
         expect(page.get_by_text("1,750", exact=True)).to_be_visible()
-        assert page.locator(".st-key-start-trend").evaluate("e => getComputedStyle(e).backgroundColor") != page.locator(".st-key-start-chat").evaluate("e => getComputedStyle(e).backgroundColor")
+        home_graph(page, "desktop")
         capture(page, "home_desktop")
         sidebar = page.get_by_test_id("stSidebar")
         sidebar.get_by_role("link", name="Tác giả & kết nối", exact=True).click()
@@ -124,6 +143,8 @@ def run(url, out):
             mobile.on("pageerror", lambda error: errors.append(str(error)))
             mobile.goto(url.rstrip("/") + path)
             expect(mobile.get_by_role("heading", name=heading, exact=True)).to_be_visible()
+            if name == "home_mobile":
+                home_graph(mobile, "mobile")
             capture(mobile, name)
             if name == "trends_mobile":
                 for label, shot in [("Tăng / giảm", "changes"), ("Mới nổi", "emerging"), ("CVPR và ICCV 2025", "venue_gap")]:
