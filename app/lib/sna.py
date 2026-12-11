@@ -1,4 +1,5 @@
 import json
+import math
 
 import pandas as pd
 import streamlit as st
@@ -9,6 +10,25 @@ from .release import active_release
 SUMMARY = ROOT / active_release(ROOT)["sna_summary"]
 OFFICIAL = active_release(ROOT)["graph_dir"]
 LEADER_COLUMNS = ("topic_id", "venue_edition", "community_id")
+
+
+def small_world_assessment(summary):
+    """Interpret saved LCC measurements using sigma > 1; keep sealed H9 intact.
+
+    Disconnected graphs have no finite all-pairs mean shortest path, so their
+    whole-network verdict cannot be inherited from the largest component.
+    """
+    world = summary.get("small_world") or {}
+    sigma = world.get("sigma")
+    valid = (world.get("scope") == "largest_component"
+             and isinstance(sigma, (int, float)) and not isinstance(sigma, bool)
+             and math.isfinite(sigma) and sigma >= 0)
+    sigma = sigma if valid else None
+    lcc = sigma > 1 if sigma is not None else None
+    network = summary["coauthor"]
+    is_whole = (network["components"] == 1 and network["nodes"] > 1
+                and network["lcc_nodes"] == network["nodes"])
+    return {"sigma": sigma, "lcc": lcc, "whole_network": lcc if is_whole else None}
 
 
 def edition_order(edition):
@@ -79,9 +99,6 @@ def snapshot_header(check_graph=True):
         st.stop()
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     snapshot = summary["snapshot"]
-    with st.expander("Nguồn dữ liệu phân tích mạng"):
-        st.caption("Số liệu từ kết quả SNA đã lưu; bộ lọc chỉ đổi phạm vi hiển thị, không chạy lại thuật toán.")
-        st.code(snapshot['snapshot_id'], language=None)
     if snapshot["path"] != official_path:
         st.warning(f"Số liệu tạm: bảng mạng xã hội tính trên {snapshot['path']}, chưa phải snapshot chính thức.")
     problem = graph_problem(snapshot) if check_graph else None

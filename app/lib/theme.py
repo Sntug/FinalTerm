@@ -1,5 +1,6 @@
 import streamlit as st
 from html import escape
+from pathlib import Path
 
 LABEL_COLORS = {
     "Paper": "#4C78A8",
@@ -31,65 +32,42 @@ def apply_theme(title=None, section=None):
     accent, pale = {"trend": ("#235ab5", "#edf4ff"), "network": ("#a7470a", "#fff3e5"),
                     "topic": ("#087253", "#e9f8f1"), "chat": ("#7241b3", "#f4edff")}[section]
     st.markdown(f"<style>:root{{--section-color:{accent};--section-pale:{pale};}}</style>", unsafe_allow_html=True)
-    st.markdown("""<style>
-    .block-container {max-width:1440px;padding-top:2.5rem;padding-bottom:3rem;}
-    h1 {letter-spacing:-.035em;font-weight:750;color:var(--section-color);}
-    [data-testid="stAppViewContainer"] {background:linear-gradient(150deg,var(--section-pale),#fff 38%);}
-    [data-testid="stSidebar"] {background:#f4f6fc;}
-    .page-kicker {color:var(--section-color);font-size:.78rem;font-weight:750;letter-spacing:.1em;margin-bottom:.5rem;}
-    [data-testid="stMetric"] {border-top:4px solid var(--section-color) !important;}
-    [data-testid="stTabs"] [aria-selected="true"] {color:var(--section-color);background:var(--section-pale);border-radius:8px 8px 0 0;}
-    [data-testid="stSidebar"] [data-testid="stPageLink"]:nth-of-type(2) a {color:#235ab5;}
-    h2,h3 {letter-spacing:-.02em;}
-    [data-testid="stSidebarNav"] {display:none;}
-    [data-testid="stSidebar"] {border-right:1px solid #dce5ef;}
-    [data-testid="stMetric"] {background:var(--secondary-background-color,#f1f5f9);
-        border:1px solid #dce5ef;border-radius:14px;padding:16px;height:100%;}
-    [data-testid="stMetricValue"] {font-variant-numeric:tabular-nums;font-size:1.9rem;}
-    [data-testid="stMetricLabel"] {white-space:normal;}
-    [data-testid="stMetricLabel"] .stMarkdownEllipsis,
-    [data-testid="stMetricLabel"] p {white-space:normal;overflow:visible;text-overflow:clip;}
-    [data-testid="stVerticalBlockBorderWrapper"] {border-radius:14px;}
-    [data-testid="stSidebar"] [data-testid="stPageLink"] a {padding:.55rem .75rem;border-radius:9px;}
-    [data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {background:rgba(76,120,168,.12);}
-    [data-testid="stTabs"] button {font-weight:600;}
-    button:focus-visible,a:focus-visible {outline:3px solid #4c78a8;outline-offset:3px;}
-    @media(max-width:640px) {
-        .block-container {padding:1.4rem 1rem 3rem;}
-        h1 {font-size:1.9rem !important;}
-        [data-testid="stMetricValue"] {font-size:1.4rem;}
-        [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(4)) > [data-testid="stColumn"] {
-            min-width:calc(50% - .5rem) !important;width:calc(50% - .5rem) !important;
-            flex:1 1 calc(50% - .5rem) !important;
-        }
-    }
-    </style>""", unsafe_allow_html=True)
+    css = Path(__file__).with_suffix(".css").read_text(encoding="utf-8")
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+    title_text = (title or "").lower()
+    current = (0 if not title else 5 if "hỏi" in title_text else 4 if "nhóm" in title_text
+               else 2 if "mạng" in title_text else 3 if "chủ đề" in title_text else 1)
+    st.markdown(f"<style>.st-key-radar-nav-{current} a {{background:linear-gradient(110deg,#3568e8,#6651cc)!important;"
+                "color:#fff!important;border-color:#7fa6ff88!important;box-shadow:0 4px 14px #070f2e35;}"
+                f".st-key-radar-nav-{current} a p {{font-weight:750!important;}}</style>", unsafe_allow_html=True)
     with st.sidebar:
-        st.markdown("### 📡 CV Trend Radar")
-        st.caption("KHÁM PHÁ MẠNG NGHIÊN CỨU")
-        for path, label, icon in (
+        st.markdown('<div class="radar-brand"><div class="radar-brand-icon">📡</div>'
+                    '<div class="radar-brand-name">CV Trend Radar</div>'
+                    '<div class="radar-brand-subtitle">Khám phá mạng nghiên cứu</div></div>'
+                    '<div class="nav-label">KHÔNG GIAN KHÁM PHÁ</div>', unsafe_allow_html=True)
+        for index, (path, label, icon) in enumerate((
             ("Home.py", "Bắt đầu", ":material/dashboard:"),
             ("pages/1_Xu_huong.py", "Xu hướng nghiên cứu", ":material/trending_up:"),
             ("pages/3_Mang_luoi.py", "Tác giả & kết nối", ":material/hub:"),
             ("pages/2a_Chu_de.py", "Khám phá chủ đề", ":material/search:"),
             ("pages/2b_Nhom.py", "Nhóm nghiên cứu", ":material/groups:"),
             ("pages/4_Hoi_dap.py", "Hỏi đáp", ":material/forum:"),
-        ):
-            st.page_link(path, label=label, icon=icon)
-        st.divider()
-        st.caption("Trên điện thoại: mở menu góc trên trái để chuyển trang. Bộ lọc nằm ngay trong nội dung từng trang.")
+        )):
+            with st.container(key=f"radar-nav-{index}"):
+                st.page_link(path, label=label, icon=icon)
+        st.markdown('<div class="radar-sidebar-note">CVPR · ICCV<br>Chủ đề · Con người · Kết nối</div>', unsafe_allow_html=True)
 
 
 def page_intro(title, description):
-    st.markdown('<div class="page-kicker">KHÁM PHÁ NGHIÊN CỨU · CVPR / ICCV</div>', unsafe_allow_html=True)
-    st.title(title)
-    st.write(description)
+    with st.container(key="page-hero"):
+        st.markdown('<div class="page-kicker">KHÁM PHÁ NGHIÊN CỨU · CVPR / ICCV</div>', unsafe_allow_html=True)
+        st.title(title)
+        if description:
+            st.write(description)
 
 
 def finding(title, text):
-    st.markdown(f'<div style="background:var(--section-pale);border-left:5px solid var(--section-color);'
-                f'padding:16px 20px;border-radius:12px;margin:12px 0 20px;color:#172b45">'
-                f'<strong>{escape(title)}</strong><div>{escape(text)}</div></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="radar-finding"><strong>{escape(title)}</strong><div>{escape(text)}</div></div>', unsafe_allow_html=True)
 
 
 def bar_chart(frame, name, value, title, color=None, suffix=""):

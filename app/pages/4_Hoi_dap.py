@@ -51,25 +51,13 @@ def show(answer):
                     title, url = paper.get("title"), paper.get("cvf_url")
                     link = f" — [{title or 'mở bài'}]({url})" if url else f" — {title}" if title else ""
                     st.markdown(f"- `{paper_id}`{link}")
-        if answer["sources"]:
-            with st.expander("Bảng và truy vấn đã dùng"):
-                for source in answer["sources"]:
-                    st.markdown(f"**{source['name']}** · `{source['path']}`"
-                                + (" · dữ liệu mẫu" if source["fixture"] else ""))
-                    params = {key: f"{len(value)} tác giả" if key == "author_ids" and value else value
-                              for key, value in source["params"].items()}
-                    if params:
-                        st.caption(json.dumps(params, ensure_ascii=False))
-                    if source["path"].endswith(".cypher"):
-                        st.code((ROOT / source["path"]).read_text("utf-8"), language="cypher")
         found = answer["context"]
         if answer["intent"] == "groups_for_topic" and answer["answered"] and table_path("topic_leaders").exists():
             st.page_link("pages/2b_Nhom.py", label="Đối chiếu trên trang Nhóm",
                          query_params={"topic": found["topic_id"], "edition": found["venue_edition"],
                                        "community": found["community_id"]})
         if answer["graph"]:
-            if st.toggle("Xem đường đi trên đồ thị", key=f"graph-{answer['number']}"):
-                render_subgraph(answer["graph"], height=480)
+            render_subgraph(answer["graph"], height=480)
 
 
 apply_theme("Hỏi đáp")
@@ -89,10 +77,6 @@ if summary.exists():
     if measured != config["project_id"]:
         st.caption(f"Bảng nhóm H9 đang tính trên {measured}, truy vấn chạy trên {config['project_id']}: "
                    "trang Nhóm có thể khác cho tới khi chạy lại H9 trên snapshot chính thức.")
-with st.expander("Cách tìm câu trả lời · GraphRAG & mô hình ngôn ngữ"):
-    st.write("Ứng dụng tìm số liệu và lần theo nhiều bước kết nối: nhóm → tác giả → bài báo → chủ đề. Bài nguồn và đường đi được đính kèm khi có dữ liệu truy vấn (GraphRAG / multi-hop).")
-    settings = engine.slm_config(config)
-    st.caption("Mô hình cấu hình: " + str(settings.get("model", "xem cấu hình SLM")) + ". Bật diễn giải trong Tùy chọn trả lời khi Ollama sẵn sàng. Số liệu được đối chiếu trước khi hiển thị.")
 turns = st.session_state.setdefault("rag_turns", [])
 with st.container(border=True, key="chat-options"):
     options, actions = st.columns([3, 1], vertical_alignment="bottom")

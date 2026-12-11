@@ -1,3 +1,10 @@
+import json
+import math
+import textwrap
+from html import escape
+from pathlib import Path
+
+import networkx as nx
 import streamlit.components.v1 as components
 from pyvis.network import Network
 
@@ -36,32 +43,121 @@ def _collect(value, nodes, edges):
             _collect(list(value.values()), nodes, edges)
 
 
-def build_network(records, height=600):
+def display_height(records, height=600):
     nodes, edges = {}, []
-    _collect(list(records), nodes, edges)
+    _collect(records, nodes, edges)
+    return max(height, min(1600, 620 + 10 * (len(nodes) - 20))) if len(nodes) > 20 else height
+
+
+def display_labels(nodes):
+    labels = {}
+    for nid, node in nodes.items():
+        name = str(node.get("name", nid))
+        lines = textwrap.wrap(name, width=24, break_long_words=True, break_on_hyphens=False)
+        if len(lines) > 3:
+            lines = lines[:3]
+            lines[-1] = lines[-1][:23].rstrip() + "…"
+        labels[nid] = "\n".join(lines)
+    return labels
+
+
+def spaced_positions(nodes, edges, labels):
+    """Keep spring neighbourhoods, reserving a separate cell for every label."""
+    if not nodes:
+        return {}
+    graph = nx.Graph()
+    graph.add_nodes_from(sorted(nodes, key=str))
+    graph.add_edges_from((s, t) for s, t, _, _ in edges if s in nodes and t in nodes)
+    ideal = nx.spring_layout(graph, seed=42, iterations=80)
+    columns = max(1, math.ceil(math.sqrt(len(nodes) * .42)))
+    rows = math.ceil(len(nodes) / columns)
+    step_x = max(160, max(len(line) for label in labels.values() for line in (label.splitlines() or [""])) * 8 + 34)
+    step_y = max(104, max(len(label.splitlines()) for label in labels.values()) * 18 + 52)
+    cells = [(x, y) for y in range(rows) for x in range(columns)]
+    xs, ys = [float(p[0]) for p in ideal.values()], [float(p[1]) for p in ideal.values()]
+    min_x, min_y = min(xs), min(ys)
+    span_x, span_y = max(max(xs) - min_x, .001), max(max(ys) - min_y, .001)
+    result = {}
+    for nid in sorted(nodes, key=lambda n: (-graph.degree(n), str(n))):
+        target = ((float(ideal[nid][0]) - min_x) / span_x * (columns - 1),
+                  (float(ideal[nid][1]) - min_y) / span_y * (rows - 1))
+        cell = min(cells, key=lambda c: ((c[0] - target[0]) ** 2 + (c[1] - target[1]) ** 2, c))
+        cells.remove(cell)
+        result[nid] = ((cell[0] - (columns - 1) / 2) * step_x, (cell[1] - (rows - 1) / 2) * step_y)
+    return result
+
+
+def build_network(records, height=600):
+    records = list(records)
+    nodes, edges = {}, []
+    _collect(records, nodes, edges)
+    height = display_height(records, height)
+    labels = display_labels(nodes)
+    positions = spaced_positions(nodes, edges, labels)
     net = Network(height=f"{height - 20}px", width="100%", directed=True, cdn_resources="in_line", bgcolor="#FFFFFF")
-    for nid, n in nodes.items():
-        label = n["label"]
-        url = n.get("cvf_url") or n.get("url")
-        title = "\n".join([f"{label}: {n['name']}"] + [f"{k}: {v}" for k, v in n.items() if k in ("id", "year", "doi", "cvf_url", "url") and v])
-        kw = {"href": url} if label == "Paper" and url else {}
-        net.add_node(nid, label=str(n["name"])[:40], title=title, color=THEME["label_colors"].get(label, THEME["default_node_color"]), **kw)
-    for s, t, ty, weight in dict.fromkeys(edges):
+    for nid, node in nodes.items():
+        kind = node["label"]
+        url = node.get("cvf_url") or node.get("url")
+        title = "\n".join([f"{kind}: {node.get('name', nid)}"] + [f"{k}: {v}" for k, v in node.items() if k in ("id", "year", "doi", "cvf_url", "url") and v])
+        kw = {"href": url} if kind == "Paper" and url else {}
+        x, y = positions[nid]
+        net.add_node(nid, label=labels[nid], title=escape(title), x=x, y=y, physics=False,
+                     shape="dot", size=12, borderWidth=1,
+                     color=THEME["label_colors"].get(kind, THEME["default_node_color"]), **kw)
+    for s, t, kind, weight in dict.fromkeys(edges):
         if s in nodes and t in nodes:
-            collaboration = ty in ("COAUTHORED_WITH", "COLLABORATED_WITH")
-            net.add_edge(s, t, label=str(weight) if collaboration else ty,
-                         title=f"{weight} bài chung" if collaboration else ty,
-                         color=THEME["edge_color"], arrows="" if collaboration else "to",
-                         width=min(6, 1 + float(weight) ** .5) if collaboration else 1)
-    net.set_options('''{"layout":{"randomSeed":42},"interaction":{"hover":true,"navigationButtons":true},
-        "physics":{"stabilization":{"iterations":200}},"nodes":{"font":{"size":14}},
-        "edges":{"smooth":{"type":"continuous"},"font":{"size":10,"align":"middle"}}}''')
+            collaboration = kind in ("COAUTHORED_WITH", "COLLABORATED_WITH")
+            net.add_edge(s, t, title=f"{weight} bài chung" if collaboration else kind,
+                         weight=weight, weightLabel=collaboration, color=dict(color=THEME["edge_color"], opacity=.25),
+                         arrows="" if collaboration else "to", width=min(2.5, 1 + float(weight) ** .5 / 3) if collaboration else 1)
+    net.set_options(json.dumps({
+        "layout": {"randomSeed": 42, "improvedLayout": False},
+        "physics": {"enabled": False},
+        "interaction": {"hover": True, "navigationButtons": True, "keyboard": True, "hideEdgesOnDrag": True},
+        "nodes": {"font": {"size": 15, "face": "Arial", "strokeWidth": 4, "strokeColor": "#FFFFFF"}},
+        "edges": {"smooth": False, "selectionWidth": 2}}))
     return net
 
 
+VIEW_JS = """<script>
+(function () {
+  var container = document.getElementById('mynetwork');
+  var initialHeight = container.style.height;
+  CVGraphUI.installWeightLabels(network,nodes,edges,container);
+  function fitVisibleGraph() {
+    if (container.clientWidth > 0) {
+      network.redraw(); network.fit({animation: false});
+      if (network.getScale() < 0.8) network.moveTo({scale: 0.8, animation: false});
+    }
+  }
+  var tools = document.createElement('div');
+  tools.style.cssText = 'position:absolute;top:8px;right:8px;z-index:5;display:flex;gap:6px';
+  function button(text, action) {
+    var b = document.createElement('button'); b.textContent = text;
+    b.style.cssText = 'background:white;border:1px solid #ccd4df;border-radius:6px;padding:6px 10px;cursor:pointer;font:13px Arial';
+    b.onclick = action; tools.appendChild(b);
+  }
+  button('Vừa khung', function () {network.fit({animation:false});});
+  if (document.fullscreenEnabled) button('Toàn màn hình', function () {
+    if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+  });
+  container.appendChild(tools);
+  document.addEventListener('fullscreenchange', function () {
+    container.style.height = document.fullscreenElement ? (window.innerHeight - 16) + 'px' : initialHeight;
+    requestAnimationFrame(fitVisibleGraph);
+  });
+  new ResizeObserver(function () {requestAnimationFrame(fitVisibleGraph);}).observe(container);
+  requestAnimationFrame(fitVisibleGraph);
+})();
+</script>"""
+
+
 def subgraph_html(records, height=600):
-    return build_network(records, height).generate_html().replace("</body>", CLICK_JS + "</body>")
+    client = "<script>" + Path(__file__).with_name("graph_ui.js").read_text("utf8") + "</script>"
+    return build_network(records, height).generate_html().replace("</body>", CLICK_JS + client + VIEW_JS + "</body>")
 
 
 def render_subgraph(records, height=600):
+    records = list(records)
+    height = display_height(records, height)
     components.html(subgraph_html(records, height), height=height, scrolling=False)

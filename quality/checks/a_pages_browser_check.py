@@ -1,4 +1,7 @@
-"""Local-only browser check; requires an installed Playwright browser/channel."""
+"""Historical UI checker: selectors belong to the pre-simplification interface.
+
+For current v5 use quality/checks/ui_demo_browser_check.py.
+"""
 import argparse
 import json
 import re
@@ -80,7 +83,7 @@ def run(url, out, channel="msedge"):
         expect(page.locator('[data-testid="stException"]')).to_have_count(0)
         idle(page)
         checks.append("Neo4j mode: H8 binding and identical counts")
-        page.get_by_role("tab", name="Bài & bằng chứng", exact=True).click()
+        page.get_by_role("tab", name="Bài nguồn", exact=True).click()
         idle(page)
         frames = [frame for frame in page.frames if frame != page.main_frame]
         if not frames:

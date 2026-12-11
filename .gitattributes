@@ -224,3 +224,6 @@
 /config/b_embed_v5.json text eol=lf
 /config/b_rag_v5.json text eol=lf
 /queries/rag_snapshot_binding.cypher text eol=lf
+
+/app/lib/*.js text eol=lf
+/app/test_graph_ui.js text eol=lf

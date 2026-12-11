@@ -209,6 +209,52 @@ def paper_graph(graph, pid, tid, max_authors=20, max_nodes=80):
     return records, dict(authors_shown=sum(nid in node_ids for nid in author_ids), authors_total=len({e["src"] for e in all_authors}), nodes=len(node_ids))
 
 
+def topic_subgraph(graph, tid, paper_ids, institution_ids=None, country_ids=None, max_nodes=80):
+    """Directed subgraph of a topic, optionally limited to given institutions or to papers linking all given countries."""
+    if tid not in graph.nodes or max_nodes < 2:
+        raise DataError("Giới hạn/nút đồ thị con không hợp lệ")
+    node_ids, edges = {tid}, {}
+    inst, countries = set(institution_ids or ()), set(country_ids or ())
+    papers = sorted({pid for pid in paper_ids if pid in graph.nodes})
+
+    def add(chains):
+        needed = {n for e in chains for n in (e["src"], e["dst"])} - node_ids
+        if len(node_ids) + len(needed) > max_nodes:
+            return
+        node_ids.update(needed)
+        edges.update((e["edge_id"], e) for e in chains)
+
+    for pid in papers:
+        topic_edges = [e for kind in TOPIC_TYPES.values() for e in graph.outgoing[pid, kind] if e["dst"] == tid]
+        if not (inst or countries):
+            add(topic_edges)
+            continue
+        chains = {}  # key (institution or country) -> edges linking the paper to it
+        for au in sorted(graph.incoming[pid, "AUTHORED"], key=lambda e: (e["src"], e["edge_id"])):
+            if pid not in (au.get("paper_ids") or []):
+                continue
+            for af in sorted(graph.outgoing[au["src"], "AFFILIATED_WITH"], key=lambda e: (e["dst"], e["edge_id"])):
+                if pid not in (af.get("paper_ids") or []):
+                    continue
+                if inst:
+                    if af["dst"] in inst:
+                        chains.setdefault(af["dst"], []).append([au, af, *graph.outgoing[af["dst"], "BASED_IN"]])
+                else:
+                    for bi in graph.outgoing[af["dst"], "BASED_IN"]:
+                        if bi["dst"] in countries:
+                            chains.setdefault(bi["dst"], []).append([au, af, bi])
+        if inst and not chains or countries and set(chains) != countries:
+            continue
+        add(topic_edges)
+        for group in chains.values():
+            for chain in group:
+                add(chain)
+    records = [dict(graph.nodes[nid]) for nid in sorted(node_ids) if nid in graph.nodes]
+    records += [dict(source=e["src"], target=e["dst"], type=e["type"]) for _, e in sorted(edges.items())
+                if e["src"] in node_ids and e["dst"] in node_ids]
+    return records, dict(nodes=len(node_ids), papers_shown=sum(pid in node_ids for pid in papers), papers_total=len(papers))
+
+
 def evidence(root, pid, evidence_ids):
     folder = within(root, config(root)["graph_manifest"]).parent
     wanted = set(evidence_ids)

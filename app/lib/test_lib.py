@@ -60,7 +60,7 @@ class LibTest(unittest.TestCase):
 
     def test_subgraph_dedupes_edges_and_sets_height(self):
         html = subgraph_html(NODES + EDGES + EDGES, height=600)
-        self.assertEqual(html.count('"label": "AUTHORED"'), 1)
+        self.assertEqual(html.count('"title": "AUTHORED"'), 1)
         self.assertIn("height: 580px", html)
 
     def test_stop_sh_uses_pid_and_path_checks_without_pkill(self):
