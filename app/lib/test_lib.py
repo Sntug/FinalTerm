@@ -39,7 +39,11 @@ class LibTest(unittest.TestCase):
             self.assertLessEqual(kwargs[key], 5)
 
     def test_load_table_registry(self):
-        self.assertTrue(table_path("communities").as_posix().endswith("outputs/trend/v4/sna/communities.csv"))
+        from lib.release import active_release
+        self.assertTrue(table_path("communities").as_posix().endswith(active_release()["tables"]["communities"]))
+        for version in ("v4", "v5"):
+            with mock.patch.dict("os.environ", {"MXH_RELEASE": version}):
+                self.assertTrue(table_path("communities").as_posix().endswith(f"outputs/trend/{version}/sna/communities.csv"))
         with mock.patch.dict("os.environ", {"MXH_RELEASE": "v3"}):
             self.assertTrue(table_path("communities").as_posix().endswith("outputs/trend/sna/communities.csv"))
         with self.assertRaises(KeyError):

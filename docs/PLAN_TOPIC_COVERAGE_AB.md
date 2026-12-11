@@ -90,12 +90,8 @@ Small-world: B chạy lại khoảng cách/component đúng graph; bắt đầu 
 
 ## 7. Trạng thái và lịch sử
 
-Bàn giao dữ liệu 11/12/2026: đã xuất H7 v5 đủ 1.750 bài từ luật C2 giữ nguyên, 1.319 có quan hệ / 431 chưa có, 2.374 cạnh. H7 bind metadata CVPR2026 r2; cả thư mục metadata và 172 raw phụ thuộc được bàn giao qua Git/ZIP. Hướng dẫn hiện hành cho B: [A_V5_DATA_FOR_B.md](../handoff/a/v5/A_V5_DATA_FOR_B.md). Chưa chuyển active release hoặc đánh dấu Graph/SNA/App mới hoàn tất.
+11/12/2026: bản tích hợp trên `release/v5-integration` dùng dữ liệu A `4538bd69` và graph/SNA/embed B `aa6a843b`. H10a/H10b/H11, RAG 20 câu và smoke app đã có kết quả thực; hướng dẫn chuẩn hiện tại: [V5_FINAL_HANDOFF](../handoff/a/v5/V5_FINAL_HANDOFF.md). V5 là candidate/demo, giữ v4 rollback; precision bảo thủ 40/46 =87,0%, chưa đạt mục tiêu 90%. Chưa merge main hoặc có nghiệm thu cuối của B. Các receipt nằm trong `outputs/trend/v5/finalization/`.
 
-Ngày 11/12/2026: người dùng đã chốt ứng viên `fb00a3f1` theo quy trình rút gọn. A đã chấm riêng 30 CVPR hold-out bằng một lượt có hỗ trợ, khóa nhãn trước replay: 149 accept, 12 reject, 4 uncertain; precision bảo thủ v5 21/23, recall theo reference có ID 21/64. B tự làm 20 ICCV; chưa có điểm toàn 50 bài. Xem [C3 A](C3_HOLDOUT_A.md) để dùng đúng nguồn/mẫu số và ba ca quan trọng; không sửa NLP đã khóa hoặc mở nhãn B.
+Lịch sử ngắn: C0 khóa mẫu, C1 hòa giải dev, C2 khóa `fb00a3f1`, C3 chấm riêng 30 CVPR +20 ICCV theo quy trình rút gọn. H7 đủ 1.750 bài, metadata CVPR2026 r2 và raw đã bàn giao qua Git. Hồ sơ khóa/nguồn gốc vẫn giữ nguyên tại các tài liệu C2/C3 và [A_V5_DATA_FOR_B](../handoff/a/v5/A_V5_DATA_FOR_B.md); đó là trạng thái lịch sử lúc giao dữ liệu, không thay hướng dẫn tích hợp hiện hành. Không sửa NLP sau hold-out.
 
-Đã nhận và kiểm bàn giao dev B commit `5b09bf6a`: 484 dòng = 448 accept, 35 reject, 1 uncertain (P37 VLM). A đã tạo ứng viên NLP v5 và chạy lại đúng 100 dev: 172/174 dự đoán khớp reference có hỗ trợ, recall chẩn đoán 172/266; bài có quan hệ 50→83/100. Chi tiết, giới hạn và phần B cần review ở [C2 NLP dev](C2_NLP_V5_DEV.md). Ứng viên review ở nhánh `nlp/coverage-v5-c2`; chưa phát hành H7 v5 hoặc mở hold-out.
-
-A đã xuất metadata CVPR2026 ứng viên tại `data/processed/cvpr2026/h5_metadata_v2_r2/`: bài có tác giả 178→319/350, có tổ chức 153→285/350; hồ sơ metadata được bàn giao riêng, ngoài phạm vi nhánh C2. Gói metadata được bàn giao riêng cùng nguồn/raw cần thiết theo hồ sơ dữ liệu v5. Theo bàn giao mới nhất của người dùng, B đã đổi đường dẫn metadata; A chưa chạy H8 để kiểm cấu hình mới. Chưa dựng graph/H9 mới hay kết luận small-world mới.
-
-Bản 1.0 ngày 10/12 đặt quy trình đầy đủ C0–C5, đọc chéo toàn bộ và cổng trọng số/CI nghiêm. Phiên bản 2.0 rút gọn theo chỉ đạo hiện tại, giữ nguyên lịch sử Git và các artifact khóa. `docs/PLAN_trend_app.md` và SPEC vẫn là tài liệu nền của dự án; phần vận hành đợt này theo tài liệu này, phần chưa đo không được ghi đạt.
+Bản 1.0 ngày 10/12 dùng cổng CI/nghiệm thu đầy đủ; bản 2.0 rút gọn theo chỉ đạo người dùng. SPEC và `docs/PLAN_trend_app.md` là nền yêu cầu; mọi phần chưa đạt phải báo đúng giới hạn, nhất là small-world và precision.

@@ -56,6 +56,14 @@ if sna:
             "Các nhóm hợp tác còn tách biệt; chưa đủ bằng chứng để kết luận mạng có tính chất thế giới nhỏ.")
 
 with st.expander("Cách đọc số liệu và phạm vi kết luận"):
+    quality_path = active_release(ROOT).get("quality_summary")
+    if quality_path:
+        quality = json.loads((ROOT / quality_path).read_text("utf-8"))
+        if quality.get("snapshot_id") == bundle["config"]["snapshot_id"]:
+            st.caption(f"Kiểm tra nhãn có hỗ trợ trên {quality['papers']} bài: "
+                       f"{quality['correct']}/{quality['total_predicted']} quan hệ khớp "
+                       f"({quality['precision_conservative']:.1%}, tính cả ca chưa rõ vào mẫu số). "
+                       "Kết quả này chưa chứng minh độ chính xác trên toàn bộ dữ liệu.")
     st.write("**Tỷ trọng chủ đề = số bài có chủ đề / số bài đủ điều kiện của kỳ.** Một bài có thể có nhiều chủ đề; tổng tỷ trọng không nhất thiết bằng 100%.")
     st.write("**PageRank** đo vị trí trong mạng hợp tác của mẫu này; không phải chất lượng công trình hoặc mức nổi tiếng toàn ngành.")
     st.write("Chủ đề được trích từ tiêu đề và abstract. Thiếu thông tin tác giả, tổ chức hoặc chủ đề có thể làm giảm độ phủ phân tích.")

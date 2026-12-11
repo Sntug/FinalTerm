@@ -1,0 +1,25 @@
+{
+  "version": "h12-v5-sealed-csv-binding-1",
+  "project_id": "mxh_cv_trend",
+  "snapshot_id": "snapshot:v2:6aa9a4162c6383b26326c0def321e069899e18ead35effb174022dc3606ba26e",
+  "content_sha256": "3f2602113642749838a3446ecda90f81c3ef32d321cc776fcd5c0d35cdc5eef5",
+  "files": [
+    {
+      "path": "similar_topics.csv",
+      "sha256": "267485a1d7f3882347985f1c46ef4b4bde3403aa5ec5b0cc9ff4e04290de29ae",
+      "bytes": 55878,
+      "record_count": 959
+    },
+    {
+      "path": "topic_umap.csv",
+      "sha256": "941d1c18745e531810000857befdb1c213ec24ed87611b47300221680a7184e7",
+      "bytes": 9131,
+      "record_count": 205
+    }
+  ],
+  "source_config": "config/b_embed_v5.json",
+  "source_config_sha256": "4ece1f89514a58d4af72a26b9c13928e8e950aedf28615697fce47136ea79224",
+  "source_commit": "aa6a843",
+  "validation_profile": "B_outputs_binding_no_rerun",
+  "embedding_rerun_by_A": false
+}

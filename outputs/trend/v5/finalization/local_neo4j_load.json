@@ -1,0 +1,31 @@
+{
+  "project_id": "mxh_cv_trend",
+  "snapshot_id": "snapshot:v2:6aa9a4162c6383b26326c0def321e069899e18ead35effb174022dc3606ba26e",
+  "node_count": 10014,
+  "edge_count": 45818,
+  "counts_by_label": {
+    "Author": 7301,
+    "Paper": 1750,
+    "Institution": 703,
+    "Task": 80,
+    "Country": 50,
+    "Method": 66,
+    "Dataset": 59,
+    "VenueEdition": 5
+  },
+  "counts_by_type": {
+    "AUTHORED": 8437,
+    "COAUTHORED_WITH": 21965,
+    "AFFILIATED_WITH": 7561,
+    "STUDIES_TASK": 932,
+    "COLLABORATED_WITH": 2335,
+    "EVALUATED_ON": 250,
+    "USES_METHOD": 1192,
+    "CITES": 693,
+    "PUBLISHED_IN": 1750,
+    "BASED_IN": 703
+  },
+  "content_sha256": "3f2602113642749838a3446ecda90f81c3ef32d321cc776fcd5c0d35cdc5eef5",
+  "imported_at": "2026-12-11T03:14:55Z",
+  "isolated_instance": true
+}

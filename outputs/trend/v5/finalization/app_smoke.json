@@ -1,0 +1,47 @@
+{
+  "profile": "v5",
+  "snapshot_id": "snapshot:v2:6aa9a4162c6383b26326c0def321e069899e18ead35effb174022dc3606ba26e",
+  "content_sha256": "3f2602113642749838a3446ecda90f81c3ef32d321cc776fcd5c0d35cdc5eef5",
+  "real_snapshot": true,
+  "pages": [
+    {
+      "page": "Home.py",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "page": "pages/1_Xu_huong.py",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "page": "pages/2a_Chu_de.py",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "page": "pages/2b_Nhom.py",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "page": "pages/3_Mang_luoi.py",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "page": "pages/4_Hoi_dap.py",
+      "errors": [],
+      "passed": true
+    },
+    {
+      "page": "pages/4_Hoi_dap.py",
+      "action": "submit real question with SLM disabled",
+      "errors": [],
+      "answer_ok": true,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "model_calls": 0
+}
