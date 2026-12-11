@@ -106,3 +106,16 @@ class SimpleViewTests(unittest.TestCase):
         app.slider(key='min_core').set_value(3).run(timeout=180)
         self.assertEqual(list(app.exception), [])
         self.assertTrue(app.get('iframe'))
+
+    def test_lcc_filter_shows_only_authors_from_louvain_groups(self):
+        from app.lib.data import load_table
+        app=self.app('3_Mang_luoi.py')
+        self.assertIn('Chỉ xem cụm lớn nhất (LCC)',[box.label for box in app.checkbox])
+        app.checkbox(key='network_lcc_only').check().run(timeout=180)
+        self.assertEqual(list(app.exception),[])
+        expected=set(load_table('communities').query("community_id.str.startswith('L')",engine='python').author_id)
+        html=app.get('iframe')[0].proto.srcdoc
+        marker='nodes = new vis.DataSet('
+        nodes,_=json.JSONDecoder().raw_decode(html[html.rfind(marker)+len(marker):])
+        self.assertTrue({n['id'] for n in nodes} <= expected)
+        self.assertTrue(any(f"/{len(expected)} kết quả" in c.value for c in app.caption))

@@ -16,7 +16,7 @@ from app.lib.theme import apply_theme, page_intro, bar_chart, finding
 
 HEADERS = {"name": "Tên", "country_code": "Quốc gia", "pagerank": "PageRank", "rank": "Hạng toàn mạng",
            "degree": "Số đối tác", "strength": "Tổng trọng số", "n_papers": "Số bài (mọi kỳ)",
-           "n_edition_papers": "Số bài trong kỳ", "core_number": "k-core", "in_main_core": "Thuộc lõi lớn nhất",
+           "n_edition_papers": "Số bài trong kỳ", "core_number": "k-core", "in_main_core": "Thuộc lõi k cao nhất",
            "community_id": "Cộng đồng", "is_community_core": "Hạt nhân nhóm",
            "n_active_authors": "Tác giả hoạt động", "hub": "Hạt nhân"}
 
@@ -67,8 +67,14 @@ with rank_tab:
             id_column = "author_id"
             table = author_pagerank.merge(kcore.drop(columns="name"), on="author_id", how="left")
             max_core = int(kcore.core_number.max()) if len(kcore) else 0
+            lcc_only = st.checkbox("Chỉ xem cụm lớn nhất (LCC)", key="network_lcc_only")
+            if lcc_only:
+                table = table[table.community_id.str.startswith("L")]
             in_edition = ranked_groups(ranking, edition).community_id if edition else sizes.index
-            community = fields[2].selectbox("Nhóm hợp tác", ["Tất cả"] + list(in_edition), key="network_group",
+            group_options = ["Tất cả"] + [cid for cid in in_edition if not lcc_only or cid.startswith("L")]
+            if st.session_state.get("network_group", "Tất cả") not in group_options:
+                st.session_state["network_group"] = "Tất cả"
+            community = fields[2].selectbox("Nhóm hợp tác", group_options, key="network_group",
                 format_func=lambda cid: cid if cid == "Tất cả" else f"{cid} · {sizes[cid]} tác giả · {hubs.get(cid, '?')}")
             if community != "Tất cả":
                 table = table[table.community_id == community]
@@ -99,6 +105,7 @@ with rank_tab:
             st.session_state["network_search"] = ""
             st.session_state["network_group"] = "Tất cả"
             st.session_state["min_core"] = 0
+            st.session_state["network_lcc_only"] = False
         st.button("Xóa bộ lọc tên, nhóm và lõi", on_click=reset_network_filters)
     else:
         finding(str(top.iloc[0]["name"]) + " đứng đầu danh sách đang xem",
@@ -112,8 +119,6 @@ with rank_tab:
             edge_count = sum("source" in row for row in records)
             st.caption(f"{len(top)} nút · {edge_count} cạnh trong đồ thị con. "
                        "Kéo để xem rộng hơn, cuộn để phóng to. Số trên cạnh là số bài chung; khi dày ưu tiên số lớn. Phóng to để xem thêm, rê chuột để xem tên đầy đủ.")
-            with st.expander("Cách đọc hình kết nối"):
-                st.write("Mỗi chấm là một tác giả (cam) hoặc tổ chức (xanh lá). Đường nối = có bài chung; không có chiều mũi tên. Một người không có đường trong hình vẫn có thể kết nối với người ngoài danh sách.")
         else:
             st.info("Đồ thị đang chờ dữ liệu cùng snapshot; xem bảng xếp hạng bên dưới.")
         with st.expander("Bảng xếp hạng chi tiết & tải dữ liệu"):
@@ -136,9 +141,9 @@ with groups_tab:
     with st.expander("Phương pháp phân tích · Louvain, hạt nhân & k-core"):
         st.write("Louvain phát hiện cộng đồng trong cụm liên thông lớn nhất (LCC). Hạt nhân là người có PageRank nội bộ cao nhất. Lõi k-core giữ những người có ít nhất k kết nối với nhau trong lõi. Modularity đo mức phân chia cộng đồng.")
     a, b, c = st.columns(3)
-    a.metric("Mức phân chia nhóm", f"{louvain['modularity']:.3f}")
-    b.metric("Số kết nối tối thiểu ở lõi lớn nhất", core["k_max"])
-    c.metric("Tác giả trong lõi lớn nhất", f"{core['main_core_size']}/{network['nodes']}")
+    a.metric("Mức phân chia nhóm · LCC", f"{louvain['modularity']:.3f}", help="Modularity trên LCC: kết nối trong nhóm nhiều hơn kỳ vọng ngẫu nhiên bao nhiêu; không phải độ chính xác.")
+    b.metric("Bậc lõi cao nhất (k)", core["k_max"], help="k lớn nhất sao cho mỗi người trong lõi vẫn có ít nhất k đối tác ngay trong lõi; khác LCC.")
+    c.metric("Tác giả trong lõi k cao nhất", f"{core['main_core_size']}/{network['nodes']}")
     with st.expander("Phạm vi nhóm và cách đọc mã"):
         st.write("Toàn mẫu, không theo bộ lọc tab đầu. Nhóm L: cộng đồng Louvain trong cụm lớn nhất; C: cụm nhỏ từ 2 người; S: tác giả đứng riêng. Các nhóm suy từ bài chung có thể khác phòng nghiên cứu chính thức.")
         st.caption(f"Ngoài cụm lớn nhất: {summary['small_components']['groups']} nhóm nhỏ và {network['isolated_authors']} tác giả đứng riêng.")
@@ -157,11 +162,6 @@ with groups_tab:
         groups = groups.assign(hub=groups.core_author_id.map(names))
         st.dataframe(groups[["rank", "community_id", "n_papers", "n_active_authors", "hub"]]
                      .rename(columns={**HEADERS, "rank": "Hạng trong kỳ"}), hide_index=True, width="stretch")
-        if not groups.empty:
-            selected = st.selectbox("Mở chi tiết nhóm", list(groups.community_id),
-                                    format_func=lambda cid: f"{cid} · {hubs.get(cid, 'Chưa xác định hạt nhân')}")
-            st.page_link("pages/2b_Nhom.py", label="Xem thành viên, chủ đề và bài nguồn",
-                         query_params={"community": selected, "edition": group_edition})
 
 with distance_tab:
     st.subheader("Các tác giả cách nhau bao nhiêu bước?")
@@ -176,7 +176,7 @@ with distance_tab:
     if world:
         confirmed = world["conclusion"]["whole_network"] != "insufficient_evidence"
         finding("Kết quả kiểm tra tính chất thế giới nhỏ",
-                "Chưa đủ bằng chứng: nhiều nhóm tác giả chưa có đường kết nối với nhau." if not confirmed else world["conclusion"]["text"])
+                "Chưa đạt bộ tiêu chí hiện tại của dự án: nhiều nhóm chưa nối với nhau và đường đi trong LCC còn dài so với mạng tham chiếu." if not confirmed else world["conclusion"]["text"])
     histogram = distances.get("histogram_reachable", {})
     if histogram:
         x = sorted(map(int, histogram))
@@ -195,4 +195,5 @@ with distance_tab:
             ]), hide_index=True, width="stretch")
             st.write(world["conclusion"]["text"])
             st.write(world["conclusion"]["rule"])
+            st.caption("Ngưỡng L/L_rand ≤ 1.5 và tỷ lệ cặp có đường đi ≥ 50% là quy ước bổ sung của dự án, không phải định nghĩa duy nhất của small-world.")
             st.caption("Mạng tham chiếu liên thông giữ dãy bậc, chỉ so trên LCC. Hệ số gom cụm bị đẩy cao vì mỗi bài tạo một clique (mọi đồng tác giả nối nhau).")

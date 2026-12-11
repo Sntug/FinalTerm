@@ -181,11 +181,9 @@ def trends_page():
         info = summary["editions"][edition]
         share_rows = data.filter_topics([r for r in tables["topic_share"] if r["edition"] == edition], kind, search,
                                         sort_key=lambda r: (-r["x"], r["topic_id"]))
-        cards = st.columns(3)
+        cards = st.columns(2)
         cards[0].metric("Bài đủ điều kiện · " + edition, f"{info['n']}/{info['selected_count']}")
         cards[1].metric("Chủ đề trong bộ lọc", len(share_rows))
-        cards[2].metric("Bài chưa nhận diện chủ đề", f"{info['papers_without_topic']}/{info['n']}",
-                        help="Tính trên mọi loại chủ đề trong kỳ, kể cả khi đang lọc một loại.")
         st.subheader("Chủ đề phổ biến · " + edition)
         if share_rows:
             lead = share_rows[0]

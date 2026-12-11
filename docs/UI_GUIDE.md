@@ -32,6 +32,32 @@ python -m streamlit run app/Home.py --server.address 127.0.0.1 --server.port 850
 - Biến động tỷ trọng là chênh lệch mô tả giữa hai kỳ, đơn vị điểm phần trăm. Màu tăng/giảm không khẳng định ý nghĩa thống kê. Các kết quả q, kiểm định và giới hạn vẫn nguyên trong artifact; việc ẩn UI không thay kết luận khoa học.
 - Kết luận small-world vẫn ở tab Khoảng cách kết nối; chất lượng NLP và giới hạn mẫu nằm trong bàn giao v5. Không coi việc bỏ thông báo Home hay tab dữ liệu là đã đạt các mục tiêu này.
 
+## Chỉ số mạng và cách tìm
+
+Ở tab Ai nổi bật?, chọn Mạng = Tác giả và bật **Chỉ xem cụm lớn nhất (LCC)** để lọc 2.115 tác giả thuộc 38 nhóm L của snapshot v5. Hình vẫn vẽ tối đa số tác giả đang chọn (5–100), không tự vẽ cả 2.115 người. Nhóm L001–L038 là các cộng đồng Louvain bên trong LCC; C là thành phần nhỏ ngoài LCC, S là tác giả đứng riêng. Đây là nhóm suy từ đồng tác giả, không phải lab chính thức.
+
+LCC là thành phần có nhiều tác giả nhất mà mọi cặp đều có đường đi. Lõi k lại yêu cầu mỗi người có ít nhất k đối tác ngay trong lõi. Muốn xem toàn bộ lõi cao nhất v5: bỏ lọc LCC/nhóm, chọn k-core tối thiểu 35 và số tác giả ít nhất 36. Lõi này có 36 người thuộc C001, ở ngoài LCC.
+
+| Cột/chỉ số | Ý nghĩa và cách tính |
+| --- | --- |
+| Số đối tác | Số đồng tác giả khác nhau có ít nhất một bài chung. |
+| Tổng trọng số | Cộng số bài chung trên từng cạnh. A–B có 2 bài, A–C có 3: 2 đối tác, tổng trọng số 5; số bài riêng có thể nhỏ hơn 5. |
+| Số bài (mọi kỳ) | Số ID bài khác nhau có tác giả đó, trong mẫu 5 kỳ. |
+| PageRank / Hạng | Điểm kết nối có trọng số, alpha 0,85; cộng tác với người có điểm cao góp nhiều hơn. Hạng sắp điểm giảm dần, không phải chất lượng công trình. |
+| k-core | k lớn nhất mà tác giả còn lại sau khi lặp loại những người có dưới k đối tác trong nhóm còn lại; đếm đối tác, không dùng tổng trọng số. |
+| Thuộc lõi k cao nhất | 1 nếu core_number bằng k lớn nhất toàn mạng; v5 k=35, có 36 tác giả. Đây không phải LCC. |
+| Cộng đồng | Nhãn phân nhóm: Louvain có trọng số trên LCC; ngoài LCC dùng thành phần liên thông nhỏ/tác giả đơn lẻ. |
+| Hạt nhân nhóm | 1 cho người đứng đầu PageRank tính riêng trên nhóm đó; khác lõi k và không xác nhận chức danh trưởng lab. |
+| Modularity 0,928 | So sánh tổng kết nối nội nhóm với kỳ vọng ngẫu nhiên giữ bậc, cộng qua 38 nhóm LCC; không phải độ chính xác 92,8%. |
+
+Bar quy mô nhóm đếm số tác giả toàn mẫu. Bảng nhóm theo kỳ đếm bài riêng (mỗi bài tính một lần/nhóm) và số thành viên có bài ở kỳ đó; nhãn nhóm/hạt nhân vẫn từ toàn mẫu. Lõi 35 hiện được tạo bởi 36 tác giả cùng có bài *Large-scale Codec Avatars: The Unreasonable Effectiveness of Large-scale Avatar Pretraining*, sinh 36×35/2=630 cặp. k-core cao vì vậy không tự chứng minh hợp tác lâu dài.
+
+Small-world có hệ số sigma=(C/C_rand)/(L/L_rand). V5: C≈0,8994, C_rand≈0,006561; L≈8,2495, L_rand≈3,8177; sigma≈63,44 và L/L_rand≈2,16. Quy tắc hiện hành đòi sigma>1, L/L_rand≤1,5 và để kết luận toàn mạng thêm tỷ lệ cặp liên thông≥50%; hai ngưỡng sau là quy ước dự án. Mẫu hiện chỉ có 8,5% cặp có đường đi, 817 thành phần, nên chưa qua quy tắc đó. Theo tiêu chí sigma>1 thường dùng, LCC có dấu hiệu small-world; không mở rộng kết luận đó cho toàn bộ 7.301 tác giả.
+
+Muốn kiểm tốt hơn: rà ID tác giả/thiếu tác giả và cầu nối có nguồn, mở rộng lịch sử bài đồng tác giả, rồi tạo snapshot phân tích mới. Mỗi bài nhiều tác giả tạo clique nên C và k-core có thể cao chỉ từ một đội lớn; cần diễn giải hoặc dùng thêm đối chứng tác giả–bài. NLP chủ đề không đổi mạng đồng tác giả. Không có bảo đảm dữ liệu đầy đủ hơn sẽ làm mọi chỉ số đẹp hơn.
+
+Tham khảo định nghĩa: [k-core](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.core.core_number.html), [modularity](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.community.quality.modularity.html), [sigma](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.smallworld.sigma.html). Số liệu cụ thể lấy từ `outputs/trend/v5/sna/summary.json`, `kcore.csv` và H8; không sửa artifact khóa khi dọn UI.
+
 ## Cache graph tổng thể
 
 Graph tổng thể giữ đủ ID/nút/cạnh; chỉ đổi cách vẽ. Tác giả dùng membership H9 đã kiểm hash, bài báo đặt theo nhóm tác giả chiếm nhiều nhất, các loại nút khác được gom riêng. Đây là bố cục hiển thị, không đổi kết quả phân nhóm. Nếu không có membership cùng snapshot, bố cục dùng thành phần đồng tác giả của graph.

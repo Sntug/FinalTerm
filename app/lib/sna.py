@@ -79,9 +79,6 @@ def snapshot_header(check_graph=True):
         st.stop()
     summary = json.loads(summary_path.read_text(encoding="utf-8"))
     snapshot = summary["snapshot"]
-    with st.expander("Nguồn dữ liệu phân tích mạng"):
-        st.caption("Số liệu từ kết quả SNA đã lưu; bộ lọc chỉ đổi phạm vi hiển thị, không chạy lại thuật toán.")
-        st.code(snapshot['snapshot_id'], language=None)
     if snapshot["path"] != official_path:
         st.warning(f"Số liệu tạm: bảng mạng xã hội tính trên {snapshot['path']}, chưa phải snapshot chính thức.")
     problem = graph_problem(snapshot) if check_graph else None
