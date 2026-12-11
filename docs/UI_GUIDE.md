@@ -12,6 +12,13 @@ python -m streamlit run app/Home.py --server.address 127.0.0.1 --server.port 850
 
 Đầu vào là H8, H9, H10/H11/H12 cùng snapshot. Giao diện kiểm hash trước khi ghép dữ liệu; các bộ lọc chỉ chọn kết quả hiển thị. Không sửa raw, NLP, mẫu số, ngưỡng kiểm định xu hướng hoặc chạy lại mô hình. Tiêu chí diễn giải small-world hiện hành của UI là σ > 1 trên LCC; biên nhận H9 cũ được giữ nguyên. Sau khi thay module UI, khởi động lại server và tải lại trang.
 
+
+## Thiết kế giao diện
+
+Hệ màu và widget dùng chung ở `app/lib/theme.py` + `theme.css`; cấu hình nền sáng ở `.streamlit/config.toml`. Sidebar xanh đậm, chữ sáng, trang đang chọn dùng nền xanh–tím và chữ đậm. Màu nhận diện trang: xu hướng xanh dương, kết nối/nhóm cam, chủ đề xanh lá, hỏi đáp tím. Tiêu đề nằm trong thẻ nền nhẹ; nút, tab, ô chọn có trạng thái hover/focus/disabled rõ ràng. Thẻ số liệu dùng viền màu để phân biệt, đồ thị giữ màu theo loại nút như chú giải.
+
+Giữ widget Streamlit gốc để dùng bàn phím, tìm trong ô chọn và giữ nguyên hành vi bộ lọc. CSS tương thích cả widget BaseWeb cũ và React Aria hiện tại. Mobile cho tab cuộn ngang, sidebar thu gọn bằng nút gốc, thẻ số liệu bốn cột xuống hai; tắt chuyển động khi hệ điều hành yêu cầu. Không thêm font/CDN bên ngoài. Ảnh desktop/mobile và biên nhận kiểm tra lưu local cùng runtime demo.
+
 ## Luồng xem
 
 | Trang | Cách xem |

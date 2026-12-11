@@ -1,0 +1,88 @@
+/* Shared visual system; graph colors and data semantics stay separate. */
+.block-container {max-width:1440px;padding:2rem 2.4rem 3.5rem;}
+[data-testid="stAppViewContainer"] {background:radial-gradient(ellipse at 94% 0,var(--section-pale),transparent 48%),#f6f8fd;}
+[data-testid="stHeader"] {background:transparent;}
+h1,h2,h3 {color:#172b45;letter-spacing:-.035em;}
+h1 {font-weight:780;line-height:1.2;}
+h2,h3 {font-weight:700;}
+.page-kicker {color:var(--section-color);font-size:.74rem;font-weight:800;letter-spacing:.13em;margin-bottom:.45rem;}
+.st-key-page-hero {position:relative;background:linear-gradient(110deg,#fff 35%,var(--section-pale));border:1px solid #e2e8f4;border-left:5px solid var(--section-color);border-radius:22px;padding:1.6rem 1.9rem;margin-bottom:1rem;box-shadow:0 8px 28px #243b6410;}
+.st-key-page-hero h1 {font-size:clamp(1.8rem,3vw,2.65rem);margin-bottom:.35rem;}
+.st-key-page-hero p {color:#4d607b;max-width:850px;}
+/* Sidebar is a stable landmark across all pages. */
+[data-testid="stSidebar"] {background:linear-gradient(165deg,#142747 0%,#1d3156 55%,#28316a 100%);border-right:0;}
+[data-testid="stSidebarNav"] {display:none;}
+[data-testid="stSidebarUserContent"] {padding-top:1.5rem;}
+.radar-brand {padding:1rem .8rem 1.35rem;border-bottom:1px solid #ffffff24;margin-bottom:1.1rem;}
+.radar-brand-icon {display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#508cff,#7c60eb);font-size:1.5rem;box-shadow:0 5px 20px #0002;margin-bottom:.75rem;}
+.radar-brand-name {font-size:1.2rem;font-weight:800;letter-spacing:-.025em;color:#fff;}
+.radar-brand-subtitle {color:#c0cde5;font-size:.78rem;margin-top:.25rem;}
+.nav-label {color:#a9bbda;font-size:.7rem;font-weight:750;letter-spacing:.13em;padding:.2rem .8rem .6rem;}
+[data-testid="stSidebar"] [data-testid="stPageLink"] a {min-height:46px;padding:.7rem .85rem;border:1px solid transparent;border-radius:13px;color:#e4edff;font-weight:550;transition:background .15s,border-color .15s;}
+[data-testid="stSidebar"] [data-testid="stPageLink"] a p {color:inherit;font-size:.91rem;}
+[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover {background:#ffffff12;border-color:#ffffff26;color:#fff;}
+[data-testid="stSidebar"] [data-testid="stPageLink"] a:focus-visible {outline:3px solid #90c9ff;outline-offset:2px;}
+[data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] button {color:#fff;}
+.radar-sidebar-note {margin:1.5rem .8rem .5rem;padding:.85rem 1rem;border-radius:12px;background:#ffffff0c;border:1px solid #ffffff16;color:#c7d6f1;font-size:.79rem;line-height:1.6;}
+/* Native widgets keep keyboard navigation and their original behavior. */
+[data-testid="stButton"] button,[data-testid="stDownloadButton"] button,[data-testid="stLinkButton"] a {min-height:44px;border-radius:11px;font-weight:650;border:1px solid #cbd8f3;background:#edf2ff;color:#264fac;box-shadow:0 2px 4px #1f397408;transition:background .15s,box-shadow .15s;}
+[data-testid="stButton"] button:hover,[data-testid="stDownloadButton"] button:hover,[data-testid="stLinkButton"] a:hover {background:var(--section-pale);color:var(--section-color);border-color:var(--section-color);box-shadow:0 4px 12px #243b6414;}
+[data-testid="stButton"] button[kind="primary"],[data-testid="stDownloadButton"] button[kind="primary"] {color:#fff;background:var(--section-color);border-color:var(--section-color);box-shadow:0 4px 12px #243b6420;}
+[data-testid="stButton"] button:disabled {background:#eef1f6;color:#7b8799;border-color:#dce2ed;box-shadow:none;}
+[data-testid="stSelectbox"] [data-baseweb="select"]>div,[data-testid="stMultiSelect"] [data-baseweb="select"]>div,[data-testid="stTextInput"] [data-baseweb="input"],[data-testid="stNumberInput"] [data-baseweb="input"] {min-height:44px;background:#fff;border:1px solid #cbd7eb;border-radius:11px;box-shadow:0 2px 5px #1b376606;}
+[data-testid="stSelectbox"] [data-baseweb="select"]:focus-within>div,[data-testid="stMultiSelect"] [data-baseweb="select"]:focus-within>div,[data-testid="stTextInput"] [data-baseweb="input"]:focus-within {border-color:var(--section-color);box-shadow:0 0 0 3px var(--section-pale);}
+[data-baseweb="popover"] [role="listbox"] {border-radius:12px;border:1px solid #dbe4f5;box-shadow:0 12px 30px #18345b24;}
+[data-baseweb="popover"] [role="option"][aria-selected="true"] {background:var(--section-pale);color:var(--section-color);font-weight:650;}
+[data-testid="stWidgetLabel"] p {color:#304864;font-weight:600;font-size:.88rem;}
+[data-testid="stRadio"] [role="radiogroup"] {gap:.75rem;}
+/* Tabs have a visible selected state, without relying on color alone. */
+[data-testid="stTabs"] [role="tablist"] {background:#eaf0fa;padding:6px;border-radius:14px;gap:6px;border:1px solid #dfe7f3;overflow-x:auto;}
+[data-testid="stTabs"] [role="tab"] {border-radius:10px;min-height:42px;padding:.55rem 1.1rem;color:#4b5f7e;font-weight:650;white-space:nowrap;}
+[data-testid="stTabs"] [role="tab"]:hover {background:#ffffffa0;color:var(--section-color);}
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] {color:#fff;background:var(--section-color);box-shadow:0 3px 8px #1d386326;font-weight:750;}
+[data-testid="stTabs"] [data-baseweb="tab-highlight"],[data-testid="stTabs"] [data-baseweb="tab-border"] {display:none;}
+/* Cards create hierarchy without adding more controls. */
+[data-testid="stMetric"] {background:#fff;border:1px solid #e0e7f3;border-top:4px solid var(--section-color);border-radius:17px;padding:1.1rem 1.2rem;height:100%;box-shadow:0 5px 16px #253b6410;}
+[data-testid="stMetricValue"] {font-size:1.95rem;font-weight:750;color:#183355;font-variant-numeric:tabular-nums;}
+[data-testid="stMetricLabel"] p,[data-testid="stMetricLabel"] .stMarkdownEllipsis {white-space:normal;overflow:visible;text-overflow:clip;color:#526681;font-size:.88rem;}
+[data-testid="stHorizontalBlock"]>[data-testid="stColumn"]:nth-child(2) [data-testid="stMetric"] {border-top-color:#0891b2;}
+[data-testid="stHorizontalBlock"]>[data-testid="stColumn"]:nth-child(3) [data-testid="stMetric"] {border-top-color:#7c3aed;}
+[data-testid="stHorizontalBlock"]>[data-testid="stColumn"]:nth-child(4) [data-testid="stMetric"] {border-top-color:#d97706;}
+[data-testid="stVerticalBlockBorderWrapper"] {border-radius:17px;}
+.st-key-network-filters,.st-key-topic-filters,.st-key-group-filters,.st-key-chat-options {background:#fff;border-radius:17px;box-shadow:0 4px 18px #253b6409;}
+[data-testid="stExpander"] {background:#ffffffb8;border:1px solid #dfe7f3;border-radius:13px;}
+[data-testid="stExpander"] summary {color:#354e74;min-height:44px;}
+[data-testid="stExpander"] summary:hover {background:var(--section-pale);border-radius:12px;}
+[data-testid="stDataFrame"],[data-testid="stPlotlyChart"] {background:#fff;border-radius:15px;border:1px solid #e4eaf4;overflow:hidden;}
+[data-testid="stPlotlyChart"] {padding:.4rem;}
+iframe {border-radius:15px;}
+[data-testid="stAlert"] {border-radius:13px;}
+.radar-finding {background:linear-gradient(100deg,var(--section-pale),#fff);border:1px solid #dfe7f3;border-left:4px solid var(--section-color);padding:16px 20px;border-radius:14px;margin:12px 0 20px;color:#172b45;}
+.radar-finding strong {display:block;margin-bottom:4px;color:var(--section-color);}
+[data-testid="stChatMessage"] {background:#fff;border:1px solid #e1e7f3;border-radius:16px;box-shadow:0 3px 12px #253b6408;}
+[data-testid="stChatInput"] {border-radius:16px;border:1px solid #c9d7ef;box-shadow:0 5px 18px #253b6410;}
+button:focus-visible,a:focus-visible,[role="tab"]:focus-visible {outline:3px solid #2563eb;outline-offset:3px;}
+@media(max-width:640px) {
+ .block-container {padding:1.2rem 1rem 3rem;}
+ .st-key-page-hero {padding:1.1rem 1.2rem;border-radius:16px;}
+ [data-testid="stMetricValue"] {font-size:1.45rem;}
+ [data-testid="stMetric"] {padding:.8rem;}
+ [data-testid="stTabs"] [role="tab"] {padding:.5rem .8rem;}
+ [data-testid="stHorizontalBlock"]:has(>[data-testid="stColumn"]:nth-child(4))>[data-testid="stColumn"] {min-width:calc(50% - .5rem)!important;width:calc(50% - .5rem)!important;flex:1 1 calc(50% - .5rem)!important;}
+}
+@media(prefers-reduced-motion:reduce) {*,*::before,*::after {transition:none!important;scroll-behavior:auto!important;}}
+
+/* Native sidebar links provide their own text color; override it explicitly on dark surfaces. */
+[data-testid="stSidebar"] [data-testid="stPageLink"] a,
+[data-testid="stSidebar"] [data-testid="stPageLink"] a p,
+[data-testid="stSidebar"] [data-testid="stPageLink"] a span {color:#e4edff!important;}
+[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover,
+[data-testid="stSidebar"] [data-testid="stPageLink"] a:hover p {color:#fff!important;}
+[data-testid="stSelectbox"] .react-aria-ComboBox>[role="group"],
+[data-testid="stTextInputRootElement"] {background:#fff;border:1px solid #cbd7eb;border-radius:11px;min-height:44px;}
+[data-testid="stSelectbox"] [role="combobox"] {background:transparent;border:0;box-shadow:none;}
+[data-testid="stSelectbox"] .react-aria-ComboBox>[role="group"]:focus-within,
+[data-testid="stTextInputRootElement"]:focus-within {outline:3px solid var(--section-pale);border-color:var(--section-color);}
+[role="listbox"] {background:#fff;border-radius:12px;border:1px solid #dbe4f5;box-shadow:0 12px 30px #18345b24;}
+[role="option"][aria-selected="true"] {background:var(--section-pale);color:var(--section-color);font-weight:650;}
+[data-testid="stTabs"] .react-aria-SelectionIndicator {display:none;}

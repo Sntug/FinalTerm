@@ -5,7 +5,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from app.lib.theme import THEME, apply_theme, finding
+from app.lib.theme import THEME, apply_theme, finding, page_intro
 from .graph_view import render_subgraph
 from src.collect.common import record_bytes
 from src.trend.query_reference import TOPIC_TYPES
@@ -30,10 +30,9 @@ def query_results(root, signature, tid, edition, limit, source, _graph):
     return data.bound_queries(Path(root), _graph, tid, edition, limit, source)
 
 
-def setup(title):
+def setup(title, description=""):
     apply_theme(title + " · " + THEME["title"])
-    st.caption("KHÁM PHÁ NGHIÊN CỨU · CVPR / ICCV")
-    st.title(title)
+    page_intro(title, description)
 
 
 def percent(value):
@@ -152,10 +151,9 @@ def comparison_note(pair):
 
 
 def trends_page():
-    setup("Xu hướng nghiên cứu")
+    setup("Xu hướng nghiên cứu", "Chủ đề nào phổ biến? Điều gì đang thay đổi qua các kỳ?")
     bundle, _, _ = load_page()
     tables, summary = bundle["tables"], bundle["summary"]
-    st.write("Chủ đề nào phổ biến? Điều gì đang thay đổi qua các kỳ?")
     st.caption("Mỗi tab có bộ lọc riêng. Chọn một chủ đề trong kết quả để xem nhóm nghiên cứu và bài nguồn.")
     popular, changes = st.tabs(["Phổ biến", "Tăng / giảm"])
     with popular:
@@ -220,8 +218,7 @@ def ranking_options(prefix):
 
 
 def topic_page():
-    setup("Khám phá chủ đề")
-    st.write("Từ một chủ đề, tìm tổ chức nghiên cứu, hợp tác quốc gia và bài báo làm bằng chứng.")
+    setup("Khám phá chủ đề", "Từ một chủ đề, tìm tổ chức nghiên cứu, hợp tác quốc gia và bài báo làm bằng chứng.")
     bundle, graph, sig = load_page(True)
     topic_nodes = {tid: p for tid, p in graph.nodes.items() if p["label"] in TOPIC_TYPES}
     editions = list(bundle["summary"]["editions"])
