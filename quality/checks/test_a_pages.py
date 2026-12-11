@@ -254,6 +254,8 @@ class PageTests(unittest.TestCase):
         app = self.app("1_Xu_huong.py")
         app.selectbox(key="a_venue").select("ICCV").run()
         self.assertEqual([e.message for e in app.exception], [])
+        self.assertEqual(app.selectbox(key="a_pair").value, "CVPR2025_2026")
+        app.selectbox(key="a_change_venue").select("ICCV").run()
         self.assertEqual(app.selectbox(key="a_pair").value, "ICCV2023_2025")
         self.assertEqual(app.selectbox(key="a_edition").value, "ICCV2025")
 
@@ -264,8 +266,8 @@ class PageTests(unittest.TestCase):
 
     def test_type_and_search_filter_keep_q_value(self):
         app = self.app("1_Xu_huong.py")
-        app.selectbox(key="a_kind").select("Method").run()
-        app.text_input(key="a_search").input("diffusion").run()
+        app.selectbox(key="a_change_kind").select("Method").run()
+        app.text_input(key="a_change_search").input("diffusion").run()
         self.assertEqual([e.message for e in app.exception], [])
         frame = next(d.value for d in app.dataframe if "Kiểm định đã hiệu chỉnh (q)" in d.value.columns)
         row = frame.loc[frame["Chủ đề"] == "Diffusion Model"]
@@ -412,10 +414,17 @@ class PageTests(unittest.TestCase):
 
     def test_neo4j_failure_does_not_leave_stale_counts_on_screen(self):
         app = self.app("2a_Chu_de.py", dict(topic_id="method:diffusion-model", venue_edition="CVPR2025"))
-        with patch("app.a.ui.query_results", side_effect=data.DataError("Neo4j không đúng H8")):
+        original = ui.query_results
+        def fail_live(*args):
+            if args[5] == "neo4j":
+                raise data.DataError("Neo4j không đúng H8")
+            return original(*args)
+        with patch("app.a.ui.query_results", side_effect=fail_live):
             app.radio(key="a_query_mode").set_value("neo4j").run()
         self.assertEqual([e.message for e in app.exception], [])
-        self.assertEqual(len(app.metric), 0)
+        self.assertEqual(app.metric[0].value, "21/350")
+        self.assertTrue(any("Quốc gia A" in d.value.columns for d in app.tabs[1].dataframe))
+        self.assertFalse(any("Tổ chức" in d.value.columns for d in app.tabs[0].dataframe))
         self.assertTrue(any("không đúng H8" in x.value for x in app.error))
 
 
