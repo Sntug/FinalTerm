@@ -111,17 +111,23 @@ core_id = hub.author_id.iloc[0] if len(hub) else None
 a, b, c, d = st.columns(4)
 if community in by_id.index:
     row = by_id.loc[community]
-    a.metric("Hạng trong kỳ", f"{row['rank']}/{len(ranked)}")
-    b.metric("Bài trong kỳ", int(row.n_papers))
-    c.metric("Tác giả hoạt động trong kỳ", int(row.n_active_authors))
+    a.metric("Hạng trong kỳ", f"{row['rank']}/{len(ranked)}",
+             help="Xếp các nhóm có bài trong kỳ theo số bài giảm dần; hòa thì xét số tác giả hoạt động, rồi mã nhóm. Ví dụ 1/256 là đứng đầu 256 nhóm có bài.")
+    b.metric("Bài trong kỳ", int(row.n_papers),
+             help="Số bài riêng biệt trong kỳ có ít nhất một thành viên nhóm. Ví dụ một bài có 3 thành viên nhóm vẫn chỉ tính 1 bài; số này không lọc theo chủ đề.")
+    c.metric("Tác giả hoạt động trong kỳ", int(row.n_active_authors),
+             help="Số thành viên có ít nhất một bài trong kỳ. Ví dụ 23/47 nghĩa là 23 người trong nhóm 47 thành viên có bài ở kỳ đang chọn.")
 else:
     a.metric("Hạng trong kỳ", "Không có bài")
-d.metric("Thành viên", len(group))
+d.metric("Thành viên", len(group),
+         help="Tổng tác giả của nhóm trên toàn mẫu 5 kỳ. Ví dụ nhóm có 47 người nhưng chỉ 23 người có bài trong CVPR2026.")
 scope = {"L": "Louvain trên thành phần liên thông lớn nhất", "C": "một thành phần liên thông nhỏ",
          "S": "một tác giả không có đồng tác giả trong dữ liệu"}[community[0]]
 st.success(f"Người kết nối nổi bật trong nhóm: {names.get(core_id, 'chưa xác định')}")
 with st.expander("Cách xác định nhóm và người nổi bật"):
-    st.write(f"Nhóm được suy từ đồng tác giả: {scope}; có thể khác lab chính thức. Hạt nhân là người có PageRank nội bộ cao nhất. Hạng nhóm tính theo số bài, rồi số tác giả hoạt động, rồi mã nhóm.")
+    st.write(f"Nhóm đang xem: {scope}. L là nhóm Louvain bên trong LCC; C là một cụm riêng ngoài LCC; S là tác giả đứng riêng. Số sau chữ là thứ tự theo quy mô giảm dần trong từng loại, không phải hạng theo kỳ.")
+    st.write("Ví dụ: A, B, C thường viết chung; D, E thường viết chung và C có bài với D. Louvain có thể chia hai nhóm L trong cùng mạng nối được. Nếu X, Y chỉ viết với nhau và không nối tới LCC thì họ thuộc một nhóm C.")
+    st.caption("L024 là nhóm L số 024; C001 là cụm C số 001. Tên người đi kèm là người có PageRank nội bộ cao nhất, không mặc định là trưởng nhóm. Hạng theo kỳ tính theo số bài, rồi số tác giả hoạt động, rồi mã nhóm.")
 
 st.subheader(f"Thành viên và vị trí trong mạng · {len(group)} tác giả")
 st.dataframe(group[["name", "is_community_core", "community_pagerank", "core_number", "rank", "n_papers"]].rename(columns={

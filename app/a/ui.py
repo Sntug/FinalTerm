@@ -1,5 +1,4 @@
 """Streamlit views for A's two pages; published metrics are never recalculated."""
-import json
 from pathlib import Path
 
 import pandas as pd
@@ -29,11 +28,6 @@ def get_graph(root, signature):
 @st.cache_data(show_spinner=False, max_entries=40, ttl=60)
 def query_results(root, signature, tid, edition, limit, source, _graph):
     return data.bound_queries(Path(root), _graph, tid, edition, limit, source)
-
-
-@st.cache_data(show_spinner=False, max_entries=16)
-def get_evidence(root, signature, pid, ids):
-    return data.evidence(Path(root), pid, ids)
 
 
 def setup(title):
@@ -279,18 +273,17 @@ def topic_page():
     st.caption(KINDS[topic_nodes[tid]["label"]] + " · " + (edition or "Toàn mẫu 5 kỳ"))
     baseline = query_results(str(ROOT), sig, tid, edition, 10, "snapshot", graph)
     share = data.topic_share(bundle, tid, edition)
-    cards = st.columns(4)
+    cards = st.columns(3)
     cards[0].metric("Bài có chủ đề / đủ điều kiện", f"{share['x']}/{share['n']}")
     cards[1].metric("Tỷ trọng trong mẫu", percent(share["share"]))
-    cards[2].metric("Bài biết tổ chức tác giả", f"{baseline["Q1"][0]['n_topic_papers_with_affiliation']}/{baseline["Q1"][0]['n_topic_papers']}")
-    cards[3].metric("Bài hợp tác quốc tế", f"{baseline["Q3"][0]['n_topic_papers_with_international_pair']}/{baseline["Q3"][0]['n_topic_papers']}")
+    cards[2].metric("Bài hợp tác quốc tế", f"{baseline["Q3"][0]['n_topic_papers_with_international_pair']}/{baseline["Q3"][0]['n_topic_papers']}")
     sources = graph.paper_sources(tid, edition)[1]
     max_nodes = bundle["config"]["display_defaults"]["max_graph_nodes"]
     if sources:
         records, shown = data.topic_subgraph(graph, tid, list(sources), max_nodes=max_nodes)
         st.caption(f"Đồ thị chủ đề · {shown['nodes']} nút · {shown['papers_shown']}/{shown['papers_total']} bài. Bấm nút bài để mở CVF.")
         render_subgraph(records, height=620)
-    organizations, countries, proofs = st.tabs(["Tổ chức", "Hợp tác quốc gia", "Bài & bằng chứng"])
+    organizations, countries, proofs = st.tabs(["Tổ chức", "Hợp tác quốc gia", "Bài nguồn"])
     with organizations:
         mode, limit = ranking_options("a_query")
         try:
@@ -338,18 +331,8 @@ def topic_page():
             ids = sorted(sources)
             if st.session_state.get("a_paper") not in ids:
                 st.session_state["a_paper"] = ids[0]
-            pid = st.selectbox("Bài để xem đồ thị và bằng chứng", ids, key="a_paper", format_func=lambda value: sources[value]["title"])
+            pid = st.selectbox("Bài để xem đồ thị", ids, key="a_paper", format_func=lambda value: sources[value]["title"])
             records, shown = data.paper_graph(graph, pid, tid, bundle["config"]["display_defaults"]["max_graph_authors"], bundle["config"]["display_defaults"]["max_graph_nodes"])
             st.caption(f"Đồ thị con có hướng · {shown['nodes']} nút · {shown['authors_shown']}/{shown['authors_total']} tác giả hiển thị. Bấm nút bài để mở CVF.")
             render_subgraph(records, height=620)
             st.caption("Bài → chủ đề; tác giả → bài; tác giả → tổ chức; tổ chức → quốc gia. Màu theo loại nút.")
-            evidence_ids = tuple(sorted({eid for edge in sources[pid]["topic_edges"] for eid in edge["evidence_ids"]}))
-            with st.expander("Bằng chứng trích xuất và ID để đối chiếu"):
-                for item in get_evidence(str(ROOT), sig, pid, evidence_ids):
-                    st.write(item.get("evidence_text") or "Không có đoạn trích văn bản")
-                    st.caption(item["evidence_id"])
-                    st.code(json.dumps({k: item.get(k) for k in ("rule_id", "rule_version", "field_path", "start_char", "end_char", "text_version_id", "source_record_id")}, ensure_ascii=False, indent=2), language="json")
-                    if item.get("source_url"):
-                        st.link_button("Mở nguồn bằng chứng", item["source_url"])
-                st.json(sources[pid]["topic_edges"])
-

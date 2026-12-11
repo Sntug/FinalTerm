@@ -136,7 +136,7 @@ class ExperienceTests(unittest.TestCase):
     def test_offline_network_filters_and_no_result_state(self):
         at = self.app("3_Mang_luoi.py")
         self.assertEqual(list(at.exception), [])
-        self.assertEqual(len(at.tabs), 3)
+        self.assertEqual(len(at.tabs), 2)
         self.assertFalse(at.selectbox[0].disabled)
         at.selectbox[0].set_value("CVPR2025").run()
         self.assertEqual(list(at.exception), [])

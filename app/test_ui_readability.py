@@ -81,7 +81,7 @@ class SimpleViewTests(unittest.TestCase):
     def test_network_has_no_coverage_tab_and_expands_dense_graph(self):
         app=self.app('3_Mang_luoi.py')
         self.assertEqual(list(app.exception),[])
-        self.assertEqual([t.label for t in app.tabs],['Ai nổi bật?','Nhóm hợp tác','Khoảng cách kết nối'])
+        self.assertEqual([t.label for t in app.tabs],['Ai nổi bật?','Khoảng cách kết nối'])
         slider=next(s for s in app.slider if s.label=='Số tác giả / tổ chức')
         slider.set_value(100).run(timeout=180)
         self.assertEqual(list(app.exception),[])
@@ -129,11 +129,12 @@ class SmallWorldViewTests(unittest.TestCase):
         ranking = next(d.value for d in app.tabs[0].dataframe if 'PageRank' in d.value.columns)
         self.assertFalse({'Thuộc lõi k cao nhất', 'Cộng đồng', 'Hạt nhân nhóm'} & set(ranking.columns))
         self.assertIn('k-core', ranking.columns)
-        tab = app.tabs[2]
-        self.assertTrue(any('LCC' in s.value and '63.44' in s.value for s in tab.success),
-                        'The measured sigma passes on LCC despite the old path/reachability thresholds')
-        self.assertTrue(any('Toàn mạng' in i.value and '817' in i.value for i in tab.info),
-                        'A disconnected whole network must not inherit the LCC verdict')
+        tab = app.tabs[1]
+        conclusions = [i.value for i in tab.info if 'small-world' in i.value]
+        self.assertEqual(len(conclusions), 1)
+        self.assertIn('LCC đạt', conclusions[0])
+        self.assertIn('63.44', conclusions[0])
+        self.assertIn('Toàn mạng chưa kết luận', conclusions[0])
         visible = '\n'.join(e.value for kind in ('markdown', 'caption', 'success', 'info') for e in getattr(tab, kind))
         self.assertNotIn('L/L_rand <= 1.5', visible)
         self.assertNotIn('liên thông >= 0.5', visible)

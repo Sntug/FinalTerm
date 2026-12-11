@@ -112,7 +112,7 @@ def run(url, out):
         page.get_by_role("link", name="Xem chủ đề phổ biến: Diffusion Model").click()
         expect(page.get_by_role("heading", name="Diffusion Model", exact=True)).to_be_visible()
         capture(page, "topic_desktop")
-        page.get_by_role("tab", name="Bài & bằng chứng").click()
+        page.get_by_role("tab", name="Bài nguồn").click()
         idle(page)
         page.locator("iframe").first.scroll_into_view_if_needed()
         page.frames[1].locator("canvas").wait_for()

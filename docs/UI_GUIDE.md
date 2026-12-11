@@ -18,8 +18,8 @@ python -m streamlit run app/Home.py --server.address 127.0.0.1 --server.port 850
 | --- | --- |
 | Bắt đầu | Toàn bộ nút được gom theo nhóm tác giả; mặc định chọn nút để xem kết nối, hoặc bật Hiện toàn bộ cạnh. Có tìm tên và lưu khung nhìn. Bốn chỉ số tổng quan giữ nguyên. |
 | Xu hướng nghiên cứu | Hai tab Phổ biến và Tăng / giảm, mỗi tab có bộ lọc riêng. Biểu đồ biến động dùng xanh khi tăng, đỏ khi giảm, hover cho tỷ trọng trước/sau. Biểu đồ phổ biến không vẽ thanh Wilson, không hiển thị Wilson trong tooltip/bảng; giá trị gốc vẫn giữ trong CSV. Không hiển thị thẻ số biến động có bằng chứng, q hoặc kết luận kiểm định trong bảng biến động. |
-| Tác giả & kết nối | Ba tab Ai nổi bật?, Nhóm hợp tác, Khoảng cách kết nối. Đồ thị danh sách đã lọc dùng toàn chiều ngang dưới biểu đồ xếp hạng. |
-| Khám phá chủ đề | Đồ thị chủ đề, tổ chức, cặp quốc gia và bài nguồn; bảng xếp hạng lấy Neo4j đúng snapshot. |
+| Tác giả & kết nối | Hai tab Ai nổi bật? và Khoảng cách kết nối; nhóm được xem ở trang Nhóm nghiên cứu. Đồ thị danh sách đã lọc dùng toàn chiều ngang dưới biểu đồ xếp hạng. |
+| Khám phá chủ đề | Đồ thị chủ đề, tổ chức, cặp quốc gia và bài nguồn; bảng xếp hạng lấy Neo4j đúng snapshot. Ba thẻ: bài có chủ đề/đủ điều kiện, tỷ trọng, bài hợp tác quốc tế. Không hiển thị thẻ biết tổ chức hoặc khối ID/provenance trích xuất; liên kết bài nguồn còn nguyên. |
 | Nhóm nghiên cứu | Bộ lọc kỳ/chủ đề/nhóm ở một hàng; bảng thành viên, chủ đề và bài của nhóm. |
 | Hỏi đáp | Câu hỏi mẫu hoặc nhập tiếng Việt/Anh; bài nguồn và đồ thị hiển thị khi có dữ liệu. SLM là tùy chọn và mặc định tắt. |
 
@@ -34,7 +34,7 @@ python -m streamlit run app/Home.py --server.address 127.0.0.1 --server.port 850
 
 ## Chỉ số mạng và cách tìm
 
-Ở tab Ai nổi bật?, chọn Mạng = Tác giả và bật **Chỉ xem cụm lớn nhất (LCC)** để lọc 2.115 tác giả thuộc 38 nhóm L của snapshot v5. Hình vẫn vẽ tối đa số tác giả đang chọn (5–100), không tự vẽ cả 2.115 người. Nhóm L001–L038 là các cộng đồng Louvain bên trong LCC; C là thành phần nhỏ ngoài LCC, S là tác giả đứng riêng. Đây là nhóm suy từ đồng tác giả, không phải lab chính thức.
+Ở tab Ai nổi bật?, chọn Mạng = Tác giả và bật **Chỉ xem cụm lớn nhất (LCC)** để lọc 2.115 tác giả thuộc 38 nhóm L của snapshot v5. Hình vẫn vẽ tối đa số tác giả đang chọn (5–100), không tự vẽ cả 2.115 người. Nhóm L001–L038 là các cộng đồng Louvain bên trong LCC; C là thành phần nhỏ ngoài LCC, S là tác giả đứng riêng. Đây là nhóm suy từ đồng tác giả, không phải lab chính thức. Số sau chữ xếp theo quy mô giảm dần trong từng loại (hòa thì theo ID nhỏ nhất); không phải hạng theo kỳ.
 
 LCC là thành phần có nhiều tác giả nhất mà mọi cặp đều có đường đi. Lõi k lại yêu cầu mỗi người có ít nhất k đối tác ngay trong lõi. Muốn xem toàn bộ lõi cao nhất v5: bỏ lọc LCC/nhóm, chọn k-core tối thiểu 35 và số tác giả ít nhất 36. Lõi này có 36 người thuộc C001, ở ngoài LCC.
 
@@ -56,7 +56,7 @@ Louvain tối ưu modularity có trọng số: ưu tiên tổng trọng số c�
 
 Small-world xét hai đặc trưng: gom cụm mạnh và đường đi ngắn so với mạng ngẫu nhiên tương đương. UI dùng quy ước phổ biến sigma=(C/C_rand)/(L/L_rand)>1 trên LCC. V5: C≈0,8994, C_rand≈0,006561; L≈8,2495, L_rand≈3,8177; sigma≈63,44 nên **LCC đạt tiêu chí small-world theo σ**. L/L_rand≈2,16 vẫn được báo cáo mô tả, không là ngưỡng loại. Không dùng ngưỡng tỷ lệ cặp liên thông để quyết định LCC.
 
-**Toàn mạng chưa kết luận small-world**: 7.301 tác giả thuộc 817 thành phần, chỉ 2.265.866/26.648.650 cặp có đường đi (8,5%). Khoảng cách trung bình mọi cặp toàn mạng không hữu hạn, nên không được dùng σ của LCC cho toàn mạng. Chỉ mở rộng kết luận khi toàn mạng liên thông và chính là LCC; hiện chưa đo σ riêng cho từng thành phần khác.
+UI gộp kết luận LCC/toàn mạng thành một thông báo ngắn. **Toàn mạng chưa kết luận small-world**: 7.301 tác giả thuộc 817 thành phần, chỉ 2.265.866/26.648.650 cặp có đường đi (8,5%). Khoảng cách trung bình mọi cặp toàn mạng không hữu hạn, nên không được dùng σ của LCC cho toàn mạng. Chỉ mở rộng kết luận khi toàn mạng liên thông và chính là LCC; hiện chưa đo σ riêng cho từng thành phần khác.
 
 Trong tab khoảng cách: 8,25 là trung bình đường đi ngắn nhất trên 2.235.555 cặp trong LCC; 8,17 là tổng khoảng cách trên 2.265.866 cặp có đường đi của mọi thành phần chia số cặp đó. Đây là trung bình theo cặp, không phải trung bình đều giữa các cụm. Tổng cặp toàn mạng = 7.301×7.300/2 = 26.648.650, không tính cặp chính mình hoặc đếm lại B–A. 817 thành phần gồm LCC, 798 cụm nhỏ và 18 tác giả đơn lẻ. Đường kính LCC 20 là khoảng cách ngắn nhất lớn nhất giữa hai người trong LCC.
 
@@ -65,6 +65,31 @@ Quy tắc hiển thị nằm ở `app/lib/sna.py::small_world_assessment`; khôn
 Muốn kiểm tốt hơn: rà ID tác giả/thiếu tác giả và cầu nối có nguồn, mở rộng lịch sử bài đồng tác giả, rồi tạo snapshot phân tích mới. Mỗi bài nhiều tác giả tạo clique nên C và k-core có thể cao chỉ từ một đội lớn; cần diễn giải hoặc dùng thêm đối chứng tác giả–bài. NLP chủ đề không đổi mạng đồng tác giả. Không có bảo đảm dữ liệu đầy đủ hơn sẽ làm mọi chỉ số đẹp hơn.
 
 Tham khảo định nghĩa: [k-core](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.core.core_number.html), [modularity](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.community.quality.modularity.html), [sigma](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.smallworld.sigma.html). Số liệu cụ thể lấy từ `outputs/trend/v5/sna/summary.json`, `kcore.csv` và H8; không sửa artifact khóa khi dọn UI.
+
+
+## Ví dụ trang Nhóm nghiên cứu
+
+Với v5, chọn CVPR2026, không lọc chủ đề, nhóm L024:
+
+| Hiển thị | Cách hiểu |
+| --- | --- |
+| Hạng 1/256 | Đứng đầu 256 nhóm có bài trong CVPR2026, theo số bài giảm dần, hòa thì xét số tác giả hoạt động rồi mã nhóm. Không phải xếp hạng chất lượng. |
+| 5 bài trong kỳ | 5 ID bài riêng biệt có ít nhất một thành viên L024; bài có nhiều thành viên vẫn đếm một lần. |
+| 23 tác giả hoạt động | 23 người trong nhóm có ít nhất một bài ở kỳ đó. |
+| 47 thành viên | Toàn bộ thành viên L024 trong mẫu 5 kỳ; không thay bằng số người có bài riêng CVPR2026. |
+| Gerard Pons-Moll | Người đứng đầu PageRank nội bộ, không tự xác nhận chức danh trưởng nhóm. |
+
+Ví dụ đơn giản về Louvain: A–B–C thường viết chung, D–E thường viết chung và C có bài với D. Louvain có thể tách hai cộng đồng L trong cùng một LCC. Nếu X–Y chỉ viết với nhau và không nối tới LCC thì đó là cụm C riêng. L024 là nhóm L số 024; C001 là cụm ngoài LCC số 001. V5 C001 có 80 thành viên và người nổi bật Ehsan Adeli.
+
+Bộ chọn chủ đề cung cấp bảng nhóm liên quan và có thể chọn sẵn nhóm phù hợp; các thẻ bài/hạng/thành viên vẫn là thống kê nhóm theo kỳ, không đổi thành số bài chỉ có chủ đề đó. Bảng H10b ở dưới đếm riêng bài của chủ đề.
+
+## Dùng chatbot
+
+Trên demo đã cấu hình Neo4j v5, giữ **SLM tắt** để dùng ngay. Bấm “Chủ đề nào tăng mạnh nhất ở CVPR?”, rồi bấm “Nhóm nào đang làm chủ đề đó?”; câu thứ hai lấy chủ đề từ lượt trước. Ví dụ độc lập: “Tổ chức nào làm NeRF?”. Mở Bài được trích để đối chiếu, bấm Xóa hội thoại khi muốn bỏ ngữ cảnh cũ. Phạm vi là dữ liệu CVPR2024–2026 và ICCV2023/2025 của dự án, không phải tìm kiếm web tổng quát.
+
+Chế độ tắt SLM truy xuất bảng và Neo4j theo luật, không gọi Ollama. Khi chuyển sang máy khác, cấu hình `MXH_RELEASE=v5`, `NEO4J_URI`, `NEO4J_USER`, `NEO4J_PASSWORD` cùng bảng/snapshot v5 theo bàn giao. Không cần API key cho Ollama local.
+
+Bật SLM chỉ khi muốn thêm diễn giải hoặc hỗ trợ nhận dạng câu hỏi khó. Code đọc `config/trend_slm.json`: host `http://127.0.0.1:11434`, model `qwen3:8b`, kiểm digest khớp cấu hình. Không tự động tải/chọn model 4b cho chatbot dù file có trường fallback. Ollama phải đang chạy và có model đúng; xem `ollama list`, sau đó bật tùy chọn trên trang. Có thể chậm khi nạp/sinh câu trả lời; timeout hiện 600 giây/lần và tối đa 2 lần thử lại. Mỗi câu chỉ truy xuất/diễn giải kết quả, không chạy lại NLP cho 1.750 bài. Nếu SLM lỗi, câu trả lời theo luật vẫn có thể được giữ cùng thông báo thiếu diễn giải.
 
 ## Cache graph tổng thể
 

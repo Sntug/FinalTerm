@@ -35,8 +35,7 @@ except (OSError, ValueError):
 
 network = summary["coauthor"]
 distances = summary["distances"]
-louvain, core = summary["louvain"], summary["kcore"]
-names = dict(zip(kcore.author_id, kcore["name"]))
+louvain = summary["louvain"]
 sizes = communities.community_id.value_counts()
 hubs = dict(zip(kcore.community_id[kcore.is_community_core == 1], kcore["name"][kcore.is_community_core == 1]))
 editions = sorted(summary.get("periods", {}).get("with_data", []), key=edition_order)
@@ -54,8 +53,7 @@ c.metric("Nhóm trong cụm lớn nhất", louvain["communities"], help="Louvain
 d.metric("Tác giả trong cụm lớn nhất / tổng (LCC)", f"{network['lcc_nodes']:,}/{network['nodes']:,}")
 st.caption("Số liệu toàn mẫu · Bộ lọc chỉ đổi danh sách và hình kết nối ở tab đầu tiên.")
 
-rank_tab, groups_tab, distance_tab = st.tabs(
-    ["Ai nổi bật?", "Nhóm hợp tác", "Khoảng cách kết nối"])
+rank_tab, distance_tab = st.tabs(["Ai nổi bật?", "Khoảng cách kết nối"])
 with rank_tab:
     with st.container(border=True, key="network-filters"):
         st.markdown("**Lọc xếp hạng & kết nối**")
@@ -136,36 +134,6 @@ with rank_tab:
     with st.expander("Cách xếp hạng · PageRank"):
         st.write("PageRank tính vị trí từ mạng hợp tác, có trọng số là số bài chung. Điểm và hạng tính trên toàn mẫu; bộ lọc chỉ chọn người hiển thị.")
 
-with groups_tab:
-    st.subheader("Những cộng đồng nào cùng nghiên cứu?")
-    st.write("Nhóm hợp tác được nhận diện từ các bài viết chung. Người nổi bật trong nhóm là người có vị trí kết nối cao nhất trong nhóm đó.")
-    with st.expander("Phương pháp phân tích · Louvain, hạt nhân & k-core"):
-        st.write(f"Louvain chia {network['lcc_nodes']:,} tác giả trong LCC thành {louvain['communities']} cộng đồng: ưu tiên những người có nhiều bài chung trong nhóm hơn mức kỳ vọng ngẫu nhiên. Trọng số cạnh là số bài chung; thuật toán chuyển/gộp nhóm để tăng modularity. Số nhóm là kết quả tìm được, không đặt trước.")
-        st.write("Mục đích là tìm các nhóm có kết nối cộng tác tập trung để xem quy mô và người kết nối nổi bật. Các cộng đồng vẫn có thể nối với nhau; cộng đồng không đồng nghĩa cụm rời nhau, nhãn chủ đề hay lab chính thức.")
-        st.caption("Hạt nhân là người có PageRank nội bộ cao nhất. Lõi k-core giữ những người có ít nhất k đối tác ngay trong lõi; đây là cách đo khác với cộng đồng Louvain.")
-    a, b, c = st.columns(3)
-    a.metric("Mức phân chia nhóm · LCC", f"{louvain['modularity']:.3f}", help="Modularity trên LCC: kết nối trong nhóm nhiều hơn kỳ vọng ngẫu nhiên bao nhiêu; không phải độ chính xác.")
-    b.metric("Bậc lõi cao nhất (k)", core["k_max"], help="k lớn nhất sao cho mỗi người trong lõi vẫn có ít nhất k đối tác ngay trong lõi; khác LCC.")
-    c.metric("Tác giả trong lõi k cao nhất", f"{core['main_core_size']}/{network['nodes']}")
-    with st.expander("Phạm vi nhóm và cách đọc mã"):
-        st.write("Toàn mẫu, không theo bộ lọc tab đầu. Nhóm L: cộng đồng Louvain trong cụm lớn nhất; C: cụm nhỏ từ 2 người; S: tác giả đứng riêng. Các nhóm suy từ bài chung có thể khác phòng nghiên cứu chính thức.")
-        st.caption(f"Ngoài cụm lớn nhất: {summary['small_components']['groups']} nhóm nhỏ và {network['isolated_authors']} tác giả đứng riêng.")
-    left, right = st.columns(2)
-    with left:
-        largest = sizes.head(12).rename_axis("Nhóm").reset_index(name="Số tác giả")
-        bar_chart(largest, "Nhóm", "Số tác giả", "Quy mô 12 nhóm lớn nhất", color="#54A24B", suffix=" tác giả")
-    with right:
-        st.markdown("#### Những người thuộc lõi kết nối chặt chẽ")
-        st.dataframe(kcore.loc[kcore.in_main_core == 1, ["name", "core_number", "community_id"]].rename(columns=HEADERS),
-                     hide_index=True, width="stretch")
-        st.caption("Hạt nhân cộng đồng và lõi k-core là hai khái niệm khác nhau; một người có thể thuộc cả hai.")
-    if editions:
-        group_edition = st.selectbox("Kỳ xem nhóm nổi bật", editions, index=len(editions)-1)
-        groups = ranked_groups(ranking, group_edition).head(20)
-        groups = groups.assign(hub=groups.core_author_id.map(names))
-        st.dataframe(groups[["rank", "community_id", "n_papers", "n_active_authors", "hub"]]
-                     .rename(columns={**HEADERS, "rank": "Hạng trong kỳ"}), hide_index=True, width="stretch")
-
 with distance_tab:
     st.subheader("Các tác giả cách nhau bao nhiêu bước?")
     st.caption("Một bước = hai người cùng viết bài. Tính trên toàn mẫu; trung bình chỉ gồm các cặp có đường nối.")
@@ -182,21 +150,20 @@ with distance_tab:
     if world:
         assessment = small_world_assessment(summary)
         if assessment["lcc"] is True:
-            st.success(f"LCC · đạt tiêu chí small-world σ > 1: σ = {assessment['sigma']:.2f}. "
-                       f"Kết luận áp dụng cho {network['lcc_nodes']:,}/{network['nodes']:,} tác giả trong cụm lớn nhất.")
+            lcc_result = f"LCC đạt tiêu chí small-world (σ = {assessment['sigma']:.2f} > 1)."
         elif assessment["lcc"] is False:
-            st.info(f"LCC · chưa đạt tiêu chí small-world σ > 1: σ = {assessment['sigma']:.2f}.")
+            lcc_result = f"LCC chưa đạt tiêu chí small-world (σ = {assessment['sigma']:.2f} ≤ 1)."
         else:
-            st.info("LCC · chưa đủ số liệu σ hợp lệ để đánh giá small-world.")
+            lcc_result = "LCC chưa đủ số liệu σ để đánh giá small-world."
         if network["components"] > 1:
-            st.info(f"Toàn mạng · chưa kết luận small-world: có {network['components']:,} thành phần liên thông rời nhau. "
-                    "σ đang đo trên LCC; khoảng cách trung bình cho mọi cặp toàn mạng không hữu hạn vì có cặp không có đường đi.")
+            whole_result = "Toàn mạng chưa kết luận vì các cụm còn rời nhau."
         elif assessment["whole_network"] is True:
-            st.success("Toàn mạng · đạt tiêu chí small-world σ > 1 vì toàn mạng liên thông và trùng với LCC.")
+            whole_result = "Toàn mạng cũng đạt vì trùng với LCC."
         elif assessment["whole_network"] is False:
-            st.info("Toàn mạng · chưa đạt tiêu chí small-world σ > 1; toàn mạng trùng với LCC.")
+            whole_result = "Toàn mạng cũng chưa đạt vì trùng với LCC."
         else:
-            st.info("Toàn mạng · chưa đủ số liệu để đánh giá small-world.")
+            whole_result = "Toàn mạng chưa đủ số liệu để kết luận."
+        st.info(f"{lcc_result} {whole_result}")
     histogram = distances.get("histogram_reachable", {})
     if histogram:
         x = sorted(map(int, histogram))
