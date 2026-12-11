@@ -172,7 +172,13 @@ class ExperienceTests(unittest.TestCase):
         self.assertEqual(len(at.tabs[0].slider), 1)
         self.assertEqual(len(at.tabs[1].slider), 1)
         self.assertEqual(len(at.tabs[2].slider), 0)
-        self.assertEqual(len(at.tabs[3].slider), 0)
+        self.assertEqual(len(at.tabs), 3)
+        self.assertEqual(len(at.tabs[0].radio), 0)
+        self.assertEqual(len(at.tabs[1].radio), 0)
+        labels = [e.label for e in at.expander]
+        self.assertFalse(any(l in ("Nguồn truy vấn", "Xem bảng và chọn kết quả khác") for l in labels), labels)
+        self.assertFalse(any("Bài xác định được tổ chức:" in c.value for c in at.caption))
+        self.assertNotIn("Liên quan", [t.label for t in at.tabs])
         at.slider(key="a_query_limit").set_value(5).run()
         self.assertEqual(list(at.exception), [])
         self.assertEqual(at.slider(key="a_country_limit").value, 10)
@@ -182,6 +188,43 @@ class ExperienceTests(unittest.TestCase):
         self.assertEqual(list(at.exception), [])
         self.assertFalse(at.toggle[0].value)
         self.assertTrue(next(b for b in at.button if b.label == "Nhóm nào đang làm chủ đề đó?").disabled)
+
+    def test_group_page_shows_members_table_without_source_or_member_expanders(self):
+        at = self.app("2b_Nhom.py")
+        self.assertEqual(list(at.exception), [])
+        labels = [e.label for e in at.expander]
+        self.assertFalse(any("Nguồn dữ liệu phân tích mạng" in l or "Thành viên và vị trí" in l for l in labels), labels)
+        self.assertTrue(any("Thành viên và vị trí trong mạng" in h.value for h in at.subheader))
+        self.assertFalse(any(h.value in ("Nhóm nào đang làm chủ đề?", "Nhóm") for h in at.subheader))
+        for key in ("edition", "topic", "community"):
+            at.selectbox(key=key)
+        self.assertTrue(any("PageRank nội bộ" in d.value.columns for d in at.dataframe))
+
+    def test_chat_has_no_method_expander_and_shows_graph_directly(self):
+        at = AppTest.from_file(str(ROOT / "app/Home.py"), default_timeout=120)
+        at.switch_page("pages/4_Hoi_dap.py")
+        at.session_state["rag_turns"] = [dict(
+            question="q", answer="a", text="a", fixture=False, route_by="rules", intent="trend", latency_s=0.1,
+            explanation="", notes=[], papers={}, context={}, number=0,
+            sources=[dict(name="n", path="p.csv", fixture=False, params={})],
+            graph=[{"id": "x", "name": "X", "label": "Task"}])]
+        at.run()
+        self.assertEqual(list(at.exception), [])
+        labels = [e.label for e in at.expander]
+        self.assertFalse(any("Cách tìm câu trả lời" in l or "Bảng và truy vấn đã dùng" in l for l in labels), labels)
+        self.assertEqual(len(at.toggle), 1)  # only the SLM option remains
+        self.assertEqual(len(at.get("iframe")), 1)
+
+    def test_topic_page_shows_topic_org_and_country_graphs(self):
+        from app.a import data
+        real = data.bound_queries
+        at = AppTest.from_file(str(ROOT / "app/Home.py"), default_timeout=120)
+        at.query_params.update(topic_id="method:diffusion-model", venue_edition="CVPR2025")
+        at.switch_page("pages/2a_Chu_de.py")
+        with patch("app.a.data.bound_queries", lambda root, graph, t, e, limit, source="snapshot": real(root, graph, t, e, limit, "snapshot")):
+            at.run()
+        self.assertEqual(list(at.exception), [])
+        self.assertEqual(len(at.get("iframe")), 4, "chủ đề + tổ chức + cặp quốc gia + bài")
 
 
 if __name__ == "__main__":

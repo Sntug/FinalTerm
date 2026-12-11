@@ -76,9 +76,8 @@ def table_view(rows, columns, key, download_name=None):
         st.info("Không có kết quả trong phạm vi lọc này.")
         return None
     frame = pd.DataFrame([{label: KINDS.get(row.get(name), row.get(name)) if name == "topic_type" else row.get(name) for name, label in columns.items()} for row in rows])
-    with st.expander("Xem bảng và chọn kết quả khác"):
-        st.caption("Chọn một dòng. Mặc định xem kết quả đầu tiên.")
-        selection = st.dataframe(frame, hide_index=True, width="stretch", on_select="rerun", selection_mode="single-row", key=key)
+    st.caption("Chọn một dòng. Mặc định xem kết quả đầu tiên.")
+    selection = st.dataframe(frame, hide_index=True, width="stretch", on_select="rerun", selection_mode="single-row", key=key)
     if download_name:
         st.download_button("Tải toàn bộ kết quả lọc", record_bytes("filtered.csv", list(rows[0]), rows),
                            file_name=download_name, mime="text/csv", key=key + "-download")
@@ -271,11 +270,7 @@ def paper_table(papers, key):
 def ranking_options(prefix):
     with st.container(border=True):
         limit = st.slider("Số kết quả xếp hạng", 5, 30, 10, 5, key=prefix + "_limit")
-        with st.expander("Nguồn truy vấn"):
-            mode = st.radio("Nguồn truy vấn", ["snapshot", "neo4j"],
-                            format_func=lambda value: "Dữ liệu đã kiểm tra" if value == "snapshot" else "Neo4j",
-                            key=prefix + "_mode")
-    return mode, limit
+    return "neo4j", limit
 
 
 def topic_page():
@@ -337,7 +332,13 @@ def topic_page():
     cards[1].metric("Tỷ trọng trong mẫu", percent(share["share"]))
     cards[2].metric("Bài biết tổ chức tác giả", f"{baseline["Q1"][0]['n_topic_papers_with_affiliation']}/{baseline["Q1"][0]['n_topic_papers']}")
     cards[3].metric("Bài hợp tác quốc tế", f"{baseline["Q3"][0]['n_topic_papers_with_international_pair']}/{baseline["Q3"][0]['n_topic_papers']}")
-    organizations, countries, proofs, related = st.tabs(["Tổ chức", "Hợp tác quốc gia", "Bài & bằng chứng", "Liên quan"])
+    sources = graph.paper_sources(tid, edition)[1]
+    max_nodes = bundle["config"]["display_defaults"]["max_graph_nodes"]
+    if sources:
+        records, shown = data.topic_subgraph(graph, tid, list(sources), max_nodes=max_nodes)
+        st.caption(f"Đồ thị chủ đề · {shown['nodes']} nút · {shown['papers_shown']}/{shown['papers_total']} bài. Bấm nút bài để mở CVF.")
+        render_subgraph(records, height=380)
+    organizations, countries, proofs = st.tabs(["Tổ chức", "Hợp tác quốc gia", "Bài & bằng chứng"])
     with organizations:
         mode, limit = ranking_options("a_query")
         try:
@@ -346,12 +347,15 @@ def topic_page():
             st.error(str(error))
         else:
             st.subheader("Tổ chức có bài về chủ đề")
-            st.caption(f"Bài xác định được tổ chức: {percent(q1[0]['affiliation_coverage'])}; theo cặp bài–tác giả: {percent(q1[0]['authorship_affiliation_coverage'])}. Số đếm giữ nguyên khi cắt bảng xếp hạng.")
             rows = [r for r in q1 if r["institution_id"] is not None]
             if rows:
                 selected = table_view(rows, {"institution_name": "Tổ chức", "n_papers": "Số bài riêng biệt"}, "a-institutions")
                 st.caption("Bài của tổ chức đang chọn: " + selected["institution_name"])
                 paper_table(selected["source_papers"], "a-institution-papers")
+                records, shown = data.topic_subgraph(graph, tid, [p["paper_id"] for p in selected["source_papers"]],
+                                                     institution_ids=[selected["institution_id"]], max_nodes=max_nodes)
+                st.caption(f"Đồ thị tổ chức đang chọn · {shown['nodes']} nút · {shown['papers_shown']}/{shown['papers_total']} bài. Tác giả → bài → chủ đề; tác giả → tổ chức → quốc gia.")
+                render_subgraph(records, height=400)
             else:
                 st.info("Chưa có tổ chức với affiliation hợp lệ theo đúng bài trong phạm vi này.")
     with countries:
@@ -368,10 +372,13 @@ def topic_page():
                 selected = table_view(rows, {"country_a_name": "Quốc gia A", "country_b_name": "Quốc gia B", "n_papers": "Số bài riêng biệt"}, "a-countries")
                 st.caption("Bài nguồn của cặp đang chọn")
                 paper_table(selected["source_papers"], "a-country-papers")
+                records, shown = data.topic_subgraph(graph, tid, [p["paper_id"] for p in selected["source_papers"]],
+                                                     country_ids=[selected["country_a_id"], selected["country_b_id"]], max_nodes=max_nodes)
+                st.caption(f"Đồ thị cặp quốc gia đang chọn · {shown['nodes']} nút · {shown['papers_shown']}/{shown['papers_total']} bài. Tác giả → bài → chủ đề; tác giả → tổ chức → quốc gia.")
+                render_subgraph(records, height=400)
             else:
                 st.info("Chưa có cặp quốc gia với hai tác giả khác nhau trên cùng bài trong phạm vi này.")
     with proofs:
-        sources = graph.paper_sources(tid, edition)[1]
         if not sources:
             st.info("Chưa thấy bài có chủ đề này trong mẫu của kỳ đã chọn.")
         else:
@@ -393,32 +400,4 @@ def topic_page():
                     if item.get("source_url"):
                         st.link_button("Mở nguồn bằng chứng", item["source_url"])
                 st.json(sources[pid]["topic_edges"])
-    with related:
-        left, right = st.columns(2)
-        with left:
-            st.subheader("Chủ đề tương tự")
-            state, rows = data.similar_topics(ROOT, graph, tid)
-            if state != "ready":
-                st.info("Chưa có dữ liệu chủ đề tương tự đã xác nhận cùng bản dữ liệu này.")
-            elif not rows:
-                st.info("Không có chủ đề tương tự đạt ngưỡng trong bộ embedding đã bàn giao.")
-            else:
-                for row in rows:
-                    topic_link(row, edition, f"{row['topic_name']} · cosine {row['cosine']:.3f}")
-        with right:
-            st.subheader("Nhóm đang làm chủ đề")
-            state, rows = data.related_groups(ROOT, graph, tid, edition)
-            if state != "ready":
-                st.info("Chưa có phân nhóm đã xác nhận cùng bản dữ liệu này.")
-            elif not rows:
-                st.info("Chưa thấy nhóm có bài về chủ đề trong phạm vi này.")
-            else:
-                selected = table_view([dict(r, fraction=f"{r['n_topic_papers']}/{r['n_group_papers']}", proportion=percent(r["share"])) for r in rows],
-                                      {"community_id": "Nhóm", "fraction": "Bài chủ đề / bài nhóm", "proportion": "Tỷ trọng trong nhóm"}, "a-related-groups")
-                if edition is None:
-                    st.caption("Chọn một kỳ nghiên cứu để mở nhóm ở đúng kỳ đó.")
-                elif (ROOT / "app/pages/2b_Nhom.py").exists():
-                    st.page_link("pages/2b_Nhom.py", label="Mở nhóm " + selected["community_id"],
-                                 query_params={"community": selected["community_id"], "edition": edition, "topic": tid})
-                else:
-                    st.caption("Trang Nhóm sẽ mở được khi phần giao diện nhóm được bàn giao.")
+
