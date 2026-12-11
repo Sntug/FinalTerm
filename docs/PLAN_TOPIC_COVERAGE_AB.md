@@ -90,7 +90,7 @@ Small-world: B chạy lại khoảng cách/component đúng graph; bắt đầu 
 
 ## 7. Trạng thái và lịch sử
 
-11/12/2026: bản tích hợp trên `release/v5-integration` dùng dữ liệu A `4538bd69` và graph/SNA/embed B `aa6a843b`. H10a/H10b/H11, RAG 20 câu và smoke app đã có kết quả thực; hướng dẫn chuẩn hiện tại: [V5_FINAL_HANDOFF](../handoff/a/v5/V5_FINAL_HANDOFF.md). V5 là candidate/demo, giữ v4 rollback; precision bảo thủ 40/46 =87,0%, chưa đạt mục tiêu 90%. Chưa merge main hoặc có nghiệm thu cuối của B. Các receipt nằm trong `outputs/trend/v5/finalization/`.
+11/12/2026: bản tích hợp trên `release/v5-integration` dùng dữ liệu A `4538bd69` và graph/SNA/embed B `aa6a843b`. H10a/H10b/H11, RAG 20 câu và smoke app đã có kết quả thực; hướng dẫn chuẩn hiện tại: [V5_FINAL_HANDOFF](../handoff/a/v5/V5_FINAL_HANDOFF.md). V5 là candidate/demo, giữ v4 rollback; precision bảo thủ 40/46 =87,0%, chưa đạt mục tiêu 90%. Trạng thái hợp nhất main xem [PR51](https://github.com/Sntug/FinalTerm/pull/51); chưa có nghiệm thu cuối của B. Các receipt nằm trong `outputs/trend/v5/finalization/`.
 
 Lịch sử ngắn: C0 khóa mẫu, C1 hòa giải dev, C2 khóa `fb00a3f1`, C3 chấm riêng 30 CVPR +20 ICCV theo quy trình rút gọn. H7 đủ 1.750 bài, metadata CVPR2026 r2 và raw đã bàn giao qua Git. Hồ sơ khóa/nguồn gốc vẫn giữ nguyên tại các tài liệu C2/C3 và [A_V5_DATA_FOR_B](../handoff/a/v5/A_V5_DATA_FOR_B.md); đó là trạng thái lịch sử lúc giao dữ liệu, không thay hướng dẫn tích hợp hiện hành. Không sửa NLP sau hold-out.
 

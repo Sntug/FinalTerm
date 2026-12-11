@@ -1,4 +1,5 @@
 import sys
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -71,12 +72,12 @@ class PageTest(unittest.TestCase):
         at = page("3_Mang_luoi.py")
         self.assert_clean(at)
         self.assertTrue(any("LCC" in m.label for m in at.metric))
-        edition = at.sidebar.selectbox[0]
+        edition = at.selectbox[0]
         edition.set_value(edition.options[1]).run()
         self.assert_clean(at)
-        at.sidebar.slider(key="min_core").set_value(3).run()
+        at.slider(key="min_core").set_value(3).run()
         self.assert_clean(at)
-        at.sidebar.radio[0].set_value("Tổ chức").run()
+        at.radio[0].set_value("Tổ chức").run()
         self.assert_clean(at)
 
     def test_group_page_without_h10b(self):
@@ -98,7 +99,9 @@ class PageTest(unittest.TestCase):
         self.assert_clean(at)
         self.assertEqual(at.selectbox(key="community").value, ids[0])
 
+    @mock.patch.dict(os.environ, {"MXH_RELEASE": "v4"})
     def test_group_page_has_five_readable_h10b_columns(self):
+        # These fixed group IDs/counts belong to the sealed v4 fixture.
         with mock.patch("lib.sna.graph_problem", return_value="Offline view test"):
             at = page("2b_Nhom.py", edition="CVPR2026", topic="task:3d-reconstruction", community="C065")
         self.assert_clean(at)

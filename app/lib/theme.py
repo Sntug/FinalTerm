@@ -39,11 +39,6 @@ def apply_theme(title=None, section=None):
     .page-kicker {color:var(--section-color);font-size:.78rem;font-weight:750;letter-spacing:.1em;margin-bottom:.5rem;}
     [data-testid="stMetric"] {border-top:4px solid var(--section-color) !important;}
     [data-testid="stTabs"] [aria-selected="true"] {color:var(--section-color);background:var(--section-pale);border-radius:8px 8px 0 0;}
-    .st-key-start-trend,.st-key-start-network,.st-key-start-chat {padding:20px;border-radius:18px;min-height:205px;}
-    .st-key-start-trend {background:#eaf2ff;border-top:5px solid #235ab5;}
-    .st-key-start-network {background:#fff1df;border-top:5px solid #a7470a;}
-    .st-key-start-chat {background:#f2eaff;border-top:5px solid #7241b3;}
-    .st-key-start-trend a,.st-key-start-network a,.st-key-start-chat a {font-weight:700;}
     [data-testid="stSidebar"] [data-testid="stPageLink"]:nth-of-type(2) a {color:#235ab5;}
     h2,h3 {letter-spacing:-.02em;}
     [data-testid="stSidebarNav"] {display:none;}
@@ -82,7 +77,7 @@ def apply_theme(title=None, section=None):
         ):
             st.page_link(path, label=label, icon=icon)
         st.divider()
-        st.caption("Trên điện thoại: mở menu góc trên trái để chuyển trang và lọc kết quả.")
+        st.caption("Trên điện thoại: mở menu góc trên trái để chuyển trang. Bộ lọc nằm ngay trong nội dung từng trang.")
 
 
 def page_intro(title, description):

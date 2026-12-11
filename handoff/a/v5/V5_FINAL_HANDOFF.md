@@ -1,6 +1,6 @@
 # V5: bản tích hợp candidate để demo
 
-Ngày 11/12/2026. Nhánh `release/v5-integration` nối dữ liệu A `4538bd69` và graph/SNA/embed B `aa6a843b`. NLP giữ nguyên C2 `fb00a3f1`; không sửa theo hold-out, không gọi Ollama/Qwen. Profile mặc định là **v5 candidate**; v4 còn nguyên để rollback. Chưa hợp nhất vào main và chưa có xác nhận cuối của B.
+Ngày 11/12/2026. Nhánh `release/v5-integration` nối dữ liệu A `4538bd69` và graph/SNA/embed B `aa6a843b`. NLP giữ nguyên C2 `fb00a3f1`; không sửa theo hold-out, không gọi Ollama/Qwen. Profile mặc định là **v5 candidate**; v4 còn nguyên để rollback. Việc hợp nhất main được theo dõi tại [PR51](https://github.com/Sntug/FinalTerm/pull/51); nghiệm thu cuối của B được ghi riêng, chưa có xác nhận thay B.
 
 ## Kết quả và giới hạn
 
@@ -65,4 +65,4 @@ Rollback: `$env:MXH_RELEASE='v4'` rồi chạy Streamlit bằng môi trường h
 - Hồi quy cuối: **138 ca, 130 đạt, 8 skip, 0 lỗi**; receipt `finalization/regression_tests.json` ghi từng lý do skip. Replay chỉ đọc xác nhận 117 file giữ nguyên hash và mtime. Bốn vấn đề review quan trọng đã sửa với test tái hiện thất bại trước/sau; phạm vi review và hai minor còn lại ở `finalization/review_notes.json`.
 - Test hồi quy cũ chạy với `MXH_RELEASE=v3` vì fixture H10/H11 lịch sử là v3. Khôi phục đúng byte 12 bảng v3/v4 từ checkout gốc để chạy, không đưa dữ liệu local dư vào commit. Test shell symlink cần quyền Windows/Linux riêng; ghi phạm vi skip trong receipt kiểm thử.
 
-B chỉ cần kéo nhánh, đọc phiếu `finalization/`, thử các câu demo/ca quan trọng và review PR. Không cần chạy lại NLP hay Qwen 5–6 giờ. Báo cáo/demo phải dùng số liệu v5 ở trên, giữ ghi chú 87,0% và small-world chưa đạt; không dùng kết quả RAG/v3 cũ làm kết quả v5. Main chỉ nhận qua PR sau review.
+B kéo `main` sau khi PR51 được hợp nhất, đọc phiếu `finalization/` và thử các câu demo/ca quan trọng; trước thời điểm đó dùng nhánh tích hợp. Không cần chạy lại NLP hay Qwen 5–6 giờ. Báo cáo/demo phải dùng số liệu v5 ở trên, giữ ghi chú 87,0% và small-world chưa đạt; không dùng kết quả RAG/v3 cũ làm kết quả v5. Main nhận thay đổi qua PR51 sau kiểm tra cuối. Phần ghép giao diện giữ đồ thị đầy đủ và cách lọc của PR49/52, kèm công bố chất lượng v5; không thay snapshot đã khóa.
