@@ -1,6 +1,6 @@
 # Trang 1 Xu hướng và trang 2a Chủ đề
 
-Giao diện và điều hướng chung hiện hành: [UI_GUIDE.md](UI_GUIDE.md). Các ghi chú không sửa Home/app/lib ở mốc PR32 bên dưới là phạm vi lịch sử của lần bàn giao đó.
+Tài liệu này ghi lại giao diện, lệnh chạy và minh chứng lịch sử PR32; không dùng các selector/browser script bên dưới để kiểm UI v5 hiện hành. Hướng dẫn giao diện và cách kiểm hiện tại: [UI_GUIDE.md](UI_GUIDE.md).
 
 Hai trang của A dùng H10a/H11 trên H8 thật `7a183262…`, content SHA256 `95073a7c…`. PR32 đã tự kiểm lại 80/80 test, 1.462/1.462 ca Cypher và replay H10a/H11; merge commit `0f07dde06ebbabdefef611194acdcd870714fc25` giữ nguyên các mốc lịch sử. Không thay NLP, schema, snapshot, mẫu audit trắng, `app/lib` hoặc Home của B.
 

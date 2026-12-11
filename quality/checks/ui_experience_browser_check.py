@@ -1,4 +1,7 @@
-"""Local UI smoke checks; uses an installed Edge browser, no personal session."""
+"""Historical UI checker: selectors belong to the pre-simplification interface.
+
+For current v5 use quality/checks/ui_demo_browser_check.py.
+"""
 import argparse
 import json
 import os

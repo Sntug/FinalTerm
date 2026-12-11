@@ -110,6 +110,15 @@ Mặc định không vẽ toàn bộ cạnh để tránh lớp đường che kí
 
 Chạy `python -m unittest app.test_graph_cache_ui app.test_ui_readability app.test_ui_experience app.test_pages_b quality.checks.test_v5_demo_merge` với cấu hình v5/Neo4j phù hợp. Test mật độ dùng 100 tổ chức và đồ thị sao 62 bài để kiểm không mất nút/cạnh, tên có khoảng riêng và liên kết bài còn nguyên. Chạy thêm `node app/test_graph_ui.js` để kiểm khôi phục camera, thay nút chọn A→B và tránh chồng nhãn số cạnh. Phiếu chạy thực lưu local cùng bản demo; không xem kiểm UI là nghiệm thu ngữ nghĩa nhãn, Qwen hoặc toàn bộ đồ án.
 
+
+Kiểm browser hiện hành (Edge đã cài, cần `playwright` trong môi trường kiểm riêng):
+
+```powershell
+python quality/checks/ui_demo_browser_check.py --url http://127.0.0.1:8505 --out .venv-a4/v5_finalize/ui_refresh/browser_current
+```
+
+Script dùng phiên headless mới, chụp sáu trang, kiểm dropdown/tab và màn hình 390px, không dùng phiên duyệt cá nhân. `a_pages_browser_check.py` và `ui_experience_browser_check.py` giữ làm lịch sử selector cũ; không dùng để nghiệm thu UI hiện tại.
+
 ## Lịch sử
 
 Các biên nhận UI ngày 06–07/12, PR32 và kết quả trước v5 giữ ở lịch sử Git/[A_PAGES](A_PAGES.md). Bản 11/12 nối UI `Tung` sau PR51/52, sau đó tinh gọn tab/thông báo và giãn đồ thị theo yêu cầu xem demo. Dữ liệu khóa và khả năng chọn lại profile v4 giữ nguyên.
