@@ -1,4 +1,4 @@
-"""Active release profile resolution (defaults to v4 via config/active_release.json; override with MXH_RELEASE=v3|v4)."""
+"""Active release profile resolution (default selected in config/active_release.json; override with MXH_RELEASE=v3|v4|v5)."""
 import json
 import os
 from pathlib import Path

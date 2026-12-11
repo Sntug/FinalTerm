@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "python": "3.12.10",
+  "spacy": "3.8.18",
+  "tests_passed": 66,
+  "tests_failed": 0,
+  "test_command": "python -m unittest src.nlp.test_v5_coverage src.nlp.test_v5_dev src.nlp.test_v4_experimental quality.checks.test_topic_coverage -q",
+  "dev_replay_command": "python -m src.nlp.v5_dev --reference outputs/trend/v5/c2_A_dev/reference_decisions.jsonl --mapping outputs/trend/v5/c2_A_dev/dictionary_changes.json",
+  "portable_replay_passed": true,
+  "dev_cache_receipts_valid": 100,
+  "prediction_evidence_valid": 174,
+  "v4_raw_byte_pins_unchanged": {
+    "config/a_trend_dictionary_v4.json": "7efccdecdd2e415f566fc7176415882693966c2d5228f107f9360a2d6520dede",
+    "config/a_h7_v4_release.json": "dd86281b897d91baa77dd08d8b86d9d3159a45bdda97d6cef18c755da859d803",
+    "src/nlp/v4_experimental.py": "8eff9f0c71f3420342db15f235d37cd9e8a8190f7adf959b9fcf61e6c69be3af",
+    "data/processed/mxh_cv_trend_v4/nlp/snapshot_manifest.json": "c409e29d8a672aae6a34b4c90203ea6bec53aff35b543030a6c823f9dd2cc370",
+    "data/processed/mxh_cv_trend_v4/nlp/summary.json": "5d20218e2efd4a6f3cba0390263767178ca576355524c1dfe6199e87ef0b6948",
+    "data/processed/mxh_cv_trend_v4/nlp/edges.csv": "d52e9cb7bff4e1e15e909b946f071bc32181908c67488b61ddcd80fad94fcd26",
+    "config/a_h7_freeze_v1.json": "796ec5ddd66f749679183fff00cb25f14fa86b5d3779729ec53a99de611a7fcf"
+  },
+  "v4_replay_matches_release": true,
+  "holdout_opened": false,
+  "review": {
+    "important_findings": 2,
+    "fixed": 2,
+    "regressions_added": [
+      "early positive rules preserve modality/questions",
+      "dataset rescue preserves non-author subject veto"
+    ]
+  },
+  "limits": [
+    "B scipy readiness suite not rerun",
+    "No holdout, full-corpus v5, H8/H9 or app validation"
+  ],
+  "checkout_line_endings_regression_passed": true
+}

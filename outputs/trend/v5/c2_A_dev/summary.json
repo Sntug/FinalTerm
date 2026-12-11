@@ -1,0 +1,241 @@
+{
+  "version": "h7-v5-dev-1.0.0",
+  "status": "candidate_dev_only",
+  "evaluation_profile": "practical_v2_dev_diagnostic",
+  "reference_kind": "assisted_adjudicated_dev",
+  "official_gold": false,
+  "holdout_opened": false,
+  "reference_commit": "5b09bf6a8e716001d48477827c390e10aa96577a",
+  "reference_sha256_lf": "a55dc86b97008c9d999e722d42886b83136518328cb392fb5f9de9d01aca7359",
+  "papers": 100,
+  "text_bindings": 200,
+  "reference_rows": 484,
+  "reference_decisions": {
+    "accept": 448,
+    "reject": 35,
+    "uncertain": 1
+  },
+  "reference_scored_relations": 266,
+  "reference_unmapped_accepts": 182,
+  "metrics": {
+    "v4": {
+      "expanded": {
+        "tp": 67,
+        "fp": 4,
+        "fn": 199,
+        "gold": 266,
+        "predicted": 71,
+        "precision": 0.9436619718309859,
+        "recall": 0.2518796992481203,
+        "f1": 0.39762611275964393
+      },
+      "common_known_ids": {
+        "tp": 67,
+        "fp": 4,
+        "fn": 131,
+        "gold": 198,
+        "predicted": 71,
+        "precision": 0.9436619718309859,
+        "recall": 0.3383838383838384,
+        "f1": 0.49814126394052044
+      },
+      "uncertain_predictions_excluded": 0,
+      "by_relation": {
+        "STUDIES_TASK": {
+          "tp": 40,
+          "fp": 1,
+          "fn": 81,
+          "gold": 121,
+          "predicted": 41,
+          "precision": 0.975609756097561,
+          "recall": 0.3305785123966942,
+          "f1": 0.49382716049382713
+        },
+        "USES_METHOD": {
+          "tp": 22,
+          "fp": 3,
+          "fn": 85,
+          "gold": 107,
+          "predicted": 25,
+          "precision": 0.88,
+          "recall": 0.205607476635514,
+          "f1": 0.3333333333333333
+        },
+        "EVALUATED_ON": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 33,
+          "gold": 38,
+          "predicted": 5,
+          "precision": 1.0,
+          "recall": 0.13157894736842105,
+          "f1": 0.23255813953488372
+        }
+      }
+    },
+    "v5": {
+      "expanded": {
+        "tp": 172,
+        "fp": 2,
+        "fn": 94,
+        "gold": 266,
+        "predicted": 174,
+        "precision": 0.9885057471264368,
+        "recall": 0.6466165413533834,
+        "f1": 0.7818181818181819
+      },
+      "common_known_ids": {
+        "tp": 118,
+        "fp": 1,
+        "fn": 80,
+        "gold": 198,
+        "predicted": 119,
+        "precision": 0.9915966386554622,
+        "recall": 0.5959595959595959,
+        "f1": 0.7444794952681388
+      },
+      "uncertain_predictions_excluded": 0,
+      "by_relation": {
+        "STUDIES_TASK": {
+          "tp": 70,
+          "fp": 2,
+          "fn": 51,
+          "gold": 121,
+          "predicted": 72,
+          "precision": 0.9722222222222222,
+          "recall": 0.5785123966942148,
+          "f1": 0.7253886010362695
+        },
+        "USES_METHOD": {
+          "tp": 67,
+          "fp": 0,
+          "fn": 40,
+          "gold": 107,
+          "predicted": 67,
+          "precision": 1.0,
+          "recall": 0.6261682242990654,
+          "f1": 0.7701149425287356
+        },
+        "EVALUATED_ON": {
+          "tp": 35,
+          "fp": 0,
+          "fn": 3,
+          "gold": 38,
+          "predicted": 35,
+          "precision": 1.0,
+          "recall": 0.9210526315789473,
+          "f1": 0.958904109589041
+        }
+      }
+    }
+  },
+  "coverage": [
+    {
+      "venue_edition": "CVPR2024",
+      "version": "v4",
+      "papers": 20,
+      "papers_with_task": 5,
+      "papers_with_any_relation": 10,
+      "relations": 10
+    },
+    {
+      "venue_edition": "CVPR2024",
+      "version": "v5",
+      "papers": 20,
+      "papers_with_task": 8,
+      "papers_with_any_relation": 17,
+      "relations": 27
+    },
+    {
+      "venue_edition": "CVPR2025",
+      "version": "v4",
+      "papers": 20,
+      "papers_with_task": 7,
+      "papers_with_any_relation": 10,
+      "relations": 13
+    },
+    {
+      "venue_edition": "CVPR2025",
+      "version": "v5",
+      "papers": 20,
+      "papers_with_task": 12,
+      "papers_with_any_relation": 16,
+      "relations": 35
+    },
+    {
+      "venue_edition": "CVPR2026",
+      "version": "v4",
+      "papers": 20,
+      "papers_with_task": 6,
+      "papers_with_any_relation": 10,
+      "relations": 11
+    },
+    {
+      "venue_edition": "CVPR2026",
+      "version": "v5",
+      "papers": 20,
+      "papers_with_task": 10,
+      "papers_with_any_relation": 16,
+      "relations": 26
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "version": "v4",
+      "papers": 20,
+      "papers_with_task": 7,
+      "papers_with_any_relation": 10,
+      "relations": 20
+    },
+    {
+      "venue_edition": "ICCV2023",
+      "version": "v5",
+      "papers": 20,
+      "papers_with_task": 13,
+      "papers_with_any_relation": 17,
+      "relations": 46
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "version": "v4",
+      "papers": 20,
+      "papers_with_task": 9,
+      "papers_with_any_relation": 10,
+      "relations": 17
+    },
+    {
+      "venue_edition": "ICCV2025",
+      "version": "v5",
+      "papers": 20,
+      "papers_with_task": 14,
+      "papers_with_any_relation": 17,
+      "relations": 40
+    }
+  ],
+  "v4_replay_matches_release": true,
+  "v4_pins_unchanged": true,
+  "v5_evidence_valid": 174,
+  "frozen_dev_cache_valid": 100,
+  "limitations": [
+    "Fitted on assisted dev reference; not an independent accuracy estimate.",
+    "FP_unmatched_reference may include a valid relation missing from the assisted reference.",
+    "Uncertain P37 VLM excluded; unmapped null proposals remain outside scored catalog.",
+    "No holdout inference/labels opened and no full-corpus v5 release."
+  ],
+  "inputs_sha256": {
+    "config/a_h7_v5_release.json": "261ab85f6925ee1ed23df34b37554a3edf6ac10fc087dba6386ac2c67c61db8c",
+    "config/a_trend_dictionary_v5.json": "29093f7f14f8bc198e1eb2228b33b2bc6e8ffb34579b7a8e396dc84a0b66d656",
+    "outputs/trend/v5/audit/c1_dev_A/dev_inventory_A.csv": "337fca847efa35ca2fc7b5a1ed8939e5145c24832d24ba6538202fb6a36a35da",
+    "outputs/trend/v5/audit/c1_dev_A/texts_A_dev.jsonl": "2348a242d7d070b3c9f2ead06cd474fd8f3362d2d0f1e594d8938c1f66d08820",
+    "src/nlp/v5_coverage.py": "8b6ff4ac6b1962818e18868ec8dd87d5235380d66ae8f4202ea31a5e8728fb49",
+    "src/nlp/v5_dev.py": "7a1d6bdf5c34457ed358b42c67fc2d18dd1877c7f6912670ae1545e4376d48fe"
+  },
+  "v4_pins": {
+    "config/a_trend_dictionary_v4.json": "7efccdecdd2e415f566fc7176415882693966c2d5228f107f9360a2d6520dede",
+    "config/a_h7_v4_release.json": "dd86281b897d91baa77dd08d8b86d9d3159a45bdda97d6cef18c755da859d803",
+    "src/nlp/v4_experimental.py": "8eff9f0c71f3420342db15f235d37cd9e8a8190f7adf959b9fcf61e6c69be3af",
+    "data/processed/mxh_cv_trend_v4/nlp/snapshot_manifest.json": "c409e29d8a672aae6a34b4c90203ea6bec53aff35b543030a6c823f9dd2cc370",
+    "data/processed/mxh_cv_trend_v4/nlp/summary.json": "5d20218e2efd4a6f3cba0390263767178ca576355524c1dfe6199e87ef0b6948",
+    "data/processed/mxh_cv_trend_v4/nlp/edges.csv": "d52e9cb7bff4e1e15e909b946f071bc32181908c67488b61ddcd80fad94fcd26",
+    "config/a_h7_freeze_v1.json": "796ec5ddd66f749679183fff00cb25f14fa86b5d3779729ec53a99de611a7fcf"
+  }
+}

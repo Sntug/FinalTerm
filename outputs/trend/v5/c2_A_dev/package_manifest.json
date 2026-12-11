@@ -1,0 +1,163 @@
+{
+  "version": "c2-A-dev-package-1",
+  "status": "candidate_dev_only",
+  "reference_commit": "5b09bf6a8e716001d48477827c390e10aa96577a",
+  "base_checkout_commit": "14e8199bdd70a0afeba6621283094e7ab170a67e",
+  "holdout_opened": false,
+  "files": [
+    {
+      "path": "config/a_trend_dictionary_v5.json",
+      "bytes": 137899,
+      "sha256": "29093f7f14f8bc198e1eb2228b33b2bc6e8ffb34579b7a8e396dc84a0b66d656",
+      "sha256_lf": "29093f7f14f8bc198e1eb2228b33b2bc6e8ffb34579b7a8e396dc84a0b66d656"
+    },
+    {
+      "path": "config/a_h7_v5_release.json",
+      "bytes": 1694,
+      "sha256": "261ab85f6925ee1ed23df34b37554a3edf6ac10fc087dba6386ac2c67c61db8c",
+      "sha256_lf": "261ab85f6925ee1ed23df34b37554a3edf6ac10fc087dba6386ac2c67c61db8c"
+    },
+    {
+      "path": "src/nlp/v5_coverage.py",
+      "bytes": 17370,
+      "sha256": "8b6ff4ac6b1962818e18868ec8dd87d5235380d66ae8f4202ea31a5e8728fb49",
+      "sha256_lf": "20ae7cb5f36325dee88c6c00a51b7e9d919761edbd224d00feeec41ba0912374"
+    },
+    {
+      "path": "src/nlp/v5_dev.py",
+      "bytes": 16913,
+      "sha256": "7a1d6bdf5c34457ed358b42c67fc2d18dd1877c7f6912670ae1545e4376d48fe",
+      "sha256_lf": "7a1d6bdf5c34457ed358b42c67fc2d18dd1877c7f6912670ae1545e4376d48fe"
+    },
+    {
+      "path": "src/nlp/test_v5_coverage.py",
+      "bytes": 9866,
+      "sha256": "255905c06d220922cd863e862a3ebd426c98b88a7771c9030501bd857011d892",
+      "sha256_lf": "34c90f82ad98e78dbf11131e30ee39b91178c29ca8a7d87e26f9d226ab171e78"
+    },
+    {
+      "path": "src/nlp/test_v5_dev.py",
+      "bytes": 3874,
+      "sha256": "ba5fef2991f3ac92e6f3be95855639a69eddab4e05d9819f4dc2820caef129e5",
+      "sha256_lf": "ba5fef2991f3ac92e6f3be95855639a69eddab4e05d9819f4dc2820caef129e5"
+    },
+    {
+      "path": "docs/C2_NLP_V5_DEV.md",
+      "bytes": 8659,
+      "sha256": "690056f22482bcd0ea465d747104e6e37d885b195dc189a307749ce1f2c46190",
+      "sha256_lf": "690056f22482bcd0ea465d747104e6e37d885b195dc189a307749ce1f2c46190"
+    },
+    {
+      "path": "docs/PLAN_TOPIC_COVERAGE_AB.md",
+      "bytes": 16676,
+      "sha256": "a9bccb13dbc06cb13e4c8da09af65c21b159be7b265dcec2dabf95aac17085e7",
+      "sha256_lf": "a9bccb13dbc06cb13e4c8da09af65c21b159be7b265dcec2dabf95aac17085e7"
+    },
+    {
+      "path": "outputs/trend/v5/audit/c1_dev_A/dev_inventory_A.csv",
+      "bytes": 39580,
+      "sha256": "337fca847efa35ca2fc7b5a1ed8939e5145c24832d24ba6538202fb6a36a35da",
+      "sha256_lf": "337fca847efa35ca2fc7b5a1ed8939e5145c24832d24ba6538202fb6a36a35da"
+    },
+    {
+      "path": "outputs/trend/v5/audit/c1_dev_A/texts_A_dev.jsonl",
+      "bytes": 302667,
+      "sha256": "2348a242d7d070b3c9f2ead06cd474fd8f3362d2d0f1e594d8938c1f66d08820",
+      "sha256_lf": "2348a242d7d070b3c9f2ead06cd474fd8f3362d2d0f1e594d8938c1f66d08820"
+    },
+    {
+      "path": "outputs/trend/v5/c2_A_dev/B_handoff_review.json",
+      "bytes": 1054,
+      "sha256": "1e3c0f302e14d87b8504d9ee18b99d2fdd0597a6091fb36834c9982e5a5f54e2",
+      "sha256_lf": "1e3c0f302e14d87b8504d9ee18b99d2fdd0597a6091fb36834c9982e5a5f54e2"
+    },
+    {
+      "path": "outputs/trend/v5/c2_A_dev/backlog_unmapped_dev.jsonl",
+      "bytes": 292679,
+      "sha256": "b134545d9fe4f8765fd504f0004c0c6609bc3358cc6dd370dc6cde385e00a7bb",
+      "sha256_lf": "b134545d9fe4f8765fd504f0004c0c6609bc3358cc6dd370dc6cde385e00a7bb"
+    },
+    {
+      "path": "outputs/trend/v5/c2_A_dev/cache_receipts_dev.jsonl",
+      "bytes": 66212,
+      "sha256": "3ade058f2d5b07e74fa6179fd8a06971174dd1464e5cce8e49271889d273f2b3",
+      "sha256_lf": "3ade058f2d5b07e74fa6179fd8a06971174dd1464e5cce8e49271889d273f2b3"
+    },
+    {
+      "path": "outputs/trend/v5/c2_A_dev/coverage_by_edition.csv",
+      "bytes": 318,
+      "sha256": "f10902e2f0390f8dcaafd5eb30d0ce16bf8dfb4292f0bd273ce271b6db19f725",
+      "sha256_lf": "f10902e2f0390f8dcaafd5eb30d0ce16bf8dfb4292f0bd273ce271b6db19f725"
+    },
+    {
+      "path": "outputs/trend/v5/c2_A_dev/delta_dev.jsonl",
+      "bytes": 22994,
+      "sha256": "1f6b33ea7be4139001dde02850af720b3982cf175af098667dfc2f31cae8a909",
+      "sha256_lf": "1f6b33ea7be4139001dde02850af720b3982cf175af098667dfc2f31cae8a909"
+    },
+    {
+      "path": "outputs/trend/v5/c2_A_dev/diagnostics_dev.jsonl",
+      "bytes": 97090,
+      "sha256": "505989c54f6c86dd62c0b4b58cb2d5ba1c73cab376b0e18241bb346b63f6327d",
+      "sha256_lf": "505989c54f6c86dd62c0b4b58cb2d5ba1c73cab376b0e18241bb346b63f6327d"
+    },
+    {
+      "path": "outputs/trend/v5/c2_A_dev/dictionary_changes.json",
+      "bytes": 87356,
+      "sha256": "ae27d38d5e981573b1124aac80d51904f9126736a72d59c4988cb48bd50a04c6",
+      "sha256_lf": "ae27d38d5e981573b1124aac80d51904f9126736a72d59c4988cb48bd50a04c6"
+    },
+    {
+      "path": "outputs/trend/v5/c2_A_dev/predictions_v4_dev.jsonl",
+      "bytes": 41614,
+      "sha256": "5eafff9d9cf71f011ce9474747ebed891abf4b22e50a021192bb7cb1add3f5f8",
+      "sha256_lf": "5eafff9d9cf71f011ce9474747ebed891abf4b22e50a021192bb7cb1add3f5f8"
+    },
+    {
+      "path": "outputs/trend/v5/c2_A_dev/predictions_v5_dev.jsonl",
+      "bytes": 133421,
+      "sha256": "5254c2b71eaa877dbe15286bcd52d3258d454a3a1cbc430d768a9e7092647aaf",
+      "sha256_lf": "5254c2b71eaa877dbe15286bcd52d3258d454a3a1cbc430d768a9e7092647aaf"
+    },
+    {
+      "path": "outputs/trend/v5/c2_A_dev/reference_decisions.jsonl",
+      "bytes": 806770,
+      "sha256": "a55dc86b97008c9d999e722d42886b83136518328cb392fb5f9de9d01aca7359",
+      "sha256_lf": "a55dc86b97008c9d999e722d42886b83136518328cb392fb5f9de9d01aca7359"
+    },
+    {
+      "path": "outputs/trend/v5/c2_A_dev/review_queue_v5_dev.csv",
+      "bytes": 41109,
+      "sha256": "3e978d9e5bb5361a389cbfc053e715bcfe6c300da5b95465d033423e4ee0ba96",
+      "sha256_lf": "3e978d9e5bb5361a389cbfc053e715bcfe6c300da5b95465d033423e4ee0ba96"
+    },
+    {
+      "path": "outputs/trend/v5/c2_A_dev/rule_audit_dev.jsonl",
+      "bytes": 168338,
+      "sha256": "8f9a48af678061a519fe023ae096609921e4cd150e12dea8c55736c571ba0c55",
+      "sha256_lf": "8f9a48af678061a519fe023ae096609921e4cd150e12dea8c55736c571ba0c55"
+    },
+    {
+      "path": "outputs/trend/v5/c2_A_dev/summary.json",
+      "bytes": 7120,
+      "sha256": "7fb5210db8e7a1e68e08096f50d56759d12fd44d0a00a063b51f1ea1bc9f871a",
+      "sha256_lf": "7fb5210db8e7a1e68e08096f50d56759d12fd44d0a00a063b51f1ea1bc9f871a"
+    },
+    {
+      "path": "outputs/trend/v5/c2_A_dev/verification.json",
+      "bytes": 1820,
+      "sha256": "5f61e7bd0bbc0797cb6c2cf2e80d2465ad62bbc4ba7e96506b3dd65111565c97",
+      "sha256_lf": "5f61e7bd0bbc0797cb6c2cf2e80d2465ad62bbc4ba7e96506b3dd65111565c97"
+    },
+    {
+      "path": "docs/TOPIC_COVERAGE_A.md",
+      "bytes": 17760,
+      "sha256": "9b32cfd9c54984e55b1de5d486e9acd15e9a79c3230f5a614936ca83192cfe9f",
+      "sha256_lf": "9b32cfd9c54984e55b1de5d486e9acd15e9a79c3230f5a614936ca83192cfe9f"
+    }
+  ],
+  "replay_dependency": "Use existing tracked outputs/trend/h7_for_B_2026-12-01.zip; runner reads only 100 dev receipts. Do not extract entire archive.",
+  "canonical_document": "docs/C2_NLP_V5_DEV.md",
+  "prepared_before_commit": true,
+  "review_branch": "nlp/coverage-v5-c2"
+}

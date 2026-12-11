@@ -1,0 +1,94 @@
+{
+  "annotation": {
+    "decisions": [
+      "accept",
+      "reject",
+      "uncertain"
+    ],
+    "fields_required": [
+      "paper_id",
+      "relation_type",
+      "entity_id",
+      "field_name",
+      "start_char",
+      "end_char",
+      "evidence_text",
+      "text_version_id",
+      "normalized_text_sha256",
+      "annotator",
+      "source",
+      "decision",
+      "reason"
+    ],
+    "independent_files": true,
+    "offsets": "zero-based half-open Unicode code points on locked normalized_text; no further normalization",
+    "sources": [
+      "human",
+      "model_proposal"
+    ],
+    "unresolved": "withhold scoring until adjudication; retain counts/reasons outside the gold report",
+    "zero_relation_papers": "require complete title+abstract review status; do not infer empty gold from absent rows"
+  },
+  "canonical_ids": "Exact existing cvf:<edition>:<slug> and dictionary IDs; no case folding, URL remapping or trimming. CSV empty entity_id means JSON null.",
+  "dataset_version_policy": {
+    "rules": [
+      {
+        "aliases": [
+          "COCO",
+          "MS COCO",
+          "COCO-2017"
+        ],
+        "canonical": "COCO",
+        "condition": "same object detection/captioning benchmark; do not merge distinct tasks/benchmarks",
+        "separate": [
+          "COCO-Stuff"
+        ]
+      },
+      {
+        "aliases": [
+          "ImageNet",
+          "ImageNet-1K"
+        ],
+        "canonical": "ImageNet",
+        "separate": [
+          "ImageNet-21K",
+          "ImageNet-C"
+        ]
+      },
+      {
+        "canonical": "KITTI",
+        "separate": [
+          "KITTI-360"
+        ]
+      },
+      {
+        "canonical": "nuScenes",
+        "separate": [
+          "nuScenes-QA"
+        ]
+      }
+    ],
+    "scope": "annotation entity resolution only; no dictionary/ID changes or human-gold creation",
+    "status": "agreed_in_user_request_and_accepted_by_A_for_C0",
+    "unknown_entity_policy": "Keep entity_id=null with canonical name, type and evidence when absent from locked dictionary; A assigns IDs only after adjudication."
+  },
+  "scope": {
+    "annotate_all_in_scope_relations": true,
+    "fields": [
+      "title",
+      "abstract"
+    ],
+    "model_labels": "proposal_only; never human-confirmed gold",
+    "relations": {
+      "EVALUATED_ON": "Dataset",
+      "STUDIES_TASK": "Task",
+      "USES_METHOD": "Method"
+    },
+    "unknown_entity_id": null,
+    "unknown_requires": [
+      "canonical_name",
+      "entity_type",
+      "evidence_text"
+    ]
+  }
+}

@@ -1,0 +1,704 @@
+institution_id,name,country_code,pagerank,rank,degree,strength,n_papers
+institution:openalex:I76130692,Zhejiang University,CN,0.0198547025,1,96,167,84
+institution:openalex:I99065089,Tsinghua University,CN,0.0170307294,2,80,151,84
+institution:openalex:I183067930,Shanghai Jiao Tong University,CN,0.0160829426,3,74,143,68
+institution:openalex:I4391012619,Shanghai Artificial Intelligence Laboratory,CN,0.0126902669,4,53,117,49
+institution:openalex:I172675005,Nanyang Technological University,SG,0.0115945880,5,56,107,47
+institution:openalex:I20231570,Peking University,CN,0.0108456022,6,55,97,59
+institution:openalex:I126520041,University of Science and Technology of China,CN,0.0108192707,7,55,93,53
+institution:openalex:I177725633,Chinese University of Hong Kong,HK,0.0098776658,8,45,90,45
+institution:openalex:I200769079,Hong Kong University of Science and Technology,HK,0.0096886520,9,54,81,44
+institution:openalex:I24943067,Fudan University,CN,0.0095623558,10,55,78,40
+institution:openalex:I157773358,Sun Yat-sen University,CN,0.0092743020,11,56,75,43
+institution:openalex:I2250653659,Tencent (China),CN,0.0088347782,12,44,78,40
+institution:openalex:I19820366,Chinese Academy of Sciences,CN,0.0078106513,13,47,61,42
+institution:openalex:I165932596,National University of Singapore,SG,0.0077898937,14,44,65,53
+institution:openalex:I62916508,Technical University of Munich,DE,0.0077385526,15,43,49,25
+institution:openalex:I889458895,University of Hong Kong,HK,0.0074662250,16,42,67,31
+institution:openalex:I45928872,Alibaba Group (China),CN,0.0069603629,17,38,64,38
+institution:openalex:I47720641,Huazhong University of Science and Technology,CN,0.0067351182,18,34,52,32
+institution:openalex:I35440088,ETH Zurich,CH,0.0067180322,19,36,49,29
+institution:openalex:I40120149,University of Oxford,GB,0.0063051039,20,32,42,23
+institution:openalex:I1291425158,Google (United States),US,0.0060018585,21,33,39,27
+institution:openalex:I185261750,University of Toronto,CA,0.0059869345,22,29,37,19
+institution:openalex:I87445476,Xi'an Jiaotong University,CN,0.0053663988,23,29,39,28
+institution:openalex:I4405261251,The Hong Kong University of Science and Technology (Guangzhou),CN,0.0053139331,24,31,40,21
+institution:openalex:I97018004,Stanford University,US,0.0052514570,25,34,38,25
+institution:openalex:I1290206253,Microsoft (United States),US,0.0052120447,26,26,38,20
+institution:openalex:I881766915,Nanjing University,CN,0.0052071433,27,34,40,26
+institution:openalex:I2250955327,Huawei Technologies (China),CN,0.0051981818,28,28,44,30
+institution:openalex:I204983213,Harbin Institute of Technology,CN,0.0051931315,29,32,41,26
+institution:openalex:I150229711,University of Electronic Science and Technology of China,CN,0.0051662375,30,37,42,27
+institution:openalex:I4210127875,Nvidia (United States),US,0.0049251198,31,28,31,18
+institution:openalex:I76569877,Southeast University,CN,0.0048597606,32,34,41,21
+institution:openalex:I14243506,Hong Kong Polytechnic University,HK,0.0048493461,33,28,35,21
+institution:openalex:I1294671590,Centre National de la Recherche Scientifique,FR,0.0047798713,34,18,19,7
+institution:openalex:I90610280,South China University of Technology,CN,0.0047723174,35,32,42,21
+institution:openalex:I17145004,Northwestern Polytechnical University,CN,0.0046459224,36,29,37,25
+institution:openalex:I145311948,Johns Hopkins University,US,0.0046425440,37,20,26,14
+institution:openalex:I5681781,The University of Adelaide,AU,0.0045783217,38,28,35,17
+institution:openalex:I149594827,Xidian University,CN,0.0045777689,39,25,33,26
+institution:openalex:I162868743,Tianjin University,CN,0.0045708820,40,27,31,20
+institution:openalex:I4210165038,University of Chinese Academy of Sciences,CN,0.0044539214,41,23,35,17
+institution:openalex:I4210136793,Peng Cheng Laboratory,CN,0.0044291724,42,24,40,22
+institution:openalex:I139759216,Beijing University of Posts and Telecommunications,CN,0.0043349772,43,26,38,23
+institution:openalex:I47508984,Imperial College London,GB,0.0042368882,44,23,24,15
+institution:openalex:I58918642,"Sofia University ""St. Kliment Ohridski""",BG,0.0041598968,45,22,32,10
+institution:openalex:I4405270328,Ant Group (China),CN,0.0041550473,46,23,35,14
+institution:openalex:I82880672,Beihang University,CN,0.0041542021,47,26,28,21
+institution:openalex:I4210112150,Institute of Automation,CN,0.0040748601,48,23,31,20
+institution:openalex:I37461747,Wuhan University,CN,0.0039744992,49,24,34,22
+institution:openalex:I74973139,Carnegie Mellon University,US,0.0039647997,50,25,29,26
+institution:openalex:I1306409833,Adobe Systems (United States),US,0.0039036704,51,23,26,20
+institution:openalex:I95457486,"University of California, Berkeley",US,0.0039010588,52,26,27,18
+institution:openalex:I191208505,Xiamen University,CN,0.0037718700,53,22,29,19
+institution:openalex:I4210109712,Max Planck Institute for Informatics,DE,0.0037416040,54,19,22,13
+institution:openalex:I168719708,City University of Hong Kong,HK,0.0036238976,55,26,28,15
+institution:openalex:I25974101,University of Würzburg,DE,0.0034701037,56,18,24,5
+institution:openalex:I193775966,Yonsei University,KR,0.0034030272,57,16,16,15
+institution:openalex:I129604602,The University of Sydney,AU,0.0033803245,58,25,27,15
+institution:openalex:I4210113480,Mohamed bin Zayed University of Artificial Intelligence,AE,0.0033548987,59,20,22,15
+institution:openalex:I3045169105,Southern University of Science and Technology,CN,0.0032407606,60,22,26,11
+institution:openalex:I1311688040,Amazon (United States),US,0.0031307985,61,20,23,13
+institution:openalex:I36399199,Nanjing University of Science and Technology,CN,0.0030913129,62,14,17,12
+institution:openalex:I86519309,The University of Texas at Austin,US,0.0030850522,63,19,21,18
+institution:openalex:I4210116924,"Chinese University of Hong Kong, Shenzhen",CN,0.0029985172,64,18,22,12
+institution:openalex:I197347611,Korea University,KR,0.0029932396,65,14,15,10
+institution:openalex:I21193070,Beijing Jiaotong University,CN,0.0029619422,66,16,20,15
+institution:openalex:I157485424,Korea Advanced Institute of Science and Technology,KR,0.0029469233,67,14,15,33
+institution:openalex:I116953780,Tongji University,CN,0.0029106152,68,21,24,11
+institution:openalex:I12912129,Northeastern University,US,0.0029011223,69,16,17,8
+institution:openalex:I30809798,ShanghaiTech University,CN,0.0028600563,70,17,24,15
+institution:openalex:I139264467,Seoul National University,KR,0.0028284471,71,13,14,24
+institution:openalex:I98301712,Baidu (China),CN,0.0027419744,72,19,24,14
+institution:openalex:I219193219,Purdue University West Lafayette,US,0.0027287014,73,15,16,9
+institution:openalex:I63966007,Massachusetts Institute of Technology,US,0.0026884865,74,14,16,10
+institution:openalex:I1341412227,IBM (United States),US,0.0026399567,75,15,16,7
+institution:openalex:I125839683,Beijing Institute of Technology,CN,0.0025835737,76,16,17,10
+institution:openalex:I118347636,Australian National University,AU,0.0025668694,77,17,20,12
+institution:openalex:I180726961,Shenzhen University,CN,0.0025597114,78,17,20,16
+institution:openalex:I157725225,University of Illinois Urbana-Champaign,US,0.0025387515,79,19,19,17
+institution:openalex:I16733864,National Taiwan University,TW,0.0025007633,80,10,11,7
+institution:openalex:I4405256866,ByteDance (China),CN,0.0024515891,81,17,21,19
+institution:openalex:I115228651,"Agency for Science, Technology and Research",SG,0.0024451709,82,16,20,11
+institution:openalex:I36258959,University of California San Diego,US,0.0024236643,83,11,13,12
+institution:openalex:I24185976,Sichuan University,CN,0.0023968593,84,14,16,12
+institution:openalex:I4210090411,Google DeepMind (United Kingdom),GB,0.0023895568,85,10,14,11
+institution:openalex:I66946132,"University of Maryland, College Park",US,0.0023889976,86,13,15,12
+institution:openalex:I201448701,University of Washington,US,0.0023648061,87,14,16,10
+institution:openalex:I4405271667,Beijing National Research Center for Information Science and Technology,CN,0.0023341979,88,11,21,8
+institution:openalex:I1326498283,Institut national de recherche en sciences et technologies du numérique,FR,0.0023224311,89,9,10,6
+institution:openalex:I141945490,University of British Columbia,CA,0.0023017689,90,14,17,8
+institution:openalex:I4210155268,Salesforce (United States),US,0.0022981966,91,9,9,4
+institution:openalex:I848706,Sungkyunkwan University,KR,0.0022916852,92,12,12,11
+institution:openalex:I176601375,Khalifa University of Science and Technology,AE,0.0022688157,93,6,8,4
+institution:openalex:I25254941,Beijing Normal University,CN,0.0022560920,94,17,19,6
+institution:openalex:I74801974,The University of Tokyo,JP,0.0022228157,95,15,16,8
+institution:openalex:I186903577,University of Luxembourg,LU,0.0022153300,96,2,2,1
+institution:openalex:I205582932,Max Delbrück Center,DE,0.0022153300,97,2,2,1
+institution:openalex:I1174212,University of Southern California,US,0.0021865193,98,13,15,7
+institution:openalex:I114017466,University of Technology Sydney,AU,0.0021534518,99,14,15,8
+institution:openalex:I4210145102,Institut Polytechnique de Paris,FR,0.0021436477,100,10,10,7
+institution:openalex:I4210090176,Institute of Computing Technology,CN,0.0021334808,101,13,17,9
+institution:openalex:I50760025,Hangzhou Dianzi University,CN,0.0021287868,102,14,16,5
+institution:openalex:I27837315,University of Michigan,US,0.0021252089,103,13,13,11
+institution:openalex:I887064364,University of Amsterdam,NL,0.0021152625,104,7,8,6
+institution:openalex:I4401727009,Sensetime (China),CN,0.0021126794,105,12,18,10
+institution:openalex:I8078737,Clemson University,US,0.0020583735,106,10,10,4
+institution:openalex:I220619192,Valeo (France),FR,0.0020350105,107,6,6,3
+institution:openalex:I138006243,University of Arizona,US,0.0020318170,108,11,11,3
+institution:openalex:I185103710,"University of California, Santa Cruz",US,0.0020304275,109,7,11,5
+institution:openalex:I27357992,Dalian University of Technology,CN,0.0019787732,110,15,15,10
+institution:openalex:I5124864,École Polytechnique Fédérale de Lausanne,CH,0.0019659917,111,11,12,7
+institution:openalex:I161318765,"University of California, Los Angeles",US,0.0019648786,112,9,9,7
+institution:openalex:I4210135521,Max Planck Institute for Intelligent Systems,DE,0.0019608206,113,6,7,7
+institution:openalex:I1332474105,Mercedes-Benz (Germany),DE,0.0019473523,114,6,6,3
+institution:openalex:I4401726859,Kuaishou (China),CN,0.0019466157,115,14,16,8
+institution:openalex:I205237279,Nankai University,CN,0.0019343582,116,9,11,11
+institution:openalex:I56590836,Monash University,AU,0.0019274398,117,14,14,7
+institution:openalex:I204250578,"University of California, Irvine",US,0.0019183741,118,11,11,6
+institution:openalex:I170897317,Duke University,US,0.0019163828,119,9,9,3
+institution:openalex:I9360294,University of Bologna,IT,0.0018749900,120,13,13,5
+institution:openalex:I4405258931,MIT Computer Science and Artificial Intelligence Laboratory,US,0.0018723848,121,10,10,5
+institution:openalex:I78577930,Columbia University,US,0.0018714641,122,12,12,6
+institution:openalex:I204512498,University of Macau,MO,0.0018678968,123,14,14,6
+institution:openalex:I4210114444,Meta (United States),US,0.0018563676,124,11,11,9
+institution:openalex:I148366613,National Yang Ming Chiao Tung University,TW,0.0018464281,125,6,7,5
+institution:openalex:I98358874,Delft University of Technology,NL,0.0018351747,126,10,10,5
+institution:openalex:I4210086143,Alibaba Group (Cayman Islands),KY,0.0018280663,127,12,16,8
+institution:openalex:I4403386549,Munich Center for Machine Learning,DE,0.0018179389,128,9,10,5
+institution:openalex:I165143802,The University of Queensland,AU,0.0018135669,129,13,14,6
+institution:openalex:I2277624104,Fondazione Bruno Kessler,IT,0.0017897964,130,6,8,5
+institution:openalex:I4405259277,Samsung Electronics (South Korea),KR,0.0017736980,131,7,7,4
+institution:openalex:I4210120115,Robert Bosch (United States),US,0.0017701242,132,9,9,4
+institution:openalex:I194450716,Jilin University,CN,0.0017566475,133,12,13,6
+institution:openalex:I4210142583,Snap (United States),US,0.0017528588,134,9,11,8
+institution:openalex:I142401562,Electronics and Telecommunications Research Institute,KR,0.0017348331,135,4,4,3
+institution:openalex:I177877127,The University of Western Australia,AU,0.0017321157,136,4,6,3
+institution:openalex:I4405255904,Shenzhen University of Advanced Technology,CN,0.0017293334,137,9,9,3
+institution:openalex:I4405281272,Alibaba DAMO Academy (China),CN,0.0017254160,138,11,15,8
+institution:openalex:I4210110652,RIKEN,JP,0.0017081237,139,8,9,5
+institution:openalex:I16391192,Tel Aviv University,IL,0.0016724880,140,8,8,4
+institution:openalex:I3133055985,Westlake University,CN,0.0016444669,141,12,13,7
+institution:openalex:I42894916,Data61,AU,0.0016262810,142,11,13,5
+institution:openalex:I9842412,Nanjing University of Aeronautics and Astronautics,CN,0.0016260631,143,11,11,6
+institution:openalex:I170201317,University of Pittsburgh,US,0.0016211332,144,9,9,2
+institution:openalex:I16365422,Hefei University of Technology,CN,0.0016101805,145,10,13,6
+institution:openalex:I4210160484,Laboratoire Mouvement Sport Santé,FR,0.0016062577,146,4,4,1
+institution:openalex:I4405279436,Shanghai Innovation Institute,CN,0.0016058469,147,10,13,5
+institution:openalex:I152815399,Singapore University of Technology and Design,SG,0.0015986425,148,12,12,6
+institution:openalex:I4210127509,Vector Institute,CA,0.0015974106,149,7,9,5
+institution:openalex:I1323252656,Information Technology University,PK,0.0015966211,150,4,6,3
+institution:openalex:I33213144,University of Florida,US,0.0015897957,151,5,7,3
+institution:openalex:I66867065,East China Normal University,CN,0.0015859295,152,10,13,8
+institution:openalex:I114832834,Tulane University,US,0.0015409639,153,8,8,2
+institution:openalex:I8087733,University of Tübingen,DE,0.0015387603,154,7,8,7
+institution:openalex:I99043593,Macquarie University,AU,0.0015319632,155,11,11,5
+institution:openalex:I69356397,Xi’an Jiaotong-Liverpool University,CN,0.0015224483,156,9,9,7
+institution:openalex:I45084792,University of Florence,IT,0.0015215051,157,6,6,2
+institution:openalex:I3005327000,Institute for Infocomm Research,SG,0.0015188871,158,9,12,6
+institution:openalex:I118501908,National Research University Higher School of Economics,RU,0.0015179114,159,2,2,1
+institution:openalex:I123946342,Binghamton University,US,0.0015179114,160,1,1,1
+institution:openalex:I124227911,Ben-Gurion University of the Negev,IL,0.0015179114,161,1,1,2
+institution:openalex:I124633538,University of Seoul,KR,0.0015179114,162,1,1,1
+institution:openalex:I13469542,Vrije Universiteit Brussel,BE,0.0015179114,163,1,1,1
+institution:openalex:I135428043,Cisco Systems (United States),US,0.0015179114,164,1,1,1
+institution:openalex:I141595442,University of Bucharest,RO,0.0015179114,165,2,2,1
+institution:openalex:I143593769,East China University of Science and Technology,CN,0.0015179114,166,1,1,1
+institution:openalex:I15089104,China Aerospace Science and Industry Corporation (China),CN,0.0015179114,167,1,1,1
+institution:openalex:I152269853,Qilu University of Technology,CN,0.0015179114,168,2,2,1
+institution:openalex:I165733156,University of Georgia,US,0.0015179114,169,1,1,1
+institution:openalex:I195460627,University of Aberdeen,GB,0.0015179114,170,1,1,1
+institution:openalex:I196699116,Wuhan University of Technology,CN,0.0015179114,171,1,1,1
+institution:openalex:I196829312,La Trobe University,AU,0.0015179114,172,1,1,1
+institution:openalex:I205490536,Dongguk University,KR,0.0015179114,173,1,1,1
+institution:openalex:I21491767,Aix-Marseille Université,FR,0.0015179114,174,2,2,1
+institution:openalex:I2252096349,Fujitsu (Japan),JP,0.0015179114,175,1,1,1
+institution:openalex:I277688954,Université Paris-Saclay,FR,0.0015179114,176,1,1,1
+institution:openalex:I28777354,Sejong University,KR,0.0015179114,177,1,1,1
+institution:openalex:I4210094701,Centre de Mise en Forme des Matériaux,FR,0.0015179114,178,1,1,1
+institution:openalex:I4210097372,École Nationale Supérieure d’Informatique pour l’Industrie et l’Entreprise,FR,0.0015179114,179,1,1,1
+institution:openalex:I4210100789,Wuhan College,CN,0.0015179114,180,1,1,1
+institution:openalex:I4210108605,Centre des Matériaux,FR,0.0015179114,181,1,1,1
+institution:openalex:I4210114974,IMEC,BE,0.0015179114,182,1,1,1
+institution:openalex:I4210116480,Flanders Make (Belgium),BE,0.0015179114,183,2,2,1
+institution:openalex:I4210131846,Artificial Intelligence Research Institute,ES,0.0015179114,184,2,2,1
+institution:openalex:I4210138560,European Molecular Biology Laboratory,DE,0.0015179114,185,1,1,1
+institution:openalex:I4210142748,Shandong Academy of Sciences,CN,0.0015179114,186,2,2,1
+institution:openalex:I4210152422,Université Toulouse - Jean Jaurès,FR,0.0015179114,187,2,2,1
+institution:openalex:I4210157875,Institute of Advanced Research in Artificial Intelligence,AT,0.0015179114,188,1,1,1
+institution:openalex:I4392021246,AIRI - Artificial Intelligence Research Institute,RU,0.0015179114,189,2,2,1
+institution:openalex:I4405253479,National Supercomputing Center in Jinan,CN,0.0015179114,190,2,2,1
+institution:openalex:I4405270671,"Key Laboratory of Smart Manufacturing in Energy Chemical Process, Ministry of Education",CN,0.0015179114,191,1,1,1
+institution:openalex:I51532219,University of Lincoln,GB,0.0015179114,192,1,1,1
+institution:openalex:I60922564,Naver (South Korea),KR,0.0015179114,193,1,1,1
+institution:openalex:I74656192,University of Göttingen,DE,0.0015179114,194,1,1,1
+institution:openalex:I878454856,Hasselt University,BE,0.0015179114,195,2,2,1
+institution:openalex:I89015989,Dankook University,KR,0.0015179114,196,1,1,1
+institution:openalex:I94509681,Technische Universität Braunschweig,DE,0.0015179114,197,2,2,1
+institution:openalex:I96908189,Xinjiang University,CN,0.0015179114,198,1,1,3
+institution:openalex:I2250650973,Samsung (South Korea),KR,0.0015175015,199,9,9,6
+institution:openalex:I145847075,TU Wien,AT,0.0015098772,200,8,8,2
+institution:openalex:I3141073880,Sofia University,US,0.0015040041,201,9,11,4
+institution:openalex:I156087764,"University of California, Merced",US,0.0014968069,202,8,9,5
+institution:openalex:I79619799,University of Birmingham,GB,0.0014903679,203,8,8,5
+institution:openalex:I1327237609,Ministry of Education of the People's Republic of China,CN,0.0014884456,204,10,10,3
+institution:openalex:I124055696,University of Copenhagen,DK,0.0014707355,205,10,11,3
+institution:openalex:I130701444,Georgia Institute of Technology,US,0.0014558643,206,8,9,7
+institution:openalex:I122346577,University of Modena and Reggio Emilia,IT,0.0014547028,207,5,5,2
+institution:openalex:I4210145457,Robert Bosch (Taiwan),TW,0.0014344889,208,8,8,2
+institution:openalex:I4210151956,Robert Bosch (India),IN,0.0014344889,209,8,8,2
+institution:openalex:I93860229,Politecnico di Milano,IT,0.0014263937,210,3,3,2
+institution:openalex:I4405260609,NAVER Cloud (South Korea),KR,0.0014232468,211,6,6,4
+institution:openalex:I52357470,The Ohio State University,US,0.0014214119,212,8,8,7
+institution:openalex:I4210113369,Microsoft Research Asia (China),CN,0.0014168374,213,6,11,7
+institution:openalex:I4210090971,Southeast University,BD,0.0014109233,214,8,10,4
+institution:openalex:I4392738276,State Key Laboratory of Virtual Reality Technology and Systems,CN,0.0014095892,215,7,7,8
+institution:openalex:I71920554,King Abdullah University of Science and Technology,SA,0.0013944486,216,7,8,9
+institution:openalex:I155173764,Rochester Institute of Technology,US,0.0013877827,217,4,4,1
+institution:openalex:I4575257,Hanyang University,KR,0.0013831600,218,3,4,7
+institution:openalex:I123900574,Pohang University of Science and Technology,KR,0.0013786392,219,7,7,8
+institution:openalex:I4210103986,Jingdong (China),CN,0.0013766565,220,9,10,4
+institution:openalex:I57206974,New York University,US,0.0013709880,221,7,7,7
+institution:openalex:I200719446,Vanderbilt University,US,0.0013693359,222,7,8,3
+institution:openalex:I1292875679,Commonwealth Scientific and Industrial Research Organisation,AU,0.0013484430,223,9,10,4
+institution:openalex:I146655781,University of Liverpool,GB,0.0013371875,224,7,7,3
+institution:openalex:I131249849,Oregon State University,US,0.0013263099,225,8,8,4
+institution:openalex:I139024713,Guangdong University of Technology,CN,0.0013160916,226,7,9,4
+institution:openalex:I4405258556,MORPHEO: Capture et Analyses de Formes en Mouvement,FR,0.0013138010,227,2,2,1
+institution:openalex:I22299242,Kyoto University,JP,0.0013115635,228,4,5,4
+institution:openalex:I4210145761,Shenzhen Institutes of Advanced Technology,CN,0.0013107062,229,8,8,3
+institution:openalex:I4210136246,China Telecom (China),CN,0.0013103368,230,10,10,4
+institution:openalex:I177064439,Université de Bourgogne,FR,0.0013068546,231,7,7,1
+institution:openalex:I859038795,Virginia Tech,US,0.0013068247,232,7,7,2
+institution:openalex:I5388228,University of Rochester,US,0.0012940077,233,6,7,6
+institution:openalex:I205783295,Cornell University,US,0.0012926368,234,9,9,4
+institution:openalex:I16285277,William & Mary,US,0.0012901438,235,7,7,1
+institution:openalex:I154526488,Inserm,FR,0.0012879907,236,3,3,1
+institution:openalex:I79891267,Singapore Management University,SG,0.0012855079,237,7,8,6
+institution:openalex:I89652312,Northwest A&F University,CN,0.0012723960,238,5,5,3
+institution:openalex:I197251160,Hebrew University of Jerusalem,IL,0.0012720449,239,4,4,2
+institution:openalex:I170215575,National University of Defense Technology,CN,0.0012707070,240,7,7,10
+institution:openalex:I102322142,"Rutgers, The State University of New Jersey",US,0.0012670987,241,6,6,4
+institution:openalex:I135140700,University of Bonn,DE,0.0012625159,242,5,5,5
+institution:openalex:I889804353,Robert Bosch (Germany),DE,0.0012617701,243,4,4,4
+institution:openalex:I4401726832,Tübingen AI Center,DE,0.0012562436,244,6,7,5
+institution:openalex:I136199984,Harvard University,US,0.0012461777,245,4,5,5
+institution:openalex:I193223587,University of Trento,IT,0.0012394128,246,4,5,4
+institution:openalex:I592451,Indiana University,US,0.0012365909,247,2,2,2
+institution:openalex:I141568987,Hong Kong Baptist University,HK,0.0012328733,248,8,9,5
+institution:openalex:I108290504,University of Pisa,IT,0.0012299399,249,4,4,1
+institution:openalex:I41198531,Nanjing University of Posts and Telecommunications,CN,0.0012281315,250,3,3,2
+institution:openalex:I4405263052,Tsinghua Shenzhen International Graduate School,CN,0.0012256984,251,8,8,7
+institution:openalex:I4210126580,RIKEN Center for Advanced Intelligence Project,JP,0.0012198595,252,8,8,4
+institution:openalex:I1304085615,Nvidia (United Kingdom),GB,0.0012112340,253,8,8,3
+institution:openalex:I1289243028,Oak Ridge National Laboratory,US,0.0012004132,254,6,6,1
+institution:openalex:I1325736334,Battelle,US,0.0012004132,255,6,6,1
+institution:openalex:I75867142,Xiamen University of Technology,CN,0.0011992759,256,7,7,2
+institution:openalex:I4210165912,Laboratoire Traitement et Communication de l’Information,FR,0.0011937132,257,5,5,3
+institution:openalex:I4387153335,China Telecom,CN,0.0011912923,258,9,9,3
+institution:openalex:I4210128818,Institute of Software,CN,0.0011874234,259,7,9,5
+institution:openalex:I91045830,Texas A&M University,US,0.0011867692,260,9,9,3
+institution:openalex:I201181511,École Nationale Supérieure de Techniques Avancées,FR,0.0011776212,261,5,5,3
+institution:openalex:I4405258625,École Nationale Supérieure de Techniques Avancées Paris,FR,0.0011776212,262,5,5,3
+institution:openalex:I28290843,University of Surrey,GB,0.0011767429,263,7,7,5
+institution:openalex:I141649914,Nanchang University,CN,0.0011762866,264,7,7,2
+institution:openalex:I1344073410,Howard Hughes Medical Institute,US,0.0011692020,265,1,1,1
+institution:openalex:I195573530,Janelia Research Campus,US,0.0011692020,266,1,1,1
+institution:openalex:I4405260920,National School of Computer Science,TN,0.0011692020,267,1,1,1
+institution:openalex:I83259278,Manouba University,TN,0.0011692020,268,1,1,1
+institution:openalex:I98677209,University of Edinburgh,GB,0.0011620224,269,7,8,7
+institution:openalex:I4210100255,Beijing Academy of Artificial Intelligence,CN,0.0011597448,270,7,9,3
+institution:openalex:I78988378,Renmin University of China,CN,0.0011570279,271,7,8,4
+institution:openalex:I174306211,Technion – Israel Institute of Technology,IL,0.0011546759,272,5,5,4
+institution:openalex:I163340411,Hohai University,CN,0.0011399327,273,7,7,2
+institution:openalex:I200845125,Nanjing University of Information Science and Technology,CN,0.0011314043,274,7,7,2
+institution:openalex:I148751991,Sogang University,KR,0.0011212016,275,3,4,2
+institution:openalex:I4921948,Pusan National University,KR,0.0011212016,276,3,4,2
+institution:openalex:I123534392,University of North Texas,US,0.0011058577,277,6,8,3
+institution:openalex:I4392738278,Beijing Institute for General Artificial Intelligence,CN,0.0011032252,278,7,8,5
+institution:openalex:I3018134672,Helmholtz Munich,DE,0.0010999110,279,5,5,1
+institution:openalex:I60158472,Concordia University,CA,0.0010799907,280,4,6,3
+institution:openalex:I106165777,University of Central Florida,US,0.0010771695,281,6,6,8
+institution:openalex:I58716616,Korea Institute of Science and Technology,KR,0.0010724296,282,4,4,2
+institution:openalex:I45129253,University College London,GB,0.0010656728,283,5,7,4
+institution:openalex:I16609230,Hunan University,CN,0.0010616193,284,6,7,3
+institution:openalex:I32971472,Yale University,US,0.0010524504,285,8,8,3
+institution:openalex:I4391768151,Toyota Research Institute,US,0.0010488246,286,6,7,4
+institution:openalex:I4210145184,Honda (United States),US,0.0010428365,287,2,3,3
+institution:openalex:I4405271240,"Honda Research Institute, USA",US,0.0010428365,288,2,3,3
+institution:openalex:I190082696,Durham University,GB,0.0010407136,289,4,4,2
+institution:openalex:I18014758,Simon Fraser University,CA,0.0010397816,290,5,6,5
+institution:openalex:I2746051580,Université Paris Sciences et Lettres,FR,0.0010241243,291,4,4,4
+institution:openalex:I70768539,École Nationale Supérieure des Mines de Paris,FR,0.0010241243,292,4,4,3
+institution:openalex:I100532134,Lyon 1 Université,FR,0.0010188993,293,3,3,1
+institution:openalex:I112936343,École Centrale de Lyon,FR,0.0010188993,294,3,3,1
+institution:openalex:I48430043,Institut National des Sciences Appliquées de Lyon,FR,0.0010188993,295,3,3,1
+institution:openalex:I142631665,École nationale des ponts et chaussées,FR,0.0010183482,296,3,3,1
+institution:openalex:I4210154111,Université Gustave Eiffel,FR,0.0010183482,297,3,3,1
+institution:openalex:I43313876,Dalian Maritime University,CN,0.0010182365,298,6,6,3
+institution:openalex:I4405257466,Computer Vision Laboratory,CH,0.0010129546,299,6,7,4
+institution:openalex:I142263535,University of Nottingham,GB,0.0010098242,300,7,7,3
+institution:openalex:I158842170,Chongqing University,CN,0.0010091283,301,6,6,5
+institution:openalex:I37796252,Beijing University of Technology,CN,0.0010068233,302,5,5,3
+institution:openalex:I204465549,Washington University in St. Louis,US,0.0010056222,303,4,4,4
+institution:openalex:I12615008,Beijing Normal-Hong Kong Baptist University,CN,0.0010011431,304,2,2,1
+institution:openalex:I184983240,Northeast Normal University,CN,0.0010011431,305,2,2,1
+institution:openalex:I181326427,Donghua University,CN,0.0009985875,306,8,8,2
+institution:openalex:I196349391,Universität Ulm,DE,0.0009909282,307,5,5,1
+institution:openalex:I59553526,Stony Brook University,US,0.0009876098,308,6,6,6
+institution:openalex:I113428412,École Normale Supérieure de Lyon,FR,0.0009834588,309,2,2,1
+institution:openalex:I162577319,The University of Texas at Dallas,US,0.0009791802,310,7,7,2
+institution:openalex:I35928602,Kyung Hee University,KR,0.0009601172,311,5,5,4
+institution:openalex:I111979921,Northwestern University,US,0.0009586047,312,4,5,3
+institution:openalex:I24603500,University of Massachusetts Amherst,US,0.0009569113,313,5,6,3
+institution:openalex:I4210143797,Sony (Japan),JP,0.0009530987,314,5,5,3
+institution:openalex:I4210130157,Institute of Informatics and Telematics,IT,0.0009518950,315,3,3,1
+institution:openalex:I4210155236,National Research Council,IT,0.0009518950,316,3,3,1
+institution:openalex:I90183372,Université de Lorraine,FR,0.0009501466,317,5,5,1
+institution:openalex:I869089601,Netflix (United States),US,0.0009499683,318,2,2,3
+institution:openalex:I185163786,King Abdulaziz University,SA,0.0009403194,319,3,3,1
+institution:openalex:I1325886976,Siemens (Germany),DE,0.0009350507,320,3,5,2
+institution:openalex:I8204097,Ludwig-Maximilians-Universität München,DE,0.0009350507,321,3,5,3
+institution:openalex:I1343180700,Intel (United States),US,0.0009347416,322,3,3,4
+institution:openalex:I4405258446,LG AI Research (South Korea),KR,0.0009341413,323,4,4,2
+institution:openalex:I12356871,Télécom Paris,FR,0.0009332613,324,4,4,2
+institution:openalex:I87216513,Michigan State University,US,0.0009163616,325,4,4,3
+institution:openalex:I4394709157,"Eastern Institute of Technology, Ningbo",CN,0.0009161007,326,5,6,2
+institution:openalex:I79510175,Cardiff University,GB,0.0009123150,327,4,4,3
+institution:openalex:I4210124078,Torc Robotics (United States),US,0.0009077065,328,2,2,2
+institution:openalex:I4210087596,Qualcomm (United States),US,0.0009075394,329,2,2,4
+institution:openalex:I139660479,Central South University,CN,0.0009011739,330,5,5,2
+institution:openalex:I55732556,Arizona State University,US,0.0008989775,331,4,4,2
+institution:openalex:I4800084,Southwest Jiaotong University,CN,0.0008988194,332,5,5,3
+institution:openalex:I107639228,University of Notre Dame,US,0.0008983758,333,4,4,3
+institution:openalex:I130238516,University of Minnesota,US,0.0008983474,334,2,2,2
+institution:openalex:I167027274,Nanjing Forestry University,CN,0.0008975203,335,2,4,3
+institution:openalex:I192455969,York University,CA,0.0008973676,336,4,5,2
+institution:openalex:I72816309,Drexel University,US,0.0008804608,337,5,5,2
+institution:openalex:I241749,University of Cambridge,GB,0.0008799306,338,5,5,3
+institution:openalex:I4210123185,Zhejiang Lab,CN,0.0008797616,339,4,4,2
+institution:openalex:I4210093996,Dolby (United States),US,0.0008754277,340,4,4,4
+institution:openalex:I102335020,Karlsruhe Institute of Technology,DE,0.0008749697,341,4,5,3
+institution:openalex:I4210107562,Semyung University,KR,0.0008723650,342,3,3,1
+institution:openalex:I4210140519,Korean Association Of Science and Technology Studies,KR,0.0008723650,343,3,3,1
+institution:openalex:I204136569,The Open University,GB,0.0008719930,344,3,3,1
+institution:openalex:I96852419,Capital Normal University,CN,0.0008706586,345,3,3,2
+institution:openalex:I154099455,Shandong University,CN,0.0008548558,346,6,6,3
+institution:openalex:I111950717,Macau University of Science and Technology,MO,0.0008546473,347,5,5,1
+institution:openalex:I177802217,University of Mannheim,DE,0.0008537121,348,5,5,1
+institution:openalex:I6469544,City University of Macau,MO,0.0008537121,349,5,5,1
+institution:openalex:I75059550,Zhejiang Gongshang University,CN,0.0008507291,350,5,6,2
+institution:openalex:I53964585,Weizmann Institute of Science,IL,0.0008476148,351,4,4,2
+institution:openalex:I4396570619,Great Bay University,CN,0.0008475172,352,4,5,2
+institution:openalex:I31746571,UNSW Sydney,AU,0.0008423361,353,5,6,3
+institution:openalex:I182722699,Shenzhen Polytechnic University,CN,0.0008377379,354,5,6,2
+institution:openalex:I2800287464,State Administration of Cultural Heritage,CN,0.0008370515,355,4,4,1
+institution:openalex:I4210111084,Chinese Academy of Cultural Heritage,CN,0.0008370515,356,4,4,1
+institution:openalex:I16097986,Universitat de València,ES,0.0008352159,357,3,3,1
+institution:openalex:I32762134,Harokopio University of Athens,GR,0.0008352159,358,3,3,1
+institution:openalex:I4210118731,National Observatory of Athens,GR,0.0008352159,359,3,3,1
+institution:openalex:I67415387,Lancaster University,GB,0.0008299573,360,6,6,2
+institution:openalex:I55712492,Zhejiang University of Technology,CN,0.0008225840,361,2,2,3
+institution:openalex:I135768898,Ritsumeikan University,JP,0.0008176552,362,2,2,2
+institution:openalex:I4210091436,Hochschule Bremerhaven,DE,0.0008152574,363,6,6,1
+institution:openalex:I9927081,Aalto University,FI,0.0008111460,364,3,3,2
+institution:openalex:I4403386650,Centre de Robotique,FR,0.0008102880,365,3,3,2
+institution:openalex:I25846049,National Tsing Hua University,TW,0.0008067736,366,4,4,3
+institution:openalex:I68947357,Université de Strasbourg,FR,0.0008064537,367,2,2,1
+institution:openalex:I143804889,Loughborough University,GB,0.0008037803,368,2,2,2
+institution:openalex:I205274468,Trinity College Dublin,IE,0.0008029912,369,3,4,2
+institution:openalex:I121883995,Johannes Kepler University of Linz,AT,0.0007996759,370,4,4,1
+institution:openalex:I185443292,Wayne State University,US,0.0007954501,371,3,5,4
+institution:openalex:I223532165,University of Utah,US,0.0007934867,372,4,4,3
+institution:openalex:I102134673,Linköping University,SE,0.0007868406,373,2,2,2
+institution:openalex:I66862912,Chalmers University of Technology,SE,0.0007868406,374,2,2,3
+institution:openalex:I4405260058,Simulation et Analyse de la morphogenèse in siliCo,FR,0.0007860521,375,1,1,1
+institution:openalex:I2801556517,Ruijin Hospital,CN,0.0007785877,376,5,5,1
+institution:openalex:I10535382,Chongqing University of Posts and Telecommunications,CN,0.0007782637,377,5,5,2
+institution:openalex:I165779595,The University of Melbourne,AU,0.0007736339,378,5,5,4
+institution:openalex:I140221134,Anhui Agricultural University,CN,0.0007721635,379,2,2,1
+institution:openalex:I39774598,Hefei University,CN,0.0007721635,380,2,2,1
+institution:openalex:I4210098034,Key Laboratory of Guangdong Province,CN,0.0007718152,381,5,5,2
+institution:openalex:I99464096,KU Leuven,BE,0.0007717687,382,5,5,6
+institution:openalex:I86987016,KTH Royal Institute of Technology,SE,0.0007666505,383,4,4,1
+institution:openalex:I4210139986,Microsoft (Switzerland),CH,0.0007605923,384,4,4,2
+institution:openalex:I55143463,University of Turin,IT,0.0007584250,385,4,4,1
+institution:openalex:I51601045,University of Bath,GB,0.0007562852,386,4,5,4
+institution:openalex:I145897649,Minzu University of China,CN,0.0007549601,387,4,4,1
+institution:openalex:I4210121405,Centre for Artificial Intelligence and Robotics,IN,0.0007532822,388,4,4,1
+institution:openalex:I9796191,University College of Applied Science,PS,0.0007532822,389,4,4,1
+institution:openalex:I114027177,University of North Carolina at Chapel Hill,US,0.0007532378,390,1,1,1
+institution:openalex:I79576946,University of Pennsylvania,US,0.0007504245,391,4,4,5
+institution:openalex:I4401726856,Xiaohongshu (Little Red Book) (China),CN,0.0007495307,392,3,3,2
+institution:openalex:I174216632,City University of New York,US,0.0007491508,393,3,3,1
+institution:openalex:I166416128,DEVCOM Army Research Laboratory,US,0.0007396424,394,2,2,1
+institution:openalex:I2802705668,United States Army Combat Capabilities Development Command,US,0.0007396424,395,2,2,1
+institution:openalex:I4210088792,United States Army,US,0.0007396424,396,2,2,1
+institution:openalex:I4210121838,Laboratoire Lorrain de Recherche en Informatique et ses Applications,FR,0.0007363103,397,4,4,1
+institution:openalex:I142108993,Southwest University,CN,0.0007325035,398,3,3,1
+institution:openalex:I4210095659,Peking University School and Hospital of Stomatology,CN,0.0007325035,399,3,3,1
+institution:openalex:I4210153776,Apple (United States),US,0.0007322092,400,3,3,3
+institution:openalex:I4210086894,"Research Center for Information Technology Innovation, Academia Sinica",TW,0.0007320478,401,2,2,1
+institution:openalex:I4210098366,"Institute of Information Science, Academia Sinica",TW,0.0007320478,402,2,2,1
+institution:openalex:I75027704,University of Tennessee at Knoxville,US,0.0007317101,403,2,2,1
+institution:openalex:I7947594,University of Maine,US,0.0007317101,404,2,2,1
+institution:openalex:I49835588,Macao Polytechnic University,MO,0.0007311228,405,4,4,1
+institution:openalex:I63548447,Lappeenranta-Lahti University of Technology,FI,0.0007311228,406,4,4,1
+institution:openalex:I2799736854,Nanjing Institute of Technology,CN,0.0007275410,407,2,3,2
+institution:openalex:I114090438,Goethe University Frankfurt,DE,0.0007271241,408,3,3,1
+institution:openalex:I4392021250,State Key Laboratory of Networking and Switching Technology,CN,0.0007235908,409,4,5,4
+institution:openalex:I27804330,Brown University,US,0.0007172012,410,4,4,3
+institution:openalex:I4210138186,Wuhan National Laboratory for Optoelectronics,CN,0.0007164005,411,3,4,2
+institution:openalex:I172780181,University of the Punjab,PK,0.0007141314,412,2,2,1
+institution:openalex:I4405259444,Adelaide University,AU,0.0007104984,413,4,4,1
+institution:openalex:I9224756,Northeastern University,CN,0.0007093964,414,4,4,2
+institution:openalex:I3124489027,Samara National Research University,RU,0.0007092834,415,3,3,1
+institution:openalex:I4387153096,Computer Vision Center,ES,0.0007017104,416,4,4,1
+institution:openalex:I71999127,Universitat de Barcelona,ES,0.0007017104,417,4,4,1
+institution:openalex:I141445968,Ton Duc Thang University,VN,0.0007005404,418,3,3,1
+institution:openalex:I75689368,Communication University of China,CN,0.0006928468,419,4,4,3
+institution:openalex:I120158604,Kunsan National University,KR,0.0006863983,420,2,2,1
+institution:openalex:I57664883,Ajou University,KR,0.0006863983,421,2,2,1
+institution:openalex:I122411786,California Institute of Technology,US,0.0006845443,422,3,3,4
+institution:openalex:I202963720,University of St.Gallen,CH,0.0006829588,423,3,3,1
+institution:openalex:I2801994115,European Space Agency,FR,0.0006829588,424,3,3,1
+institution:openalex:I111599522,Jiangnan University,CN,0.0006793565,425,4,4,2
+institution:openalex:I2800091995,West China Medical Center of Sichuan University,CN,0.0006786358,426,4,4,1
+institution:openalex:I4210089761,West China Hospital of Sichuan University,CN,0.0006786358,427,4,4,1
+institution:openalex:I157386601,North South University,BD,0.0006734335,428,4,4,1
+institution:openalex:I180670191,"University of California, San Francisco",US,0.0006714025,429,3,3,1
+institution:openalex:I134656947,Esslingen University of Applied Sciences,DE,0.0006670549,430,2,2,1
+institution:openalex:I168639165,Singapore Institute of Technology,SG,0.0006619625,431,4,4,3
+institution:openalex:I4210159266,Mitsubishi Electric (United States),US,0.0006599342,432,2,2,1
+institution:openalex:I4405253225,Mitsubishi Electric Research Laboratories (United States),US,0.0006599342,433,2,2,1
+institution:openalex:I161046081,University of Freiburg,DE,0.0006573474,434,2,3,2
+institution:openalex:I4210087915,Massachusetts General Hospital,US,0.0006513871,435,1,2,2
+institution:openalex:I29739308,Guangxi Normal University,CN,0.0006496316,436,3,3,1
+institution:openalex:I142740786,University of Louisville,US,0.0006482484,437,2,2,1
+institution:openalex:I48780066,Shenyang University of Chemical Technology,CN,0.0006482484,438,2,2,1
+institution:openalex:I91712215,Saarland University,DE,0.0006403748,439,2,2,2
+institution:openalex:I56067802,Université de Rennes,FR,0.0006389297,440,2,2,1
+institution:openalex:I4577782,Technische Universität Berlin,DE,0.0006386387,441,2,2,2
+institution:openalex:I4210148944,Dà-Jiāng Innovations Science and Technology (China),CN,0.0006386310,442,4,4,2
+institution:openalex:I4391767781,State Key Laboratory of Software Development Environment,CN,0.0006367067,443,3,3,1
+institution:openalex:I129043915,University of Udine,IT,0.0006318316,444,1,1,1
+institution:openalex:I168864056,Bilkent University,TR,0.0006314232,445,1,1,1
+institution:openalex:I1283155146,Panasonic Holdings Corporation (Japan),JP,0.0006303105,446,2,2,1
+institution:openalex:I4210106192,Technische Hochschule Ingolstadt,DE,0.0006294381,447,2,2,1
+institution:openalex:I4210111151,Fraunhofer Institute for Transportation and Infrastructure Systems,DE,0.0006294381,448,2,2,2
+institution:openalex:I161346416,Jimei University,CN,0.0006288944,449,3,3,1
+institution:openalex:I7882870,University of Glasgow,GB,0.0006288944,450,3,3,1
+institution:openalex:I94624287,University of Twente,NL,0.0006285527,451,2,2,1
+institution:openalex:I4210156404,Institute of Information Engineering,CN,0.0006284822,452,3,3,1
+institution:openalex:I4405274904,China Mobile Research Institute,CN,0.0006281406,453,4,4,2
+institution:openalex:I4405259049,Shanghai Qi Zhi Institute,CN,0.0006280058,454,4,4,1
+institution:openalex:I91044093,Zayed University,AE,0.0006271641,455,3,3,1
+institution:openalex:I36234482,University of Bristol,GB,0.0006214048,456,2,2,1
+institution:openalex:I44504214,Czech Technical University in Prague,CZ,0.0006214048,457,2,2,3
+institution:openalex:I74775410,Rice University,US,0.0006179160,458,2,2,2
+institution:openalex:I24676775,Indian Institute of Technology Madras,IN,0.0006179043,459,2,2,3
+institution:openalex:I4400009020,Institute of Science Tokyo,JP,0.0006178956,460,2,2,1
+institution:openalex:I73613424,National Institute of Advanced Industrial Science and Technology,JP,0.0006178956,461,2,2,2
+institution:openalex:I4400600977,Posts and Telecommunications Institute of Technology,VN,0.0006133909,462,1,1,1
+institution:openalex:I4401726870,Didi Chuxing (China),CN,0.0006128500,463,4,4,2
+institution:openalex:I39804081,Sorbonne Université,FR,0.0006128280,464,2,2,1
+institution:openalex:I27429435,Kyoto Institute of Technology,JP,0.0006119753,465,2,2,1
+institution:openalex:I2803209242,University of California System,US,0.0006116590,466,4,4,1
+institution:openalex:I110378019,Southern Illinois University Carbondale,US,0.0006094844,467,1,1,1
+institution:openalex:I138689650,University of Padua,IT,0.0006080184,468,1,2,2
+institution:openalex:I84218800,"University of California, Davis",US,0.0006063465,469,3,3,2
+institution:openalex:I20089843,Princeton University,US,0.0006056009,470,3,3,2
+institution:openalex:I4401726936,Deepglint (China),CN,0.0006001915,471,3,3,1
+institution:openalex:I1282311441,Lawrence Livermore National Laboratory,US,0.0005998518,472,2,2,2
+institution:openalex:I4210119109,Indiana University Bloomington,US,0.0005963387,473,1,1,1
+institution:openalex:I4210100283,"Laboratoire des Sciences de l'Ingénieur, de l'Informatique et de l'Imagerie",FR,0.0005926174,474,1,1,1
+institution:openalex:I200650556,University of Agder,NO,0.0005923614,475,2,2,1
+institution:openalex:I204337017,Aarhus University,DK,0.0005923614,476,2,2,1
+institution:openalex:I186143895,Lehigh University,US,0.0005910720,477,3,3,1
+institution:openalex:I25757504,China University of Mining and Technology,CN,0.0005894101,478,3,3,1
+institution:openalex:I33256026,German Research Centre for Artificial Intelligence,DE,0.0005886050,479,3,3,2
+institution:openalex:I3004594783,Institute of High Performance Computing,SG,0.0005884352,480,3,3,2
+institution:openalex:I255234318,Universidad de Zaragoza,ES,0.0005878201,481,3,3,2
+institution:openalex:I113940042,Shanghai University,CN,0.0005856967,482,3,3,4
+institution:openalex:I125749732,Western University,CA,0.0005841581,483,3,3,1
+institution:openalex:I180949307,Illinois Institute of Technology,US,0.0005832160,484,2,2,2
+institution:openalex:I39422238,University of Illinois Chicago,US,0.0005832160,485,2,2,2
+institution:openalex:I4405263171,City University of Hong Kong (Dongguan),CN,0.0005794158,486,3,3,1
+institution:openalex:I4210156165,Lenovo (China),CN,0.0005787159,487,3,3,1
+institution:openalex:I4400573310,Hangzhou City University,CN,0.0005772849,488,1,1,1
+institution:openalex:I120250893,New York University Abu Dhabi,AE,0.0005757974,489,3,3,1
+institution:openalex:I75917431,Nara Institute of Science and Technology,JP,0.0005751902,490,1,1,1
+institution:openalex:I4210158522,PLA Academy of Military Science,CN,0.0005710472,491,3,3,1
+institution:openalex:I154570441,"University of California, Santa Barbara",US,0.0005701896,492,2,2,2
+institution:openalex:I169199633,Aston University,GB,0.0005692933,493,1,1,1
+institution:openalex:I2802519937,Institut de Recherche en Informatique et Systèmes Aléatoires,FR,0.0005690165,494,1,1,1
+institution:openalex:I4405260104,MIMETIC: Analysis-Synthesis Approach for Virtual Human Simulation,FR,0.0005690165,495,1,1,1
+institution:openalex:I119045251,Huaqiao University,CN,0.0005665918,496,3,3,1
+institution:openalex:I4210091137,NetEase (China),CN,0.0005655465,497,3,3,1
+institution:openalex:I67900169,Chung-Ang University,KR,0.0005616713,498,1,2,2
+institution:openalex:I4210131650,Korea Electronics Technology Institute,KR,0.0005577654,499,2,2,1
+institution:openalex:I4210137199,Aerospace Information Research Institute,CN,0.0005564403,500,3,3,1
+institution:openalex:I4210099586,Shenzhen Research Institute of Big Data,CN,0.0005503183,501,3,3,1
+institution:openalex:I78757542,University of Newcastle Australia,AU,0.0005499631,502,3,3,1
+institution:openalex:I63190737,"University at Buffalo, State University of New York",US,0.0005388994,503,2,2,3
+institution:openalex:I4210156221,Allen Institute for Artificial Intelligence,US,0.0005375049,504,2,2,2
+institution:openalex:I81007117,Lucerne University of Applied Sciences and Arts,CH,0.0005357265,505,3,3,1
+institution:openalex:I135310074,University of Wisconsin–Madison,US,0.0005337825,506,3,3,4
+institution:openalex:I4401726921,Cloudwalk (China),CN,0.0005294502,507,3,3,1
+institution:openalex:I107672454,Dartmouth College,US,0.0005266267,508,2,3,2
+institution:openalex:I103635307,"University of California, Riverside",US,0.0005243669,509,2,2,2
+institution:openalex:I29607241,École Normale Supérieure - PSL,FR,0.0005235393,510,2,2,2
+institution:openalex:I166337079,Queen Mary University of London,GB,0.0005224945,511,3,3,2
+institution:openalex:I201841394,Université Côte d'Azur,FR,0.0005216082,512,1,1,1
+institution:openalex:I40963666,Central China Normal University,CN,0.0005214521,513,3,3,1
+institution:openalex:I4401726934,IFlyTek (China),CN,0.0005206334,514,2,2,1
+institution:openalex:I108403487,Warsaw University of Technology,PL,0.0005159799,515,1,1,1
+institution:openalex:I4210152518,Laboratoire d'Informatique Gaspard-Monge,FR,0.0005159799,516,1,1,1
+institution:openalex:I1314466530,Tokai University,JP,0.0005157237,517,2,2,1
+institution:openalex:I901861585,Vanderbilt University Medical Center,US,0.0005082222,518,2,2,1
+institution:openalex:I100066346,University of Stuttgart,DE,0.0005064889,519,2,2,2
+institution:openalex:I23923803,University of Exeter,GB,0.0005059113,520,2,2,1
+institution:openalex:I149704539,Deakin University,AU,0.0004999934,521,2,2,1
+institution:openalex:I4210167297,IBM Research - Haifa,IL,0.0004979963,522,1,1,1
+institution:openalex:I1317621060,Indian Institute of Technology Guwahati,IN,0.0004970034,523,2,2,1
+institution:openalex:I154425047,University of Alberta,CA,0.0004955431,524,2,2,1
+institution:openalex:I39063666,University of Catania,IT,0.0004925301,525,1,1,1
+institution:openalex:I4388482657,Shenzhen MSU-BIT University,CN,0.0004919090,526,2,2,1
+institution:openalex:I5023651,McGill University,CA,0.0004851444,527,2,2,1
+institution:openalex:I43406934,Université Laval,CA,0.0004829267,528,1,2,2
+institution:openalex:I65181880,Indian Institute of Technology Hyderabad,IN,0.0004828523,529,2,2,1
+institution:openalex:I7495430,Idiap Research Institute,CH,0.0004781323,530,2,2,1
+institution:openalex:I180662265,China Mobile (China),CN,0.0004767589,531,2,2,1
+institution:openalex:I102345215,Xihua University,CN,0.0004763543,532,2,2,1
+institution:openalex:I189210763,Yunnan University,CN,0.0004757553,533,2,2,1
+institution:openalex:I4399598474,China University of Mining and Technology - Beijing,CN,0.0004743733,534,1,1,1
+institution:openalex:I8679417,Hong Kong Metropolitan University,HK,0.0004711069,535,2,2,1
+institution:openalex:I3129496460,Lishui University,CN,0.0004699572,536,2,2,1
+institution:openalex:I117222138,Abu Dhabi University,AE,0.0004687484,537,1,1,1
+institution:openalex:I4405280064,Guangzhou Institute of Technology,CN,0.0004676279,538,2,2,1
+institution:openalex:I173759888,Hunan Normal University,CN,0.0004672684,539,2,2,1
+institution:openalex:I98381234,University of Oulu,FI,0.0004661284,540,2,2,1
+institution:openalex:I126307644,University of Iowa,US,0.0004657863,541,1,1,1
+institution:openalex:I4210137033,Istituto di Matematica Applicata e Tecnologie Informatiche,IT,0.0004657863,542,1,1,1
+institution:openalex:I93477617,Huizhou University,CN,0.0004653923,543,2,2,1
+institution:openalex:I142078773,Shenyang Institute of Automation,CN,0.0004625589,544,2,2,1
+institution:openalex:I70886390,Karlsruhe University of Applied Sciences,DE,0.0004623463,545,2,2,1
+institution:openalex:I159948400,Jinan University,CN,0.0004603988,546,2,2,2
+institution:openalex:I16835326,University of St Andrews,GB,0.0004603194,547,2,2,1
+institution:openalex:I111088046,Boston University,US,0.0004579470,548,2,2,3
+institution:openalex:I146620803,Wenzhou University,CN,0.0004568877,549,2,2,1
+institution:openalex:I204824540,University of Wollongong,AU,0.0004549237,550,2,2,1
+institution:openalex:I25355098,Chang'an University,CN,0.0004546909,551,2,2,2
+institution:openalex:I13591777,University of Nottingham Ningbo China,CN,0.0004539412,552,2,2,1
+institution:openalex:I4387153582,University of Technology Nuremberg,DE,0.0004524333,553,1,1,1
+institution:openalex:I43439940,University of Southampton,GB,0.0004523092,554,2,2,1
+institution:openalex:I4210148201,Ho Chi Minh City University of Technology and Engineering,VN,0.0004518958,555,1,1,1
+institution:openalex:I12079687,Edith Cowan University,AU,0.0004518742,556,2,2,1
+institution:openalex:I2251713219,NTT (Japan),JP,0.0004506525,557,1,1,1
+institution:openalex:I133731052,University of Helsinki,FI,0.0004494376,558,2,2,1
+institution:openalex:I30771326,Italian Institute of Technology,IT,0.0004488383,559,1,1,1
+institution:openalex:I31683504,Beijing Forestry University,CN,0.0004482537,560,2,2,1
+institution:openalex:I4210118728,State Key Laboratory of Information Engineering in Surveying Mapping and Remote Sensing,CN,0.0004482537,561,2,2,1
+institution:openalex:I4210165649,China Coal Research Institute (China),CN,0.0004482537,562,2,2,1
+institution:openalex:I121820613,Louisiana State University,US,0.0004471874,563,2,2,1
+institution:openalex:I4391767838,State Key Laboratory of Industrial Control Technology,CN,0.0004431977,564,2,2,1
+institution:openalex:I4210139030,Samsung (India),IN,0.0004430643,565,1,1,1
+institution:openalex:I135237710,Zhejiang Normal University,CN,0.0004416636,566,2,2,1
+institution:openalex:I137902535,North Carolina State University,US,0.0004353285,567,2,2,1
+institution:openalex:I116265982,Qinghai University,CN,0.0004347429,568,2,2,1
+institution:openalex:I91807558,National Cheng Kung University,TW,0.0004321298,569,2,2,1
+institution:openalex:I4405270501,Centre for Perceptual and Interactive Intelligence,HK,0.0004226468,570,2,2,1
+institution:openalex:I927504317,Nanchang Hangkong University,CN,0.0004215536,571,1,1,1
+institution:openalex:I84653119,Academia Sinica,TW,0.0004209275,572,1,1,1
+institution:openalex:I127108677,Eastern Institute of Technology,NZ,0.0004186791,573,2,2,1
+institution:openalex:I2802326326,The University of Texas Rio Grande Valley,US,0.0004185916,574,1,1,1
+institution:openalex:I4405259410,Meituan (China),CN,0.0004174463,575,2,2,2
+institution:openalex:I2250865144,TCL (China),CN,0.0004156965,576,2,2,1
+institution:openalex:I1334627681,Jet Propulsion Laboratory,US,0.0004086784,577,1,1,1
+institution:openalex:I150468666,Emory University,US,0.0004084725,578,1,1,1
+institution:openalex:I39534123,Gwangju Institute of Science and Technology,KR,0.0004084725,579,1,1,1
+institution:openalex:I4405253057,Istraživačko-razvojni institut za veštačku inteligenciju Srbije,RS,0.0004071924,580,1,1,1
+institution:openalex:I76835614,University of Missouri,US,0.0004026484,581,1,1,1
+institution:openalex:I80947539,Fuzhou University,CN,0.0003988467,582,1,1,1
+institution:openalex:I4210161052,Korea University,JP,0.0003973036,583,1,1,1
+institution:openalex:I86501945,University of Delaware,US,0.0003948651,584,1,1,1
+institution:openalex:I173911158,Iowa State University,US,0.0003941638,585,1,1,1
+institution:openalex:I4210162190,"China University of Petroleum, East China",CN,0.0003910126,586,1,1,2
+institution:openalex:I191879574,Inha University,KR,0.0003900144,587,1,1,1
+institution:openalex:I4210092658,Harvard–MIT Division of Health Sciences and Technology,US,0.0003868394,588,1,1,1
+institution:openalex:I26538001,San Diego State University,US,0.0003861571,589,1,1,1
+institution:openalex:I11983389,Manchester Metropolitan University,GB,0.0003860383,590,1,1,1
+institution:openalex:I1338503839,Corning (United States),US,0.0003848162,591,1,1,1
+institution:openalex:I1283473643,Honda (Japan),JP,0.0003836766,592,1,1,1
+institution:openalex:I4405273128,"Honda Research Institute Japan Co., Ltd. (Japan)",JP,0.0003836766,593,1,1,1
+institution:openalex:I34949971,University of Jinan,CN,0.0003822523,594,1,1,1
+institution:openalex:I135714990,North University of China,CN,0.0003819868,595,1,1,1
+institution:openalex:I2799853436,Johns Hopkins Medicine,US,0.0003794622,596,1,1,1
+institution:openalex:I126231945,Queen's University Belfast,GB,0.0003777432,597,1,1,1
+institution:openalex:I219388962,University of Wrocław,PL,0.0003777432,598,1,1,1
+institution:openalex:I37574244,Sichuan Agricultural University,CN,0.0003771598,599,1,1,1
+institution:openalex:I195740183,University of Moratuwa,LK,0.0003758469,600,1,1,1
+institution:openalex:I71267560,University of Naples Federico II,IT,0.0003727669,601,1,1,1
+institution:openalex:I4210107353,NEC (United States),US,0.0003727428,602,1,1,1
+institution:openalex:I4210100430,Google (Switzerland),CH,0.0003722487,603,1,1,2
+institution:openalex:I59270414,Indian Institute of Science Bangalore,IN,0.0003711333,604,1,1,2
+institution:openalex:I125133608,Royal Bank of Canada,CA,0.0003652244,605,1,1,1
+institution:openalex:I151746483,University of Waterloo,CA,0.0003652244,606,1,1,1
+institution:openalex:I2818286,LG (United States),US,0.0003652244,607,1,1,1
+institution:openalex:I4210131320,LG (South Korea),KR,0.0003652244,608,1,1,1
+institution:openalex:I187400657,South China Normal University,CN,0.0003642719,609,1,1,2
+institution:openalex:I31512782,Technische Universität Darmstadt,DE,0.0003619269,610,1,1,2
+institution:openalex:I4210153049,Vidyasirimedhi Institute of Science and Technology,TH,0.0003584964,611,1,1,1
+institution:openalex:I4210128284,"Institute of Optics and Electronics, Chinese Academy of Sciences",CN,0.0003550199,612,1,1,1
+institution:openalex:I4210149211,Institute of Semiconductors,CN,0.0003537964,613,1,1,1
+institution:openalex:I168879160,Zhejiang University of Science and Technology,CN,0.0003535692,614,1,1,1
+institution:openalex:I124357947,University of London,GB,0.0003530173,615,1,1,1
+institution:openalex:I38877650,Zhengzhou University,CN,0.0003530173,616,1,1,1
+institution:openalex:I4401726869,"City St George's, University of London",GB,0.0003530173,617,1,1,1
+institution:openalex:I36326968,InterDigital (United States),US,0.0003525579,618,1,1,1
+institution:openalex:I146399215,University of Tsukuba,JP,0.0003454565,619,1,1,1
+institution:openalex:I4405286623,"Center for Computational Sciences, University of Tsukuba",JP,0.0003454565,620,1,1,1
+institution:openalex:I193352282,Daegu Gyeongbuk Institute of Science and Technology,KR,0.0003451535,621,1,1,2
+institution:openalex:I116121188,Dolby (Netherlands),NL,0.0003446467,622,1,1,2
+institution:openalex:I4210128801,Helmholtz Center for Information Security,DE,0.0003446467,623,1,1,1
+institution:openalex:I80143920,Shandong University of Science and Technology,CN,0.0003398172,624,1,1,1
+institution:openalex:I4401726915,Zhipu AI (China),CN,0.0003383385,625,1,1,1
+institution:openalex:I4405262974,"Contemporary Amperex Technology Co., Limited.",CN,0.0003382415,626,1,1,1
+institution:openalex:I4210108461,Kingsoft (China),CN,0.0003377800,627,1,1,1
+institution:openalex:I4210155232,Fiberhome Technology Group (China),CN,0.0003377800,628,1,1,1
+institution:openalex:I4401726822,Ping An (China),CN,0.0003377800,629,1,1,1
+institution:openalex:I4405287589,Honor Device (China),CN,0.0003377800,630,1,1,1
+institution:openalex:I4210108629,Computer Network Information Center,CN,0.0003358534,631,1,1,1
+institution:openalex:I96733725,Shanghai Maritime University,CN,0.0003353492,632,1,1,1
+institution:openalex:I16038530,Aberystwyth University,GB,0.0003344174,633,1,1,1
+institution:openalex:I38706770,Guilin University of Technology,CN,0.0003336346,634,1,1,1
+institution:openalex:I4405272287,Guangdong Province Key Laboratory of Information Security Technology,CN,0.0003327955,635,1,1,1
+institution:openalex:I4210100976,BOE Technology Group (China),CN,0.0003318919,636,1,1,1
+institution:openalex:I4210155350,Purple Mountain Laboratories,CN,0.0003318919,637,1,1,1
+institution:openalex:I4405260255,StepFun AI (China),CN,0.0003318919,638,1,1,1
+institution:openalex:I3020783763,Asus (Taiwan),TW,0.0003295545,639,1,1,1
+institution:openalex:I4405278236,Institute of Data Science,SG,0.0003295545,640,1,1,1
+institution:openalex:I4210112812,National Supercomputing Center in Shenzhen,CN,0.0003293577,641,1,1,1
+institution:openalex:I130769515,Pennsylvania State University,US,0.0003287436,642,1,1,2
+institution:openalex:I1328775524,Zhejiang Sci-Tech University,CN,0.0003287436,643,1,1,1
+institution:openalex:I3018263800,Huzhou Normal University,CN,0.0003287436,644,1,1,1
+institution:openalex:I4210158318,Second Affiliated Hospital of Zhejiang University,CN,0.0003287436,645,1,1,1
+institution:openalex:I4401727007,Hikvision (China),CN,0.0003287436,646,1,1,1
+institution:openalex:I4405283751,Deep Space Exploration Laboratory,CN,0.0003265725,647,1,1,2
+institution:openalex:I9086337,Taiyuan University of Technology,CN,0.0003265725,648,1,1,1
+institution:openalex:I70349855,Vietnam Academy of Science and Technology,VN,0.0003239631,649,1,1,1
+institution:openalex:I75421653,University of Missouri–Kansas City,US,0.0003232846,650,1,1,1
+institution:openalex:I4210097354,Sun Yat-sen Memorial Hospital,CN,0.0003209758,651,1,1,1
+institution:openalex:I10660446,Kunming University of Science and Technology,CN,0.0002276867,652,0,0,1
+institution:openalex:I111277659,Chonnam National University,KR,0.0002276867,653,0,0,1
+institution:openalex:I114112103,Leibniz University Hannover,DE,0.0002276867,654,0,0,1
+institution:openalex:I118118575,New Jersey Institute of Technology,US,0.0002276867,655,0,0,1
+institution:openalex:I118564535,University of Bern,CH,0.0002276867,656,0,0,1
+institution:openalex:I132153292,Indian Institute of Technology Patna,IN,0.0002276867,657,0,0,1
+institution:openalex:I133529467,Sharif University of Technology,IR,0.0002276867,658,0,0,1
+institution:openalex:I138898306,Reichman University,IL,0.0002276867,659,0,0,1
+institution:openalex:I138925566,Ewha Womans University,KR,0.0002276867,660,0,0,2
+institution:openalex:I141883831,Instituto Nacional de Matemática Pura e Aplicada,BR,0.0002276867,661,0,0,1
+institution:openalex:I142476485,École Polytechnique,FR,0.0002276867,662,0,0,1
+institution:openalex:I143868143,Anhui University,CN,0.0002276867,663,0,0,1
+institution:openalex:I153976015,University of Ljubljana,SI,0.0002276867,664,0,0,1
+institution:openalex:I154130895,University of Auckland,NZ,0.0002276867,665,0,0,1
+institution:openalex:I160993911,Queensland University of Technology,AU,0.0002276867,666,0,0,1
+institution:openalex:I162714631,George Mason University,US,0.0002276867,667,0,0,1
+institution:openalex:I165799507,Rensselaer Polytechnic Institute,US,0.0002276867,668,0,0,1
+institution:openalex:I177477856,Politecnico di Torino,IT,0.0002276867,669,0,0,1
+institution:openalex:I181877577,Shanxi University,CN,0.0002276867,670,0,0,1
+institution:openalex:I184597095,National Institute of Informatics,JP,0.0002276867,671,0,0,1
+institution:openalex:I187531555,Lund University,SE,0.0002276867,672,0,0,1
+institution:openalex:I189196454,The University of Texas at Arlington,US,0.0002276867,673,0,0,1
+institution:openalex:I190249584,Universität Innsbruck,AT,0.0002276867,674,0,0,1
+institution:openalex:I200870766,Brookhaven National Laboratory,US,0.0002276867,675,0,0,1
+institution:openalex:I21370196,Aristotle University of Thessaloniki,GR,0.0002276867,676,0,0,1
+institution:openalex:I24062138,Konkuk University,KR,0.0002276867,677,0,0,1
+institution:openalex:I28407311,University of Manchester,GB,0.0002276867,678,0,0,1
+institution:openalex:I37802460,Northwest University,CN,0.0002276867,679,0,0,1
+institution:openalex:I4210115038,Huawei Technologies (Canada),CA,0.0002276867,680,0,0,1
+institution:openalex:I4210133377,Centre d'Imagerie BioMedicale,CH,0.0002276867,681,0,0,1
+institution:openalex:I4210134318,University of Technology,RU,0.0002276867,682,0,0,1
+institution:openalex:I4210139461,Laboratoire d'Informatique de l'École Polytechnique,FR,0.0002276867,683,0,0,1
+institution:openalex:I4210155607,Laboratoire d'Informatique en Images et Systèmes d'Information,FR,0.0002276867,684,0,0,1
+institution:openalex:I4210160618,Huawei Technologies (United Kingdom),GB,0.0002276867,685,0,0,1
+institution:openalex:I4391768078,State Key Laboratory of New Technology of Computer Software,CN,0.0002276867,686,0,0,1
+institution:openalex:I4405277059,VNU University of Engineering and Technology,VN,0.0002276867,687,0,0,1
+institution:openalex:I48566637,Ulsan National Institute of Science and Technology,KR,0.0002276867,688,0,0,3
+institution:openalex:I48633490,Mass General Brigham,US,0.0002276867,689,0,0,1
+institution:openalex:I51556381,University of Virginia,US,0.0002276867,690,0,0,1
+institution:openalex:I52099693,University of York,GB,0.0002276867,691,0,0,1
+institution:openalex:I56404289,Indian Institute of Technology BHU,IN,0.0002276867,692,0,0,2
+institution:openalex:I59028903,Ocean University of China,CN,0.0002276867,693,0,0,1
+institution:openalex:I64189192,"International Institute of Information Technology, Hyderabad",IN,0.0002276867,694,0,0,1
+institution:openalex:I67031392,Carleton University,CA,0.0002276867,695,0,0,1
+institution:openalex:I68891433,Indian Institute of Technology Delhi,IN,0.0002276867,696,0,0,1
+institution:openalex:I70931966,Université de Montréal,CA,0.0002276867,697,0,0,1
+institution:openalex:I74788687,Comenius University Bratislava,SK,0.0002276867,698,0,0,1
+institution:openalex:I78715868,University of Arkansas at Fayetteville,US,0.0002276867,699,0,0,1
+institution:openalex:I861853513,Sapienza University of Rome,IT,0.0002276867,700,0,0,1
+institution:openalex:I92403157,University of Science and Technology Beijing,CN,0.0002276867,701,0,0,1
+institution:openalex:I95674353,UCLouvain,BE,0.0002276867,702,0,0,1
+institution:openalex:I98285908,The University of Osaka,JP,0.0002276867,703,0,0,1

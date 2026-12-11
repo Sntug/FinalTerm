@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "source_snapshot_id": "snapshot:v2:43ba5a5e4faebb3d4c21527749fa6a43d2439a4adb98ff16d186c8be9b5ca848",
+  "new_snapshot_id": "snapshot:v2:dbbb5daa7e1311221309fed6faf309b5edcacb7fc641f02116b55645165923b9",
+  "papers": 350,
+  "CVF_authorship_occurrences": 2350,
+  "all_existing_author_and_institution_links_preserved": true,
+  "all_frozen_paper_fields_and_texts_preserved": true,
+  "raw_CVF_and_Work_name_bindings_checked": 988,
+  "new_identity_links": 854,
+  "affiliation_groups_added": 680,
+  "papers_with_author": 319,
+  "papers_with_affiliation": 285,
+  "papers_all_authors_resolved": 196,
+  "remaining_no_author": 31,
+  "remaining_no_affiliation": 65,
+  "manual_identity_precision_measured": false,
+  "holdout_annotation_or_NLP_opened": false,
+  "B_adjudication_used": false
+}

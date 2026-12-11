@@ -1,0 +1,125 @@
+{
+  "version": "topic-coverage-c0-r2-A-check-v1",
+  "base_commit": "6a90abb74f1c34748c7a5072573f50aa2a766765",
+  "supplement_rows": 194,
+  "new_unique_ids": 83,
+  "total_exclusion_rows": 4890,
+  "total_excluded_papers": 789,
+  "eligible_papers": 961,
+  "minimum_N_h": 81,
+  "strata": [
+    {
+      "N_h": 87,
+      "v4_has_topic": false,
+      "venue_edition": "CVPR2024"
+    },
+    {
+      "N_h": 104,
+      "v4_has_topic": true,
+      "venue_edition": "CVPR2024"
+    },
+    {
+      "N_h": 93,
+      "v4_has_topic": false,
+      "venue_edition": "CVPR2025"
+    },
+    {
+      "N_h": 101,
+      "v4_has_topic": true,
+      "venue_edition": "CVPR2025"
+    },
+    {
+      "N_h": 99,
+      "v4_has_topic": false,
+      "venue_edition": "CVPR2026"
+    },
+    {
+      "N_h": 96,
+      "v4_has_topic": true,
+      "venue_edition": "CVPR2026"
+    },
+    {
+      "N_h": 81,
+      "v4_has_topic": false,
+      "venue_edition": "ICCV2023"
+    },
+    {
+      "N_h": 112,
+      "v4_has_topic": true,
+      "venue_edition": "ICCV2023"
+    },
+    {
+      "N_h": 84,
+      "v4_has_topic": false,
+      "venue_edition": "ICCV2025"
+    },
+    {
+      "N_h": 104,
+      "v4_has_topic": true,
+      "venue_edition": "ICCV2025"
+    }
+  ],
+  "inventory_unchanged": true,
+  "replay_matches": true,
+  "original_source_checks": [
+    {
+      "path": "outputs/trend/acceptance_B/c3_crosscheck.json",
+      "status": "matches_raw_or_LF"
+    },
+    {
+      "path": "outputs/trend/acceptance_B/d4_identity_B.csv",
+      "status": "matches_raw_or_LF"
+    },
+    {
+      "path": "outputs/trend/rag_manual_B/manual_review.csv",
+      "status": "matches_raw_or_LF"
+    },
+    {
+      "path": "outputs/trend/rag_manual_B/manual_review_filled.csv",
+      "status": "matches_raw_or_LF"
+    },
+    {
+      "path": "outputs/trend/v4_cov/audit/annotations_B_dev.csv",
+      "status": "not_available_locally_B_attestation_required"
+    },
+    {
+      "path": "outputs/trend/v4_cov/audit/dev_ids.csv",
+      "status": "not_available_locally_B_attestation_required"
+    },
+    {
+      "path": "outputs/trend/v4_cov/audit/findings_iccv.csv",
+      "status": "not_available_locally_B_attestation_required"
+    }
+  ],
+  "supplement_provenance": "source_row addresses the supplied CSV, not original sources; original path/hash retained in the supplied CSV",
+  "receipt_hashes": {
+    "inventory_sha256": "ddac43272a03691038c8590b5328e07a4523ef223bdcec683828708bd0d90aa2",
+    "exclusions_sha256": "d188cd19746a4bec465c091dba30ba5535300ec136038b7625a3f071af06fb1d",
+    "protocol_sha256": "4108296ac776ad00a22cd8a71be2b27fd73c000b265d5a222fcd915efe56019a"
+  },
+  "dataset_policy": "A confirms the dataset/version policy relayed from B by the user; annotation resolution only, no dictionary/ID changes",
+  "joint_C0": "pending actual A/B exposure receipt and B sample lock",
+  "sample_selected": false,
+  "holdout_content_opened": false,
+  "human_gold_created": false,
+  "tests": {
+    "command": "python -m unittest quality.checks.test_topic_coverage",
+    "python": "3.12.10",
+    "passed": 24,
+    "total": 24,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "historical_baseline_suites": "Unchanged from 6a90abb7: NLP/gold 106/106 pass; broad quality 1 failure, 5 errors, 6 skips. Not rerun for data/config-only revision.",
+  "artifacts_sha256_lf": {
+    "config/a_topic_coverage_v5_c0_r2.json": "d3d46917af4c7b7935f8240a57839520dbc91771d429d7b6486b9986b8abd472",
+    "docs/TOPIC_COVERAGE_A.md": "ac3546b741cc4241c7c9b084341927399927c258842f4f828e93accd722437b4",
+    "outputs/trend/v5/audit/c0_r2/exposure_exclusions.csv": "d188cd19746a4bec465c091dba30ba5535300ec136038b7625a3f071af06fb1d",
+    "outputs/trend/v5/audit/c0_r2/exposure_history_ids.csv": "a8573cd79f595643ad4e23e8250b408d721a4f738dcc42be21bb4d945bf265d8",
+    "outputs/trend/v5/audit/c0_r2/exposure_supplement_B.csv": "f41ff32984a54c4c98d6ca0cf654b10d6876d22731e021d9decbdb926747c4e2",
+    "outputs/trend/v5/audit/c0_r2/inventory_a.csv": "ddac43272a03691038c8590b5328e07a4523ef223bdcec683828708bd0d90aa2",
+    "outputs/trend/v5/audit/c0_r2/protocol.json": "4108296ac776ad00a22cd8a71be2b27fd73c000b265d5a222fcd915efe56019a",
+    "outputs/trend/v5/audit/c0_r2/tests_topic_coverage.log": "f212f7bab32bf31790a7b4b6eaf2c35058a1616687f5781a2ebb3a8b3114e08e"
+  }
+}

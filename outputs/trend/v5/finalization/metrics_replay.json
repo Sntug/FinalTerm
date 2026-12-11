@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "mode": "verify",
+  "files_unchanged": 117,
+  "model_calls": 0,
+  "read_only": true,
+  "results": {
+    "H10a": {
+      "passed": true,
+      "mode": "verify",
+      "files": 7,
+      "model_calls": 0
+    },
+    "H11": {
+      "passed": true,
+      "mode": "verify",
+      "snapshot_id": "snapshot:v2:6aa9a4162c6383b26326c0def321e069899e18ead35effb174022dc3606ba26e",
+      "cases": 10,
+      "manifest_sha256": "6c3870e3dcce8a4dc6656270054f4b2c258783874151805076b21dd0b8ba23f6",
+      "network_requests": 0,
+      "model_calls": 0
+    },
+    "H10b": {
+      "passed": true,
+      "mode": "verify",
+      "files": 4,
+      "model_calls": 0
+    }
+  }
+}

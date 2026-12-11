@@ -1,0 +1,11 @@
+﻿venue_edition,version,papers,papers_with_task,papers_with_any_relation,relations
+CVPR2024,v4,20,5,10,10
+CVPR2024,v5,20,8,17,27
+CVPR2025,v4,20,7,10,13
+CVPR2025,v5,20,12,16,35
+CVPR2026,v4,20,6,10,11
+CVPR2026,v5,20,10,16,26
+ICCV2023,v4,20,7,10,20
+ICCV2023,v5,20,13,17,46
+ICCV2025,v4,20,9,10,17
+ICCV2025,v5,20,14,17,40

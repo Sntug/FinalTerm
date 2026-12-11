@@ -1,0 +1,23 @@
+{
+  "version": "paper-text-discovery-v5-1.0.0",
+  "seed": 20261210,
+  "graph_config": "config/trend_graph.json",
+  "historical_gold_path": "data/gold/gold_set.csv",
+  "model": {
+    "kind": "tfidf-svd-l2",
+    "ngram_range": [1, 2],
+    "min_df": 2,
+    "max_features": 25000,
+    "svd_components": 128,
+    "n_clusters": 24,
+    "top_k": 5,
+    "min_cosine": 0.25,
+    "weights_sha256": null,
+    "fallback_reason": "sentence-transformers/torch not installed in local Python 3.12 environment; deterministic local TF-IDF+TruncatedSVD used per PLAN C1"
+  },
+  "guards": {
+    "forbid_fastrp": true,
+    "forbid_umap_trend_claims": true,
+    "require_allowlist": true
+  }
+}

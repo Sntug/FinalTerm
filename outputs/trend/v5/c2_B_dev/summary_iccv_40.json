@@ -1,0 +1,125 @@
+{
+  "iccv_dev_papers": 34,
+  "metrics": {
+    "v4": {
+      "predicted": 37,
+      "tp": 36,
+      "fp": 1,
+      "fn": 82,
+      "gold": 118,
+      "precision": 0.973,
+      "recall": 0.3051,
+      "f1": 0.4645,
+      "by_relation": {
+        "STUDIES_TASK": {
+          "tp": 22,
+          "fp": 0,
+          "fn": 39,
+          "predicted": 22,
+          "gold": 61
+        },
+        "USES_METHOD": {
+          "tp": 11,
+          "fp": 1,
+          "fn": 26,
+          "predicted": 12,
+          "gold": 37
+        },
+        "EVALUATED_ON": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 17,
+          "predicted": 3,
+          "gold": 20
+        }
+      },
+      "papers_with_relation": {
+        "ICCV2023": 10,
+        "ICCV2025": 10
+      },
+      "papers_with_task": {
+        "ICCV2023": 7,
+        "ICCV2025": 9
+      },
+      "fp_rows": [
+        [
+          "cvf:ICCV2025:Bhowmik_TWIST__SCOUT_Grounding_Multimodal_LLM-Experts_by_Forget-Free_Tuning_ICCV_2025",
+          "USES_METHOD",
+          "method:large-language-model"
+        ]
+      ]
+    },
+    "v5": {
+      "predicted": 86,
+      "tp": 86,
+      "fp": 0,
+      "fn": 32,
+      "gold": 118,
+      "precision": 1.0,
+      "recall": 0.7288,
+      "f1": 0.8431,
+      "by_relation": {
+        "STUDIES_TASK": {
+          "tp": 40,
+          "fp": 0,
+          "fn": 21,
+          "predicted": 40,
+          "gold": 61
+        },
+        "USES_METHOD": {
+          "tp": 27,
+          "fp": 0,
+          "fn": 10,
+          "predicted": 27,
+          "gold": 37
+        },
+        "EVALUATED_ON": {
+          "tp": 19,
+          "fp": 0,
+          "fn": 1,
+          "predicted": 19,
+          "gold": 20
+        }
+      },
+      "papers_with_relation": {
+        "ICCV2023": 17,
+        "ICCV2025": 17
+      },
+      "papers_with_task": {
+        "ICCV2023": 13,
+        "ICCV2025": 14
+      },
+      "fp_rows": []
+    }
+  },
+  "delta_iccv": {
+    "added": 50,
+    "removed": 1
+  },
+  "iccv_review_rows": 32,
+  "iccv_outcomes": {
+    "FN": 32
+  },
+  "iccv_fn_reasons": {
+    "no_approved_dictionary_surface": 21,
+    "hypothetical_or_question": 3,
+    "prior_work_or_baseline": 1,
+    "no_current_task_claim": 4,
+    "dataset_requires_evaluation_sentence": 1,
+    "no_current_evaluation_claim": 2,
+    "no_current_method_claim": 3,
+    "negated_or_mixed_claim": 1
+  },
+  "total_review_rows": 96,
+  "candidate_commit": "fb00a3f1",
+  "replay": {
+    "manifest_files": 25,
+    "manifest_bad": 0,
+    "unit_tests": "66/66 OK",
+    "v5_dev_replay": "identical except summary.json hash of v5_coverage.py (CRLF in A checkout vs LF in git archive)",
+    "holdout_id_hits": 0
+  },
+  "holdout_opened": false,
+  "official_gold": false,
+  "scope": "dev only, fitted on dev; not independent; 34/40 ICCV dev papers have a relation under v5"
+}

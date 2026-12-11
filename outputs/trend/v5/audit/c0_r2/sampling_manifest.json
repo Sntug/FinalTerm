@@ -1,0 +1,72 @@
+{
+  "counts": {
+    "dev": 100,
+    "holdout": 50,
+    "papers": 150,
+    "replay_matches": true,
+    "unique_ids": 150
+  },
+  "exclusions_sha256": "d188cd19746a4bec465c091dba30ba5535300ec136038b7625a3f071af06fb1d",
+  "exposure_receipt_sha256": "db32d947c2c57954b87964ab0bf43b81c6fea9b0a2d5a844c5ffd19e12bfcbc4",
+  "files": {
+    "dev_ids.csv": "a6e72d50d1dab87e7675f83e5381ee3e02c15b68211b92ae2567c826ce582b66",
+    "holdout_ids.csv": "3a7cded5494c9ee3f2d1b190ec781009c7cc0dd394ed9dae2f676f7fb86881ff"
+  },
+  "inventory_sha256": "ddac43272a03691038c8590b5328e07a4523ef223bdcec683828708bd0d90aa2",
+  "protocol_sha256": "4108296ac776ad00a22cd8a71be2b27fd73c000b265d5a222fcd915efe56019a",
+  "seed": 20261210,
+  "snapshot_id": "snapshot:v2:882dea0cef379bf13b38f83d4867aff9e98b5ae8715ac23bce49652ddbc2cdc0",
+  "strata": [
+    {
+      "N_h": 87,
+      "v4_has_topic": false,
+      "venue_edition": "CVPR2024"
+    },
+    {
+      "N_h": 104,
+      "v4_has_topic": true,
+      "venue_edition": "CVPR2024"
+    },
+    {
+      "N_h": 93,
+      "v4_has_topic": false,
+      "venue_edition": "CVPR2025"
+    },
+    {
+      "N_h": 101,
+      "v4_has_topic": true,
+      "venue_edition": "CVPR2025"
+    },
+    {
+      "N_h": 99,
+      "v4_has_topic": false,
+      "venue_edition": "CVPR2026"
+    },
+    {
+      "N_h": 96,
+      "v4_has_topic": true,
+      "venue_edition": "CVPR2026"
+    },
+    {
+      "N_h": 81,
+      "v4_has_topic": false,
+      "venue_edition": "ICCV2023"
+    },
+    {
+      "N_h": 112,
+      "v4_has_topic": true,
+      "venue_edition": "ICCV2023"
+    },
+    {
+      "N_h": 84,
+      "v4_has_topic": false,
+      "venue_edition": "ICCV2025"
+    },
+    {
+      "N_h": 104,
+      "v4_has_topic": true,
+      "venue_edition": "ICCV2025"
+    }
+  ],
+  "version": "topic-coverage-sample-v1"
+}

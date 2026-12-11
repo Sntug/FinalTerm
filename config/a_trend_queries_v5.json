@@ -1,0 +1,62 @@
+{
+  "version": "h11-a-1.0.0",
+  "metrics_config": "config/trend_metrics_v5.json",
+  "metrics_config_sha256": "02e445724c192f19f54a3abc68d70b48354ff05d7903ad63e0423f353d346c59",
+  "metrics_manifest": "outputs/trend/v5/metrics/metrics_manifest.json",
+  "metrics_manifest_sha256": "765f49062c03906a3b567c985bb918f4adfc2c8f9a375bde331736c0b2761d57",
+  "templates": {
+    "Q1": "queries/trend_q1.cypher",
+    "Q3": "queries/trend_q3.cypher"
+  },
+  "parameters": {
+    "project_id": "nonempty string; must match the validated H8",
+    "snapshot_id": "nonempty string; must match the validated H8",
+    "topic_id": "exact Task/Method/Dataset node ID; unknown ID returns one empty summary row",
+    "venue_edition": "null (all five editions), CVPR2024, CVPR2025, CVPR2026, ICCV2023, ICCV2025",
+    "limit": "explicit integer 1..1000; ranking limit only, denominators and coverage precede LIMIT"
+  },
+  "limit_note": "Same H11 bounds, bound to sealed v5 H8/H10a.",
+  "result_columns": {
+    "Q1": [
+      "project_id",
+      "snapshot_id",
+      "venue_edition",
+      "topic_id",
+      "topic_name",
+      "topic_exists",
+      "institution_id",
+      "institution_name",
+      "n_papers",
+      "n_topic_papers",
+      "n_topic_papers_with_affiliation",
+      "n_topic_papers_without_affiliation",
+      "affiliation_coverage",
+      "n_authorships",
+      "n_authorships_with_affiliation",
+      "authorship_affiliation_coverage",
+      "source_papers"
+    ],
+    "Q3": [
+      "project_id",
+      "snapshot_id",
+      "venue_edition",
+      "topic_id",
+      "topic_name",
+      "topic_exists",
+      "country_a_id",
+      "country_a_name",
+      "country_b_id",
+      "country_b_name",
+      "n_papers",
+      "n_topic_papers",
+      "n_topic_papers_with_country",
+      "n_topic_papers_with_international_pair",
+      "country_coverage",
+      "n_authorships",
+      "n_authorships_with_country",
+      "authorship_country_coverage",
+      "source_papers"
+    ]
+  },
+  "output_dir": "outputs/trend/v5/h11_a"
+}

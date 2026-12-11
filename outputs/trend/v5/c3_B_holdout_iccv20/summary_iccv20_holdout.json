@@ -1,0 +1,99 @@
+{
+  "candidate_commit": "fb00a3f1",
+  "evaluation_profile": "practical_v2_holdout_iccv20",
+  "official_gold": false,
+  "annotator": "B_primary_single",
+  "papers": 20,
+  "editions": {
+    "ICCV2023": 10,
+    "ICCV2025": 10
+  },
+  "cvpr_holdout_opened": false,
+  "v4_replay_matches_release": true,
+  "evidence_bindings_verified": "40/40 text bindings, 23/23 v5 spans",
+  "dictionary_sha256_lf": "29093f7f14f8bc198e1eb2228b33b2bc6e8ffb34579b7a8e396dc84a0b66d656",
+  "config_sha256_lf": "261ab85f6925ee1ed23df34b37554a3edf6ac10fc087dba6386ac2c67c61db8c",
+  "coverage": {
+    "v4": {
+      "ICCV2023": {
+        "papers": 10,
+        "papers_with_any_relation": 5,
+        "papers_with_task": 2,
+        "relations": 7
+      },
+      "ICCV2025": {
+        "papers": 10,
+        "papers_with_any_relation": 5,
+        "papers_with_task": 3,
+        "relations": 10
+      },
+      "ALL": {
+        "papers": 20,
+        "papers_with_any_relation": 10,
+        "papers_with_task": 5,
+        "relations": 17
+      }
+    },
+    "v5": {
+      "ICCV2023": {
+        "papers": 10,
+        "papers_with_any_relation": 6,
+        "papers_with_task": 3,
+        "relations": 10
+      },
+      "ICCV2025": {
+        "papers": 10,
+        "papers_with_any_relation": 7,
+        "papers_with_task": 5,
+        "relations": 13
+      },
+      "ALL": {
+        "papers": 20,
+        "papers_with_any_relation": 13,
+        "papers_with_task": 8,
+        "relations": 23
+      }
+    }
+  },
+  "precision": {
+    "overall": {
+      "correct": 19,
+      "wrong": 3,
+      "uncertain": 1,
+      "total_predicted": 23,
+      "conservative_precision": 0.8261,
+      "point_precision_excluding_uncertain": 0.8636
+    },
+    "STUDIES_TASK": {
+      "correct": 6,
+      "wrong": 1,
+      "uncertain": 1,
+      "total_predicted": 8,
+      "conservative_precision": 0.75,
+      "point_precision_excluding_uncertain": 0.8571
+    },
+    "USES_METHOD": {
+      "correct": 7,
+      "wrong": 2,
+      "uncertain": 0,
+      "total_predicted": 9,
+      "conservative_precision": 0.7778,
+      "point_precision_excluding_uncertain": 0.7778
+    },
+    "EVALUATED_ON": {
+      "correct": 6,
+      "wrong": 0,
+      "uncertain": 0,
+      "total_predicted": 6,
+      "conservative_precision": 1.0,
+      "point_precision_excluding_uncertain": 1.0
+    }
+  },
+  "target_90_met": false,
+  "limitations": [
+    "Single annotator (B), no cross-check yet; not independent of A's CVPR side.",
+    "Precision of predicted relations only; recall not measured.",
+    "20 ICCV papers only; 23 predicted relations; not a full-corpus estimate.",
+    "No rule or dictionary tuning after opening these 20 papers."
+  ]
+}

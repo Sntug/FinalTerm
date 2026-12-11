@@ -1,0 +1,65 @@
+{
+  "version": "h10a-1.0.0",
+  "project_id": "mxh_cv_trend",
+  "threshold_source": "docs/SPEC_trend_app.md §6.3; docs/PLAN_trend_app.md C0",
+  "materialization_note": "Same SPEC thresholds; sealed v5 title/abstract NLP and H8. Single-annotation holdout conservative precision 40/46 (87.0%), not a 90% quality claim.",
+  "snapshot_manifest": "data/processed/mxh_cv_trend_v5/graph/snapshot_manifest.json",
+  "snapshot_manifest_sha256": "293a017a273818247a1a9a4468bf5bf844faa121b9225bd964f2f5975e3d08e0",
+  "snapshot_id": "snapshot:v2:6aa9a4162c6383b26326c0def321e069899e18ead35effb174022dc3606ba26e",
+  "content_sha256": "3f2602113642749838a3446ecda90f81c3ef32d321cc776fcd5c0d35cdc5eef5",
+  "lock_report": "outputs/trend/v5/snapshot_check.json",
+  "lock_report_sha256": "7568e48358eca51bc628d7aae28fc072573bb3761879f98c8e0bbf082dfddb9c",
+  "h7_manifest": "data/processed/mxh_cv_trend_v5/nlp/snapshot_manifest.json",
+  "h7_manifest_sha256": "67ec8d2b6996fddd71487c1960f6b247c6e8ef00bd8ef18e7314fdfb5dfaec07",
+  "selection_policy": "config/a_trend_project.json",
+  "selection_locks": {
+    "CVPR2024": "config/a_cvpr2024_350_selection.json",
+    "CVPR2025": "config/a_cvpr2025_350_selection.json",
+    "CVPR2026": "config/a_cvpr2026_350_selection.json",
+    "ICCV2023": "config/b_iccv2023_trend_350_selection.json",
+    "ICCV2025": "config/b_iccv2025_350_selection.json"
+  },
+  "comparisons": [
+    {
+      "pair_id": "CVPR2025_2026",
+      "before": "CVPR2025",
+      "after": "CVPR2026",
+      "priority": "primary"
+    },
+    {
+      "pair_id": "CVPR2024_2025",
+      "before": "CVPR2024",
+      "after": "CVPR2025",
+      "priority": "secondary"
+    },
+    {
+      "pair_id": "ICCV2023_2025",
+      "before": "ICCV2023",
+      "after": "ICCV2025",
+      "priority": "secondary"
+    }
+  ],
+  "venue_gap": {
+    "left": "CVPR2025",
+    "right": "ICCV2025"
+  },
+  "gate": {
+    "min_text_coverage": 0.95,
+    "max_text_coverage_gap_pp": 5.0,
+    "min_nlp_success": 0.95
+  },
+  "alpha": 0.05,
+  "emerging": {
+    "before_share_lt": 0.01,
+    "after_share_ge": 0.03,
+    "after_count_ge": 15
+  },
+  "topic_universe": "all accepted Task/Method/Dataset nodes in the locked H8, including zero counts per edition",
+  "output_dir": "outputs/trend/v5/metrics",
+  "candidate_commit": "fb00a3f15956f52e50769efe34f25a8213ffe73f",
+  "provenance_pins": {
+    "config/a_slm_inference_v1.json": "68866ed8d0b780b49f47e51bd1093a89c79cbf3ec0151f99714d6afce5dd1bab",
+    "config/a_h7_freeze_v1.json": "796ec5ddd66f749679183fff00cb25f14fa86b5d3779729ec53a99de611a7fcf",
+    "config/a_h7_runtime_patch_v1.json": "e55ee0741d18e7719978840d0340883f8ff44cb1504b68901a8326febc88bbcb"
+  }
+}

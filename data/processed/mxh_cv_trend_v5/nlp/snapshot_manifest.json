@@ -1,0 +1,109 @@
+{
+  "project_id": "mxh_cv_trend",
+  "schema_version": "2.0.0",
+  "code_version": "h7-v5-corpus-export-1.0.0",
+  "normalization_version": "nfc-ws-1",
+  "parser_versions": [
+    "a3-metadata-1.0.0",
+    "a5-source-metadata-1.0.0",
+    "cvf-html-1.0.0",
+    "openalex-json-1.0.0",
+    "spacy-3.8.18:blank-0.0.0:sentencizer-1"
+  ],
+  "rule_versions": {
+    "slm-method-v5-unmapped-ner": "h7-v5-corpus-export-1.0.0+h7-v5-dev-1.0.0",
+    "slm-dataset-v5-unmapped-ner": "h7-v5-corpus-export-1.0.0+h7-v5-dev-1.0.0",
+    "a4-task-v5-v5-current-task-evaluation": "h7-v5-corpus-export-1.0.0+h7-v5-dev-1.0.0",
+    "b5-method-v5-v5-author-local-method-design": "h7-v5-corpus-export-1.0.0+h7-v5-dev-1.0.0",
+    "b5-method-title": "h7-v5-corpus-export-1.0.0+h7-v5-dev-1.0.0",
+    "a4-task-v5-v5-title-studied-task": "h7-v5-corpus-export-1.0.0+h7-v5-dev-1.0.0",
+    "b5-method-v5-v5-cached-current-role": "h7-v5-corpus-export-1.0.0+h7-v5-dev-1.0.0",
+    "slm-task-v5-unmapped-ner": "h7-v5-corpus-export-1.0.0+h7-v5-dev-1.0.0",
+    "a4-task-v5-v5-cached-current-role": "h7-v5-corpus-export-1.0.0+h7-v5-dev-1.0.0",
+    "a4-task-v5-v5-current-task-design": "h7-v5-corpus-export-1.0.0+h7-v5-dev-1.0.0",
+    "a4-dataset-v5-v5-dataset-benchmark-results": "h7-v5-corpus-export-1.0.0+h7-v5-dev-1.0.0",
+    "a4-task-current": "h7-v5-corpus-export-1.0.0+h7-v5-dev-1.0.0",
+    "b5-method-v5-v5-current-system-method-narrative": "h7-v5-corpus-export-1.0.0+h7-v5-dev-1.0.0",
+    "b5-method-based": "h7-v5-corpus-export-1.0.0+h7-v5-dev-1.0.0",
+    "b5-method-v5-v5-current-method-design": "h7-v5-corpus-export-1.0.0+h7-v5-dev-1.0.0",
+    "b5-method-use": "h7-v5-corpus-export-1.0.0+h7-v5-dev-1.0.0",
+    "a4-dataset-v5-v5-dataset-current-evaluation": "h7-v5-corpus-export-1.0.0+h7-v5-dev-1.0.0",
+    "a4-dataset-evaluate": "h7-v5-corpus-export-1.0.0+h7-v5-dev-1.0.0"
+  },
+  "dictionary_versions": {
+    "v5": "v5:29093f7f14f8bc198e1eb2228b33b2bc6e8ffb34579b7a8e396dc84a0b66d656"
+  },
+  "applied_decision_ids": [],
+  "graph_ready": true,
+  "node_count": 205,
+  "edge_count": 2374,
+  "files": [
+    {
+      "path": "data/processed/mxh_cv_trend_v5/nlp/nodes.csv",
+      "sha256": "3f99c031a8ff2fd52b14aae32e40c0fddda6ec7b807d63643d5981a9c72a32ad",
+      "record_count": 205,
+      "role": "graph"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v5/nlp/edges.csv",
+      "sha256": "d1cf3cd2267a4cbeee25718f8f12eebf8a6b8a80dda500903ee66a38fb3946e8",
+      "record_count": 2374,
+      "role": "graph"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v5/nlp/evidence.jsonl",
+      "sha256": "adcce6557e6e3321116f70c1a0bd8c5cc5a50ba2e2a6028959ec749dc62a0bc1",
+      "record_count": 24717,
+      "role": "graph"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v5/nlp/needs_review.csv",
+      "sha256": "718b8de6e099d2c5e8591d84cb422aee4418fe760d30600d54361889b6131037",
+      "record_count": 22585,
+      "role": "review"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v5/nlp/ner_predictions.jsonl",
+      "sha256": "defce44f98841e440920922978292cfadd9552d63b0e88424142210e0155c5cd",
+      "record_count": 35051,
+      "role": "provenance"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v5/nlp/relation_predictions.jsonl",
+      "sha256": "d78632edde792f713677969fc1ad194c3f1b3e372898bb2db706ef9c8d88f006",
+      "record_count": 2374,
+      "role": "provenance"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v5/nlp/inference_provenance.jsonl",
+      "sha256": "6d3917b1378404809e5291844a14a4d16c0f85cd8ec1d9b7757b86610688311c",
+      "record_count": 1750,
+      "role": "provenance"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v5/nlp/postprocess_audit.jsonl",
+      "sha256": "13044f96c8b81b3321ffaf93b69b612f63500ff378b492fdff40b73acde6f969",
+      "record_count": 13754,
+      "role": "provenance"
+    },
+    {
+      "path": "data/processed/mxh_cv_trend_v5/nlp/summary.json",
+      "sha256": "4c4377b2fc38ce407130fb4a9efc32e1f52eae8e1cb7ac40acd45ac218b147f6",
+      "record_count": 1,
+      "role": "provenance"
+    }
+  ],
+  "source_snapshot_id": "snapshot:v2:bf7e762676c853b3c29a814553fcbcb7bb947375a3089febbc76ef47624cf58c",
+  "created_at": "2026-12-10T15:51:31Z",
+  "input_manifests": [
+    "data/processed/cvpr2024/a5_350/snapshot_manifest.json",
+    "data/processed/cvpr2025/h5/snapshot_manifest.json",
+    "data/processed/cvpr2026/h5_metadata_v2_r2/snapshot_manifest.json",
+    "data/processed/iccv2023/trend/h5/snapshot_manifest.json",
+    "data/processed/iccv2025/h5/snapshot_manifest.json"
+  ],
+  "model": "qwen3:4b:359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7+spacy-3.8.18:blank-0.0.0:sentencizer-1",
+  "configuration": "C2_fb00a3f1_title_abstract_v5",
+  "fixture": false,
+  "snapshot_id": "snapshot:v2:23eb490f73369c2352419732fa8e4c8c66a4dbfd831beb04583533d235e84c32"
+}

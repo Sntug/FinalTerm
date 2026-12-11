@@ -1,0 +1,3620 @@
+{
+  "version": "v5",
+  "review_status": "draft_v5_dev_curated",
+  "tasks": [
+    {
+      "id": "task:object-detection",
+      "name": "Object Detection",
+      "aliases": [
+        "object detection",
+        "object detectors",
+        "Object detection (OD)"
+      ],
+      "definition": "Locate and classify objects in images or video."
+    },
+    {
+      "id": "task:image-classification",
+      "name": "Image Classification",
+      "aliases": [
+        "image classification",
+        "image categorization",
+        "image recognition",
+        "zero-shot classification",
+        "zero-shot image classification"
+      ],
+      "definition": "Assign semantic classes to images."
+    },
+    {
+      "id": "task:semantic-segmentation",
+      "name": "Semantic Segmentation",
+      "aliases": [
+        "semantic segmentation",
+        "semantic image segmentation",
+        "Open-vocabulary semantic segmentation",
+        "open-vocabulary semantic segmentation (OVSS)"
+      ],
+      "definition": "Assign semantic categories to pixels."
+    },
+    {
+      "id": "task:instance-segmentation",
+      "name": "Instance Segmentation",
+      "aliases": [
+        "instance segmentation"
+      ],
+      "definition": "Segment individual object instances."
+    },
+    {
+      "id": "task:panoptic-segmentation",
+      "name": "Panoptic Segmentation",
+      "aliases": [
+        "panoptic segmentation"
+      ],
+      "definition": "Joint semantic and instance segmentation."
+    },
+    {
+      "id": "task:image-restoration",
+      "name": "Image Restoration",
+      "aliases": [
+        "image restoration",
+        "image denoising",
+        "image deblurring",
+        "image dehazing",
+        "image deraining",
+        "Image Restoration (IR)",
+        "UHD restoration"
+      ],
+      "definition": "Restore degraded images; includes denoising, deblurring, dehazing and deraining."
+    },
+    {
+      "id": "task:image-super-resolution",
+      "name": "Image Super-Resolution",
+      "aliases": [
+        "image super-resolution",
+        "image super resolution",
+        "single-image super-resolution",
+        "single image super resolution",
+        "single image super-resolution",
+        "image super-resolution (SR)",
+        "single image super-resolution (SISR)",
+        "single-image super-resolution (SISR)",
+        "Super-Resolution"
+      ],
+      "definition": "Recover higher resolution images from lower resolution inputs."
+    },
+    {
+      "id": "task:object-tracking",
+      "name": "Object Tracking",
+      "aliases": [
+        "object tracking",
+        "multi-object tracking",
+        "multiple object tracking",
+        "visual object tracking"
+      ],
+      "definition": "Associate object identities and positions over time."
+    },
+    {
+      "id": "task:depth-estimation",
+      "name": "Depth Estimation",
+      "aliases": [
+        "depth estimation",
+        "monocular depth estimation",
+        "Monocular Depth Estimation (MDE)",
+        "self-supervised depth estimation",
+        "Self-supervised monocular depth estimation",
+        "self-supervised monocular depth estimation (MDE)",
+        "Self-supervised monocular depth estimation (SS-MDE)"
+      ],
+      "definition": "Estimate scene depth from visual observations."
+    },
+    {
+      "id": "task:image-generation",
+      "name": "Image Generation",
+      "aliases": [
+        "image generation",
+        "image synthesis",
+        "text-to-image generation",
+        "text to image generation",
+        "text-to-image",
+        "text-to-image synthesis"
+      ],
+      "definition": "Generate visual images from conditions or latent variables."
+    },
+    {
+      "id": "task:3d-reconstruction",
+      "name": "3D Reconstruction",
+      "aliases": [
+        "3D reconstruction",
+        "three-dimensional reconstruction",
+        "3D scene reconstruction",
+        "scene reconstruction"
+      ],
+      "definition": "Recover three-dimensional scene or object geometry."
+    },
+    {
+      "id": "task:human-pose-estimation",
+      "name": "Human Pose Estimation",
+      "aliases": [
+        "human pose estimation",
+        "human pose prediction",
+        "3D human pose estimation",
+        "egocentric human 3D pose estimation and tracking",
+        "monocular 3D human pose estimation",
+        "multi-view 3D human pose estimation",
+        "hand pose estimation",
+        "3D hand pose estimation",
+        "3D human shape and pose estimation"
+      ],
+      "definition": "Estimate human body joint configurations."
+    },
+    {
+      "id": "task:action-recognition",
+      "name": "Action Recognition",
+      "aliases": [
+        "action recognition",
+        "human action recognition",
+        "video action recognition",
+        "Few-shot action recognition",
+        "self-supervised skeleton-based action recognition",
+        "skeleton-based action recognition"
+      ],
+      "definition": "Recognize actions in visual sequences."
+    },
+    {
+      "id": "task:optical-flow-estimation",
+      "name": "Optical Flow Estimation",
+      "aliases": [
+        "optical flow estimation",
+        "optical flow prediction",
+        "optical flow"
+      ],
+      "definition": "Estimate dense apparent motion between images."
+    },
+    {
+      "id": "task:salient-object-detection",
+      "name": "Salient Object Detection",
+      "aliases": [
+        "salient object detection",
+        "saliency detection"
+      ],
+      "definition": "Detect visually salient objects or regions."
+    },
+    {
+      "id": "task:novel-view-synthesis",
+      "name": "Novel View Synthesis",
+      "aliases": [
+        "neural novel view synthesis",
+        "Novel View Synthesis",
+        "novel view synthesis (NVS)",
+        "Novel-view synthesis",
+        "View Synthesis"
+      ],
+      "definition": "Synthesize an image of a scene from a previously unobserved viewpoint.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Chen_Morphable_Diffusion_3D-Consistent_Diffusion_for_Single-image_Avatar_Creation_CVPR_2024",
+        "text_version_id": "text:v2:0a3358166b128d1c27daf869f4d6785a5b1484c9f6b4d7a53af0f85887f5da07",
+        "normalized_text_sha256": "a2d74e6f97e79a3dbf28e752773f38066a364836097b489fd27aa610ba9661bd",
+        "start_char": 580,
+        "end_char": 600,
+        "evidence_text": "novel view synthesis"
+      }
+    },
+    {
+      "id": "task:continual-learning",
+      "name": "Continual Learning",
+      "aliases": [
+        "audio-visual class-incremental learning",
+        "class incremental learning",
+        "class incremental learning (CIL)",
+        "Class-Incremental Learning",
+        "Class-Incremental Learning (CIL)",
+        "Continual Learning",
+        "Continual Learning (CL)",
+        "Exemplar-free Class Incremental Learning",
+        "Exemplar-free Class Incremental Learning (EFCIL)",
+        "exemplar-free continual learning",
+        "exemplar-free continual learning (EFCL)",
+        "Few-Shot Class Incremental Learning",
+        "Few-Shot Class Incremental Learning (FSCIL)",
+        "Few-shot Class-Incremental Learning",
+        "Few-shot Class-Incremental Learning (FSCIL)",
+        "Incremental learning",
+        "Online Continual Learning",
+        "Online Continual Learning (OCL)",
+        "Task-Free Continual Learning",
+        "Task-Free Continual Learning (TFCL)",
+        "video class-incremental learning",
+        "video class-incremental learning (VCIL)"
+      ],
+      "definition": "Learn a sequence of tasks or classes while retaining earlier capabilities.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Seo_Learning_Equi-angular_Representations_for_Online_Continual_Learning_CVPR_2024",
+        "text_version_id": "text:v2:98d01250ed20a7e0e76c5d5b3c310f242ff27a483cac4311ceb6757c17792c22",
+        "normalized_text_sha256": "0f36d64e935d2c1376eea2f16d0329de3695680172512ae74581b7ed33bacc6a",
+        "start_char": 0,
+        "end_char": 25,
+        "evidence_text": "Online continual learning"
+      }
+    },
+    {
+      "id": "task:test-time-adaptation",
+      "name": "Test-Time Adaptation",
+      "aliases": [
+        "Test Time Adaptation",
+        "Test Time Adaptation (TTA)",
+        "Test-Time Adaptation",
+        "Test-Time Adaptation (TTA)",
+        "Test-time adaptation for video understanding"
+      ],
+      "definition": "Adapt a trained model to the target distribution during inference.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Lee_AETTA_Label-Free_Accuracy_Estimation_for_Test-Time_Adaptation_CVPR_2024",
+        "text_version_id": "text:v2:4ea9b91ad2d30669aa9045d409c3f0ec214f9b53d0d39253b15dd8cd9b0d6060",
+        "normalized_text_sha256": "5cf6b03553f0fe591820d0e3546aced1a48de9dd89f2d25cb297ed049dcb8459",
+        "start_char": 0,
+        "end_char": 26,
+        "evidence_text": "Test-time adaptation (TTA)"
+      }
+    },
+    {
+      "id": "task:3d-object-detection",
+      "name": "3D Object Detection",
+      "aliases": [
+        "3D detection",
+        "3D object detection",
+        "image-based 3D object detection",
+        "indoor 3D object detection"
+      ],
+      "definition": "Locate and classify objects in three-dimensional space.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Ranasinghe_MonoDiff_Monocular_3D_Object_Detection_and_Pose_Estimation_with_Diffusion_CVPR_2024",
+        "text_version_id": "text:v2:d724c5a57254e3f1c62bf7d531c8c373b88602845248aef723e1c609513ddb4f",
+        "normalized_text_sha256": "838bbb22f17f1983429450cd833d0fe682b581bf9ad558aeac440108d8b808d6",
+        "start_char": 0,
+        "end_char": 19,
+        "evidence_text": "3D object detection"
+      }
+    },
+    {
+      "id": "task:anomaly-detection",
+      "name": "Anomaly Detection",
+      "aliases": [
+        "3D anomaly detection",
+        "Anomaly detection",
+        "continual anomaly detection",
+        "Generalist Anomaly Detection",
+        "Generalist Anomaly Detection (GAD)",
+        "logical anomaly detection",
+        "medical anomaly detection",
+        "Object anomaly detection",
+        "surface anomaly detection",
+        "Unsupervised anomaly detection",
+        "video anomaly detection",
+        "video anomaly detection (VAD)",
+        "Visual anomaly detection"
+      ],
+      "definition": "Detect observations or regions that deviate from expected patterns.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Huang_Adapting_Visual-Language_Models_for_Generalizable_Anomaly_Detection_in_Medical_Images_CVPR_2024",
+        "text_version_id": "text:v2:63beacabc443850f321e36a459f10bc88835c8074d5161f0ae3a1dd0887299cc",
+        "normalized_text_sha256": "30859c76b59c53b49a3e2974ba58fead583edaed34610b799ee13eb7c6c417ad",
+        "start_char": 121,
+        "end_char": 138,
+        "evidence_text": "anomaly detection"
+      }
+    },
+    {
+      "id": "task:federated-learning",
+      "name": "Federated Learning",
+      "aliases": [
+        "Federated Learning",
+        "Federated Learning (FL)",
+        "Model-heterogeneous federated learning",
+        "One-Shot Federated Learning",
+        "One-Shot Federated Learning (OSFL)",
+        "Privacy-preserving federated learning"
+      ],
+      "definition": "Learn across distributed clients without pooling their raw training data.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Bai_DiPrompT_Disentangled_Prompt_Tuning_for_Multiple_Latent_Domain_Generalization_in_CVPR_2024",
+        "text_version_id": "text:v2:ed3163cad22f87652e359bab8725c84839b363df0d87573bf213315fdce08e23",
+        "normalized_text_sha256": "e97e17318016e285718313e620131d6a4898409e6090401eadd335c854f654bb",
+        "start_char": 0,
+        "end_char": 23,
+        "evidence_text": "Federated learning (FL)"
+      }
+    },
+    {
+      "id": "task:3d-generation",
+      "name": "3D Generation",
+      "aliases": [
+        "3D generation",
+        "3D scene generation",
+        "3D shape generation",
+        "Automatic text-to-3D generation",
+        "conditional 2D / 3D generation",
+        "high-fidelity 3D generation",
+        "scene-level 3D generation",
+        "Text-Image Conditioned 3D Generation",
+        "text-to-3D generation"
+      ],
+      "definition": "Generate three-dimensional shapes, objects or scenes.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Wan_CAD_Photorealistic_3D_Generation_via_Adversarial_Distillation_CVPR_2024",
+        "text_version_id": "text:v2:647543b775e84f96ed10fe7a289623b94725c1f1adb9522e034f9b6d1e27950c",
+        "normalized_text_sha256": "c9eac1cd757013311bfade181778cdbfc846c919f4378debdd5a130426a472a1",
+        "start_char": 657,
+        "end_char": 670,
+        "evidence_text": "3D generation"
+      }
+    },
+    {
+      "id": "task:image-editing",
+      "name": "Image Editing",
+      "aliases": [
+        "image editing",
+        "prompt-based image editing",
+        "reference-based image editing",
+        "text-based image editing",
+        "Text-guided Image Editing"
+      ],
+      "definition": "Modify the content or appearance of an existing image.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Wu_Self-correcting_LLM-controlled_Diffusion_Models_CVPR_2024",
+        "text_version_id": "text:v2:830b0022e804cdf67103033844094d572734224c0d3717c3f53810cb021cc5ec",
+        "normalized_text_sha256": "df1771c8d90ed217e35b7eb7ff0a0002a7f1c1f37935d40c5e3bf1044654bc21",
+        "start_char": 1192,
+        "end_char": 1205,
+        "evidence_text": "image editing"
+      }
+    },
+    {
+      "id": "task:video-understanding",
+      "name": "Video Understanding",
+      "aliases": [
+        "egocentric video understanding",
+        "human-centric video understanding",
+        "Long video understanding",
+        "Long-form video understanding",
+        "multi-modal video understanding",
+        "Video understanding"
+      ],
+      "definition": "Infer semantic content, events or relationships from a video.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Jin_Chat-UniVi_Unified_Visual_Representation_Empowers_Large_Language_Models_with_Image_CVPR_2024",
+        "text_version_id": "text:v2:f728b9c7bd3c28f3bd981d78033774704d9af721343b5149a2b0f53aeb6deae2",
+        "normalized_text_sha256": "80e672ee0658536b4fc09e69bb193dde7158a8a6433ca9f8670bba8c988d61e0",
+        "start_char": 270,
+        "end_char": 289,
+        "evidence_text": "video understanding"
+      }
+    },
+    {
+      "id": "task:person-re-identification",
+      "name": "Person Re-Identification",
+      "aliases": [
+        "Aerial-Ground Person Re-identification",
+        "Aerial-Ground Person Re-identification (AGPReID)",
+        "Clothes-Changing Re-Identification",
+        "Clothes-Changing Re-Identification (CC-ReID)",
+        "Person re-identification",
+        "Person re-identification (ReID)",
+        "text-to-image person re-identification",
+        "text-to-image person re-identification (T2I-ReID)",
+        "Unsupervised learning visible-infrared person re-identification",
+        "Unsupervised learning visible-infrared person re-identification (USL-VI-ReID)",
+        "unsupervised visible-infrared person re-identification",
+        "unsupervised visible-infrared person re-identification (UVI-ReID)",
+        "Visible-Infrared Person Re-identification",
+        "Visible-Infrared Person Re-identification (VI-ReID)"
+      ],
+      "definition": "Match a person's identity across views or observations.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Ren_Implicit_Discriminative_Knowledge_Learning_for_Visible-Infrared_Person_Re-Identification_CVPR_2024",
+        "text_version_id": "text:v2:e82b6f3f07ec00f14dbc335af25d5abec6fc55a7b51814ef32da496657d3d1f7",
+        "normalized_text_sha256": "e7f9abf62ede05ec9482857865740522963d20ce745fb40f589458d148b1ba27",
+        "start_char": 0,
+        "end_char": 51,
+        "evidence_text": "Visible-Infrared Person Re-identification (VI-ReID)"
+      }
+    },
+    {
+      "id": "task:video-generation",
+      "name": "Video Generation",
+      "aliases": [
+        "Text-to-Video (T2V) Generation",
+        "video generation",
+        "video generation model",
+        "text-to-video",
+        "image-to-video",
+        "text-to-video generation",
+        "image-to-video generation"
+      ],
+      "definition": "Generate a sequence of video frames from a condition or latent input.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Jiang_VideoBooth_Diffusion-based_Video_Generation_with_Image_Prompts_CVPR_2024",
+        "text_version_id": "text:v2:6fc693496d1918ad78077582317e33c358220e8f1717d8c089baa17fa57c236c",
+        "normalized_text_sha256": "5fd19a1b51d6b776f509aee57399ac2df1e71f023ec3e861908ce89ed0958417",
+        "start_char": 12,
+        "end_char": 28,
+        "evidence_text": "video generation"
+      }
+    },
+    {
+      "id": "task:visual-question-answering",
+      "name": "Visual Question Answering",
+      "aliases": [
+        "Visual Question Answer",
+        "Visual Question Answer (VQA)",
+        "Visual Question Answering",
+        "Visual Question Answering (VQA)"
+      ],
+      "definition": "Answer a natural-language question about an image.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Cui_On_the_Robustness_of_Large_Multimodal_Models_Against_Image_Adversarial_CVPR_2024",
+        "text_version_id": "text:v2:45738bcc4fd1904bcd6ddb9bf171c2a4478834458d64783e12db34ed9468d3e8",
+        "normalized_text_sha256": "678dd289c47bfc91039da49c704892f5437db6c88c3e9b8970fd3dd718d73781",
+        "start_char": 415,
+        "end_char": 443,
+        "evidence_text": "Visual Question Answer (VQA)"
+      }
+    },
+    {
+      "id": "task:image-captioning",
+      "name": "Image Captioning",
+      "aliases": [
+        "grounded image captioning",
+        "Image Captioning",
+        "zero-shot image captioning"
+      ],
+      "definition": "Generate a natural-language description of an image.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Cui_On_the_Robustness_of_Large_Multimodal_Models_Against_Image_Adversarial_CVPR_2024",
+        "text_version_id": "text:v2:45738bcc4fd1904bcd6ddb9bf171c2a4478834458d64783e12db34ed9468d3e8",
+        "normalized_text_sha256": "678dd289c47bfc91039da49c704892f5437db6c88c3e9b8970fd3dd718d73781",
+        "start_char": 394,
+        "end_char": 410,
+        "evidence_text": "image captioning"
+      }
+    },
+    {
+      "id": "task:domain-adaptation",
+      "name": "Domain Adaptation",
+      "aliases": [
+        "domain adaptation",
+        "Unsupervised domain adaptation",
+        "Unsupervised domain adaptation (UDA)",
+        "domain adaptive",
+        "domain-adaptive"
+      ],
+      "definition": "Adapt a model learned on a source domain to a target domain.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Zhang_GoodSAM_Bridging_Domain_and_Capacity_Gaps_via_Segment_Anything_Model_CVPR_2024",
+        "text_version_id": "text:v2:ef58f5476169c00104bc023182a412a52417754a426d5f727ac73a53dae8801b",
+        "normalized_text_sha256": "0b9ea5de9a8e17f2da8c21f2eb56704b03beb8f20cc3d420d00e7fc193cb81c0",
+        "start_char": 1404,
+        "end_char": 1421,
+        "evidence_text": "domain adaptation"
+      }
+    },
+    {
+      "id": "task:domain-generalization",
+      "name": "Domain Generalization",
+      "aliases": [
+        "Domain Generalization",
+        "Domain generalization (DG)",
+        "Single domain generalization"
+      ],
+      "definition": "Learn to perform on domains unseen during training.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Galappaththige_Towards_Generalizing_to_Unseen_Domains_with_Few_Labels_CVPR_2024",
+        "text_version_id": "text:v2:3aeeaf3aa778c1447380abcdaa5c2a2c2a16047ffc478af703f4107724ca24e1",
+        "normalized_text_sha256": "6b9521845af9e6706e6d194e9b6d8376ce3a1867a9d4e91f61846aa545130dcd",
+        "start_char": 56,
+        "end_char": 77,
+        "evidence_text": "domain generalization"
+      }
+    },
+    {
+      "id": "task:visual-grounding",
+      "name": "Visual Grounding",
+      "aliases": [
+        "3D visual grounding",
+        "Visual Grounding",
+        "Visual grounding (VG)"
+      ],
+      "definition": "Locate a visual referent described by language.",
+      "example": {
+        "paper_id": "cvf:CVPR2025:Soni_EarthDial_Turning_Multi-sensory_Earth_Observations_to_Interactive_Dialogues_CVPR_2025",
+        "text_version_id": "text:v2:6be6b6dbf75430817870deb5cce9179e6df4120beff3dde3cca68297ded292a7",
+        "normalized_text_sha256": "79ab831bb9a5f8668bf4dfc9e04c0e268a947f95bb691510ecdd0c2f47fbf353",
+        "start_char": 806,
+        "end_char": 822,
+        "evidence_text": "visual grounding"
+      }
+    },
+    {
+      "id": "task:action-segmentation",
+      "name": "Action Segmentation",
+      "aliases": [
+        "action segmentation",
+        "incremental action segmentation",
+        "Skeleton-based action segmentation",
+        "Skeleton-based Temporal Action Segmentation",
+        "Skeleton-based Temporal Action Segmentation (STAS)",
+        "unsupervised skeleton-based temporal action segmentation",
+        "weakly-supervised action segmentation"
+      ],
+      "definition": "Identify temporal boundaries and labels of actions in a sequence.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Xu_Temporally_Consistent_Unbalanced_Optimal_Transport_for_Unsupervised_Action_Segmentation_CVPR_2024",
+        "text_version_id": "text:v2:1f22ef0a6e4fe0d6b127af658fdd15a40274afaf18800519e466bce91e9eba0c",
+        "normalized_text_sha256": "44e726590579c99183b34950ea8c6caff5c76717b73b9ed880f4b32dfea3654d",
+        "start_char": 35,
+        "end_char": 54,
+        "evidence_text": "action segmentation"
+      }
+    },
+    {
+      "id": "task:image-fusion",
+      "name": "Image Fusion",
+      "aliases": [
+        "Image fusion",
+        "Infrared and visible image fusion",
+        "Infrared and visible image fusion (IVIF)",
+        "infrared-visible image fusion and segmentation",
+        "multimodal medical image fusion"
+      ],
+      "definition": "Combine visual information from multiple input images into one output.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Onzon_Neural_Exposure_Fusion_for_High-Dynamic_Range_Object_Detection_CVPR_2024",
+        "text_version_id": "text:v2:64f28082dce897dd2dc07e6384063bceff08019c5bee56eb831f3dfe650f4c8c",
+        "normalized_text_sha256": "0ec924138e6e1ce3aeda93cf4a3615fca0cffebd503bcc89b1079dd9e238f4f6",
+        "start_char": 643,
+        "end_char": 655,
+        "evidence_text": "image fusion"
+      }
+    },
+    {
+      "id": "task:human-mesh-recovery",
+      "name": "Human Mesh Recovery",
+      "aliases": [
+        "3D human mesh recovery",
+        "Human mesh reconstruction",
+        "Human mesh reconstruction (HMR)",
+        "Human Mesh Recovery",
+        "Model-based 3D human mesh recovery"
+      ],
+      "definition": "Recover a three-dimensional human body surface mesh from observations.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Song_PostureHMR_Posture_Transformation_for_3D_Human_Mesh_Recovery_CVPR_2024",
+        "text_version_id": "text:v2:5dee61f9f00827ca59d4f7088302adb718a6eff0526e9e993ed31890de2f0baf",
+        "normalized_text_sha256": "9265753e71e70c23dd1d60b86ba9a31ac2fa012bca1732fda252d8d18764b526",
+        "start_char": 0,
+        "end_char": 19,
+        "evidence_text": "Human Mesh Recovery"
+      }
+    },
+    {
+      "id": "task:out-of-distribution-detection",
+      "name": "Out-of-Distribution Detection",
+      "aliases": [
+        "Out-of-distribution (OOD) detection",
+        "Out-of-Distribution Detection"
+      ],
+      "definition": "Identify inputs drawn from outside the training distribution.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Bai_ID-like_Prompt_Learning_for_Few-Shot_Out-of-Distribution_Detection_CVPR_2024",
+        "text_version_id": "text:v2:1971cc0147ed3093a083b6bb51ccc559da7b09241cfddadba493faeeacecc945",
+        "normalized_text_sha256": "fe617985fbadb1bfba9088a6f5c33fe8eec2da3152aea9a7225858fb7e465e3e",
+        "start_char": 0,
+        "end_char": 35,
+        "evidence_text": "Out-of-distribution (OOD) detection"
+      }
+    },
+    {
+      "id": "task:scene-graph-generation",
+      "name": "Scene Graph Generation",
+      "aliases": [
+        "open-vocabulary 3D scene graph generation",
+        "Panoptic Scene Graph Generation",
+        "Panoptic Scene Graph Generation from Purely Textual Descriptions",
+        "Panoptic Scene Graph Generation from Purely Textual Descriptions (Caption-to-PSG)",
+        "Scene Graph Generation",
+        "Scene Graph Generation (SGG)"
+      ],
+      "definition": "Generate a graph of scene entities and their semantic relationships.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Li_Leveraging_Predicate_and_Triplet_Learning_for_Scene_Graph_Generation_CVPR_2024",
+        "text_version_id": "text:v2:7b19892ecea2c9a2772b7fdc7d41f4fb97c01cce20db40a5400c54c7b0e5e07d",
+        "normalized_text_sha256": "5253960e4a678cbbf2933066c60aad4e7c90b79e74ee096fdef87701508bbed3",
+        "start_char": 0,
+        "end_char": 28,
+        "evidence_text": "Scene Graph Generation (SGG)"
+      }
+    },
+    {
+      "id": "task:stereo-matching",
+      "name": "Stereo Matching",
+      "aliases": [
+        "active stereo",
+        "cross-modal stereo matching",
+        "stereo matching"
+      ],
+      "definition": "Find correspondences or disparities between stereo views.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Li_LoS_Local_Structure-Guided_Stereo_Matching_CVPR_2024",
+        "text_version_id": "text:v2:6d3a85f0df5a5fd05a7c59a2bc684d46b5961038a7a47abb9586ce6bf2d1611c",
+        "normalized_text_sha256": "817a097887c89f5ce6853a5515c332f1da66c41453a79add9cd0504801f53f1f",
+        "start_char": 87,
+        "end_char": 102,
+        "evidence_text": "stereo matching"
+      }
+    },
+    {
+      "id": "task:video-question-answering",
+      "name": "Video Question Answering",
+      "aliases": [
+        "complex video question answering",
+        "complex video question answering (VideoQA)",
+        "egocentric video question-answering",
+        "video question answering",
+        "video question-answering",
+        "VideoQA"
+      ],
+      "definition": "Answer a natural-language question using a video.",
+      "case_sensitive_aliases": [
+        "VideoQA"
+      ],
+      "example": {
+        "paper_id": "cvf:CVPR2025:Plizzari_Omnia_de_EgoTempo_Benchmarking_Temporal_Understanding_of_Multi-Modal_LLMs_in_CVPR_2025",
+        "text_version_id": "text:v2:e927106fa4473bb5ad2c25e16e8a1a7a3c5ab2a5b6a82a489bf30e94ee374239",
+        "normalized_text_sha256": "30875bc9edd637f93c306875b840e8fcb56d7cd6f126a6c2b15cb15075ffc11f",
+        "start_char": 202,
+        "end_char": 237,
+        "evidence_text": "egocentric video question-answering"
+      }
+    },
+    {
+      "id": "task:visual-localization",
+      "name": "Visual Localization",
+      "aliases": [
+        "aerial visual localization",
+        "Visual Localization",
+        "geo-localization",
+        "geolocalization",
+        "3D point cloud localization"
+      ],
+      "definition": "Estimate the location or pose of a camera relative to a scene.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Wang_GLACE_Global_Local_Accelerated_Coordinate_Encoding_CVPR_2024",
+        "text_version_id": "text:v2:4d899d00c4854e88141c54c8f778155f2553711e89757b4fa5ef08b1e41d2ef8",
+        "normalized_text_sha256": "36ebf822816ed3d98c4d2e46d7dc8cb23bb7ad33f25237f37af931c37f41d709",
+        "start_char": 58,
+        "end_char": 77,
+        "evidence_text": "visual localization"
+      }
+    },
+    {
+      "id": "task:camera-pose-estimation",
+      "name": "Camera Pose Estimation",
+      "aliases": [
+        "camera pose estimation",
+        "Relative camera pose estimation",
+        "camera pose estimations"
+      ],
+      "definition": "Estimate a camera's position and orientation relative to a reference frame.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Wang_GLACE_Global_Local_Accelerated_Coordinate_Encoding_CVPR_2024",
+        "text_version_id": "text:v2:4d899d00c4854e88141c54c8f778155f2553711e89757b4fa5ef08b1e41d2ef8",
+        "normalized_text_sha256": "36ebf822816ed3d98c4d2e46d7dc8cb23bb7ad33f25237f37af931c37f41d709",
+        "start_char": 126,
+        "end_char": 148,
+        "evidence_text": "camera pose estimation"
+      }
+    },
+    {
+      "id": "task:composed-image-retrieval",
+      "name": "Composed Image Retrieval",
+      "aliases": [
+        "Composed Image Retrieval",
+        "Composed Image Retrieval (CIR)",
+        "Training-free zero-shot composed image retrieval",
+        "zero-shot CIR",
+        "zero-shot CIR (ZS-CIR)",
+        "Zero-Shot Composed Image Retrieval",
+        "Zero-Shot Composed Image Retrieval (ZS-CIR)"
+      ],
+      "definition": "Retrieve images using a reference image together with a modifying query.",
+      "example": {
+        "paper_id": "cvf:CVPR2025:Tang_Missing_Target-Relevant_Information_Prediction_with_World_Model_for_Accurate_Zero-Shot_CVPR_2025",
+        "text_version_id": "text:v2:b198b85f13b997520ffc889a1a101633741909c5e05d2dbb8024a8f8f8aa46e5",
+        "normalized_text_sha256": "4cb2502a95d69e6a3e5e07e511bfb57a5198054c584dbfedf4ae839621595fd2",
+        "start_char": 0,
+        "end_char": 43,
+        "evidence_text": "Zero-Shot Composed Image Retrieval (ZS-CIR)"
+      }
+    },
+    {
+      "id": "task:image-compression",
+      "name": "Image Compression",
+      "aliases": [
+        "Diffusion-based image compression",
+        "image compression",
+        "lossless image compression",
+        "neural image compression",
+        "Neural lossless image compression"
+      ],
+      "definition": "Encode an image in fewer bits for storage or transmission.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Zhang_Learned_Lossless_Image_Compression_based_on_Bit_Plane_Slicing_CVPR_2024",
+        "text_version_id": "text:v2:97430171437e38d1d42098e364a48149b538652e3abc73f5abe4b486cd386318",
+        "normalized_text_sha256": "e17d2cad4f7d03417d7dcef6481ada1a5c69403366862b400aa871098efb124d",
+        "start_char": 140,
+        "end_char": 166,
+        "evidence_text": "lossless image compression"
+      }
+    },
+    {
+      "id": "task:generalized-category-discovery",
+      "name": "Generalized Category Discovery",
+      "aliases": [
+        "Continual Generalized Category Discovery",
+        "Continual Generalized Category Discovery (C-GCD)",
+        "Generalized Category Discovery",
+        "Generalized Category Discovery (GCD)",
+        "Incremental Generalized Category Discovery",
+        "Incremental Generalized Category Discovery (IGCD)"
+      ],
+      "definition": "Discover new categories while recognizing known categories in unlabeled data.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Choi_Contrastive_Mean-Shift_Learning_for_Generalized_Category_Discovery_CVPR_2024",
+        "text_version_id": "text:v2:ada969f08f5b170f228eae59ec6a80d0a93d93df6ae4610dad087804757a6a72",
+        "normalized_text_sha256": "1a8f419c73c307247dbf50904abd533d41f03a92548ddc83511408e9a5507530",
+        "start_char": 26,
+        "end_char": 62,
+        "evidence_text": "generalized category discovery (GCD)"
+      }
+    },
+    {
+      "id": "task:inpainting",
+      "name": "Inpainting",
+      "aliases": [
+        "image inpainting",
+        "NeRF inpainting",
+        "video inpainting",
+        "video inpainting (VI)",
+        "Inpainting"
+      ],
+      "definition": "Reconstruct missing, masked or occluded visual content in images, videos or scenes.",
+      "example": {
+        "paper_id": "cvf:CVPR2025:Ao_Open-World_Amodal_Appearance_Completion_CVPR_2025",
+        "text_version_id": "text:v2:7ec6a041089d3d5a0793eac023e306ac540adb59b53c4a626fc9ddd720ccfeab",
+        "normalized_text_sha256": "e6d9223d21aa1a9734b3a9609cd8ee7e7ccc854a29fce59932ded1c38ad80519",
+        "start_char": 815,
+        "end_char": 825,
+        "evidence_text": "inpainting"
+      }
+    },
+    {
+      "id": "task:motion-generation",
+      "name": "Motion Generation",
+      "aliases": [
+        "co-speech motion generation",
+        "Human motion generation from text prompts",
+        "text-conditioned motion generation",
+        "Text-driven human motion generation",
+        "Text-to-motion generation",
+        "Motion Generation"
+      ],
+      "definition": "Generate sequences of human or object movements from conditions such as text or speech.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Yang_OmniMotionGPT_Animal_Motion_Generation_with_Limited_Data_CVPR_2024",
+        "text_version_id": "text:v2:1856aaa2e0f32e25ae81665e77d9d65746e20029be05b3a5e600d76d465cb5be",
+        "normalized_text_sha256": "925558ddce35a9919a63c7d6fb029b96e027fba296a9aacfdd1b8e25d9a5a5eb",
+        "start_char": 918,
+        "end_char": 935,
+        "evidence_text": "motion generation"
+      }
+    },
+    {
+      "id": "task:learning-with-noisy-labels",
+      "name": "Learning with Noisy Labels",
+      "aliases": [
+        "learning from noisy labels",
+        "Learning with Noisy Labels",
+        "Learning with Noisy Labels (LNL)",
+        "noisy label learning"
+      ],
+      "definition": "Learn a predictor from training examples whose labels may be incorrect.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Zhao_Estimating_Noisy_Class_Posterior_with_Part-level_Labels_for_Noisy_Label_CVPR_2024",
+        "text_version_id": "text:v2:ad4471e0de2ed6b32bd98b7a64db0416a2322da178ba687263873c3efeefcd98",
+        "normalized_text_sha256": "4cea1539d64dc9ccaf06fe4046ffbb1e545da2275cc3bbd86f0b9996d658301b",
+        "start_char": 3,
+        "end_char": 23,
+        "evidence_text": "noisy label learning"
+      }
+    },
+    {
+      "id": "task:virtual-try-on",
+      "name": "Virtual Try-On",
+      "aliases": [
+        "Image-based virtual try-on",
+        "multi-view virtual try-on",
+        "text-editable virtual try-on",
+        "video virtual try-on",
+        "video virtual try-on (VVT)",
+        "Virtual try-on"
+      ],
+      "definition": "Synthesize the appearance of a person wearing a specified garment.",
+      "example": {
+        "paper_id": "cvf:CVPR2025:Zhang_BooW-VTON_Boosting_In-the-Wild_Virtual_Try-On_via_Mask-Free_Pseudo_Data_Training_CVPR_2025",
+        "text_version_id": "text:v2:928a703b2a0025834f1475177f2409502dcd173d6f8fc3ef6a97da44669e0c04",
+        "normalized_text_sha256": "b448dd63b847d0d2bc50e3dfbd982493da55030b9eed47e1617490bc23fb6e16",
+        "start_char": 0,
+        "end_char": 26,
+        "evidence_text": "Image-based virtual try-on"
+      }
+    },
+    {
+      "id": "task:text-video-retrieval",
+      "name": "Text-Video Retrieval",
+      "aliases": [
+        "Text-video retrieval",
+        "video-text retrieval",
+        "zero-shot text-video retrieval"
+      ],
+      "definition": "Retrieve a video from text or retrieve text relevant to a video.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Fang_ProS_Prompting-to-simulate_Generalized_knowledge_for_Universal_Cross-Domain_Retrieval_CVPR_2024",
+        "text_version_id": "text:v2:dad3bca966497fad4245e6a468576e2570e88d05629eef38e14e65ff34497f49",
+        "normalized_text_sha256": "a4a35e92bf60b32e9e3accc8620987b12be13a12e3d0a913b41fe1419091f599",
+        "start_char": 387,
+        "end_char": 407,
+        "evidence_text": "video-text retrieval"
+      }
+    },
+    {
+      "id": "task:video-super-resolution",
+      "name": "Video Super-Resolution",
+      "aliases": [
+        "video super-resolution",
+        "video super-resolution (VSR)",
+        "video super-resolution and deblurring",
+        "Video Super-Resolution and Enhancement in Low-Light environment"
+      ],
+      "definition": "Recover higher-resolution video from a lower-resolution sequence.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Chen_Learning_Spatial_Adaptation_and_Temporal_Coherence_in_Diffusion_Models_for_CVPR_2024",
+        "text_version_id": "text:v2:0f75c05c2d572809a769ed7d49d48202ce4802e527833e97b0dc722d4c1b16e0",
+        "normalized_text_sha256": "054740f43cb53a1fbfa08a686bdc9764356ace9d5e6b558d089bbc545c426561",
+        "start_char": 147,
+        "end_char": 169,
+        "evidence_text": "video super-resolution"
+      }
+    },
+    {
+      "id": "task:autonomous-driving",
+      "name": "Autonomous Driving",
+      "aliases": [
+        "autonomous driving",
+        "self-driving",
+        "autonomous vehicles"
+      ],
+      "definition": "Perception, prediction, and planning for self-driving vehicles."
+    },
+    {
+      "id": "task:visual-reasoning",
+      "name": "Visual Reasoning",
+      "aliases": [
+        "visual reasoning",
+        "multimodal reasoning",
+        "spatial reasoning"
+      ],
+      "definition": "Complex reasoning over visual and multimodal inputs."
+    },
+    {
+      "id": "task:embodied-ai",
+      "name": "Embodied AI",
+      "aliases": [
+        "embodied AI",
+        "embodied agent",
+        "embodied agents",
+        "embodied navigation",
+        "embodied manipulation"
+      ],
+      "definition": "Intelligent agents interacting with physical or simulated 3D environments."
+    },
+    {
+      "id": "task:4d-generation",
+      "name": "4D Generation",
+      "aliases": [
+        "4D generation",
+        "4D reconstruction",
+        "4D synthesis",
+        "dynamic scene reconstruction"
+      ],
+      "definition": "Generate or reconstruct dynamic 3D scenes over time."
+    },
+    {
+      "id": "task:image-relighting",
+      "name": "Image Relighting",
+      "aliases": [
+        "image relighting",
+        "relighting",
+        "inverse rendering"
+      ],
+      "definition": "Modify illumination or recover lighting and material properties of a scene."
+    },
+    {
+      "id": "task:slam",
+      "name": "SLAM",
+      "aliases": [
+        "SLAM",
+        "visual SLAM",
+        "RGB-D SLAM",
+        "3D SLAM"
+      ],
+      "case_sensitive_aliases": [
+        "SLAM"
+      ],
+      "definition": "Simultaneous localization and mapping from visual/sensor streams."
+    },
+    {
+      "id": "task:few-shot-learning",
+      "name": "Few-Shot Learning",
+      "aliases": [
+        "few-shot learning",
+        "few-shot classification",
+        "few-shot segmentation",
+        "few-shot detection"
+      ],
+      "definition": "Learn to generalize to new classes or tasks from a few labeled examples."
+    },
+    {
+      "id": "task:zero-shot-learning",
+      "name": "Zero-Shot Learning",
+      "aliases": [
+        "zero-shot learning",
+        "zero-shot segmentation",
+        "zero-shot detection"
+      ],
+      "definition": "Recognize or solve tasks for unseen classes without task-specific training labels."
+    },
+    {
+      "id": "task:medical-image-segmentation",
+      "name": "Medical Image Segmentation",
+      "aliases": [
+        "medical image segmentation"
+      ],
+      "definition": "Segment anatomical structures or lesions in medical imaging."
+    },
+    {
+      "id": "task:point-cloud-registration",
+      "name": "Point Cloud Registration",
+      "aliases": [
+        "point cloud registration",
+        "point cloud completion"
+      ],
+      "definition": "Align or complete 3D point cloud observations."
+    },
+    {
+      "id": "task:video-editing",
+      "name": "Video Editing",
+      "aliases": [
+        "video editing"
+      ],
+      "definition": "Modify visual content or attributes of a video according to user guidance."
+    },
+    {
+      "id": "task:camouflaged-object-detection",
+      "name": "Camouflaged Object Detection",
+      "aliases": [
+        "camouflaged object detection",
+        "camouflaged object segmentation"
+      ],
+      "definition": "Detect or segment objects visually blended into their background."
+    },
+    {
+      "id": "task:temporal-action-detection",
+      "name": "Temporal Action Detection",
+      "aliases": [
+        "temporal action detection",
+        "temporal action localization"
+      ],
+      "definition": "Locate action intervals in untrimmed video and classify their action categories.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Foo_Action_Detection_via_an_Image_Diffusion_Process_CVPR_2024",
+        "text_version_id": "text:v2:156a8a025ad2b88860721581efbbde3172c656ccece23605265878117e84f8c4",
+        "normalized_text_sha256": "f89c537d9e0a04131a85aa2a03bdc0ed6208cb047ed1dce5d39ad032921b4e8a",
+        "start_char": 0,
+        "end_char": 148,
+        "evidence_text": "Action detection aims to localize the starting and ending points of action instances in untrimmed videos and predict the classes of those instances."
+      }
+    },
+    {
+      "id": "task:3d-occupancy-prediction",
+      "name": "3D Occupancy Prediction",
+      "aliases": [
+        "3D occupancy prediction",
+        "vision-based 3D occupancy prediction"
+      ],
+      "definition": "Predict occupied regions of three-dimensional space from sensor observations.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Ma_COTR_Compact_Occupancy_TRansformer_for_Vision-based_3D_Occupancy_Prediction_CVPR_2024",
+        "text_version_id": "text:v2:5cb6d484877d22a7bd4f46eeb18a136c4b8aecbf17de26c2134cf1962b6dba2e",
+        "normalized_text_sha256": "1f5423a229fe61d4d28c5077d97b2a4188b64d470855d8b3fe38dd17e7fc9817",
+        "start_char": 40,
+        "end_char": 76,
+        "evidence_text": "Vision-based 3D Occupancy Prediction"
+      }
+    },
+    {
+      "id": "task:image-to-image-translation",
+      "name": "Image-to-Image Translation",
+      "aliases": [
+        "image-to-image translation",
+        "image to image translation",
+        "image-to-image (I2I) translation",
+        "cross-domain image translation"
+      ],
+      "definition": "Translate an input image into a corresponding image in another visual domain.",
+      "example": {
+        "paper_id": "cvf:CVPR2025:Gao_PTDiffusion_Free_Lunch_for_Generating_Optical_Illusion_Hidden_Pictures_with_CVPR_2025",
+        "text_version_id": "text:v2:bf46c2a4f29f81d7d0d534c69708d943717c3fd69348da1a07ce805b20e72be6",
+        "normalized_text_sha256": "71e076c7a384d837ac57f95653f916e3c360b719c54504af37fd3546c38f692d",
+        "start_char": 220,
+        "end_char": 282,
+        "evidence_text": "a novel text-guided image-to-image (I2I) translation framework"
+      }
+    },
+    {
+      "id": "task:adversarial-robustness",
+      "name": "Adversarial Robustness",
+      "aliases": [
+        "adversarial robustness"
+      ],
+      "definition": "Study model reliability under deliberately constructed adversarial perturbations.",
+      "example": {
+        "paper_id": "cvf:CVPR2025:Kamberov_Doppelgangers_and_Adversarial_Vulnerability_CVPR_2025",
+        "text_version_id": "text:v2:5ff1cc48469c50376a599400b850497fbaedc8689f487a55e42c30c00b8a2cf3",
+        "normalized_text_sha256": "7c08365a2d6ebb13ec36ecf8aa638ac95f22e13c97ea79cad949f20b27868611",
+        "start_char": 200,
+        "end_char": 421,
+        "evidence_text": "This paper aims to define and investigate the phenomenon of adversarial Doppelgangers (AD), which includes adversarial visual metamers, and to compare the performance and robustness of ML classifiers to human performance."
+      }
+    },
+    {
+      "id": "task:skill-assessment",
+      "name": "Skill Assessment",
+      "aliases": [
+        "skill assessment"
+      ],
+      "definition": "Estimate the proficiency or quality with which an activity is performed.",
+      "example": {
+        "paper_id": "cvf:CVPR2025:Luo_Viewpoint_Rosetta_Stone_Unlocking_Unpaired_Ego-Exo_Videos_for_View-invariant_Representation_CVPR_2025",
+        "text_version_id": "text:v2:9b6f6cc8b4f9a749ead87d07b4657503e96be29ee1ad65ccbda2bb96d1839830",
+        "normalized_text_sha256": "ffb576b57a98d346ecc4f25d458ced07cb7950868435ec7c4974d33bab5d4fc4",
+        "start_char": 873,
+        "end_char": 944,
+        "evidence_text": "covering cross-view retrieval, action recognition, and skill assessment"
+      }
+    },
+    {
+      "id": "task:3d-object-recognition",
+      "name": "3D Object Recognition",
+      "aliases": [
+        "3D object recognition",
+        "zero-shot 3D object recognition"
+      ],
+      "definition": "Recognize object categories from three-dimensional object observations.",
+      "example": {
+        "paper_id": "cvf:CVPR2025:Nguyen_Occlusion-aware_Text-Image-Point_Cloud_Pretraining_for_Open-World_3D_Object_Recognition_CVPR_2025",
+        "text_version_id": "text:v2:caa146505066fcf7aa4e6f6abf4dc6027c17c0a5a0d05af2380a3749621a9b44",
+        "normalized_text_sha256": "6d710acfac20454ec0e3d78fbe4ae5ad619e17a6d361e3e1e7e4fe59013e8dea",
+        "start_char": 83,
+        "end_char": 114,
+        "evidence_text": "zero-shot 3D object recognition"
+      }
+    },
+    {
+      "id": "task:multi-view-multi-label-classification",
+      "name": "Multi-view Multi-label Classification",
+      "aliases": [
+        "multi-view multi-label classification",
+        "multi-view multi-label classification (MVMLC)"
+      ],
+      "definition": "Assign multiple labels to instances represented by multiple views.",
+      "example": {
+        "paper_id": "cvf:CVPR2026:Lin_DF2-VB_Dual-level_Fuzzy_Fusion_with_View-specific_Boosting_for_Multi-view_Multi-label_CVPR_2026",
+        "text_version_id": "text:v2:d271956f90507e66b95640468d99a919f3a02c2fe0792ba3c0e7c865ac4820c7",
+        "normalized_text_sha256": "ec4d028626f73ac6cf0bb662c8c3ce5944993ab5da66cf351c9e9b7e66aad6a0",
+        "start_char": 0,
+        "end_char": 45,
+        "evidence_text": "Multi-view multi-label classification (MVMLC)"
+      }
+    },
+    {
+      "id": "task:non-rigid-3d-shape-matching",
+      "name": "Non-rigid 3D Shape Matching",
+      "aliases": [
+        "non-rigid 3D shape matching",
+        "nonrigid 3D shape matching"
+      ],
+      "definition": "Find correspondences between three-dimensional shapes under non-rigid deformations.",
+      "example": {
+        "paper_id": "cvf:CVPR2026:Luo_From_Feature_Learning_to_Spectral_Basis_Learning_A_Unifying_and_CVPR_2026",
+        "text_version_id": "text:v2:d1dba3ab53d359f3b29058fac53a51a030ee20251612b56e8314a99bb7e4eee3",
+        "normalized_text_sha256": "05e77fb8f7e949e5c182ce748bc3ce4b8f07650da73556ff0d15608ea4cca560",
+        "start_char": 974,
+        "end_char": 1008,
+        "evidence_text": "robust non-rigid 3D shape matching"
+      }
+    },
+    {
+      "id": "task:reasoning-segmentation",
+      "name": "Reasoning Segmentation",
+      "aliases": [
+        "reasoning segmentation"
+      ],
+      "definition": "Segment image regions identified through reasoning about an implicit natural-language instruction.",
+      "example": {
+        "paper_id": "cvf:CVPR2026:Yang_Discriminative_Perception_via_Anchored_Description_for_Reasoning_Segmentation_CVPR_2026",
+        "text_version_id": "text:v2:bc54f8fd8b7e4ac2402c126a4feb4cfb8fb251dcb445b836c79dcfbf214c4fd6",
+        "normalized_text_sha256": "6544a4b5d9efceba6a983867fb12025d027deacc4a676b3136f52b0db523e5f5",
+        "start_char": 55,
+        "end_char": 77,
+        "evidence_text": "Reasoning Segmentation"
+      }
+    },
+    {
+      "id": "task:3d-occupancy-perception",
+      "name": "3D Occupancy Perception",
+      "aliases": [
+        "3D occupancy perception"
+      ],
+      "definition": "Perceive the occupied three-dimensional scene representation from sensor inputs.",
+      "example": {
+        "paper_id": "cvf:CVPR2026:Zhu_DLWM_Dual_Latent_World_Models_enable_Holistic_Gaussian-centric_Pre-training_in_CVPR_2026",
+        "text_version_id": "text:v2:8445b618c7d0747bbbfa0cd205740294ea08959de9f7d2e55697c7231587757d",
+        "normalized_text_sha256": "ae4c5c6763d854928a1069eb908499a10f338f76a6ca5a819c88cbdf92c81878",
+        "start_char": 1074,
+        "end_char": 1097,
+        "evidence_text": "3D occupancy perception"
+      }
+    },
+    {
+      "id": "task:4d-occupancy-forecasting",
+      "name": "4D Occupancy Forecasting",
+      "aliases": [
+        "4D occupancy forecasting"
+      ],
+      "definition": "Forecast how three-dimensional scene occupancy evolves over future time steps.",
+      "example": {
+        "paper_id": "cvf:CVPR2026:Zhu_DLWM_Dual_Latent_World_Models_enable_Holistic_Gaussian-centric_Pre-training_in_CVPR_2026",
+        "text_version_id": "text:v2:8445b618c7d0747bbbfa0cd205740294ea08959de9f7d2e55697c7231587757d",
+        "normalized_text_sha256": "ae4c5c6763d854928a1069eb908499a10f338f76a6ca5a819c88cbdf92c81878",
+        "start_char": 1099,
+        "end_char": 1123,
+        "evidence_text": "4D occupancy forecasting"
+      }
+    },
+    {
+      "id": "task:interactive-traffic-scenario-understanding",
+      "name": "Interactive Traffic Scenario Understanding",
+      "aliases": [
+        "interactive traffic scenario understanding",
+        "interactive scenario understanding"
+      ],
+      "definition": "Interpret interactions among participants in a traffic scenario.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:Agarwal_Ordered_Atomic_Activity_for_Fine-grained_Interactive_Traffic_Scenario_Understanding_ICCV_2023",
+        "text_version_id": "text:v2:def95c465fce80abde82e7512cbf748820fc1a8a9b570c42b3447031e71a88a8",
+        "normalized_text_sha256": "d1133a88fc0d0ff4570286391920580e1619fe67e79b0cafb4af23563b31b588",
+        "start_char": 0,
+        "end_char": 205,
+        "evidence_text": "We introduce a novel representation called Ordered Atomic Activity for interactive scenario understanding. The representation decomposes each scenario into a set of ordered atomic activities, where each ac"
+      }
+    },
+    {
+      "id": "task:traffic-scenario-understanding",
+      "name": "Traffic Scenario Understanding",
+      "aliases": [
+        "traffic scenario understanding"
+      ],
+      "definition": "Interpret activities and scene semantics in traffic scenarios.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:Agarwal_Ordered_Atomic_Activity_for_Fine-grained_Interactive_Traffic_Scenario_Understanding_ICCV_2023",
+        "text_version_id": "text:v2:067c7946ffba83156770bc246583b0a290f03188b20baaf83a59fd240a5789ef",
+        "normalized_text_sha256": "5d7155ff7abcae0fda47ddee705e256c56ed5962f59b25caacc5050f7539e961",
+        "start_char": 41,
+        "end_char": 83,
+        "evidence_text": "Interactive Traffic Scenario Understanding"
+      }
+    },
+    {
+      "id": "task:image-text-matching",
+      "name": "Image-Text Matching",
+      "aliases": [
+        "image-text matching",
+        "image text matching"
+      ],
+      "definition": "Determine whether a given image and text describe matching semantic content.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:Bi_VL-Match_Enhancing_Vision-Language_Pretraining_with_Token-Level_and_Instance-Level_Matching_ICCV_2023",
+        "text_version_id": "text:v2:9c5a3ce5d812d6b091b974e2faa75c19e09a139be44b0bf2a9d7cf42eee6d3db",
+        "normalized_text_sha256": "d14c2000fc203e32de56b4f98767906f583009e9f9719369ff330498e4711219",
+        "start_char": 659,
+        "end_char": 737,
+        "evidence_text": "the Image-Text Matching task that judges whether an image-text pair is matched"
+      }
+    },
+    {
+      "id": "task:image-text-retrieval",
+      "name": "Image-Text Retrieval",
+      "aliases": [
+        "image-text retrieval",
+        "image text retrieval",
+        "text-image retrieval",
+        "text-to-image retrieval",
+        "image-to-text retrieval",
+        "text-based image retrieval"
+      ],
+      "definition": "Retrieve images from text queries or text from image queries by cross-modal relevance.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:Bi_VL-Match_Enhancing_Vision-Language_Pretraining_with_Token-Level_and_Instance-Level_Matching_ICCV_2023",
+        "text_version_id": "text:v2:9c5a3ce5d812d6b091b974e2faa75c19e09a139be44b0bf2a9d7cf42eee6d3db",
+        "normalized_text_sha256": "d14c2000fc203e32de56b4f98767906f583009e9f9719369ff330498e4711219",
+        "start_char": 1030,
+        "end_char": 1112,
+        "evidence_text": "VL-Match significantly outperforms previous SOTA on all image-text retrieval tasks"
+      }
+    },
+    {
+      "id": "task:curve-shape-analysis",
+      "name": "Curve Shape Analysis",
+      "aliases": [
+        "curve shape analysis",
+        "shape analysis of Euclidean curves"
+      ],
+      "definition": "Analyze geometric shape properties and variations of curves.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:Chassat_Shape_Analysis_of_Euclidean_Curves_under_Frenet-Serret_Framework_ICCV_2023",
+        "text_version_id": "text:v2:52773bb9808386e2bf33a2563e6753342f882d11b1dbbfc1eaf57b065b1e8fbb",
+        "normalized_text_sha256": "28a83e1742562bdeac067cf31bf733332a19051844cce1bdd16d179467b467ea",
+        "start_char": 0,
+        "end_char": 34,
+        "evidence_text": "Shape Analysis of Euclidean Curves"
+      }
+    },
+    {
+      "id": "task:shape-analysis",
+      "name": "Shape Analysis",
+      "aliases": [
+        "shape analysis"
+      ],
+      "definition": "Analyze and compare geometric properties of shapes.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:Chassat_Shape_Analysis_of_Euclidean_Curves_under_Frenet-Serret_Framework_ICCV_2023",
+        "text_version_id": "text:v2:52773bb9808386e2bf33a2563e6753342f882d11b1dbbfc1eaf57b065b1e8fbb",
+        "normalized_text_sha256": "28a83e1742562bdeac067cf31bf733332a19051844cce1bdd16d179467b467ea",
+        "start_char": 0,
+        "end_char": 14,
+        "evidence_text": "Shape Analysis"
+      }
+    },
+    {
+      "id": "task:human-pose-transfer",
+      "name": "Human Pose Transfer",
+      "aliases": [
+        "human pose transfer",
+        "pose-guided person image generation"
+      ],
+      "definition": "Generate a person image with a desired target pose while preserving source appearance.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:Ma_WaveIPT_Joint_Attention_and_Flow_Alignment_in_the_Wavelet_domain_ICCV_2023",
+        "text_version_id": "text:v2:bd0cc296d312a22f4434f00e480234e17daa9a87f453842a2024a68b63aaac11",
+        "normalized_text_sha256": "991b8d6a061cbb231bc360d5aec769b6de5f03dfab5470b0e06d0693b9309668",
+        "start_char": 0,
+        "end_char": 86,
+        "evidence_text": "Human pose transfer aims to generate a new image of the source person in a target pose"
+      }
+    },
+    {
+      "id": "task:incremental-object-detection",
+      "name": "Incremental Object Detection",
+      "aliases": [
+        "incremental object detection"
+      ],
+      "definition": "Extend an object detector to new categories while retaining previously learned categories.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:Wu_Deep_Feature_Deblurring_Diffusion_for_Detecting_Out-of-Distribution_Objects_ICCV_2023",
+        "text_version_id": "text:v2:b43c883bf3ad71061a038b8ce3a40148134794e99495490fd2b38867220bf39a",
+        "normalized_text_sha256": "e6f992ab89438c7df2938d5f44cf892574a1b54da753354233a47cd3cb2efc34",
+        "start_char": 1418,
+        "end_char": 1513,
+        "evidence_text": "our method is evaluated on OOD-OD, open-set object detection, and incremental object detection."
+      }
+    },
+    {
+      "id": "task:open-set-object-detection",
+      "name": "Open-set Object Detection",
+      "aliases": [
+        "open-set object detection",
+        "open set object detection"
+      ],
+      "definition": "Detect known object categories while identifying objects from unknown categories.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:Wu_Deep_Feature_Deblurring_Diffusion_for_Detecting_Out-of-Distribution_Objects_ICCV_2023",
+        "text_version_id": "text:v2:b43c883bf3ad71061a038b8ce3a40148134794e99495490fd2b38867220bf39a",
+        "normalized_text_sha256": "e6f992ab89438c7df2938d5f44cf892574a1b54da753354233a47cd3cb2efc34",
+        "start_char": 1418,
+        "end_char": 1513,
+        "evidence_text": "our method is evaluated on OOD-OD, open-set object detection, and incremental object detection."
+      }
+    },
+    {
+      "id": "task:open-set-video-human-object-interaction-detection",
+      "name": "Open-set Video Human-Object Interaction Detection",
+      "aliases": [
+        "open-set video human-object interaction detection",
+        "open set video HOI detection",
+        "open-set video HOI detection"
+      ],
+      "definition": "Detect human-object interactions in video with interaction categories beyond a closed training set.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:Xi_Open_Set_Video_HOI_detection_from_Action-Centric_Chain-of-Look_Prompting_ICCV_2023",
+        "text_version_id": "text:v2:dce0f621ddea7cd1db9113b69729be89946e1947f584377e40d221c2f38cc899",
+        "normalized_text_sha256": "dbfdef421b67a9408e03bd27e52ffe531f97f91e67f340f3ba1c421889874905",
+        "start_char": 673,
+        "end_char": 774,
+        "evidence_text": "we propose ACoLP, a model of Action-centric Chain-of-Look Prompting for open set video HOI detection."
+      }
+    },
+    {
+      "id": "task:transferability-measurement",
+      "name": "Transferability Measurement",
+      "aliases": [
+        "transferability measurement"
+      ],
+      "definition": "Estimate how well a pretrained model or representation transfers to a target task.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:Xu_Fast_and_Accurate_Transferability_Measurement_by_Evaluating_Intra-class_Feature_Variance_ICCV_2023",
+        "text_version_id": "text:v2:0cd509e99313d4937c9be70367146d85c51f1f3e5e79a0d23f3249c548006689",
+        "normalized_text_sha256": "6d922476524b2df04a9082844c457759cc1808cd320a1a8d75afce391aa2891f",
+        "start_char": 0,
+        "end_char": 88,
+        "evidence_text": "Fast and Accurate Transferability Measurement by Evaluating Intra-class Feature Variance"
+      }
+    },
+    {
+      "id": "task:3d-scene-flow-prediction",
+      "name": "3D Scene Flow Prediction",
+      "aliases": [
+        "3D scene flow prediction",
+        "3D scene flow estimation",
+        "scene flow prediction"
+      ],
+      "definition": "Predict three-dimensional motion vectors for scene points over time.",
+      "example": {
+        "paper_id": "cvf:ICCV2025:Chen_ALOcc_Adaptive_Lifting-Based_3D_Semantic_Occupancy_and_Cost_Volume-Based_Flow_ICCV_2025",
+        "text_version_id": "text:v2:743f2f5155f00c2cecd874d6b21e87d2cf75d872dc12822ef6643cf6ccf667bf",
+        "normalized_text_sha256": "54463b925bcac0513b8815199e1dc075667a806414c31ba52c4f3f1dd1ab8408",
+        "start_char": 0,
+        "end_char": 96,
+        "evidence_text": "3D semantic occupancy and flow prediction are fundamental to spatiotemporal scene understanding."
+      }
+    },
+    {
+      "id": "task:3d-semantic-occupancy-prediction",
+      "name": "3D Semantic Occupancy Prediction",
+      "aliases": [
+        "3D semantic occupancy prediction",
+        "3D semantic occupancy"
+      ],
+      "definition": "Predict three-dimensional scene occupancy together with semantic categories.",
+      "example": {
+        "paper_id": "cvf:ICCV2025:Chen_ALOcc_Adaptive_Lifting-Based_3D_Semantic_Occupancy_and_Cost_Volume-Based_Flow_ICCV_2025",
+        "text_version_id": "text:v2:743f2f5155f00c2cecd874d6b21e87d2cf75d872dc12822ef6643cf6ccf667bf",
+        "normalized_text_sha256": "54463b925bcac0513b8815199e1dc075667a806414c31ba52c4f3f1dd1ab8408",
+        "start_char": 0,
+        "end_char": 96,
+        "evidence_text": "3D semantic occupancy and flow prediction are fundamental to spatiotemporal scene understanding."
+      }
+    },
+    {
+      "id": "task:monocular-semantic-scene-completion",
+      "name": "Monocular Semantic Scene Completion",
+      "aliases": [
+        "monocular semantic scene completion",
+        "monocular semantic scene completion (MonoSSC)",
+        "MonoSSC"
+      ],
+      "definition": "Infer complete three-dimensional geometry and semantic labels, including occluded regions, from a monocular observation.",
+      "example": {
+        "paper_id": "cvf:ICCV2025:Li_Global-Aware_Monocular_Semantic_Scene_Completion_with_State_Space_Models_ICCV_2025",
+        "text_version_id": "text:v2:3565fb0685f05967792a5f283503b8c5c6305e4054107f5571b8e68728fd49d6",
+        "normalized_text_sha256": "d237e91d794bc54f12483d5210f1f27cc56c4b351a0639b568d509cd220b1794",
+        "start_char": 478,
+        "end_char": 536,
+        "evidence_text": "we introduce GA-MonoSSC, a hybrid architecture for MonoSSC"
+      },
+      "case_sensitive_aliases": [
+        "MonoSSC"
+      ]
+    },
+    {
+      "id": "task:model-merging",
+      "name": "Model Merging",
+      "aliases": [
+        "model merging"
+      ],
+      "definition": "Combine multiple trained models or their parameters into one model.",
+      "example": {
+        "paper_id": "cvf:ICCV2025:Zheng_FREE-Merging_Fourier_Transform_for_Efficient_Model_Merging_ICCV_2025",
+        "text_version_id": "text:v2:11d684956d7ecb598cb2dadf6fc272c2cb8520432f7bbc5e724ef9ea7f8d58c3",
+        "normalized_text_sha256": "0aeb1eaeca0831fb675479702e92d038ed79d49e065d39a1b3e9697dd08ec2d0",
+        "start_char": 0,
+        "end_char": 59,
+        "evidence_text": "FREE-Merging: Fourier Transform for Efficient Model Merging"
+      }
+    }
+  ],
+  "methods": [
+    {
+      "id": "method:transformer",
+      "name": "Transformer",
+      "aliases": [
+        "transformer",
+        "transformers"
+      ],
+      "definition": "Self-attention based neural architecture."
+    },
+    {
+      "id": "method:vision-transformer",
+      "name": "Vision Transformer",
+      "aliases": [
+        "vision transformer",
+        "vision transformers",
+        "ViT",
+        "ViTs",
+        "Vision Transformer (ViT)",
+        "Vision Transformers (ViTs)"
+      ],
+      "case_sensitive_aliases": [
+        "ViT",
+        "ViTs"
+      ],
+      "definition": "Transformer applied to image patch sequences."
+    },
+    {
+      "id": "method:convolutional-neural-network",
+      "name": "Convolutional Neural Network",
+      "aliases": [
+        "convolutional neural network",
+        "convolutional neural networks",
+        "CNN",
+        "CNNs",
+        "purely convolutional",
+        "convolutional architecture",
+        "convolutional architectures"
+      ],
+      "case_sensitive_aliases": [
+        "CNN",
+        "CNNs"
+      ],
+      "definition": "Neural network built from convolutional layers."
+    },
+    {
+      "id": "method:diffusion-model",
+      "name": "Diffusion Model",
+      "aliases": [
+        "diffusion model",
+        "diffusion models",
+        "denoising diffusion",
+        "denoising diffusion model",
+        "denoising diffusion models",
+        "denoising diffusion probabilistic model",
+        "denoising diffusion probabilistic models",
+        "2D diffusion models",
+        "conditional diffusion model",
+        "Conditional Diffusion Models",
+        "denoising Diffusion Models (DDMs)",
+        "Denoising Diffusion Probabilistic Model (DDPM)",
+        "Denoising Diffusion Probabilistic Models (DDPM)",
+        "Denoising Diffusion Probabilistic Models (DDPMs)",
+        "Diffusion Models (DMs)",
+        "generative diffusion model",
+        "generative diffusion models",
+        "multi-view diffusion model",
+        "multi-view diffusion models",
+        "Text-to-image (T2I) diffusion models",
+        "Text-to-image diffusion model",
+        "text-to-image diffusion models",
+        "Video Diffusion Model",
+        "Video Diffusion Model (VDM)",
+        "video diffusion models",
+        "DDPM",
+        "DDPMs",
+        "DDIM",
+        "pre-trained diffusion model",
+        "pre-trained diffusion models",
+        "diffusion-based",
+        "diffusion-based model",
+        "diffusion-based models"
+      ],
+      "definition": "Generative model that iteratively denoises noise into data.",
+      "case_sensitive_aliases": [
+        "DDPM",
+        "DDPMs",
+        "DDIM"
+      ]
+    },
+    {
+      "id": "method:latent-diffusion",
+      "name": "Latent Diffusion",
+      "aliases": [
+        "latent diffusion",
+        "latent diffusion model",
+        "latent diffusion models",
+        "Stable Diffusion",
+        "Latent Diffusion Models (LDM)",
+        "latent diffusion models (LDMs)",
+        "stable-diffusion",
+        "stable-diffusion (SD)",
+        "SDXL",
+        "LDM",
+        "LDMs"
+      ],
+      "definition": "Diffusion model operating in a learned latent space.",
+      "case_sensitive_aliases": [
+        "SDXL",
+        "LDM",
+        "LDMs"
+      ]
+    },
+    {
+      "id": "method:generative-adversarial-network",
+      "name": "Generative Adversarial Network",
+      "aliases": [
+        "generative adversarial network",
+        "generative adversarial networks",
+        "GAN",
+        "GANs"
+      ],
+      "case_sensitive_aliases": [
+        "GAN",
+        "GANs"
+      ],
+      "definition": "Generator and discriminator trained adversarially."
+    },
+    {
+      "id": "method:contrastive-learning",
+      "name": "Contrastive Learning",
+      "aliases": [
+        "contrastive learning",
+        "contrastive loss",
+        "contrastive objective"
+      ],
+      "definition": "Learning representations by contrasting positive and negative pairs."
+    },
+    {
+      "id": "method:self-supervised-learning",
+      "name": "Self-Supervised Learning",
+      "aliases": [
+        "self-supervised learning",
+        "self supervised learning",
+        "self-supervised pretraining",
+        "self-supervision",
+        "self-supervised"
+      ],
+      "definition": "Learning from supervision derived from the data itself."
+    },
+    {
+      "id": "method:knowledge-distillation",
+      "name": "Knowledge Distillation",
+      "aliases": [
+        "knowledge distillation",
+        "model distillation",
+        "distillation loss",
+        "Knowledge Distillation (KD)"
+      ],
+      "definition": "Transferring knowledge from a teacher model to a student model."
+    },
+    {
+      "id": "method:neural-radiance-field",
+      "name": "Neural Radiance Field",
+      "aliases": [
+        "neural radiance field",
+        "neural radiance fields",
+        "NeRF",
+        "NeRFs",
+        "Neural Radiance Fields (NeRF)",
+        "Neural Radiance Fields (NeRFs)"
+      ],
+      "case_sensitive_aliases": [
+        "NeRF",
+        "NeRFs"
+      ],
+      "definition": "Implicit volumetric scene representation rendered by ray marching."
+    },
+    {
+      "id": "method:3d-gaussian-splatting",
+      "name": "3D Gaussian Splatting",
+      "aliases": [
+        "3D Gaussian splatting",
+        "Gaussian splatting",
+        "3DGS",
+        "3D Gaussian Splats",
+        "3D Gaussian Splatting (3D-GS)",
+        "3D Gaussian Splatting (3DGS)",
+        "Gaussian Splatting (GS)",
+        "3D Gaussians",
+        "3D Gaussian",
+        "4D Gaussian Splatting",
+        "4DGS"
+      ],
+      "case_sensitive_aliases": [
+        "3DGS",
+        "4DGS"
+      ],
+      "definition": "Explicit scene representation using rasterized 3D Gaussians."
+    },
+    {
+      "id": "method:clip",
+      "name": "CLIP",
+      "aliases": [
+        "CLIP",
+        "Contrastive Language-Image Pre-Training",
+        "Contrastive Language-Image Pre-Training (CLIP)"
+      ],
+      "case_sensitive_aliases": [
+        "CLIP"
+      ],
+      "definition": "Contrastive language-image pretraining model."
+    },
+    {
+      "id": "method:masked-autoencoder",
+      "name": "Masked Autoencoder",
+      "aliases": [
+        "masked autoencoder",
+        "masked autoencoders",
+        "masked image modeling",
+        "MAE",
+        "masked auto-encoder",
+        "Masked Autoencoder (MAE)",
+        "masked autoencoders (DiffMAE)",
+        "masked autoencoding",
+        "masked image modelling",
+        "masked image modelling (MIM)"
+      ],
+      "definition": "Self-supervised reconstruction of masked inputs.",
+      "case_sensitive_aliases": [
+        "MAE"
+      ]
+    },
+    {
+      "id": "method:graph-neural-network",
+      "name": "Graph Neural Network",
+      "aliases": [
+        "graph neural network",
+        "graph neural networks",
+        "GNN",
+        "GNNs",
+        "graph convolutional network",
+        "graph convolutional networks",
+        "Graph Transformer",
+        "Edge-Augmented Graph Transformer"
+      ],
+      "case_sensitive_aliases": [
+        "GNN",
+        "GNNs"
+      ],
+      "definition": "Neural network operating on graph-structured data."
+    },
+    {
+      "id": "method:large-language-model",
+      "name": "Large Language Model",
+      "aliases": [
+        "large language model",
+        "large language models",
+        "LLM",
+        "LLMs",
+        "large language model (LLM)",
+        "Large Language Models (LLMs)",
+        "Large-Language Model",
+        "Large-Language Model (LLM)"
+      ],
+      "case_sensitive_aliases": [
+        "LLM",
+        "LLMs"
+      ],
+      "definition": "Large pretrained language model."
+    },
+    {
+      "id": "method:vision-language-model",
+      "name": "Vision-Language Model",
+      "aliases": [
+        "vision-language model",
+        "vision-language models",
+        "vision language model",
+        "vision language models",
+        "multimodal large language model",
+        "multimodal large language models",
+        "Large Multimodal Models",
+        "Large Multimodal Models (LMMs)",
+        "Large Vision-Language Models",
+        "Large Vision-Language Models (LVLMs)",
+        "large Vision-Language Models (VLMs)",
+        "LVLMs",
+        "MLLM",
+        "MLLMs",
+        "Multi-Modal Large Language Models",
+        "Multi-Modal Large Language Models (MLLMs)",
+        "Multimodal Large Language Model (MLLM)",
+        "Multimodal Large Language Models (MLLMs)",
+        "vision language model (VLM)",
+        "Vision Language Models (VLMs)",
+        "vision-language model (VLM)",
+        "Vision-Language Models (VLMs)",
+        "VLM",
+        "VLMs",
+        "LVLM",
+        "LMM",
+        "LMMs",
+        "Multimodal LLM",
+        "Multimodal LLMs"
+      ],
+      "definition": "Model jointly processing images and text.",
+      "case_sensitive_aliases": [
+        "LVLMs",
+        "MLLM",
+        "MLLMs",
+        "VLM",
+        "VLMs",
+        "LVLM",
+        "LMM",
+        "LMMs"
+      ]
+    },
+    {
+      "id": "method:reinforcement-learning",
+      "name": "Reinforcement Learning",
+      "aliases": [
+        "reinforcement learning",
+        "online reinforcement learning",
+        "online reinforcement learning (RL)",
+        "Reinforcement learning (RL)",
+        "RLVR"
+      ],
+      "definition": "Learning a policy from reward feedback.",
+      "case_sensitive_aliases": [
+        "RLVR"
+      ]
+    },
+    {
+      "id": "method:meta-learning",
+      "name": "Meta-Learning",
+      "aliases": [
+        "meta-learning",
+        "meta learning"
+      ],
+      "definition": "Learning to learn across tasks."
+    },
+    {
+      "id": "method:variational-autoencoder",
+      "name": "Variational Autoencoder",
+      "aliases": [
+        "variational autoencoder",
+        "variational autoencoders",
+        "VAE",
+        "VAEs"
+      ],
+      "case_sensitive_aliases": [
+        "VAE",
+        "VAEs"
+      ],
+      "definition": "Latent-variable generative model trained with a variational bound."
+    },
+    {
+      "id": "method:optimal-transport",
+      "name": "Optimal Transport",
+      "aliases": [
+        "optimal transport",
+        "Causally-Regularized Optimal Transport",
+        "entropy-smoothed optimal transport",
+        "optimal transport strategy",
+        "optimal transport theory",
+        "optimal transportation scheme"
+      ],
+      "definition": "Distribution matching by minimum-cost transport plans."
+    },
+    {
+      "id": "method:low-rank-adaptation",
+      "name": "Low-Rank Adaptation",
+      "aliases": [
+        "low-rank adaptation",
+        "low rank adaptation",
+        "LoRA",
+        "LoRA adapter",
+        "LoRA modules",
+        "LoRA training",
+        "LoRA-based fine-tuning",
+        "Low-Rank Adaptation (LoRA)"
+      ],
+      "case_sensitive_aliases": [
+        "LoRA"
+      ],
+      "definition": "Parameter-efficient adaptation with low-rank weight updates."
+    },
+    {
+      "id": "method:prompt-tuning",
+      "name": "Prompt Tuning",
+      "aliases": [
+        "prompt tuning",
+        "prompt learning",
+        "visual prompt tuning"
+      ],
+      "definition": "Adapting a frozen model by learning prompts."
+    },
+    {
+      "id": "method:state-space-model",
+      "name": "State Space Model",
+      "aliases": [
+        "state space model",
+        "state space models",
+        "state-space model",
+        "state-space models",
+        "Mamba",
+        "State Space Model (SSM)",
+        "State Space Models (SSMs)",
+        "state-space models (SSMs)",
+        "SSM",
+        "SSMs"
+      ],
+      "case_sensitive_aliases": [
+        "Mamba",
+        "SSM",
+        "SSMs"
+      ],
+      "definition": "Sequence model based on linear state space recurrences."
+    },
+    {
+      "id": "method:u-net",
+      "name": "U-Net",
+      "aliases": [
+        "U-Net",
+        "UNet"
+      ],
+      "case_sensitive_aliases": [
+        "U-Net",
+        "UNet"
+      ],
+      "definition": "Encoder-decoder convolutional network with skip connections."
+    },
+    {
+      "id": "method:resnet",
+      "name": "ResNet",
+      "aliases": [
+        "ResNet",
+        "ResNets",
+        "residual network",
+        "residual networks"
+      ],
+      "case_sensitive_aliases": [
+        "ResNet",
+        "ResNets"
+      ],
+      "definition": "Convolutional network with residual connections."
+    },
+    {
+      "id": "method:detr",
+      "name": "DETR",
+      "aliases": [
+        "DETR",
+        "detection transformer"
+      ],
+      "case_sensitive_aliases": [
+        "DETR"
+      ],
+      "definition": "Transformer-based end-to-end object detector."
+    },
+    {
+      "id": "method:segment-anything-model",
+      "name": "Segment Anything Model",
+      "aliases": [
+        "Segment Anything Model",
+        "Segment Anything",
+        "SAM",
+        "Segment Anything Model (SAM)"
+      ],
+      "definition": "Promptable foundation model for segmentation.",
+      "case_sensitive_aliases": [
+        "SAM"
+      ]
+    },
+    {
+      "id": "method:attention-mechanism",
+      "name": "Attention Mechanism",
+      "aliases": [
+        "attention mechanism",
+        "attention mechanisms",
+        "cross-attention",
+        "cross attention",
+        "self-attention",
+        "self attention",
+        "cross-attention mechanism",
+        "cross-attention mechanisms",
+        "multi-head attention",
+        "slot attention",
+        "audio attention",
+        "attention sharing"
+      ],
+      "definition": "Weighting of inputs by learned relevance."
+    },
+    {
+      "id": "method:implicit-neural-representation",
+      "name": "Implicit Neural Representation",
+      "aliases": [
+        "implicit neural representation",
+        "implicit neural representations",
+        "neural implicit representation",
+        "neural implicit representations",
+        "Implicit Neural Representation (INR)",
+        "implicit neural representations (INRs)",
+        "INR",
+        "INRs",
+        "neural implicit"
+      ],
+      "definition": "Signal represented as a continuous function parameterized by a network.",
+      "case_sensitive_aliases": [
+        "INR",
+        "INRs"
+      ]
+    },
+    {
+      "id": "method:mixture-of-experts",
+      "name": "Mixture of Experts",
+      "aliases": [
+        "mixture of experts",
+        "mixture-of-experts"
+      ],
+      "definition": "Model routing inputs among specialized expert networks."
+    },
+    {
+      "id": "method:diffusion-transformer",
+      "name": "Diffusion Transformer",
+      "aliases": [
+        "Diffusion Transformer",
+        "Diffusion Transformer (DiT)",
+        "Diffusion Transformers",
+        "Diffusion Transformers (DiTs)",
+        "DiT",
+        "DIT models",
+        "DiT-based diffusion model",
+        "DiT-XL/2",
+        "DiTs"
+      ],
+      "definition": "Diffusion model with a transformer denoiser.",
+      "case_sensitive_aliases": [
+        "DiT",
+        "DiTs"
+      ],
+      "example": {
+        "paper_id": "cvf:CVPR2025:Ma_Diffusion_Model_is_Effectively_Its_Own_Teacher_CVPR_2025",
+        "text_version_id": "text:v2:68ce2820630c23252c865e20d86c8e55864657092fd80bb5ac241155381a3720",
+        "normalized_text_sha256": "fc9529a04b6bac5cd9104280608c800f468538fc0a25df8d075f8e8121f32d83",
+        "start_char": 981,
+        "end_char": 1003,
+        "evidence_text": "diffusion transformers"
+      }
+    },
+    {
+      "id": "method:flow-matching",
+      "name": "Flow Matching",
+      "aliases": [
+        "Data-to-Data Flow Matching",
+        "flow matching",
+        "latent flow matching",
+        "Rectified Flow",
+        "rectified flow (RF)",
+        "rectified flow transformers"
+      ],
+      "definition": "Train a continuous generative flow by matching a target velocity field, including rectified-flow formulations.",
+      "example": {
+        "paper_id": "cvf:CVPR2025:Li_OmniFlow_Any-to-Any_Generation_with_Multi-Modal_Rectified_Flows_CVPR_2025",
+        "text_version_id": "text:v2:576fc8ee9a698c24fa8c50c4282c6cf6918c8980550549b103d6226d94e1b810",
+        "normalized_text_sha256": "fd65ea91f6f05cd0b912bf85cc721c807121d171e9b44fb49183ce64548234e6",
+        "start_char": 181,
+        "end_char": 200,
+        "evidence_text": "rectified flow (RF)"
+      }
+    },
+    {
+      "id": "method:score-distillation-sampling",
+      "name": "Score Distillation Sampling",
+      "aliases": [
+        "3D score distillation sampling",
+        "3D score distillation sampling (SDS)",
+        "score distillation",
+        "Score Distillation Sampling",
+        "Score Distillation Sampling (SDS)"
+      ],
+      "definition": "Use a pretrained diffusion score as a distillation signal for optimizing a representation.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Wan_CAD_Photorealistic_3D_Generation_via_Adversarial_Distillation_CVPR_2024",
+        "text_version_id": "text:v2:647543b775e84f96ed10fe7a289623b94725c1f1adb9522e034f9b6d1e27950c",
+        "normalized_text_sha256": "c9eac1cd757013311bfade181778cdbfc846c919f4378debdd5a130426a472a1",
+        "start_char": 200,
+        "end_char": 233,
+        "evidence_text": "Score Distillation Sampling (SDS)"
+      }
+    },
+    {
+      "id": "method:model-quantization",
+      "name": "Model Quantization",
+      "aliases": [
+        "Mixed-precision quantization",
+        "Post-training quantization",
+        "Post-training quantization (PTQ)",
+        "quantization",
+        "quantization method",
+        "quantization scheme",
+        "Quantization-aware training",
+        "Quantization-aware training (QAT)",
+        "Model Quantization"
+      ],
+      "definition": "Reduce the numerical precision of a model's parameters or activations.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Chen_Mixed-Precision_Quantization_for_Federated_Learning_on_Resource-Constrained_Heterogeneous_Devices_CVPR_2024",
+        "text_version_id": "text:v2:454907ce08fe96e2b2d5ce4c9da5d03e39d4b6f49c527c53b364c67302c688af",
+        "normalized_text_sha256": "faac32d1ae2d0b85c9ed28d4d52df14a1c76893a345c156c5b833ab9372217b1",
+        "start_char": 52,
+        "end_char": 64,
+        "evidence_text": "quantization"
+      }
+    },
+    {
+      "id": "method:adapter",
+      "name": "Adapter",
+      "aliases": [
+        "Adapter",
+        "adapters"
+      ],
+      "definition": "Trainable adaptation module inserted into a pretrained model.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Huang_Adapting_Visual-Language_Models_for_Generalizable_Anomaly_Detection_in_Medical_Images_CVPR_2024",
+        "text_version_id": "text:v2:63beacabc443850f321e36a459f10bc88835c8074d5161f0ae3a1dd0887299cc",
+        "normalized_text_sha256": "30859c76b59c53b49a3e2974ba58fead583edaed34610b799ee13eb7c6c417ad",
+        "start_char": 515,
+        "end_char": 523,
+        "evidence_text": "adapters"
+      }
+    },
+    {
+      "id": "method:classifier-free-guidance",
+      "name": "Classifier-Free Guidance",
+      "aliases": [
+        "classifier free guidance",
+        "classifier free guidance (CFG)",
+        "classifier-free diffusion guidance",
+        "Classifier-Free Guidance",
+        "Classifier-Free Guidance (CFG)"
+      ],
+      "definition": "Guide diffusion sampling by combining conditional and unconditional predictions.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Wei_Adversarial_Score_Distillation_When_score_distillation_meets_GAN_CVPR_2024",
+        "text_version_id": "text:v2:15a140e4e806266f850fb7bdc820dee492d3d0eeb60b984abad1afda62299f7a",
+        "normalized_text_sha256": "d70fe3790eff6d74762ad64ecf3a26762bb814c64e3164c1c1091a8f911adea6",
+        "start_char": 53,
+        "end_char": 83,
+        "evidence_text": "classifier-free guidance (CFG)"
+      }
+    },
+    {
+      "id": "method:dino",
+      "name": "DINO",
+      "aliases": [
+        "DINO",
+        "DINOv2",
+        "DINOv3",
+        "DINOv3 features"
+      ],
+      "definition": "Self-supervised visual representation family including DINOv2 and DINOv3.",
+      "case_sensitive_aliases": [
+        "DINO",
+        "DINOv2",
+        "DINOv3"
+      ],
+      "example": {
+        "paper_id": "cvf:CVPR2025:Wen_A_Data-Centric_Revisit_of_Pre-Trained_Vision_Models_for_Robot_Learning_CVPR_2025",
+        "text_version_id": "text:v2:d82919cd920c9cca1eee66e244d45ba97b5a93b4ace4a351b98fd20c94636e43",
+        "normalized_text_sha256": "3b7ffc43a25965ded3f0ce8b10a3bda413e1bbd101e2e269e35ce17dd4e4886c",
+        "start_char": 168,
+        "end_char": 172,
+        "evidence_text": "DINO"
+      }
+    },
+    {
+      "id": "method:parameter-efficient-fine-tuning",
+      "name": "Parameter-Efficient Fine-Tuning",
+      "aliases": [
+        "Parameter-Efficient Fine-Tuning",
+        "Parameter-Efficient Fine-Tuning (PEFT)",
+        "Parameter-Efficient Tuning",
+        "Parameter-Efficient Tuning (PET)",
+        "Parameter-Efficient-Tuning",
+        "Parameter-Efficient-Tuning (PET)"
+      ],
+      "definition": "Adapt a pretrained model by updating a small fraction of its parameters.",
+      "example": {
+        "paper_id": "cvf:CVPR2025:Han_MoST_Efficient_Monarch_Sparse_Tuning_for_3D_Representation_Learning_CVPR_2025",
+        "text_version_id": "text:v2:f0398654b09fded743fdcbeee559bb968fc189900c9551168ceb54f1fa7b48fe",
+        "normalized_text_sha256": "ef211ffa40531bdabdcb178fc67d5e9896fc47f7d6ed6fe7af17dbf314790ddd",
+        "start_char": 78,
+        "end_char": 116,
+        "evidence_text": "parameter-efficient fine-tuning (PEFT)"
+      }
+    },
+    {
+      "id": "method:network-pruning",
+      "name": "Network Pruning",
+      "aliases": [
+        "channel pruning",
+        "deep neural network (DNN) pruning",
+        "fairness-aware network pruning",
+        "network pruning",
+        "neural network pruning",
+        "pruning",
+        "structured pruning"
+      ],
+      "definition": "Reduce a neural network by removing weights, filters or channels.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Costanzino_Multimodal_Industrial_Anomaly_Detection_by_Crossmodal_Feature_Mapping_CVPR_2024",
+        "text_version_id": "text:v2:c3cafa741faccbcf90b0878a00e0143174df499376ca77f5fd4f233cf4677361",
+        "normalized_text_sha256": "5971ac7d3528c6610e6e75d2d163efb6e75d57582d0da21e8919bf27f6d6b4d7",
+        "start_char": 857,
+        "end_char": 864,
+        "evidence_text": "pruning"
+      }
+    },
+    {
+      "id": "method:chain-of-thought",
+      "name": "Chain-of-Thought",
+      "aliases": [
+        "cascaded chain-of-thought processes",
+        "Chain-of-Thought",
+        "Chain-of-Thought (CoT)",
+        "Chain-of-Thought (CoT) reasoning",
+        "Chain-of-Thought prompting",
+        "chains of thought",
+        "chains of thought (CoT)",
+        "multi-CoT strategy",
+        "Reflective Chain-of-Thought",
+        "CoT",
+        "reasoning chain",
+        "reasoning chains"
+      ],
+      "definition": "Structure reasoning into intermediate steps before the final answer.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Mitra_Compositional_Chain-of-Thought_Prompting_for_Large_Multimodal_Models_CVPR_2024",
+        "text_version_id": "text:v2:c729d136d673dc42c5aee382f424bec99278dfd541b62800fa97e8253f1edcb6",
+        "normalized_text_sha256": "22dcc184e26ca003bd4b561f174abd878ba88cf8cb6d4761c2b78deffaf0ce9a",
+        "start_char": 844,
+        "end_char": 860,
+        "evidence_text": "chain-of-thought"
+      },
+      "case_sensitive_aliases": [
+        "CoT"
+      ]
+    },
+    {
+      "id": "method:multi-task-learning",
+      "name": "Multi-Task Learning",
+      "aliases": [
+        "Multi-task learning",
+        "multi-task learning (MTL)",
+        "multi-task"
+      ],
+      "definition": "Learn multiple tasks using shared model parameters.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Nguyen_LAA-Net_Localized_Artifact_Attention_Network_for_Quality-Agnostic_and_Generalizable_Deepfake_CVPR_2024",
+        "text_version_id": "text:v2:0912fbef9795acfaea1eb63d326b580e51b0f863891a6ed621f9a4128356f200",
+        "normalized_text_sha256": "a246a5d437095769f196a0fca2366888c26a1706de8e5361ee81a18caa30b419",
+        "start_char": 446,
+        "end_char": 465,
+        "evidence_text": "multi-task learning"
+      }
+    },
+    {
+      "id": "method:flux",
+      "name": "FLUX",
+      "aliases": [
+        "FLUX",
+        "FLUX.1-dev",
+        "FLUX.1"
+      ],
+      "definition": "FLUX generative image model family, including FLUX.1-dev.",
+      "example": {
+        "paper_id": "cvf:CVPR2025:Cheng_CO-SPY_Combining_Semantic_and_Pixel_Features_to_Detect_Synthetic_Images_CVPR_2025",
+        "text_version_id": "text:v2:097f0936e5d4b2b03f124a931d1b9d4ed78ba9d583e0d131adad73f932ddab12",
+        "normalized_text_sha256": "f4e0c895131cf5fa2cd7523d0179ba4853212cede8947c9a50e649fb98088d57",
+        "start_char": 908,
+        "end_char": 912,
+        "evidence_text": "FLUX"
+      }
+    },
+    {
+      "id": "method:multiple-instance-learning",
+      "name": "Multiple Instance Learning",
+      "aliases": [
+        "multi-instance learning",
+        "Multiple Instance Learning",
+        "Multiple Instance Learning (MIL)",
+        "multiple-instance learning",
+        "multiple-instance learning (MIL)",
+        "multiple-instance-learning"
+      ],
+      "definition": "Learn from labeled bags of instances with incomplete instance-level labels.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Song_Morphological_Prototyping_for_Unsupervised_Slide_Representation_Learning_in_Computational_Pathology_CVPR_2024",
+        "text_version_id": "text:v2:c705f14574b034d79062d1a119e711f425a9690d860124bcb95200e574a618ea",
+        "normalized_text_sha256": "c256d15de6369538d4b6ab3216099d11aa59844d9e8e4b1f51d9d723fc8811c8",
+        "start_char": 118,
+        "end_char": 150,
+        "evidence_text": "Multiple Instance Learning (MIL)"
+      }
+    },
+    {
+      "id": "method:neural-rendering",
+      "name": "Neural Rendering",
+      "aliases": [
+        "deferred neural rendering",
+        "Neural rendering",
+        "Neural Rendering representations"
+      ],
+      "definition": "Synthesize views or imagery with a learned rendering function.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Lu_Scaffold-GS_Structured_3D_Gaussians_for_View-Adaptive_Rendering_CVPR_2024",
+        "text_version_id": "text:v2:8b80032c83ab4829a241c6420c975c8bf53d7cb46d3cb9de4468b8e46999ccf2",
+        "normalized_text_sha256": "54a6f076c5cf5e913a80656791a836e2899ce1c68f85ff0ccf2b0d0cf6ad5348",
+        "start_char": 0,
+        "end_char": 16,
+        "evidence_text": "Neural rendering"
+      }
+    },
+    {
+      "id": "method:world-model",
+      "name": "World Model",
+      "aliases": [
+        "Dual Latent World Models",
+        "Gaussian-based World Model",
+        "Gaussian-based World Model (GWM)",
+        "Hamiltonian-based world model",
+        "Navigation World Model",
+        "Navigation World Model (NWM)",
+        "world model",
+        "world model priors"
+      ],
+      "definition": "Model environmental state and dynamics for prediction or simulation.",
+      "example": {
+        "paper_id": "cvf:CVPR2025:Bar_Navigation_World_Models_CVPR_2025",
+        "text_version_id": "text:v2:b6ae3577210c62e0103105080c674ca6c6c883cc3b08ee8a12e329e8a87a4c4d",
+        "normalized_text_sha256": "1c8d409d18d95340568aaa25620fb130f276e8d8f2da04436b2cbb3d0d0f77d1",
+        "start_char": 91,
+        "end_char": 119,
+        "evidence_text": "Navigation World Model (NWM)"
+      }
+    },
+    {
+      "id": "method:adversarial-training",
+      "name": "Adversarial Training",
+      "aliases": [
+        "adversarial training",
+        "adversarial training (AT)"
+      ],
+      "definition": "Train on adversarially perturbed examples to improve robustness.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Jain_Towards_Understanding_and_Improving_Adversarial_Robustness_of_Vision_Transformers_CVPR_2024",
+        "text_version_id": "text:v2:111018cecc38a31a8281db88bff5b0f9ec4f5bec7f7917f67a41e61a1f4470fc",
+        "normalized_text_sha256": "4ae6b083b6d885e5307b684b8ee39ecad7b5f49a0578c5c67d53cd2e49c7811e",
+        "start_char": 947,
+        "end_char": 967,
+        "evidence_text": "adversarial training"
+      }
+    },
+    {
+      "id": "method:instruction-tuning",
+      "name": "Instruction Tuning",
+      "aliases": [
+        "Instruction tuning"
+      ],
+      "definition": "Fine-tune a model to follow instructions using instruction-response data.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Cui_On_the_Robustness_of_Large_Multimodal_Models_Against_Image_Adversarial_CVPR_2024",
+        "text_version_id": "text:v2:45738bcc4fd1904bcd6ddb9bf171c2a4478834458d64783e12db34ed9468d3e8",
+        "normalized_text_sha256": "678dd289c47bfc91039da49c704892f5437db6c88c3e9b8970fd3dd718d73781",
+        "start_char": 19,
+        "end_char": 37,
+        "evidence_text": "instruction tuning"
+      }
+    },
+    {
+      "id": "method:self-distillation",
+      "name": "Self-Distillation",
+      "aliases": [
+        "Self-Distillation",
+        "Self-Distillation (SD)"
+      ],
+      "definition": "Transfer supervision between predictions or stages of the same model or model family.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Li_GP-NeRF_Generalized_Perception_NeRF_for_Context-Aware_3D_Scene_Understanding_CVPR_2024",
+        "text_version_id": "text:v2:5e89713633552477c54054aeb42f018ffdbfe4cde897795afb98327b8f08fbe6",
+        "normalized_text_sha256": "16c4416ac88b97624742a1793cbd71d2aa40da3461daeb7a5898a322e4118160",
+        "start_char": 986,
+        "end_char": 1003,
+        "evidence_text": "self-distillation"
+      }
+    },
+    {
+      "id": "method:differentiable-rendering",
+      "name": "Differentiable Rendering",
+      "aliases": [
+        "differentiable renderer",
+        "differentiable rendering"
+      ],
+      "definition": "Render images with gradients available for optimizing scene or model parameters.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Lei_GART_Gaussian_Articulated_Template_Models_CVPR_2024",
+        "text_version_id": "text:v2:73056d9db0e4a30894666d8dd5793d0665d230aec68868c56833612e0c3cc2ff",
+        "normalized_text_sha256": "41ca9442517e5d8e264fbbd2e207483e2d2e177dab47d2fcfb6514b26de148ad",
+        "start_char": 537,
+        "end_char": 561,
+        "evidence_text": "differentiable rendering"
+      }
+    },
+    {
+      "id": "method:direct-preference-optimization",
+      "name": "Direct Preference Optimization",
+      "aliases": [
+        "Diffusion DPO",
+        "direct preference optimization",
+        "direct preference optimization (DPO)",
+        "DPO"
+      ],
+      "definition": "Optimize a policy directly using paired preferences over outputs.",
+      "case_sensitive_aliases": [
+        "DPO"
+      ],
+      "example": {
+        "paper_id": "cvf:CVPR2024:Yu_RLHF-V_Towards_Trustworthy_MLLMs_via_Behavior_Alignment_from_Fine-grained_Correctional_CVPR_2024",
+        "text_version_id": "text:v2:45287532dd4e60505efc39f4b721cfe7bd0482208dc61f014f8b92fe99be7a0d",
+        "normalized_text_sha256": "f57b887b84138d9e3eca10f5679ac95132b5c9a883279449f552ec8bcc5aceb5",
+        "start_char": 688,
+        "end_char": 718,
+        "evidence_text": "direct preference optimization"
+      }
+    },
+    {
+      "id": "method:group-relative-policy-optimization",
+      "name": "Group Relative Policy Optimization",
+      "aliases": [
+        "Group Relative Policy Optimization",
+        "Group Relative Policy Optimization (GRPO)",
+        "Group-Relative Policy Optimization",
+        "Group-Relative Policy Optimization (GRPO)",
+        "GRPO"
+      ],
+      "definition": "Optimize a policy using rewards normalized relative to a group of sampled outputs.",
+      "case_sensitive_aliases": [
+        "GRPO"
+      ],
+      "example": {
+        "paper_id": "cvf:CVPR2026:Li_GeoCoT_Towards_Reliable_Remote_Sensing_Reasoning_with_Manifold_Perspective_CVPR_2026",
+        "text_version_id": "text:v2:99436fdad83a5579e4be222bfd600c032d788e7b8e2c08cb0d1e87c96a570ee8",
+        "normalized_text_sha256": "73bd04c13048de3593406ec0a05b52988ca1b0bb988af58a515f7762ad30f710",
+        "start_char": 1181,
+        "end_char": 1215,
+        "evidence_text": "Group Relative Policy Optimization"
+      }
+    },
+    {
+      "id": "method:in-context-learning",
+      "name": "In-Context Learning",
+      "aliases": [
+        "In-Context Learning",
+        "In-Context Learning (ICL)",
+        "multimodal in-context learning",
+        "point cloud In-Context Learning",
+        "point cloud In-Context Learning (ICL)",
+        "visual in-context learning",
+        "In-Context Analogy Learning"
+      ],
+      "definition": "Condition inference on examples or instructions in the input context.",
+      "example": {
+        "paper_id": "cvf:CVPR2025:Jia_SymDPO_Boosting_In-Context_Learning_of_Large_Multimodal_Models_with_Symbol_CVPR_2025",
+        "text_version_id": "text:v2:5a25d74cf63f27ab0306bc57fa75fec76696f9628c6cea0d87adf72afdd3fbfb",
+        "normalized_text_sha256": "e42d0c051cf029c301667a0847c190da5474f097379a622d04c51b27cb2161ea",
+        "start_char": 107,
+        "end_char": 132,
+        "evidence_text": "In-Context Learning (ICL)"
+      }
+    },
+    {
+      "id": "method:signed-distance-function",
+      "name": "Signed Distance Function",
+      "aliases": [
+        "Signed Distance Function",
+        "Signed Distance Function (SDF)",
+        "signed distance functions",
+        "signed distance functions (SDFs)"
+      ],
+      "definition": "Represent a surface by signed distance to its boundary.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Zhong_3D_LiDAR_Mapping_in_Dynamic_Environments_using_a_4D_Implicit_CVPR_2024",
+        "text_version_id": "text:v2:a78b9a39f46269abee096c844435c04f686cc095d8e8f8962ec17daf346030b9",
+        "normalized_text_sha256": "6c7cb7b688c14e9c6b574931ee1a9e2c3cb729cb0b1d347a877115f46046606c",
+        "start_char": 393,
+        "end_char": 417,
+        "evidence_text": "signed distance function"
+      }
+    },
+    {
+      "id": "method:vision-language-action",
+      "name": "Vision-Language-Action",
+      "aliases": [
+        "vision-language-action",
+        "VLA",
+        "VLAs",
+        "vision-language-action model",
+        "vision-language-action models"
+      ],
+      "case_sensitive_aliases": [
+        "VLA",
+        "VLAs"
+      ],
+      "definition": "Models mapping visual observations and language instructions to robot actions."
+    },
+    {
+      "id": "method:controlnet",
+      "name": "ControlNet",
+      "aliases": [
+        "ControlNet"
+      ],
+      "case_sensitive_aliases": [
+        "ControlNet"
+      ],
+      "definition": "Neural network architecture adding spatial conditioning to diffusion models."
+    },
+    {
+      "id": "method:smpl",
+      "name": "SMPL",
+      "aliases": [
+        "SMPL",
+        "SMPL-X"
+      ],
+      "case_sensitive_aliases": [
+        "SMPL",
+        "SMPL-X"
+      ],
+      "definition": "Parametric 3D human body and expressive mesh model."
+    },
+    {
+      "id": "method:expectation-maximization",
+      "name": "Expectation Maximization",
+      "aliases": [
+        "expectation maximization",
+        "expectation-maximization",
+        "expectation maximization (EM)"
+      ],
+      "definition": "Iteratively estimate latent variables and optimize model parameters using expectation and maximization steps.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Huang_Going_Beyond_Multi-Task_Dense_Prediction_with_Synergy_Embedding_Models_CVPR_2024",
+        "text_version_id": "text:v2:d09bcdfb80c6c9d3776e790f8ce3ae33a666605bbd792de61fc4059b89e8cd73",
+        "normalized_text_sha256": "c26634ae861d81bb6d6543fe5699e421ac79d8aafdd6a6d582c195d33fb5199e",
+        "start_char": 884,
+        "end_char": 1053,
+        "evidence_text": "the developed inter-task module learns interactions from a compact set of mutual bases among various tasks benefiting from the expectation maximization (EM) algo- rithm."
+      }
+    },
+    {
+      "id": "method:energy-based-model",
+      "name": "Energy-Based Model",
+      "aliases": [
+        "energy-based model",
+        "energy-based models",
+        "energy based model",
+        "energy-based model (EBM)"
+      ],
+      "definition": "Represent compatibility or probability through a learned energy function.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Yuan_TEA_Test-time_Energy_Adaptation_CVPR_2024",
+        "text_version_id": "text:v2:f230f2a0ddf0ae8eb6fa854fef84023b118ea4f9a418ca61ace034330fdd4200",
+        "normalized_text_sha256": "6e04ee00ffd83143171e7c773c71652a0ff5d68fafab05652922405eedbef5a9",
+        "start_char": 797,
+        "end_char": 857,
+        "evidence_text": "transforms the trained classifier into an energy-based model"
+      }
+    },
+    {
+      "id": "method:visual-autoregressive-modeling",
+      "name": "Visual Auto-Regressive Modeling",
+      "aliases": [
+        "Visual Auto-Regressive Modeling",
+        "Visual Auto-Regressive Modeling (VAR)",
+        "visual autoregressive modeling",
+        "VAR framework",
+        "VAR"
+      ],
+      "definition": "Generate visual content by next-scale prediction in a coarse-to-fine visual autoregressive hierarchy, distinct from generic autoregressive sequence models.",
+      "example": {
+        "paper_id": "cvf:CVPR2025:Chen_Collaborative_Decoding_Makes_Visual_Auto-Regressive_Modeling_Efficient_CVPR_2025",
+        "text_version_id": "text:v2:c17373e3aa018f6dee062170c247cf5aa58a9ec215e709df2ab1e65d7d7561d7",
+        "normalized_text_sha256": "d75106f9bd5e1f538aef45b0a6891dd93a666391706dc3a6226cbbba4eff3d35",
+        "start_char": 520,
+        "end_char": 575,
+        "evidence_text": "a novel decoding strategy tailored to the VAR framework"
+      },
+      "case_sensitive_aliases": [
+        "VAR"
+      ]
+    },
+    {
+      "id": "method:sharpness-aware-minimization",
+      "name": "Sharpness-aware Minimization",
+      "aliases": [
+        "sharpness-aware minimization",
+        "sharpness aware minimization"
+      ],
+      "definition": "Optimize for parameters with low loss in their local parameter neighborhood to encourage flat minima.",
+      "example": {
+        "paper_id": "cvf:CVPR2025:Liu_The_Devil_is_in_Low-Level_Features_for_Cross-Domain_Few-Shot_Segmentation_CVPR_2025",
+        "text_version_id": "text:v2:90f27f6a9b260c26229aa8db6f8f17eb1ab8a348293b49055dfd9985d5bbb0d2",
+        "normalized_text_sha256": "7de775e225e5b17abf31c6e945f5c7d94607fb7b19440dbbcb395df00f2eca80",
+        "start_char": 825,
+        "end_char": 959,
+        "evidence_text": "one to flatten the loss landscapes for low-level features during source-domain training as a novel sharpness-aware minimization method"
+      }
+    },
+    {
+      "id": "method:unscented-kalman-filter",
+      "name": "Unscented Kalman Filter",
+      "aliases": [
+        "Unscented Kalman Filter",
+        "Unscented Kalman Filter (UKF)",
+        "UKF"
+      ],
+      "definition": "Estimate nonlinear dynamical states using an unscented transform within Kalman filtering.",
+      "example": {
+        "paper_id": "cvf:CVPR2025:Liu_UMotion_Uncertainty-driven_Human_Motion_Estimation_from_Inertial_and_Ultra-wideband_Units_CVPR_2025",
+        "text_version_id": "text:v2:9fa5da962e56b09905ce768d17f6b12b7eb8217e2f5f4be533c177ebdb1cbb69",
+        "normalized_text_sha256": "135e5ed495fa36dce22a1bc7bba7fda68fc77563c6b575409ec677086accbdf2",
+        "start_char": 733,
+        "end_char": 801,
+        "evidence_text": "we develop a tightly coupled Unscented Kalman Filter (UKF) framework"
+      },
+      "case_sensitive_aliases": [
+        "UKF"
+      ]
+    },
+    {
+      "id": "method:wavelet-transform",
+      "name": "Wavelet Transform",
+      "aliases": [
+        "wavelet transform",
+        "wavelet transforms",
+        "wavelet domain"
+      ],
+      "definition": "Represent a signal at multiple spatial or temporal scales using wavelet basis functions.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:Ma_WaveIPT_Joint_Attention_and_Flow_Alignment_in_the_Wavelet_domain_ICCV_2023",
+        "text_version_id": "text:v2:bd0cc296d312a22f4434f00e480234e17daa9a87f453842a2024a68b63aaac11",
+        "normalized_text_sha256": "991b8d6a061cbb231bc360d5aec769b6de5f03dfab5470b0e06d0693b9309668",
+        "start_char": 553,
+        "end_char": 602,
+        "evidence_text": "fuse the attention and flow in the wavelet domain"
+      }
+    },
+    {
+      "id": "method:autoregressive-model",
+      "name": "Autoregressive Model",
+      "aliases": [
+        "autoregressive model",
+        "autoregressive models",
+        "auto-regressive model",
+        "auto-regressive models"
+      ],
+      "definition": "Model a sequence through conditional prediction of each element given preceding elements.",
+      "example": {
+        "paper_id": "cvf:ICCV2025:Hu_Auto-Regressively_Generating_Multi-View_Consistent_Images_ICCV_2025",
+        "text_version_id": "text:v2:f5a636a599368ceeee56963e58451f3b2905ca1cbebdefa5f0cfcf86d293241a",
+        "normalized_text_sha256": "b89d0e48a35e6b5233dc1b3e7706a36f668a19d0fd5bb49fc5a82d8e06a68eda",
+        "start_char": 267,
+        "end_char": 352,
+        "evidence_text": "the Multi-View AutoRegressive (MV-AR) method, which leverages an autoregressive model"
+      }
+    },
+    {
+      "id": "method:hypernetwork",
+      "name": "Hypernetwork",
+      "aliases": [
+        "hypernetwork",
+        "hypernetworks"
+      ],
+      "definition": "Use a neural network to generate parameters for another neural network.",
+      "example": {
+        "paper_id": "cvf:ICCV2025:Nikonorov_Color_Matching_Using_Hypernetwork-Based_Kolmogorov-Arnold_Networks_ICCV_2025",
+        "text_version_id": "text:v2:2c12078ac1f5c2bef34903f71940828ef8ebe651fd6ba20d08490f861aeb560b",
+        "normalized_text_sha256": "4487508744d903af4035c7b500c20eace6b142d7f4b0fae838c737e92d59c99c",
+        "start_char": 434,
+        "end_char": 548,
+        "evidence_text": "we developed a hypernetwork that generates spatially varying weight maps to control the nonlinear splines of a KAN"
+      }
+    },
+    {
+      "id": "method:kolmogorov-arnold-network",
+      "name": "Kolmogorov-Arnold Network",
+      "aliases": [
+        "Kolmogorov-Arnold Network",
+        "Kolmogorov-Arnold Networks",
+        "Kolmogorov-Arnold Networks (KANs)",
+        "KAN",
+        "KANs"
+      ],
+      "definition": "Use learnable univariate functions on network edges in a Kolmogorov-Arnold-inspired architecture.",
+      "example": {
+        "paper_id": "cvf:ICCV2025:Nikonorov_Color_Matching_Using_Hypernetwork-Based_Kolmogorov-Arnold_Networks_ICCV_2025",
+        "text_version_id": "text:v2:2c12078ac1f5c2bef34903f71940828ef8ebe651fd6ba20d08490f861aeb560b",
+        "normalized_text_sha256": "4487508744d903af4035c7b500c20eace6b142d7f4b0fae838c737e92d59c99c",
+        "start_char": 266,
+        "end_char": 350,
+        "evidence_text": "Our framework leverages the spline capabilities of Kolmogorov-Arnold Networks (KANs)"
+      },
+      "case_sensitive_aliases": [
+        "KAN",
+        "KANs"
+      ]
+    },
+    {
+      "id": "method:fourier-transform",
+      "name": "Fourier Transform",
+      "aliases": [
+        "Fourier transform",
+        "Fourier transforms"
+      ],
+      "definition": "Decompose a signal or parameter representation into frequency components.",
+      "example": {
+        "paper_id": "cvf:ICCV2025:Zheng_FREE-Merging_Fourier_Transform_for_Efficient_Model_Merging_ICCV_2025",
+        "text_version_id": "text:v2:11d684956d7ecb598cb2dadf6fc272c2cb8520432f7bbc5e724ef9ea7f8d58c3",
+        "normalized_text_sha256": "0aeb1eaeca0831fb675479702e92d038ed79d49e065d39a1b3e9697dd08ec2d0",
+        "start_char": 0,
+        "end_char": 59,
+        "evidence_text": "FREE-Merging: Fourier Transform for Efficient Model Merging"
+      }
+    }
+  ],
+  "datasets": [
+    {
+      "id": "dataset:coco",
+      "name": "COCO",
+      "aliases": [
+        "COCO",
+        "MS COCO",
+        "MS-COCO",
+        "Microsoft COCO",
+        "MSCOCO"
+      ],
+      "case_sensitive_aliases": [
+        "COCO",
+        "MSCOCO"
+      ]
+    },
+    {
+      "id": "dataset:coco-2014",
+      "name": "COCO 2014",
+      "version": "2014",
+      "aliases": [
+        "COCO 2014",
+        "COCO2014",
+        "MS COCO 2014"
+      ]
+    },
+    {
+      "id": "dataset:coco-2017",
+      "name": "COCO 2017",
+      "version": "2017",
+      "aliases": [
+        "COCO 2017",
+        "COCO2017",
+        "MS COCO 2017"
+      ]
+    },
+    {
+      "id": "dataset:imagenet",
+      "name": "ImageNet",
+      "aliases": [
+        "ImageNet"
+      ]
+    },
+    {
+      "id": "dataset:imagenet-1k",
+      "name": "ImageNet-1K",
+      "version": "1K",
+      "aliases": [
+        "ImageNet-1K",
+        "ImageNet 1K",
+        "ImageNet1K",
+        "ILSVRC 2012",
+        "ILSVRC2012"
+      ]
+    },
+    {
+      "id": "dataset:imagenet-21k",
+      "name": "ImageNet-21K",
+      "version": "21K",
+      "aliases": [
+        "ImageNet-21K",
+        "ImageNet 21K",
+        "ImageNet21K"
+      ]
+    },
+    {
+      "id": "dataset:cityscapes",
+      "name": "Cityscapes",
+      "aliases": [
+        "Cityscapes",
+        "Cityscape"
+      ],
+      "case_sensitive_aliases": [
+        "Cityscapes"
+      ]
+    },
+    {
+      "id": "dataset:ade20k",
+      "name": "ADE20K",
+      "aliases": [
+        "ADE20K",
+        "ADE-20K"
+      ],
+      "case_sensitive_aliases": [
+        "ADE20K"
+      ]
+    },
+    {
+      "id": "dataset:pascal-voc",
+      "name": "Pascal VOC",
+      "aliases": [
+        "Pascal VOC",
+        "PASCAL-VOC",
+        "VOC"
+      ],
+      "case_sensitive_aliases": [
+        "VOC"
+      ]
+    },
+    {
+      "id": "dataset:pascal-voc-2007",
+      "name": "Pascal VOC 2007",
+      "version": "2007",
+      "aliases": [
+        "Pascal VOC 2007",
+        "VOC 2007",
+        "VOC2007"
+      ]
+    },
+    {
+      "id": "dataset:pascal-voc-2012",
+      "name": "Pascal VOC 2012",
+      "version": "2012",
+      "aliases": [
+        "Pascal VOC 2012",
+        "VOC 2012",
+        "VOC2012"
+      ]
+    },
+    {
+      "id": "dataset:kitti",
+      "name": "KITTI",
+      "aliases": [
+        "KITTI"
+      ],
+      "case_sensitive_aliases": [
+        "KITTI"
+      ]
+    },
+    {
+      "id": "dataset:nuscenes",
+      "name": "nuScenes",
+      "aliases": [
+        "nuScenes",
+        "nu-Scenes"
+      ]
+    },
+    {
+      "id": "dataset:scannet",
+      "name": "ScanNet",
+      "aliases": [
+        "ScanNet"
+      ],
+      "case_sensitive_aliases": [
+        "ScanNet"
+      ]
+    },
+    {
+      "id": "dataset:scannet-v2",
+      "name": "ScanNet v2",
+      "version": "v2",
+      "aliases": [
+        "ScanNet v2",
+        "ScanNetV2",
+        "ScanNet-v2"
+      ]
+    },
+    {
+      "id": "dataset:lvis",
+      "name": "LVIS",
+      "aliases": [
+        "LVIS"
+      ],
+      "case_sensitive_aliases": [
+        "LVIS"
+      ]
+    },
+    {
+      "id": "dataset:objects365",
+      "name": "Objects365",
+      "aliases": [
+        "Objects365",
+        "Objects-365",
+        "Objects 365"
+      ]
+    },
+    {
+      "id": "dataset:open-images",
+      "name": "Open Images",
+      "aliases": [
+        "Open Images",
+        "OpenImages"
+      ]
+    },
+    {
+      "id": "dataset:open-images-v6",
+      "name": "Open Images V6",
+      "version": "V6",
+      "aliases": [
+        "Open Images V6",
+        "OpenImages V6",
+        "OpenImagesV6"
+      ]
+    },
+    {
+      "id": "dataset:bdd100k",
+      "name": "BDD100K",
+      "aliases": [
+        "BDD100K",
+        "BDD-100K"
+      ]
+    },
+    {
+      "id": "dataset:waymo-open-dataset",
+      "name": "Waymo Open Dataset",
+      "aliases": [
+        "Waymo Open Dataset",
+        "Waymo Open",
+        "Waymo",
+        "Waymo Open Dataset (WOD)"
+      ],
+      "case_sensitive_aliases": []
+    },
+    {
+      "id": "dataset:nyu-depth-v2",
+      "name": "NYU Depth V2",
+      "version": "V2",
+      "aliases": [
+        "NYU Depth V2",
+        "NYU-Depth V2",
+        "NYU-Depth-v2",
+        "NYUv2",
+        "NYU v2",
+        "NYUD-v2"
+      ]
+    },
+    {
+      "id": "dataset:sun-rgbd",
+      "name": "SUN RGB-D",
+      "aliases": [
+        "SUN RGB-D",
+        "SUNRGBD",
+        "SUN-RGBD"
+      ]
+    },
+    {
+      "id": "dataset:shapenet",
+      "name": "ShapeNet",
+      "aliases": [
+        "ShapeNet"
+      ]
+    },
+    {
+      "id": "dataset:modelnet40",
+      "name": "ModelNet40",
+      "aliases": [
+        "ModelNet40",
+        "ModelNet-40"
+      ]
+    },
+    {
+      "id": "dataset:cifar-10",
+      "name": "CIFAR-10",
+      "aliases": [
+        "CIFAR-10",
+        "CIFAR10",
+        "CIFAR 10"
+      ],
+      "case_sensitive_aliases": [
+        "CIFAR10"
+      ]
+    },
+    {
+      "id": "dataset:cifar-100",
+      "name": "CIFAR-100",
+      "aliases": [
+        "CIFAR-100",
+        "CIFAR100",
+        "CIFAR 100"
+      ]
+    },
+    {
+      "id": "dataset:celeba-hq",
+      "name": "CelebA-HQ",
+      "aliases": [
+        "CelebA-HQ",
+        "CelebAHQ",
+        "CelebA HQ"
+      ]
+    },
+    {
+      "id": "dataset:ffhq",
+      "name": "FFHQ",
+      "aliases": [
+        "FFHQ",
+        "Flickr-Faces-HQ"
+      ],
+      "case_sensitive_aliases": [
+        "FFHQ"
+      ]
+    },
+    {
+      "id": "dataset:div2k",
+      "name": "DIV2K",
+      "aliases": [
+        "DIV2K",
+        "DIV-2K"
+      ]
+    },
+    {
+      "id": "dataset:tiny-imagenet",
+      "name": "Tiny ImageNet",
+      "aliases": [
+        "Tiny-ImageNet",
+        "TinyImageNet",
+        "Tiny ImageNet"
+      ],
+      "definition": "Image classification benchmark using a reduced subset of ImageNet.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Seo_Learning_Equi-angular_Representations_for_Online_Continual_Learning_CVPR_2024",
+        "text_version_id": "text:v2:98d01250ed20a7e0e76c5d5b3c310f242ff27a483cac4311ceb6757c17792c22",
+        "normalized_text_sha256": "0f36d64e935d2c1376eea2f16d0329de3695680172512ae74581b7ed33bacc6a",
+        "start_char": 646,
+        "end_char": 658,
+        "evidence_text": "TinyImageNet"
+      }
+    },
+    {
+      "id": "dataset:cub-200",
+      "name": "CUB-200",
+      "aliases": [
+        "CUB",
+        "CUB-200",
+        "CUB200"
+      ],
+      "definition": "Caltech-UCSD Birds benchmark for fine-grained bird recognition.",
+      "case_sensitive_aliases": [
+        "CUB",
+        "CUB200"
+      ],
+      "example": {
+        "paper_id": "cvf:CVPR2024:Park_Pre-trained_Vision_and_Language_Transformers_Are_Few-Shot_Incremental_Learners_CVPR_2024",
+        "text_version_id": "text:v2:5cad3a6d431f1a8bd50bc8a071d29061e2a5ac1e1223f4fa62ff01731dc6a3e0",
+        "normalized_text_sha256": "d824f99fa8ccffe9d79d0eb8c6d3e160eebf20bdbe52cca7cfa824c5082a9b9b",
+        "start_char": 1254,
+        "end_char": 1260,
+        "evidence_text": "CUB200"
+      }
+    },
+    {
+      "id": "dataset:ego4d",
+      "name": "Ego4D",
+      "aliases": [
+        "Ego4D"
+      ],
+      "definition": "Egocentric video dataset for understanding first-person activities.",
+      "case_sensitive_aliases": [
+        "Ego4D"
+      ],
+      "example": {
+        "paper_id": "cvf:CVPR2024:Chen_SoundingActions_Learning_How_Actions_Sound_from_Narrated_Egocentric_Videos_CVPR_2024",
+        "text_version_id": "text:v2:dd4b6b191c7eba77e051f0f1265d96cec396c9c8769a39a8d8b47b0087115d1b",
+        "normalized_text_sha256": "6ebb1cb687e6bdc6494a9944bc48634f33124c1085ce0adb63afa459601f07e2",
+        "start_char": 611,
+        "end_char": 616,
+        "evidence_text": "Ego4D"
+      }
+    },
+    {
+      "id": "dataset:geneval",
+      "name": "GenEval",
+      "aliases": [
+        "GenEval"
+      ],
+      "definition": "Benchmark for evaluating compositional alignment of generated images with text prompts.",
+      "case_sensitive_aliases": [
+        "GenEval"
+      ],
+      "example": {
+        "paper_id": "cvf:CVPR2025:Chen_SnapGen_Taming_High-Resolution_Text-to-Image_Models_for_Mobile_Devices_with_Efficient_CVPR_2025",
+        "text_version_id": "text:v2:312048c2c5783eda866d0163e662598779b38c981bb2c114f9fc1f7f0af589e7",
+        "normalized_text_sha256": "389113e015ae14801a479e0f0bbe6c41e95c4689fc977cea65046012edecb8ce",
+        "start_char": 1113,
+        "end_char": 1120,
+        "evidence_text": "GenEval"
+      }
+    },
+    {
+      "id": "dataset:semantickitti",
+      "name": "SemanticKITTI",
+      "aliases": [
+        "SemanticKITTI"
+      ],
+      "definition": "Semantic annotation benchmark for KITTI LiDAR sequences.",
+      "example": {
+        "paper_id": "cvf:CVPR2026:Xu_PatchScene_Patch-based_Voxel_Diffusion_Model_for_Large-Scale_Scene_Completion_CVPR_2026",
+        "text_version_id": "text:v2:aa749ad58068d0553ebdf9186b9e60fbb51ba5a30fb580c95a30e8010642fe3b",
+        "normalized_text_sha256": "ce76f7940393521e692aa23c86470adced07ae4f148db5ef5c0c6700a7d093d9",
+        "start_char": 828,
+        "end_char": 841,
+        "evidence_text": "SemanticKITTI"
+      }
+    },
+    {
+      "id": "dataset:s3dis",
+      "name": "S3DIS",
+      "aliases": [
+        "S3DIS"
+      ],
+      "case_sensitive_aliases": [
+        "S3DIS"
+      ],
+      "definition": "Stanford 3D Indoor Scene Dataset for 3D semantic parsing."
+    },
+    {
+      "id": "dataset:thumos14",
+      "name": "THUMOS14",
+      "aliases": [
+        "THUMOS14"
+      ],
+      "case_sensitive_aliases": [
+        "THUMOS14"
+      ],
+      "definition": "Temporal action localization and detection video benchmark."
+    },
+    {
+      "id": "dataset:objaverse",
+      "name": "Objaverse",
+      "aliases": [
+        "Objaverse"
+      ],
+      "definition": "Large-scale 3D object asset dataset."
+    },
+    {
+      "id": "dataset:epic-sounds",
+      "name": "EPIC-Sounds",
+      "aliases": [
+        "EPIC-Sounds"
+      ],
+      "definition": "Egocentric audio event recognition benchmark with sound annotations.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Chen_SoundingActions_Learning_How_Actions_Sound_from_Narrated_Egocentric_Videos_CVPR_2024",
+        "text_version_id": "text:v2:dd4b6b191c7eba77e051f0f1265d96cec396c9c8769a39a8d8b47b0087115d1b",
+        "normalized_text_sha256": "6ebb1cb687e6bdc6494a9944bc48634f33124c1085ce0adb63afa459601f07e2",
+        "start_char": 529,
+        "end_char": 633,
+        "evidence_text": "outperforming an array of recent multimodal embedding techniques on two datasets (Ego4D and EPIC-Sounds)"
+      }
+    },
+    {
+      "id": "dataset:pascal-context",
+      "name": "PASCAL-Context",
+      "aliases": [
+        "PASCAL-Context",
+        "PASCAL Context"
+      ],
+      "definition": "Contextual semantic segmentation annotations extending PASCAL VOC images.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Huang_Going_Beyond_Multi-Task_Dense_Prediction_with_Synergy_Embedding_Models_CVPR_2024",
+        "text_version_id": "text:v2:d09bcdfb80c6c9d3776e790f8ce3ae33a666605bbd792de61fc4059b89e8cd73",
+        "normalized_text_sha256": "c26634ae861d81bb6d6543fe5699e421ac79d8aafdd6a6d582c195d33fb5199e",
+        "start_char": 1054,
+        "end_char": 1213,
+        "evidence_text": "Extensive empirical evidence from two public bench- marks NYUD-v2 and PASCAL-Context demonstrates that SEM consistently outperforms state-of-the-art approaches"
+      }
+    },
+    {
+      "id": "dataset:kitti360pose",
+      "name": "KITTI360Pose",
+      "aliases": [
+        "KITTI360Pose",
+        "KITTI-360Pose"
+      ],
+      "definition": "Text-based localization benchmark built on KITTI-360; distinct from KITTI and KITTI-360.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Xia_Text2Loc_3D_Point_Cloud_Localization_from_Natural_Language_CVPR_2024",
+        "text_version_id": "text:v2:9eb1323b557063637a88343bda8a4e203216d0ac2d45d1aff18317444f28be92",
+        "normalized_text_sha256": "7944300ba21e4b290c15f0a11d4152b6809f48ab6eb816a49baaaffe9adb1e07",
+        "start_char": 836,
+        "end_char": 978,
+        "evidence_text": "Extensive experiments show that Text2Loc improves the localization accuracy by up to 2x over the state-of-the-art on the KITTI360Pose dataset."
+      }
+    },
+    {
+      "id": "dataset:1mpx-event-camera",
+      "name": "1 Mpx Event Camera Dataset",
+      "aliases": [
+        "1 Mpx Event Camera Dataset",
+        "1 Mpx event camera datasets",
+        "1 Mpx event camera",
+        "1Mpx event camera dataset"
+      ],
+      "definition": "High-resolution event-camera object detection benchmark at approximately one-megapixel resolution.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Zubic_State_Space_Models_for_Event_Cameras_CVPR_2024",
+        "text_version_id": "text:v2:a57f76de9d33f1053676c132de2fb653002e9b14b9af7ae3e46dc71b0ebf7646",
+        "normalized_text_sha256": "44ccb4c548ebb2ab9bde645ee3f919bf44849ad03d1be3b0103bf30ca50235bb",
+        "start_char": 674,
+        "end_char": 856,
+        "evidence_text": "We comprehensively evaluate our approach against existing methods based on RNN and Transformer architectures across various benchmarks including Gen1 and 1 Mpx event camera datasets."
+      }
+    },
+    {
+      "id": "dataset:gen1",
+      "name": "Gen1",
+      "aliases": [
+        "Gen1"
+      ],
+      "definition": "Event-camera object detection benchmark recorded with a first-generation automotive event sensor.",
+      "example": {
+        "paper_id": "cvf:CVPR2024:Zubic_State_Space_Models_for_Event_Cameras_CVPR_2024",
+        "text_version_id": "text:v2:a57f76de9d33f1053676c132de2fb653002e9b14b9af7ae3e46dc71b0ebf7646",
+        "normalized_text_sha256": "44ccb4c548ebb2ab9bde645ee3f919bf44849ad03d1be3b0103bf30ca50235bb",
+        "start_char": 674,
+        "end_char": 856,
+        "evidence_text": "We comprehensively evaluate our approach against existing methods based on RNN and Transformer architectures across various benchmarks including Gen1 and 1 Mpx event camera datasets."
+      }
+    },
+    {
+      "id": "dataset:hico-det",
+      "name": "HICO-DET",
+      "aliases": [
+        "HICO-DET",
+        "HICO DET"
+      ],
+      "definition": "Image benchmark for detecting human-object interactions.",
+      "example": {
+        "paper_id": "cvf:CVPR2025:Cha_VerbDiff_Text-Only_Diffusion_Models_with_Enhanced_Interaction_Awareness_CVPR_2025",
+        "text_version_id": "text:v2:f3ff2dcee9ca6a15d5afed8173d93e7a00d3ff361e20671f0adad2b936b1d33b",
+        "normalized_text_sha256": "6d1b34c63d330fc3ac177ac4f5ddd3e3fcda9f172f2b78ca2416006428e342cd",
+        "start_char": 962,
+        "end_char": 1084,
+        "evidence_text": "Extensive experiments on the HICO-DET dataset demonstrate the effectiveness of our method compared to previous approaches."
+      }
+    },
+    {
+      "id": "dataset:ego-exo4d",
+      "name": "Ego-Exo4D",
+      "aliases": [
+        "Ego-Exo4D"
+      ],
+      "definition": "Synchronized egocentric and exocentric video dataset of skilled human activities; distinct from Ego4D.",
+      "example": {
+        "paper_id": "cvf:CVPR2025:Luo_Viewpoint_Rosetta_Stone_Unlocking_Unpaired_Ego-Exo_Videos_for_View-invariant_Representation_CVPR_2025",
+        "text_version_id": "text:v2:9b6f6cc8b4f9a749ead87d07b4657503e96be29ee1ad65ccbda2bb96d1839830",
+        "normalized_text_sha256": "ffb576b57a98d346ecc4f25d458ced07cb7950868435ec7c4974d33bab5d4fc4",
+        "start_char": 816,
+        "end_char": 871,
+        "evidence_text": "we construct a new cross-view benchmark using Ego-Exo4D"
+      }
+    },
+    {
+      "id": "dataset:nus-wide",
+      "name": "NUS-WIDE",
+      "aliases": [
+        "NUS-WIDE",
+        "NUS WIDE"
+      ],
+      "definition": "Web image benchmark with multiple concept labels.",
+      "example": {
+        "paper_id": "cvf:CVPR2025:Zou_PromptHashAffinity-Prompted_Collaborative_Cross-Modal_Learning_for_Adaptive_Hashing_Retrieval_CVPR_2025",
+        "text_version_id": "text:v2:2185e2a0e73379244e95655f73012fc5ce0ae61474d25552bbe41d7b0a40853b",
+        "normalized_text_sha256": "e2ca8aeb3273fa7edcf167560e69dd68c79ac72f116665bf3970bbdd03e1c059",
+        "start_char": 1361,
+        "end_char": 1444,
+        "evidence_text": "on the NUS-WIDE dataset, our method achieves significant gains of 18.22% and 18.65%"
+      }
+    },
+    {
+      "id": "dataset:lasot",
+      "name": "LaSOT",
+      "aliases": [
+        "LaSOT"
+      ],
+      "definition": "Large-scale benchmark for long-term single-object visual tracking.",
+      "example": {
+        "paper_id": "cvf:CVPR2026:Kang_UETrack_A_Unified_and_Efficient_Framework_for_Single_Object_Tracking_CVPR_2026",
+        "text_version_id": "text:v2:1b2bb82036c92d6e5e9c7dcea84f4bc8ca33611dbc8762065e634e8555157943",
+        "normalized_text_sha256": "941e3bbb65153858105226cf5e49f13eb694469bcc6f08b5c3142aef9c8e645e",
+        "start_char": 1175,
+        "end_char": 1212,
+        "evidence_text": "UETrack-B achieves 69.2% AUC on LaSOT"
+      }
+    },
+    {
+      "id": "dataset:cholect45",
+      "name": "CholecT45",
+      "aliases": [
+        "CholecT45"
+      ],
+      "definition": "Surgical video benchmark for instrument-verb-target action triplet recognition.",
+      "example": {
+        "paper_id": "cvf:CVPR2026:Li_TRCoRSurg_Temporal-Relational_Co-Reasoning_for_Surgical_Video_Triplet_Recognition_CVPR_2026",
+        "text_version_id": "text:v2:3560144c7b2aeef8e1de814495fb1a87fec24ce7376384f536287bd12c425599",
+        "normalized_text_sha256": "3da2d10fad791fdd2f5a28d5e2965bf07c0f1b51aa2d50003909f65066a96521",
+        "start_char": 1244,
+        "end_char": 1370,
+        "evidence_text": "Extensive experiments on the CholecT45 and ProStaTD datasets show that our method achieves state-of-the-art (SOTA) performance"
+      }
+    },
+    {
+      "id": "dataset:prostatd",
+      "name": "ProStaTD",
+      "aliases": [
+        "ProStaTD"
+      ],
+      "definition": "Named surgical video action-triplet benchmark evaluated alongside CholecT45.",
+      "example": {
+        "paper_id": "cvf:CVPR2026:Li_TRCoRSurg_Temporal-Relational_Co-Reasoning_for_Surgical_Video_Triplet_Recognition_CVPR_2026",
+        "text_version_id": "text:v2:3560144c7b2aeef8e1de814495fb1a87fec24ce7376384f536287bd12c425599",
+        "normalized_text_sha256": "3da2d10fad791fdd2f5a28d5e2965bf07c0f1b51aa2d50003909f65066a96521",
+        "start_char": 1244,
+        "end_char": 1370,
+        "evidence_text": "Extensive experiments on the CholecT45 and ProStaTD datasets show that our method achieves state-of-the-art (SOTA) performance"
+      }
+    },
+    {
+      "id": "dataset:aria-digital-twin",
+      "name": "Aria Digital Twin",
+      "aliases": [
+        "Aria Digital Twin",
+        "Aria Digital Twin dataset"
+      ],
+      "definition": "Egocentric multimodal dataset with corresponding digital twin scene information.",
+      "example": {
+        "paper_id": "cvf:CVPR2026:Ryan_Forecasting_3D_Scanpaths_in_Egocentric_Video_CVPR_2026",
+        "text_version_id": "text:v2:ddfc1dc650f8c3b0df1e8c4a9b2220e8c207932f3a663d011988596bdced0b39",
+        "normalized_text_sha256": "087003b0f6c11602b350fc0309a35e02f01c7b81d9927f5a9ca156b8974717da",
+        "start_char": 839,
+        "end_char": 895,
+        "evidence_text": "We evaluate our method on the Aria Digital Twin dataset."
+      }
+    },
+    {
+      "id": "dataset:reasonseg",
+      "name": "ReasonSeg",
+      "aliases": [
+        "ReasonSeg"
+      ],
+      "definition": "Reasoning-oriented image segmentation benchmark with language instructions.",
+      "example": {
+        "paper_id": "cvf:CVPR2026:Yang_Discriminative_Perception_via_Anchored_Description_for_Reasoning_Segmentation_CVPR_2026",
+        "text_version_id": "text:v2:d6a95021b40d1772a0739d8327bd9b7836346350a23f409e2241a0ccb256edf6",
+        "normalized_text_sha256": "cf29140eb3afb0f32fc64d96d1273c8d1f1342e7e2d92bed71ab9ba26dd2269c",
+        "start_char": 1370,
+        "end_char": 1411,
+        "evidence_text": "the cIoU on ReasonSeg increasing by 3.09%"
+      }
+    },
+    {
+      "id": "dataset:surroundocc",
+      "name": "SurroundOcc",
+      "aliases": [
+        "SurroundOcc"
+      ],
+      "definition": "Named three-dimensional occupancy benchmark and annotations for surrounding-scene understanding.",
+      "example": {
+        "paper_id": "cvf:CVPR2026:Zhu_DLWM_Dual_Latent_World_Models_enable_Holistic_Gaussian-centric_Pre-training_in_CVPR_2026",
+        "text_version_id": "text:v2:8445b618c7d0747bbbfa0cd205740294ea08959de9f7d2e55697c7231587757d",
+        "normalized_text_sha256": "ae4c5c6763d854928a1069eb908499a10f338f76a6ca5a819c88cbdf92c81878",
+        "start_char": 931,
+        "end_char": 991,
+        "evidence_text": "Extensive experiments in SurroundOcc and nuScenes benchmarks"
+      }
+    },
+    {
+      "id": "dataset:cityscapes-dvps",
+      "name": "Cityscapes-DVPS",
+      "aliases": [
+        "Cityscapes-DVPS"
+      ],
+      "definition": "Depth-aware video panoptic segmentation benchmark based on Cityscapes; distinct from the parent dataset.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:He_Towards_Deeply_Unified_Depth-aware_Panoptic_Segmentation_with_Bi-directional_Guidance_Learning_ICCV_2023",
+        "text_version_id": "text:v2:1a5c1c4bb51262756166f813ae5dfa87bf0523997828ddd96a56a3538d15d525",
+        "normalized_text_sha256": "98a074b782fefaf44c514e6c7b4d5cc65a01e88612cdeb7cbd7f5b9cc78545a5",
+        "start_char": 974,
+        "end_char": 1024,
+        "evidence_text": "on both Cityscapes-DVPS and SemKITTI-DVPS datasets"
+      }
+    },
+    {
+      "id": "dataset:semkitti-dvps",
+      "name": "SemKITTI-DVPS",
+      "aliases": [
+        "SemKITTI-DVPS"
+      ],
+      "definition": "Depth-aware video panoptic segmentation benchmark based on SemanticKITTI; distinct from the parent dataset.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:He_Towards_Deeply_Unified_Depth-aware_Panoptic_Segmentation_with_Bi-directional_Guidance_Learning_ICCV_2023",
+        "text_version_id": "text:v2:1a5c1c4bb51262756166f813ae5dfa87bf0523997828ddd96a56a3538d15d525",
+        "normalized_text_sha256": "98a074b782fefaf44c514e6c7b4d5cc65a01e88612cdeb7cbd7f5b9cc78545a5",
+        "start_char": 974,
+        "end_char": 1024,
+        "evidence_text": "on both Cityscapes-DVPS and SemKITTI-DVPS datasets"
+      }
+    },
+    {
+      "id": "dataset:deepfashion",
+      "name": "DeepFashion",
+      "aliases": [
+        "DeepFashion"
+      ],
+      "definition": "Clothing image benchmark for fashion analysis and person appearance tasks.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:Ma_WaveIPT_Joint_Attention_and_Flow_Alignment_in_the_Wavelet_domain_ICCV_2023",
+        "text_version_id": "text:v2:bd0cc296d312a22f4434f00e480234e17daa9a87f453842a2024a68b63aaac11",
+        "normalized_text_sha256": "991b8d6a061cbb231bc360d5aec769b6de5f03dfab5470b0e06d0693b9309668",
+        "start_char": 1197,
+        "end_char": 1239,
+        "evidence_text": "Our experiments on the DeepFashion dataset"
+      }
+    },
+    {
+      "id": "dataset:cuhk-pedes",
+      "name": "CUHK-PEDES",
+      "aliases": [
+        "CUHK-PEDES"
+      ],
+      "definition": "Text-based person search and re-identification benchmark.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:Shao_Unified_Pre-Training_with_Pseudo_Texts_for_Text-To-Image_Person_Re-Identification_ICCV_2023",
+        "text_version_id": "text:v2:c0a6137a4d1837c7da19177449046a63a8315e74e187ede1aff9ed14ee34f941",
+        "normalized_text_sha256": "875a4035b852849601713ccd9a5cfa8c7cc7395dc998ba1d24333725417a53a8",
+        "start_char": 1424,
+        "end_char": 1503,
+        "evidence_text": "68.50%, 60.09%, and 51.85% on CUHK-PEDES, ICFG-PEDES and RSTPReid, respectively"
+      }
+    },
+    {
+      "id": "dataset:icfg-pedes",
+      "name": "ICFG-PEDES",
+      "aliases": [
+        "ICFG-PEDES"
+      ],
+      "definition": "Person description benchmark for text-based person re-identification.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:Shao_Unified_Pre-Training_with_Pseudo_Texts_for_Text-To-Image_Person_Re-Identification_ICCV_2023",
+        "text_version_id": "text:v2:c0a6137a4d1837c7da19177449046a63a8315e74e187ede1aff9ed14ee34f941",
+        "normalized_text_sha256": "875a4035b852849601713ccd9a5cfa8c7cc7395dc998ba1d24333725417a53a8",
+        "start_char": 1424,
+        "end_char": 1503,
+        "evidence_text": "68.50%, 60.09%, and 51.85% on CUHK-PEDES, ICFG-PEDES and RSTPReid, respectively"
+      }
+    },
+    {
+      "id": "dataset:rstpreid",
+      "name": "RSTPReid",
+      "aliases": [
+        "RSTPReid"
+      ],
+      "definition": "Real-world text-based person re-identification benchmark.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:Shao_Unified_Pre-Training_with_Pseudo_Texts_for_Text-To-Image_Person_Re-Identification_ICCV_2023",
+        "text_version_id": "text:v2:c0a6137a4d1837c7da19177449046a63a8315e74e187ede1aff9ed14ee34f941",
+        "normalized_text_sha256": "875a4035b852849601713ccd9a5cfa8c7cc7395dc998ba1d24333725417a53a8",
+        "start_char": 1424,
+        "end_char": 1503,
+        "evidence_text": "68.50%, 60.09%, and 51.85% on CUHK-PEDES, ICFG-PEDES and RSTPReid, respectively"
+      }
+    },
+    {
+      "id": "dataset:building3d",
+      "name": "Building3D",
+      "aliases": [
+        "Building3D"
+      ],
+      "definition": "Named large-scale three-dimensional building reconstruction benchmark.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:Wang_Building3D_A_Urban-Scale_Dataset_and_Benchmarks_for_Learning_Roof_Structures_ICCV_2023",
+        "text_version_id": "text:v2:b30f5d099a6ce24ff62b38870e0abf309257cd5318d442dda9440590bce9036a",
+        "normalized_text_sha256": "9176303a586da631debe0ed8453cc9cdb724d29148aedd7cd5ec1a9b8ef10a4d",
+        "start_char": 828,
+        "end_char": 957,
+        "evidence_text": "Experimental results indicate that Building3D has challenges of high intra-class variance, data imbalance and large-scale noises."
+      }
+    },
+    {
+      "id": "dataset:cad120",
+      "name": "CAD120",
+      "aliases": [
+        "CAD120",
+        "CAD-120"
+      ],
+      "definition": "RGB-D video benchmark with human activities and object affordances.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:Xi_Open_Set_Video_HOI_detection_from_Action-Centric_Chain-of-Look_Prompting_ICCV_2023",
+        "text_version_id": "text:v2:dce0f621ddea7cd1db9113b69729be89946e1947f584377e40d221c2f38cc899",
+        "normalized_text_sha256": "dbfdef421b67a9408e03bd27e52ffe531f97f91e67f340f3ba1c421889874905",
+        "start_char": 1366,
+        "end_char": 1432,
+        "evidence_text": "Extensive experiments on two video HOI datasets, VidHOI and CAD120"
+      }
+    },
+    {
+      "id": "dataset:vidhoi",
+      "name": "VidHOI",
+      "aliases": [
+        "VidHOI"
+      ],
+      "definition": "Video benchmark for human-object interaction detection.",
+      "example": {
+        "paper_id": "cvf:ICCV2023:Xi_Open_Set_Video_HOI_detection_from_Action-Centric_Chain-of-Look_Prompting_ICCV_2023",
+        "text_version_id": "text:v2:dce0f621ddea7cd1db9113b69729be89946e1947f584377e40d221c2f38cc899",
+        "normalized_text_sha256": "dbfdef421b67a9408e03bd27e52ffe531f97f91e67f340f3ba1c421889874905",
+        "start_char": 1366,
+        "end_char": 1432,
+        "evidence_text": "Extensive experiments on two video HOI datasets, VidHOI and CAD120"
+      }
+    },
+    {
+      "id": "dataset:brats",
+      "name": "BraTS",
+      "aliases": [
+        "BRATS",
+        "BraTS"
+      ],
+      "definition": "Brain tumor MRI segmentation challenge benchmark; unspecified editions remain at the named family level.",
+      "example": {
+        "paper_id": "cvf:ICCV2025:Bourigault_UKBOB_One_Billion_MRI_Labeled_Masks_for_Generalizable_3D_Medical_ICCV_2025",
+        "text_version_id": "text:v2:735099deb2277312844b49e259e6dcd999c1f35524fc34f4f56c420385a9ca75",
+        "normalized_text_sha256": "a6376cbc09429f21119bbe54005b5a68238296cd5c81648b0da38e8870901a85",
+        "start_char": 1259,
+        "end_char": 1380,
+        "evidence_text": "including BRATS brain MRI tumour challenge (+0.4% improvement), and BTCV abdominal CT scan benchmark (+1.3% improvement)."
+      }
+    },
+    {
+      "id": "dataset:btcv",
+      "name": "BTCV",
+      "aliases": [
+        "BTCV"
+      ],
+      "definition": "Abdominal CT multi-organ segmentation benchmark.",
+      "example": {
+        "paper_id": "cvf:ICCV2025:Bourigault_UKBOB_One_Billion_MRI_Labeled_Masks_for_Generalizable_3D_Medical_ICCV_2025",
+        "text_version_id": "text:v2:735099deb2277312844b49e259e6dcd999c1f35524fc34f4f56c420385a9ca75",
+        "normalized_text_sha256": "a6376cbc09429f21119bbe54005b5a68238296cd5c81648b0da38e8870901a85",
+        "start_char": 1259,
+        "end_char": 1380,
+        "evidence_text": "including BRATS brain MRI tumour challenge (+0.4% improvement), and BTCV abdominal CT scan benchmark (+1.3% improvement)."
+      }
+    },
+    {
+      "id": "dataset:coco-gender",
+      "name": "COCO-gender",
+      "aliases": [
+        "COCO-gender",
+        "COCO gender"
+      ],
+      "definition": "Named COCO-derived benchmark for gender-related analysis; distinct from COCO and COCO-Stuff.",
+      "example": {
+        "paper_id": "cvf:ICCV2025:Hirota_Bias_in_Gender_Bias_Benchmarks_How_Spurious_Features_Distort_Evaluation_ICCV_2025",
+        "text_version_id": "text:v2:99e532af2866db64c228d9db8c0b509071560f06d18d46c309c9e1bfe7a234af",
+        "normalized_text_sha256": "4b1e1eebfda7642dd393f57615b175a1c3ce32248956a576da1a082161f78553",
+        "start_char": 520,
+        "end_char": 585,
+        "evidence_text": "four widely used benchmarks (COCO-gender, FACET, MIAP, and PHASE)"
+      }
+    },
+    {
+      "id": "dataset:facet",
+      "name": "FACET",
+      "aliases": [
+        "FACET"
+      ],
+      "definition": "Fairness-oriented visual recognition benchmark with demographic annotations.",
+      "example": {
+        "paper_id": "cvf:ICCV2025:Hirota_Bias_in_Gender_Bias_Benchmarks_How_Spurious_Features_Distort_Evaluation_ICCV_2025",
+        "text_version_id": "text:v2:99e532af2866db64c228d9db8c0b509071560f06d18d46c309c9e1bfe7a234af",
+        "normalized_text_sha256": "4b1e1eebfda7642dd393f57615b175a1c3ce32248956a576da1a082161f78553",
+        "start_char": 520,
+        "end_char": 585,
+        "evidence_text": "four widely used benchmarks (COCO-gender, FACET, MIAP, and PHASE)"
+      },
+      "case_sensitive_aliases": [
+        "FACET"
+      ]
+    },
+    {
+      "id": "dataset:miap",
+      "name": "MIAP",
+      "aliases": [
+        "MIAP"
+      ],
+      "definition": "More Inclusive Annotations for People benchmark for evaluating demographic disparities.",
+      "example": {
+        "paper_id": "cvf:ICCV2025:Hirota_Bias_in_Gender_Bias_Benchmarks_How_Spurious_Features_Distort_Evaluation_ICCV_2025",
+        "text_version_id": "text:v2:99e532af2866db64c228d9db8c0b509071560f06d18d46c309c9e1bfe7a234af",
+        "normalized_text_sha256": "4b1e1eebfda7642dd393f57615b175a1c3ce32248956a576da1a082161f78553",
+        "start_char": 520,
+        "end_char": 585,
+        "evidence_text": "four widely used benchmarks (COCO-gender, FACET, MIAP, and PHASE)"
+      },
+      "case_sensitive_aliases": [
+        "MIAP"
+      ]
+    },
+    {
+      "id": "dataset:phase",
+      "name": "PHASE",
+      "aliases": [
+        "PHASE"
+      ],
+      "definition": "Named human-attribute and social-bias evaluation benchmark in the adjudicated DEV reference.",
+      "example": {
+        "paper_id": "cvf:ICCV2025:Hirota_Bias_in_Gender_Bias_Benchmarks_How_Spurious_Features_Distort_Evaluation_ICCV_2025",
+        "text_version_id": "text:v2:99e532af2866db64c228d9db8c0b509071560f06d18d46c309c9e1bfe7a234af",
+        "normalized_text_sha256": "4b1e1eebfda7642dd393f57615b175a1c3ce32248956a576da1a082161f78553",
+        "start_char": 520,
+        "end_char": 585,
+        "evidence_text": "four widely used benchmarks (COCO-gender, FACET, MIAP, and PHASE)"
+      },
+      "case_sensitive_aliases": [
+        "PHASE"
+      ]
+    },
+    {
+      "id": "dataset:occ-scannet",
+      "name": "Occ-ScanNet",
+      "aliases": [
+        "Occ-ScanNet"
+      ],
+      "definition": "ScanNet-derived occupancy and semantic scene completion benchmark; distinct from ScanNet.",
+      "example": {
+        "paper_id": "cvf:ICCV2025:Li_Global-Aware_Monocular_Semantic_Scene_Completion_with_State_Space_Models_ICCV_2025",
+        "text_version_id": "text:v2:3565fb0685f05967792a5f283503b8c5c6305e4054107f5571b8e68728fd49d6",
+        "normalized_text_sha256": "d237e91d794bc54f12483d5210f1f27cc56c4b351a0639b568d509cd220b1794",
+        "start_char": 1282,
+        "end_char": 1364,
+        "evidence_text": "We conduct extensive experiments on the widely used Occ-ScanNet and NYUv2 datasets"
+      }
+    }
+  ]
+}

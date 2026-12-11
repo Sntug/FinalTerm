@@ -1,0 +1,156 @@
+{
+  "version": "c3-A-holdout-practical-1",
+  "scope": "A_CVPR_holdout30_only",
+  "candidate_commit": "fb00a3f15956f52e50769efe34f25a8213ffe73f",
+  "reference_kind": "single_assisted_holdout_A",
+  "official_gold": false,
+  "source": "model_proposal",
+  "files": [
+    {
+      "path": "src/gold/topic_coverage_holdout_a.py",
+      "bytes": 9737,
+      "sha256_lf": "ea154ad86a25dce8499e53458558a1dc865af556158684216ba636e75e117404",
+      "sha256": "ea154ad86a25dce8499e53458558a1dc865af556158684216ba636e75e117404"
+    },
+    {
+      "path": "src/gold/topic_coverage_holdout_a_score.py",
+      "bytes": 9039,
+      "sha256_lf": "e80db91d8c235ffdf6bb2a52b7c0e21cfbb0b76716727dac0d750683b1e0c452",
+      "sha256": "e80db91d8c235ffdf6bb2a52b7c0e21cfbb0b76716727dac0d750683b1e0c452"
+    },
+    {
+      "path": "quality/checks/test_holdout_a_scope.py",
+      "bytes": 3805,
+      "sha256_lf": "1029777c9f58e3834688ee57b31d594fc79c9478f276e9f40a668fa1008626ca",
+      "sha256": "1029777c9f58e3834688ee57b31d594fc79c9478f276e9f40a668fa1008626ca"
+    },
+    {
+      "path": "docs/C3_HOLDOUT_A.md",
+      "bytes": 7884,
+      "sha256_lf": "e3f31fc3d6089e9901b4b8f37ba7d9278e407139c4dd430a1c816f55001a5ef3",
+      "sha256": "e3f31fc3d6089e9901b4b8f37ba7d9278e407139c4dd430a1c816f55001a5ef3"
+    },
+    {
+      "path": "outputs/trend/v5/audit/c2_lock_fb00a3f1_practical.json",
+      "bytes": 3926,
+      "sha256_lf": "deb26888a9d692f38b90a8354535d6ee0b2bce94030aaaa953456796f2e78f1c",
+      "sha256": "deb26888a9d692f38b90a8354535d6ee0b2bce94030aaaa953456796f2e78f1c"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/annotations_A_holdout.csv",
+      "bytes": 109775,
+      "sha256_lf": "7c68b1938a1bb66565f686eba51b5bedb36c1a8ae7999f989ea51ead50eb80cc",
+      "sha256": "7c68b1938a1bb66565f686eba51b5bedb36c1a8ae7999f989ea51ead50eb80cc"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/annotations_A_holdout.jsonl",
+      "bytes": 174437,
+      "sha256_lf": "e601cc67e175ae7a4b98994fcff3ee60066ffaadbc5ef294e7466bf5a6e641da",
+      "sha256": "e601cc67e175ae7a4b98994fcff3ee60066ffaadbc5ef294e7466bf5a6e641da"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/annotations_frozen_before_predictions.json",
+      "bytes": 1040,
+      "sha256_lf": "dc41d2cec6ac559810c236ce9df2277bf216a9afc82ca5c37526a5200ddab6d6",
+      "sha256": "dc41d2cec6ac559810c236ce9df2277bf216a9afc82ca5c37526a5200ddab6d6"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/cache_receipts_A_holdout.jsonl",
+      "bytes": 19951,
+      "sha256_lf": "f10c1f2d17055bdcc52bc3c5717a3fe2fe510f0d49718d3f29e4c2793915128e",
+      "sha256": "f10c1f2d17055bdcc52bc3c5717a3fe2fe510f0d49718d3f29e4c2793915128e"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/comparison_diagnostics_A.jsonl",
+      "bytes": 211321,
+      "sha256_lf": "70c0cab08adef854aafaeb11b7ed557949d240681588139a9d7fe89e31f5d6da",
+      "sha256": "70c0cab08adef854aafaeb11b7ed557949d240681588139a9d7fe89e31f5d6da"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/comparison_summary_A.json",
+      "bytes": 6065,
+      "sha256_lf": "1b2887c0bfb5e92cb5204c1bad63e8719524ff0b066b3f5427b226895c7d1493",
+      "sha256": "1b2887c0bfb5e92cb5204c1bad63e8719524ff0b066b3f5427b226895c7d1493"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/coverage_A_holdout.json",
+      "bytes": 2151,
+      "sha256_lf": "371a7abc8c54bbb263b59b65491094b006b68f51d8bf6f6489d55734ae9be104",
+      "sha256": "371a7abc8c54bbb263b59b65491094b006b68f51d8bf6f6489d55734ae9be104"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/holdout_inventory_A.csv",
+      "bytes": 11921,
+      "sha256_lf": "55437a7a7cad70c2c561ad676e23da29948d328e11794e4b9b7c909dd51fdff9",
+      "sha256": "55437a7a7cad70c2c561ad676e23da29948d328e11794e4b9b7c909dd51fdff9"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/important_cases_for_B.csv",
+      "bytes": 1523,
+      "sha256_lf": "393c15ab54adf686d1de30007992b265728705b32325dde3fbbac2056f967647",
+      "sha256": "393c15ab54adf686d1de30007992b265728705b32325dde3fbbac2056f967647"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/predictions_v4_holdout_A.jsonl",
+      "bytes": 12263,
+      "sha256_lf": "146cf6fa3889a95c0f1265a9f0bf5cd0f39305ad3bf2dbae904733f5f926cb51",
+      "sha256": "146cf6fa3889a95c0f1265a9f0bf5cd0f39305ad3bf2dbae904733f5f926cb51"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/predictions_v5_holdout_A.jsonl",
+      "bytes": 16606,
+      "sha256_lf": "d31443bb136c7f025bd038d5f26a11864971b4b9e64c96557a97122eccf7216e",
+      "sha256": "d31443bb136c7f025bd038d5f26a11864971b4b9e64c96557a97122eccf7216e"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/reading_A_decisions.html",
+      "bytes": 38165,
+      "sha256_lf": "754092631cb50e3f3f0804b3db243fc27c7ce817e8f1d102a1abb9e573aeba0b",
+      "sha256": "754092631cb50e3f3f0804b3db243fc27c7ce817e8f1d102a1abb9e573aeba0b"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/reading_A_holdout.html",
+      "bytes": 46758,
+      "sha256_lf": "5930297b2cea8578756b7672c16598ce675882c9a000a8a5f847093b8ca75264",
+      "sha256": "5930297b2cea8578756b7672c16598ce675882c9a000a8a5f847093b8ca75264"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/review_status_A_holdout.jsonl",
+      "bytes": 17914,
+      "sha256_lf": "eebd5cd0b45e78043c560fe8ebf030883cb1c8ab1543f39007f1045d91ab9ac1",
+      "sha256": "eebd5cd0b45e78043c560fe8ebf030883cb1c8ab1543f39007f1045d91ab9ac1"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/rule_audit_A_holdout.jsonl",
+      "bytes": 60239,
+      "sha256_lf": "7c60acc78c185b7bacebfe3641e4f610ae0a141630a6ff7dbf58a2adf97cfde1",
+      "sha256": "7c60acc78c185b7bacebfe3641e4f610ae0a141630a6ff7dbf58a2adf97cfde1"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/scope_manifest.json",
+      "bytes": 758,
+      "sha256_lf": "14bf28ecfb154d381b84a8ad1ab01e92f865a937d165a3796f41a9ceb27327cc",
+      "sha256": "14bf28ecfb154d381b84a8ad1ab01e92f865a937d165a3796f41a9ceb27327cc"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/texts_A_holdout.jsonl",
+      "bytes": 92769,
+      "sha256_lf": "9ac500290b44113a0a84150ec3fab149501fa3440073dce3af59106950f54d22",
+      "sha256": "9ac500290b44113a0a84150ec3fab149501fa3440073dce3af59106950f54d22"
+    },
+    {
+      "path": "outputs/trend/v5/c3_holdout_A/verification_A.json",
+      "bytes": 1206,
+      "sha256_lf": "a48e4be03b33c819f044dbd1a73ec6c2c350272c2859ab98072a4ac6b6880131",
+      "sha256": "a48e4be03b33c819f044dbd1a73ec6c2c350272c2859ab98072a4ac6b6880131"
+    }
+  ],
+  "labels_frozen_before_predictions": true,
+  "ICCV_holdout_content_included": false,
+  "B_labels_included": false,
+  "sent_to_B": false,
+  "notes": [
+    "Reference immutable; any later adjudication is a separate version.",
+    "Use existing tracked frozen-cache archive; read only A30 selected receipts/responses."
+  ]
+}

@@ -192,3 +192,35 @@
 /config/a_pages_v4.json text eol=lf
 /config/b_rag_v4.json text eol=lf
 /config/active_release.json text eol=lf
+
+# New v5 data handoff retains exact manifest-bound bytes on every checkout.
+/data/processed/cvpr2026/h5_metadata_v2_r2/** -text
+/data/processed/mxh_cv_trend_v5/nlp/** -text
+/outputs/trend/v5/c3_holdout_A/** -text whitespace=cr-at-eol
+/outputs/trend/quality/cvpr2026_metadata_v2/** -text whitespace=cr-at-eol
+/config/a_h7_v5_corpus.json text eol=lf
+/outputs/trend/v5/data_delivery_verification.json -text whitespace=cr-at-eol
+/outputs/trend/v5/nlp_v5_1750_package_manifest.json -text whitespace=cr-at-eol
+/outputs/trend/v5/nlp_v5_1750_for_B.zip.sha256 text eol=lf
+
+# v5 sealed graph and derived release outputs retain manifest-bound bytes.
+/data/processed/mxh_cv_trend_v5/graph/** -text
+/outputs/trend/v5/metrics/** -text whitespace=cr-at-eol
+/outputs/trend/v5/h11_a/** -text whitespace=cr-at-eol
+/outputs/trend/v5/sna/** -text whitespace=cr-at-eol
+/outputs/trend/v5/embed/** -text whitespace=cr-at-eol
+/outputs/trend/v5/rag/** -text whitespace=cr-at-eol
+/outputs/trend/v5/finalization/** -text whitespace=cr-at-eol
+/outputs/trend/v5/final_quality_summary.json -text whitespace=cr-at-eol
+/outputs/trend/v5/snapshot_check.json -text whitespace=cr-at-eol
+/config/trend_metrics_v5.json text eol=lf
+/config/a_trend_queries_v5.json text eol=lf
+/config/a_topic_leaders_v5.json text eol=lf
+/config/a_pages_v5.json text eol=lf
+/quality/checks/test_v5_finalize.py text eol=lf
+/run_v5.ps1 text eol=lf
+/config/b_graph_v5.json text eol=lf
+/config/b_sna_v5.json text eol=lf
+/config/b_embed_v5.json text eol=lf
+/config/b_rag_v5.json text eol=lf
+/queries/rag_snapshot_binding.cypher text eol=lf

@@ -116,6 +116,16 @@ class Store:
         path = self.root / "queries" / f"{name}.cypher"
         rename = self.config["columns"].get(name, {})
         if path.exists():
+            if active_release(self.root).get("name") == "v5" and not self.config["use_fixtures"]:
+                snapshot_id = self.snapshot_id()
+                try:
+                    binding = self.runner("rag_snapshot_binding", project_id=self.config["project_id"], snapshot_id=snapshot_id)
+                except Exception as error:
+                    raise Missing("không kiểm được snapshot Neo4j; cần kết nối DB v5") from error
+                if (len(binding) != 1 or not binding[0].get("total")
+                        or binding[0]["total"] != binding[0].get("matching")):
+                    raise Missing("Neo4j khác snapshot v5; truy vấn bị tắt để tránh trộn số liệu")
+                self.log("rag_snapshot_binding", self.root / "queries/rag_snapshot_binding.cypher", False, snapshot_id=snapshot_id)
             if "$snapshot_id" in path.read_text("utf-8"):
                 params["snapshot_id"] = self.snapshot_id()
             try:

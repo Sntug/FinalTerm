@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "tests": 138,
+  "failures": 0,
+  "errors": 0,
+  "skipped": [
+    {
+      "test": "test_all_topic_types_and_edition_filter (quality.checks.test_trend_queries.CypherTests.test_all_topic_types_and_edition_filter)",
+      "reason": "Set H11_TEST_NEO4J_HTTP to a dedicated local test instance"
+    },
+    {
+      "test": "test_limits_are_applied_after_coverage (quality.checks.test_trend_queries.CypherTests.test_limits_are_applied_after_coverage)",
+      "reason": "Set H11_TEST_NEO4J_HTTP to a dedicated local test instance"
+    },
+    {
+      "test": "test_q1_real_cypher_handles_all_fixture_traps (quality.checks.test_trend_queries.CypherTests.test_q1_real_cypher_handles_all_fixture_traps)",
+      "reason": "Set H11_TEST_NEO4J_HTTP to a dedicated local test instance"
+    },
+    {
+      "test": "test_q3_real_cypher_handles_all_fixture_traps (quality.checks.test_trend_queries.CypherTests.test_q3_real_cypher_handles_all_fixture_traps)",
+      "reason": "Set H11_TEST_NEO4J_HTTP to a dedicated local test instance"
+    },
+    {
+      "test": "test_unknown_topic_and_zero_papers (quality.checks.test_trend_queries.CypherTests.test_unknown_topic_and_zero_papers)",
+      "reason": "Set H11_TEST_NEO4J_HTTP to a dedicated local test instance"
+    },
+    {
+      "test": "test_wrong_snapshot_returns_no_cross_snapshot_results (quality.checks.test_trend_queries.CypherTests.test_wrong_snapshot_returns_no_cross_snapshot_results)",
+      "reason": "Set H11_TEST_NEO4J_HTTP to a dedicated local test instance"
+    },
+    {
+      "test": "test_live_neo4j_answers_match_snapshot_mode (quality.checks.test_a_pages.DataTests.test_live_neo4j_answers_match_snapshot_mode)",
+      "reason": "Set explicit local H8 test URL"
+    },
+    {
+      "test": "test_stop_sh_uses_pid_and_path_checks_without_pkill (app.lib.test_lib.LibTest.test_stop_sh_uses_pid_and_path_checks_without_pkill)",
+      "reason": "Windows symlink privilege unavailable; shell lifecycle unchanged"
+    }
+  ],
+  "environment": "MXH_RELEASE=v3 for historical fixture parity; v5-specific tests explicitly select v5",
+  "modules": [
+    "quality.checks.test_v5_finalize",
+    "quality.checks.test_trend_metrics",
+    "quality.checks.test_trend_queries",
+    "quality.checks.test_trend_leaders",
+    "quality.checks.test_a_pages",
+    "src.rag.test_rag",
+    "app.lib.test_lib"
+  ],
+  "review_regressions_red_then_green": true
+}

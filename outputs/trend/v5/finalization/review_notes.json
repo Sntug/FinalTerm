@@ -1,0 +1,30 @@
+{
+  "critical": 0,
+  "important_fixed": [
+    "Read-only verify no longer regenerates deleted inputs or requires B Git history",
+    "H12 raw-config LF survives Windows checkout",
+    "Live v5 RAG checks every scoped node tag before each live query; v4/empty/mixed DB refused",
+    "DB loader validates disk H8 against lock before connecting; protects non-Paper foreign/null tags; rejects unsupported database"
+  ],
+  "regression": "7 failing assertions before fixes; all 10 integration tests green after fixes",
+  "deferred_minor": [
+    "H10b adapter uses canonical query config constant; secondary query_config field/hash is not explicitly enforced, although output/source replay and locked current config are validated",
+    "POSIX/M1-specific environment setup is not documented/tested as a separate recipe; B needs its existing environment"
+  ],
+  "not_assessed": [
+    "Manual label semantics",
+    "Human/AB signoff",
+    "Actual M1 UI",
+    "Full manual browser flows",
+    "Qwen performance"
+  ],
+  "rulings": [
+    "No SLM/model rerun; no evidence for Qwen explanations",
+    "Sealed inputs immutable; explicit provenance pins instead of legacy summary mutation",
+    "H9/H12 new manifests bind B outputs only; no invented benchmark or recompute",
+    "87% conservative candidate/demo; not 90% accepted gold",
+    "Original A05 empty oracle keeps score0; assisted evidence review remains non-human",
+    "V4 data/profile preserved; v4 live DB not retested"
+  ],
+  "ready_for_B_review": true
+}

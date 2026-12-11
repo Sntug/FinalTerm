@@ -1,0 +1,25 @@
+{
+  "status": "frozen_before_prediction_replay",
+  "candidate_commit": "fb00a3f15956f52e50769efe34f25a8213ffe73f",
+  "frozen_at": "2026-12-10T17:10:40.276577+00:00",
+  "papers_reviewed": 30,
+  "annotations": 165,
+  "source": "model_proposal",
+  "reference_kind": "single_assisted_holdout_A",
+  "official_gold": false,
+  "prediction_content_read_before_freeze": false,
+  "B_labels_read": false,
+  "ICCV_holdout_text_read": false,
+  "decisions": {
+    "accept": 149,
+    "uncertain": 4,
+    "reject": 12
+  },
+  "files_sha256_lf": {
+    "annotations_A_holdout.jsonl": "e601cc67e175ae7a4b98994fcff3ee60066ffaadbc5ef294e7466bf5a6e641da",
+    "annotations_A_holdout.csv": "7c68b1938a1bb66565f686eba51b5bedb36c1a8ae7999f989ea51ead50eb80cc",
+    "review_status_A_holdout.jsonl": "eebd5cd0b45e78043c560fe8ebf030883cb1c8ab1543f39007f1045d91ab9ac1",
+    "texts_A_holdout.jsonl": "9ac500290b44113a0a84150ec3fab149501fa3440073dce3af59106950f54d22",
+    "holdout_inventory_A.csv": "55437a7a7cad70c2c561ad676e23da29948d328e11794e4b9b7c909dd51fdff9"
+  }
+}

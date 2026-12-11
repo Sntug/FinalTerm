@@ -1,0 +1,28 @@
+{
+  "version": "h7-v5-dev-1.0.0",
+  "status": "candidate_dev_only",
+  "replaces_official_snapshot": false,
+  "scope": "locked_c1_100_dev",
+  "dictionary_path": "config/a_trend_dictionary_v5.json",
+  "dev_kit": "outputs/trend/v5/audit/c1_dev_A",
+  "cache_archive": "outputs/trend/h7_for_B_2026-12-01.zip",
+  "output": "outputs/trend/v5/c2_A_dev",
+  "reference_commit": "5b09bf6a8e716001d48477827c390e10aa96577a",
+  "reference_sha256_lf": "a55dc86b97008c9d999e722d42886b83136518328cb392fb5f9de9d01aca7359",
+  "holdout_opened": false,
+  "official_gold": false,
+  "network_inference": false,
+  "v4_pins_sha256_lf": {
+    "config/a_trend_dictionary_v4.json": "7efccdecdd2e415f566fc7176415882693966c2d5228f107f9360a2d6520dede",
+    "config/a_h7_v4_release.json": "dd86281b897d91baa77dd08d8b86d9d3159a45bdda97d6cef18c755da859d803",
+    "src/nlp/v4_experimental.py": "8eff9f0c71f3420342db15f235d37cd9e8a8190f7adf959b9fcf61e6c69be3af",
+    "data/processed/mxh_cv_trend_v4/nlp/snapshot_manifest.json": "c409e29d8a672aae6a34b4c90203ea6bec53aff35b543030a6c823f9dd2cc370",
+    "data/processed/mxh_cv_trend_v4/nlp/summary.json": "5d20218e2efd4a6f3cba0390263767178ca576355524c1dfe6199e87ef0b6948",
+    "data/processed/mxh_cv_trend_v4/nlp/edges.csv": "d52e9cb7bff4e1e15e909b946f071bc32181908c67488b61ddcd80fad94fcd26",
+    "config/a_h7_freeze_v1.json": "796ec5ddd66f749679183fff00cb25f14fa86b5d3779729ec53a99de611a7fcf"
+  },
+  "dev_inputs_sha256_lf": {
+    "outputs/trend/v5/audit/c1_dev_A/dev_inventory_A.csv": "337fca847efa35ca2fc7b5a1ed8939e5145c24832d24ba6538202fb6a36a35da",
+    "outputs/trend/v5/audit/c1_dev_A/texts_A_dev.jsonl": "2348a242d7d070b3c9f2ead06cd474fd8f3362d2d0f1e594d8938c1f66d08820"
+  }
+}

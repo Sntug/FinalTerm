@@ -1,4 +1,5 @@
 import sys
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -98,7 +99,9 @@ class PageTest(unittest.TestCase):
         self.assert_clean(at)
         self.assertEqual(at.selectbox(key="community").value, ids[0])
 
+    @mock.patch.dict(os.environ, {"MXH_RELEASE": "v4"})
     def test_group_page_has_five_readable_h10b_columns(self):
+        # These fixed group IDs/counts belong to the sealed v4 fixture.
         with mock.patch("lib.sna.graph_problem", return_value="Offline view test"):
             at = page("2b_Nhom.py", edition="CVPR2026", topic="task:3d-reconstruction", community="C065")
         self.assert_clean(at)
