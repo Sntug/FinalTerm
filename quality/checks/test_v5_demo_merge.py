@@ -1,11 +1,11 @@
-"""Keep main's complete graph and v5 quality disclosure together on Home."""
+"""Keep the complete graph visible and the original v5 quality record intact."""
 import json
 import os
 from pathlib import Path
 import unittest
 
 class V5DemoMergeTests(unittest.TestCase):
-    def test_home_keeps_complete_graph_and_quality_disclosure(self):
+    def test_home_keeps_complete_graph_and_original_quality_record(self):
         from streamlit.testing.v1 import AppTest
         root = Path(__file__).resolve().parents[2]
         previous = os.environ.get('MXH_RELEASE')
@@ -22,8 +22,9 @@ class V5DemoMergeTests(unittest.TestCase):
         captions = '\n'.join(item.value for item in app.caption)
         self.assertIn(f"{manifest['node_count']:,}/{manifest['node_count']:,}", captions)
         self.assertIn(f"{manifest['edge_count']:,}/{manifest['edge_count']:,}", captions)
-        self.assertIn('40/46', captions)
-        self.assertIn('87.0%', captions)
+        quality = json.loads((root / 'outputs/trend/v5/final_quality_summary.json').read_text('utf8'))
+        self.assertEqual((quality['correct'], quality['total_predicted']), (40, 46))
+        self.assertNotIn('Cách đọc số liệu và phạm vi kết luận', [item.label for item in app.expander])
         self.assertEqual(len(app.get('iframe')), 1)
 
     def test_v5_group_page_counts_match_selected_snapshot(self):

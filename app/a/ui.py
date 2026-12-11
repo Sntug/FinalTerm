@@ -113,12 +113,10 @@ def delta_chart(rows, title, cross_venue=False):
     if not rows:
         st.info("Chưa có đủ mẫu số hai phía để tính chênh lệch.")
         return
-    colors = [THEME["primary"] if cross_venue else
-              (THEME["up"] if r.get("label") == "tăng có bằng chứng" else THEME["down"] if r.get("label") == "giảm có bằng chứng" else THEME["neutral"])
-              for r in rows]
+    colors = [THEME["primary"] if cross_venue else THEME["up"] if r["delta_pp"] > 0 else THEME["down"] if r["delta_pp"] < 0 else THEME["neutral"] for r in rows]
     figure = go.Figure(go.Bar(x=[r["delta_pp"] for r in rows], y=[r["topic_name"] for r in rows], orientation="h", marker_color=colors,
-                             text=["↑" if r.get("label") == "tăng có bằng chứng" else "↓" if r.get("label") == "giảm có bằng chứng" else "" for r in rows], textposition="outside", customdata=[[r.get("label", "chỉ mô tả")] for r in rows],
-                             hovertemplate="%{y}<br>%{x:+.2f} điểm phần trăm<br>%{customdata[0]}<extra></extra>"))
+                             customdata=[[percent(r.get("share_before")), percent(r.get("share_after"))] for r in rows],
+                             hovertemplate="%{y}<br>%{customdata[0]} → %{customdata[1]}<br>%{x:+.2f} điểm phần trăm<extra></extra>"))
     figure.add_vline(x=0, line_color="#6B7280", line_width=1)
     figure.update_layout(title=title, xaxis_title="Chênh lệch (điểm phần trăm)", yaxis_title=None,
                          height=max(340, 32 * len(rows)), margin=dict(l=10, r=35, t=55, b=40), plot_bgcolor="rgba(0,0,0,0)")
@@ -167,7 +165,7 @@ def trends_page():
     tables, summary = bundle["tables"], bundle["summary"]
     st.write("Chủ đề nào phổ biến? Điều gì đang thay đổi qua các kỳ?")
     st.caption("Mỗi tab có bộ lọc riêng. Chọn một chủ đề trong kết quả để xem nhóm nghiên cứu và bài nguồn.")
-    popular, changes, emerging, gap = st.tabs(["Phổ biến", "Tăng / giảm", "Mới nổi", "CVPR và ICCV 2025"])
+    popular, changes = st.tabs(["Phổ biến", "Tăng / giảm"])
     with popular:
         with st.container(border=True, key="trend-popular-filters"):
             link_edition = st.query_params.get("venue_edition")
@@ -212,53 +210,14 @@ def trends_page():
         pair_id = pair["pair_id"]
         change_rows = data.filter_topics([r for r in tables["topic_change"] if r["pair_id"] == pair_id], kind, search,
                                          sort_key=lambda r: (-abs(r["delta_pp"] or 0), r["topic_id"]))
-        st.metric("Biến động có bằng chứng", sum(r["label"] in ("tăng có bằng chứng", "giảm có bằng chứng") for r in change_rows),
-                  help="Trong cặp kỳ và bộ lọc của tab này; q giữ hiệu chỉnh trên toàn bộ chủ đề.")
-        comparison_note(pair)
         st.subheader(pair["before"] + " → " + pair["after"])
-        if change_rows:
-            lead = change_rows[0]
-            finding(lead["topic_name"] + " · " + lead["label"],
-                    f"{lead['x_before']}/{lead['n_before']} → {lead['x_after']}/{lead['n_after']} bài. "
-                    + (f"Chênh {lead['delta_pp']:+.2f} điểm phần trăm." if lead['delta_pp'] is not None else "Chưa đủ dữ liệu tính chênh lệch."))
-        st.caption("↑ Xanh: tăng có bằng chứng · ↓ Đỏ: giảm có bằng chứng · Xám: chưa đủ bằng chứng / chỉ mô tả.")
-        with st.expander("Đọc kết quả tăng / giảm như thế nào?"):
-            st.write("Từ 5% lên 8% là tăng 3 điểm phần trăm. q là giá trị kiểm định đã hiệu chỉnh khi so sánh nhiều chủ đề. Dùng cột Kết luận để phân biệt biến động có bằng chứng với chênh lệch chỉ mang tính mô tả.")
         delta_chart(change_rows[:top], "Biến động tỷ trọng")
         display = [dict(r, before_ratio=f"{r['x_before']}/{r['n_before']}", after_ratio=f"{r['x_after']}/{r['n_after']}") for r in change_rows]
         selected = table_view(display, {"topic_name": "Chủ đề", "before_ratio": pair["before"], "after_ratio": pair["after"],
-                                       "delta_pp": "Δ (điểm phần trăm)", "q_value": "Kiểm định đã hiệu chỉnh (q)", "label": "Kết luận"}, "a-changes")
+                                       "delta_pp": "Δ (điểm phần trăm)"}, "a-changes")
         topic_link(selected, pair["after"], "Xem chủ đề biến động: " + selected["topic_name"] if selected else None)
         if change_rows:
             st.download_button("Tải bảng biến động đã lọc", record_bytes("change.csv", list(change_rows[0]), change_rows), file_name=f"topic_change_{pair_id}.csv", mime="text/csv")
-    with emerging:
-        with st.container(border=True, key="trend-emerging-filters"):
-            pair = comparison_filters(tables, "a_emerging", "a_emerging_pair")
-            kind, search, _ = topic_filters("a_emerging", chart=False)
-        pair_id = pair["pair_id"]
-        comparison_note(pair)
-        st.subheader("Ứng viên mới nổi · " + pair["before"] + " → " + pair["after"])
-        thresholds = bundle["metrics_config"]["emerging"]
-        st.caption(f"Kỳ trước < {100*thresholds['before_share_lt']:g}%; kỳ sau ≥ {100*thresholds['after_share_ge']:g}% và ≥ {thresholds['after_count_ge']} bài, đồng thời qua cổng so sánh.")
-        rows = data.filter_topics([r for r in tables["emerging"] if r["pair_id"] == pair_id and r["is_candidate"]], kind, search)
-        if not pair["gate_passed"]:
-            st.info("Cặp kỳ chỉ mô tả; chưa kết luận ứng viên mới nổi.")
-        elif not rows:
-            st.info("Chưa có chủ đề trong phạm vi lọc đạt điều kiện mới nổi ở cặp kỳ này.")
-        else:
-            selected = table_view(rows, {"topic_name": "Chủ đề", "x_before": "Bài kỳ trước", "n_before": "Mẫu số trước", "x_after": "Bài kỳ sau", "n_after": "Mẫu số sau", "label": "Kết luận"}, "a-emerging")
-            topic_link(selected, pair["after"])
-        st.caption("0 ở kỳ trước nghĩa là chưa thấy trong mẫu kỳ trước.")
-    with gap:
-        with st.container(border=True, key="trend-gap-filters"):
-            kind, search, top = topic_filters("a_gap")
-        st.subheader("CVPR 2025 − ICCV 2025")
-        st.caption("Chênh lệch mô tả giữa hai hội nghị trong năm 2025; hai số đếm x/n luôn được giữ cùng kết quả.")
-        rows = data.filter_topics(tables["venue_gap_2025"], kind, search, sort_key=lambda r: (-abs(r["delta_pp"] or 0), r["topic_id"]))
-        delta_chart(rows[:top], "Chênh tỷ trọng CVPR 2025 − ICCV 2025", True)
-        selected = table_view([dict(r, left_ratio=f"{r['x_left']}/{r['n_left']}", right_ratio=f"{r['x_right']}/{r['n_right']}") for r in rows],
-                              {"topic_name": "Chủ đề", "left_ratio": "CVPR 2025 x/n", "right_ratio": "ICCV 2025 x/n", "delta_pp": "Δ (điểm phần trăm)"}, "a-venue-gap")
-        topic_link(selected, "CVPR2025", "Xem chủ đề giữa hai hội nghị: " + selected["topic_name"] if selected else None)
 
 
 def paper_table(papers, key):
@@ -337,7 +296,7 @@ def topic_page():
     if sources:
         records, shown = data.topic_subgraph(graph, tid, list(sources), max_nodes=max_nodes)
         st.caption(f"Đồ thị chủ đề · {shown['nodes']} nút · {shown['papers_shown']}/{shown['papers_total']} bài. Bấm nút bài để mở CVF.")
-        render_subgraph(records, height=380)
+        render_subgraph(records, height=620)
     organizations, countries, proofs = st.tabs(["Tổ chức", "Hợp tác quốc gia", "Bài & bằng chứng"])
     with organizations:
         mode, limit = ranking_options("a_query")
@@ -355,7 +314,7 @@ def topic_page():
                 records, shown = data.topic_subgraph(graph, tid, [p["paper_id"] for p in selected["source_papers"]],
                                                      institution_ids=[selected["institution_id"]], max_nodes=max_nodes)
                 st.caption(f"Đồ thị tổ chức đang chọn · {shown['nodes']} nút · {shown['papers_shown']}/{shown['papers_total']} bài. Tác giả → bài → chủ đề; tác giả → tổ chức → quốc gia.")
-                render_subgraph(records, height=400)
+                render_subgraph(records, height=620)
             else:
                 st.info("Chưa có tổ chức với affiliation hợp lệ theo đúng bài trong phạm vi này.")
     with countries:
@@ -375,7 +334,7 @@ def topic_page():
                 records, shown = data.topic_subgraph(graph, tid, [p["paper_id"] for p in selected["source_papers"]],
                                                      country_ids=[selected["country_a_id"], selected["country_b_id"]], max_nodes=max_nodes)
                 st.caption(f"Đồ thị cặp quốc gia đang chọn · {shown['nodes']} nút · {shown['papers_shown']}/{shown['papers_total']} bài. Tác giả → bài → chủ đề; tác giả → tổ chức → quốc gia.")
-                render_subgraph(records, height=400)
+                render_subgraph(records, height=620)
             else:
                 st.info("Chưa có cặp quốc gia với hai tác giả khác nhau trên cùng bài trong phạm vi này.")
     with proofs:
@@ -389,7 +348,7 @@ def topic_page():
             pid = st.selectbox("Bài để xem đồ thị và bằng chứng", ids, key="a_paper", format_func=lambda value: sources[value]["title"])
             records, shown = data.paper_graph(graph, pid, tid, bundle["config"]["display_defaults"]["max_graph_authors"], bundle["config"]["display_defaults"]["max_graph_nodes"])
             st.caption(f"Đồ thị con có hướng · {shown['nodes']} nút · {shown['authors_shown']}/{shown['authors_total']} tác giả hiển thị. Bấm nút bài để mở CVF.")
-            render_subgraph(records, height=440)
+            render_subgraph(records, height=620)
             st.caption("Bài → chủ đề; tác giả → bài; tác giả → tổ chức; tổ chức → quốc gia. Màu theo loại nút.")
             evidence_ids = tuple(sorted({eid for edge in sources[pid]["topic_edges"] for eid in edge["evidence_ids"]}))
             with st.expander("Bằng chứng trích xuất và ID để đối chiếu"):

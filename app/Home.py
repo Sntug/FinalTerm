@@ -60,23 +60,3 @@ b.metric("Kỳ hội nghị", len(editions))
 c.metric("Tác giả trong mạng", f"{sna['coauthor']['nodes']:,}" if sna else "Chưa có")
 d.metric("Kết nối đồng tác giả", f"{sna['coauthor']['edges']:,}" if sna else "Chưa có",
          help="Số cặp tác giả duy nhất có bài chung; không phải tổng số bài hay tổng trọng số.")
-
-if sna:
-    network, distances = sna["coauthor"], sna["distances"]
-    st.info(f"Trong mẫu này, {distances['reachable_share']:.1%} cặp tác giả có đường kết nối. "
-            "Các nhóm hợp tác còn tách biệt; chưa đủ bằng chứng để kết luận mạng có tính chất thế giới nhỏ.")
-
-with st.expander("Cách đọc số liệu và phạm vi kết luận"):
-    quality_path = active_release(ROOT).get("quality_summary")
-    if quality_path:
-        quality = json.loads((ROOT / quality_path).read_text("utf-8"))
-        if quality.get("snapshot_id") == bundle["config"]["snapshot_id"]:
-            st.caption(f"Kiểm tra nhãn có hỗ trợ trên {quality['papers']} bài: "
-                       f"{quality['correct']}/{quality['total_predicted']} quan hệ khớp "
-                       f"({quality['precision_conservative']:.1%}, tính cả ca chưa rõ vào mẫu số). "
-                       "Kết quả này chưa chứng minh độ chính xác trên toàn bộ dữ liệu.")
-    st.write("**Tỷ trọng chủ đề = số bài có chủ đề / số bài đủ điều kiện của kỳ.** Một bài có thể có nhiều chủ đề; tổng tỷ trọng không nhất thiết bằng 100%.")
-    st.write("**PageRank** đo vị trí trong mạng hợp tác của mẫu này; không phải chất lượng công trình hoặc mức nổi tiếng toàn ngành.")
-    st.write("Chủ đề được trích từ tiêu đề và abstract. Thiếu thông tin tác giả, tổ chức hoặc chủ đề có thể làm giảm độ phủ phân tích.")
-    st.caption("Nguồn: bảng xu hướng đã kiểm hash và kết quả SNA đã lưu có cùng snapshot. Trang tổng quan không cần kết nối Neo4j.")
-    st.code(bundle["config"]["snapshot_id"], language=None)

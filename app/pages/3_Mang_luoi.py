@@ -54,8 +54,8 @@ c.metric("Nhóm trong cụm lớn nhất", louvain["communities"], help="Louvain
 d.metric("Tác giả trong cụm lớn nhất / tổng (LCC)", f"{network['lcc_nodes']:,}/{network['nodes']:,}")
 st.caption("Số liệu toàn mẫu · Bộ lọc chỉ đổi danh sách và hình kết nối ở tab đầu tiên.")
 
-rank_tab, groups_tab, distance_tab, coverage_tab = st.tabs(
-    ["Ai nổi bật?", "Nhóm hợp tác", "Khoảng cách kết nối", "Dữ liệu & giới hạn"])
+rank_tab, groups_tab, distance_tab = st.tabs(
+    ["Ai nổi bật?", "Nhóm hợp tác", "Khoảng cách kết nối"])
 with rank_tab:
     with st.container(border=True, key="network-filters"):
         st.markdown("**Lọc xếp hạng & kết nối**")
@@ -103,22 +103,19 @@ with rank_tab:
     else:
         finding(str(top.iloc[0]["name"]) + " đứng đầu danh sách đang xem",
                 "Xem hình bên dưới để biết những kết nối giữa các tác giả hoặc tổ chức.")
-        left, right = st.columns([1, 1.3])
-        with left:
-            bar_chart(top.head(10), "name", "pagerank", "Vị trí trong mạng · 10 kết quả đầu")
-            st.caption("Vị trí trong mạng hợp tác của mẫu; không đánh giá chất lượng công trình.")
-        with right:
-            st.markdown("#### Kết nối giữa các kết quả đang xem")
-            if graph is not None:
-                records = network_records(graph, top[id_column], edition)
-                render_subgraph(records, height=430)
-                edge_count = sum("source" in row for row in records)
-                st.caption(f"{len(top)} nút · {edge_count} cạnh trong đồ thị con. "
-                           "Kéo nút để sắp xếp, cuộn để phóng to. Số trên cạnh = số bài chung trong phạm vi đang xem.")
-                with st.expander("Cách đọc hình kết nối"):
-                    st.write("Mỗi chấm là một tác giả (cam) hoặc tổ chức (xanh lá). Đường nối = có bài chung; không có chiều mũi tên. Một người không có đường trong hình vẫn có thể kết nối với người ngoài danh sách.")
-            else:
-                st.info("Đồ thị đang chờ dữ liệu cùng snapshot; xem bảng xếp hạng bên dưới.")
+        bar_chart(top.head(10), "name", "pagerank", "Vị trí trong mạng · 10 kết quả đầu")
+        st.caption("Vị trí trong mạng hợp tác của mẫu; không đánh giá chất lượng công trình.")
+        st.markdown("#### Kết nối giữa các kết quả đang xem")
+        if graph is not None:
+            records = network_records(graph, top[id_column], edition)
+            render_subgraph(records, height=620)
+            edge_count = sum("source" in row for row in records)
+            st.caption(f"{len(top)} nút · {edge_count} cạnh trong đồ thị con. "
+                       "Kéo để xem rộng hơn, cuộn để phóng to. Rê chuột để xem tên đầy đủ và số bài chung trên cạnh.")
+            with st.expander("Cách đọc hình kết nối"):
+                st.write("Mỗi chấm là một tác giả (cam) hoặc tổ chức (xanh lá). Đường nối = có bài chung; không có chiều mũi tên. Một người không có đường trong hình vẫn có thể kết nối với người ngoài danh sách.")
+        else:
+            st.info("Đồ thị đang chờ dữ liệu cùng snapshot; xem bảng xếp hạng bên dưới.")
         with st.expander("Bảng xếp hạng chi tiết & tải dữ liệu"):
             hidden = [id_column, "community_pagerank"]
             st.dataframe(top.drop(columns=[c for c in hidden if c in top]).rename(columns=HEADERS),
@@ -199,17 +196,3 @@ with distance_tab:
             st.write(world["conclusion"]["text"])
             st.write(world["conclusion"]["rule"])
             st.caption("Mạng tham chiếu liên thông giữ dãy bậc, chỉ so trên LCC. Hệ số gom cụm bị đẩy cao vì mỗi bài tạo một clique (mọi đồng tác giả nối nhau).")
-
-with coverage_tab:
-    st.subheader("Dữ liệu bao phủ đến đâu?")
-    st.write("Thiếu tác giả hoặc tổ chức làm giảm phần dữ liệu tham gia mạng. Đọc độ phủ trước khi so sánh các kỳ.")
-    rows = [{"Kỳ": period, "Số bài": row["papers"],
-             "Có tác giả định danh": f"{row.get('with_resolved_author', 0)}/{row['papers']}",
-             "Có tổ chức": f"{row.get('with_affiliation', 0)}/{row['papers']}"}
-            for period, row in sorted(summary.get("coverage", {}).items(), key=lambda kv: edition_order(kv[0]))]
-    if rows:
-        st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-    st.caption("Bài thiếu tác giả định danh không vào mạng tác giả; bài thiếu tổ chức không vào mạng tổ chức.")
-    cites = summary.get("cites")
-    if cites:
-        st.caption(f"Trích dẫn nội bộ mẫu: {cites['edges']} cạnh; {cites['share_citing_inside']:.1%} trên {cites['papers']} bài có trích dẫn nội bộ. Không dùng để xếp hạng ở đây.")

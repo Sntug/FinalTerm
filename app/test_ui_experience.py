@@ -92,7 +92,8 @@ class GraphDisplayTests(unittest.TestCase):
         nodes = [{"id": "a", "label": "Author", "name": "A"}, {"id": "b", "label": "Author", "name": "B"}]
         net = build_network(nodes + [{"source": "a", "target": "b", "type": "COAUTHORED_WITH", "weight": 3}])
         self.assertEqual(net.edges[0]["arrows"], "")
-        self.assertEqual(net.edges[0]["label"], "3")
+        self.assertEqual(net.edges[0]["weight"], 3)
+        self.assertEqual(net.edges[0]["title"], "3 bài chung")
         net = build_network(nodes + [{"source": "a", "target": "b", "type": "AUTHORED"}])
         self.assertEqual(net.edges[0]["arrows"], "to")
 
@@ -117,7 +118,7 @@ class ExperienceTests(unittest.TestCase):
         self.assertEqual(list(at.exception), [])
         self.assertEqual(at.metric[0].value, "1,750")
         self.assertTrue(any("Tác giả" in m.label for m in at.metric))
-        self.assertTrue(any("chưa đủ bằng chứng" in m.value for m in at.info))
+        self.assertEqual(list(at.info), [])
         self.assertEqual(len(at.sidebar.get("page_link")), 6)
         self.assertNotIn("Bạn muốn khám phá điều gì?", [h.value for h in at.subheader])
         self.assertIn("Toàn bộ graph nghiên cứu", [h.value for h in at.subheader])
@@ -135,7 +136,7 @@ class ExperienceTests(unittest.TestCase):
     def test_offline_network_filters_and_no_result_state(self):
         at = self.app("3_Mang_luoi.py")
         self.assertEqual(list(at.exception), [])
-        self.assertEqual(len(at.tabs), 4)
+        self.assertEqual(len(at.tabs), 3)
         self.assertFalse(at.selectbox[0].disabled)
         at.selectbox[0].set_value("CVPR2025").run()
         self.assertEqual(list(at.exception), [])
@@ -151,9 +152,7 @@ class ExperienceTests(unittest.TestCase):
         at = self.app("1_Xu_huong.py")
         self.assertTrue(any(w.label == "Hội nghị" for w in at.tabs[0].selectbox))
         self.assertTrue(any(w.label == "Cặp kỳ so sánh" for w in at.tabs[1].selectbox))
-        self.assertTrue(any(w.label == "Cặp kỳ so sánh" for w in at.tabs[2].selectbox))
-        self.assertFalse(any(w.label in ("Hội nghị", "Cặp kỳ so sánh", "Kỳ xem mức phổ biến")
-                             for w in at.tabs[3].selectbox))
+        self.assertEqual([tab.label for tab in at.tabs], ["Phổ biến", "Tăng / giảm"])
         before = [[m.value for m in tab.metric] for tab in at.tabs]
         at.text_input(key="a_search").set_value("no-such-topic-123").run()
         self.assertEqual(list(at.exception), [])
@@ -162,7 +161,6 @@ class ExperienceTests(unittest.TestCase):
         at.selectbox(key="a_change_venue").set_value("ICCV").run()
         self.assertEqual(at.selectbox(key="a_venue").value, "CVPR")
         self.assertEqual(at.selectbox(key="a_pair").value, "ICCV2023_2025")
-        self.assertEqual(at.selectbox(key="a_emerging_pair").value, "CVPR2025_2026")
 
     def test_topic_ranking_options_belong_to_each_ranking_tab(self):
         at = AppTest.from_file(str(ROOT / "app/Home.py"), default_timeout=120)
