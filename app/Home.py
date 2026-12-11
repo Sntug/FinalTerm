@@ -39,7 +39,7 @@ try:
                                    project_id=bundle["config"]["project_id"]))
         node_count = len(graph.nodes)
         edge_count = sum(map(len, graph.outgoing.values()))
-        st.caption(f"{node_count:,}/{node_count:,} nút · {edge_count:,}/{edge_count:,} cạnh · Tất cả {len(editions)} kỳ hội nghị")
+        st.caption(f"{node_count:,} nút · {edge_count:,} cạnh trong dữ liệu · Tất cả {len(editions)} kỳ hội nghị")
         labels = {"Paper": "Bài nghiên cứu", "Author": "Tác giả", "Institution": "Tổ chức",
                   "Country": "Quốc gia", "VenueEdition": "Kỳ hội nghị", "Task": "Bài toán",
                   "Method": "Phương pháp", "Dataset": "Bộ dữ liệu"}
@@ -47,7 +47,7 @@ try:
             f'<span style="white-space:nowrap"><span style="color:{THEME["label_colors"][kind]}">●</span> {label}</span>'
             for kind, label in labels.items()), unsafe_allow_html=True)
         render_full_graph(graph, data.signature(graph=True))
-    st.caption("Kéo để di chuyển, cuộn để phóng to/thu nhỏ, rê chuột để xem tên và loại kết nối. "
+    st.caption("Mặc định hiển thị toàn bộ nút; chọn một nút để xem kết nối hoặc bật Hiện toàn bộ cạnh. Kéo và cuộn để khám phá. "
                "Bấm nút bài nghiên cứu để mở bài gốc. Dùng nút vừa khung để xem lại toàn bộ graph.")
 except (OSError, ValueError, KeyError):
     st.warning("Chưa thể hiển thị graph đúng bản dữ liệu. Kiểm tra gói H8 đã khóa; các số liệu tổng quan bên dưới vẫn xem được.")

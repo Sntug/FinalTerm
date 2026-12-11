@@ -111,7 +111,7 @@ with rank_tab:
             render_subgraph(records, height=620)
             edge_count = sum("source" in row for row in records)
             st.caption(f"{len(top)} nút · {edge_count} cạnh trong đồ thị con. "
-                       "Kéo để xem rộng hơn, cuộn để phóng to. Rê chuột để xem tên đầy đủ và số bài chung trên cạnh.")
+                       "Kéo để xem rộng hơn, cuộn để phóng to. Số trên cạnh là số bài chung; khi dày ưu tiên số lớn. Phóng to để xem thêm, rê chuột để xem tên đầy đủ.")
             with st.expander("Cách đọc hình kết nối"):
                 st.write("Mỗi chấm là một tác giả (cam) hoặc tổ chức (xanh lá). Đường nối = có bài chung; không có chiều mũi tên. Một người không có đường trong hình vẫn có thể kết nối với người ngoài danh sách.")
         else:

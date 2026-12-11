@@ -2,6 +2,7 @@ import json
 import math
 import textwrap
 from html import escape
+from pathlib import Path
 
 import networkx as nx
 import streamlit.components.v1 as components
@@ -107,7 +108,7 @@ def build_network(records, height=600):
         if s in nodes and t in nodes:
             collaboration = kind in ("COAUTHORED_WITH", "COLLABORATED_WITH")
             net.add_edge(s, t, title=f"{weight} bài chung" if collaboration else kind,
-                         weight=weight, color=dict(color=THEME["edge_color"], opacity=.25),
+                         weight=weight, weightLabel=collaboration, color=dict(color=THEME["edge_color"], opacity=.25),
                          arrows="" if collaboration else "to", width=min(2.5, 1 + float(weight) ** .5 / 3) if collaboration else 1)
     net.set_options(json.dumps({
         "layout": {"randomSeed": 42, "improvedLayout": False},
@@ -122,6 +123,7 @@ VIEW_JS = """<script>
 (function () {
   var container = document.getElementById('mynetwork');
   var initialHeight = container.style.height;
+  CVGraphUI.installWeightLabels(network,nodes,edges,container);
   function fitVisibleGraph() {
     if (container.clientWidth > 0) {
       network.redraw(); network.fit({animation: false});
@@ -151,7 +153,8 @@ VIEW_JS = """<script>
 
 
 def subgraph_html(records, height=600):
-    return build_network(records, height).generate_html().replace("</body>", CLICK_JS + VIEW_JS + "</body>")
+    client = "<script>" + Path(__file__).with_name("graph_ui.js").read_text("utf8") + "</script>"
+    return build_network(records, height).generate_html().replace("</body>", CLICK_JS + client + VIEW_JS + "</body>")
 
 
 def render_subgraph(records, height=600):

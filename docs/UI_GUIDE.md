@@ -16,8 +16,8 @@ python -m streamlit run app/Home.py --server.address 127.0.0.1 --server.port 850
 
 | Trang | Cách xem |
 | --- | --- |
-| Bắt đầu | Đồ thị đầy đủ và bốn chỉ số tổng quan. Phần thông báo/giải thích dưới chỉ số đã bỏ khỏi Home. |
-| Xu hướng nghiên cứu | Hai tab Phổ biến và Tăng / giảm, mỗi tab có bộ lọc riêng. Biểu đồ biến động dùng xanh khi tăng, đỏ khi giảm, hover cho tỷ trọng trước/sau. Không hiển thị thẻ số biến động có bằng chứng, q hoặc kết luận kiểm định trong bảng biến động. |
+| Bắt đầu | Toàn bộ nút được gom theo nhóm tác giả; mặc định chọn nút để xem kết nối, hoặc bật Hiện toàn bộ cạnh. Có tìm tên và lưu khung nhìn. Bốn chỉ số tổng quan giữ nguyên. |
+| Xu hướng nghiên cứu | Hai tab Phổ biến và Tăng / giảm, mỗi tab có bộ lọc riêng. Biểu đồ biến động dùng xanh khi tăng, đỏ khi giảm, hover cho tỷ trọng trước/sau. Biểu đồ phổ biến không vẽ thanh Wilson, không hiển thị Wilson trong tooltip/bảng; giá trị gốc vẫn giữ trong CSV. Không hiển thị thẻ số biến động có bằng chứng, q hoặc kết luận kiểm định trong bảng biến động. |
 | Tác giả & kết nối | Ba tab Ai nổi bật?, Nhóm hợp tác, Khoảng cách kết nối. Đồ thị danh sách đã lọc dùng toàn chiều ngang dưới biểu đồ xếp hạng. |
 | Khám phá chủ đề | Đồ thị chủ đề, tổ chức, cặp quốc gia và bài nguồn; bảng xếp hạng lấy Neo4j đúng snapshot. |
 | Nhóm nghiên cứu | Bộ lọc kỳ/chủ đề/nhóm ở một hàng; bảng thành viên, chủ đề và bài của nhóm. |
@@ -27,14 +27,22 @@ python -m streamlit run app/Home.py --server.address 127.0.0.1 --server.port 850
 
 - Đồ thị con giữ toàn bộ nút/cạnh được bộ lọc chọn, kể cả nút không có cạnh trong hình. Nút không có cạnh ở đây không đồng nghĩa cô lập trong toàn mạng.
 - Bố cục dùng khoảng riêng cho từng tên, tên dài xuống tối đa ba dòng; rê chuột để xem tên đầy đủ. Chiều cao tăng theo số nút, tối đa 1.600px. Bố cục được cố định để không tụ lại sau khi vẽ; vẫn kéo nút, kéo nền và cuộn để phóng to/thu nhỏ được. Có nút Vừa khung và Toàn màn hình khi trình duyệt cho phép.
-- Cạnh đồng tác giả/hợp tác tổ chức vô hướng. Trọng số bài chung nằm trong tooltip cạnh để tránh chữ chồng nhau. Tác giả → bài và bài → chủ đề vẫn có hướng; bấm nút bài để mở nguồn.
+- Cạnh đồng tác giả/hợp tác tổ chức vô hướng. Số bài chung hiển thị trên cạnh theo vị trí trống, tránh đè tên nút/số khác; hình dày ưu tiên trọng số lớn. Phóng to hoặc rê chuột để xem phần còn lại. Tác giả → bài và bài → chủ đề vẫn có hướng; bấm nút bài để mở nguồn.
 - Lọc kỳ giữ affiliation và cạnh đúng bài của kỳ. PageRank/k-core giữ kết quả toàn snapshot, không tính lại theo danh sách đang xem. CSV tải xuống giữ các trường gốc.
 - Biến động tỷ trọng là chênh lệch mô tả giữa hai kỳ, đơn vị điểm phần trăm. Màu tăng/giảm không khẳng định ý nghĩa thống kê. Các kết quả q, kiểm định và giới hạn vẫn nguyên trong artifact; việc ẩn UI không thay kết luận khoa học.
 - Kết luận small-world vẫn ở tab Khoảng cách kết nối; chất lượng NLP và giới hạn mẫu nằm trong bàn giao v5. Không coi việc bỏ thông báo Home hay tab dữ liệu là đã đạt các mục tiêu này.
 
+## Cache graph tổng thể
+
+Graph tổng thể giữ đủ ID/nút/cạnh; chỉ đổi cách vẽ. Tác giả dùng membership H9 đã kiểm hash, bài báo đặt theo nhóm tác giả chiếm nhiều nhất, các loại nút khác được gom riêng. Đây là bố cục hiển thị, không đổi kết quả phân nhóm. Nếu không có membership cùng snapshot, bố cục dùng thành phần đồng tác giả của graph.
+
+Vị trí được tính sẵn và tắt mô phỏng vật lý. HTML được cache ở server; trong phiên trình duyệt, khung nhìn/zoom/nút chọn/vị trí nút đã kéo được lưu riêng theo chữ ký snapshot và phiên bản bố cục. Khi chuyển trang quay lại không tính lại bố cục hay chạy mô phỏng; iframe vẫn phải dựng lại. Storage bị chặn thì bỏ qua cache phía trình duyệt, các vị trí cố định vẫn dùng được.
+
+Mặc định không vẽ toàn bộ cạnh để tránh lớp đường che kín nút. Chọn một nút sẽ hiện các cạnh nối trực tiếp; checkbox cho phép bật toàn bộ. Dòng số cạnh ở Home ghi tổng trong dữ liệu, không khẳng định mọi cạnh luôn đang hiện.
+
 ## Kiểm tra
 
-Chạy `python -m unittest app.test_ui_readability app.test_ui_experience app.test_pages_b quality.checks.test_v5_demo_merge` với cấu hình v5/Neo4j phù hợp. Test mật độ dùng 100 tổ chức và đồ thị sao 62 bài để kiểm không mất nút/cạnh, tên có khoảng riêng và liên kết bài còn nguyên. Phiếu chạy thực lưu local cùng bản demo; không xem kiểm UI là nghiệm thu ngữ nghĩa nhãn, Qwen hoặc toàn bộ đồ án.
+Chạy `python -m unittest app.test_graph_cache_ui app.test_ui_readability app.test_ui_experience app.test_pages_b quality.checks.test_v5_demo_merge` với cấu hình v5/Neo4j phù hợp. Test mật độ dùng 100 tổ chức và đồ thị sao 62 bài để kiểm không mất nút/cạnh, tên có khoảng riêng và liên kết bài còn nguyên. Chạy thêm `node app/test_graph_ui.js` để kiểm khôi phục camera, thay nút chọn A→B và tránh chồng nhãn số cạnh. Phiếu chạy thực lưu local cùng bản demo; không xem kiểm UI là nghiệm thu ngữ nghĩa nhãn, Qwen hoặc toàn bộ đồ án.
 
 ## Lịch sử
 

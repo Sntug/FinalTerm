@@ -99,10 +99,8 @@ def popular_chart(rows, title):
     figure = go.Figure(go.Bar(
         x=[100 * r["share"] for r in rows], y=[r["topic_name"] for r in rows], orientation="h",
         marker_color=THEME["primary"],
-        error_x=dict(type="data", symmetric=False, array=[100 * (r["wilson95_high"] - r["share"]) for r in rows],
-                     arrayminus=[100 * (r["share"] - r["wilson95_low"]) for r in rows]),
-        customdata=[[r["x"], r["n"], 100 * r["wilson95_low"], 100 * r["wilson95_high"]] for r in rows],
-        hovertemplate="%{y}<br>%{customdata[0]}/%{customdata[1]} bài · %{x:.2f}%<br>Wilson 95%: [%{customdata[2]:.2f}; %{customdata[3]:.2f}]%<extra></extra>"))
+        customdata=[[r["x"], r["n"]] for r in rows],
+        hovertemplate="%{y}<br>%{customdata[0]}/%{customdata[1]} bài · %{x:.2f}%<extra></extra>"))
     figure.update_layout(title=title, xaxis_title="Tỷ trọng bài (%)", yaxis_title=None, height=max(340, 32 * len(rows)),
                          margin=dict(l=10, r=35, t=55, b=40), plot_bgcolor="rgba(0,0,0,0)")
     st.plotly_chart(figure, width="stretch", config={"displayModeBar": False})
@@ -194,12 +192,9 @@ def trends_page():
             finding(lead["topic_name"] + " có nhiều bài nhất trong bộ lọc",
                     f"{lead['x']}/{lead['n']} bài · {percent(lead['share'])} trong {edition}. Chọn Xem chủ đề bên dưới để tìm hiểu tiếp.")
         st.caption("Tỷ trọng = số bài có chủ đề / số bài đủ điều kiện. Một bài có thể có nhiều chủ đề.")
-        with st.expander("Cách tính và độ chắc chắn"):
-            st.write("Thanh sai số là khoảng Wilson 95%. Khoảng này phản ánh độ bất định của tỷ trọng trong mẫu; chưa bao gồm sai số nhận diện chủ đề.")
         popular_chart(share_rows[:top], edition)
-        display = [dict(r, fraction=f"{r['x']}/{r['n']}", percentage=percent(r["share"]),
-                        ci="N/A" if r["wilson95_low"] is None else f"{100*r['wilson95_low']:.2f}%–{100*r['wilson95_high']:.2f}%") for r in share_rows]
-        selected = table_view(display, {"topic_name": "Chủ đề", "topic_type": "Loại", "fraction": "Bài có chủ đề / tổng bài", "percentage": "Tỷ trọng", "ci": "Khoảng ước lượng 95%"}, "a-popular")
+        display = [dict(r, fraction=f"{r['x']}/{r['n']}", percentage=percent(r["share"])) for r in share_rows]
+        selected = table_view(display, {"topic_name": "Chủ đề", "topic_type": "Loại", "fraction": "Bài có chủ đề / tổng bài", "percentage": "Tỷ trọng"}, "a-popular")
         topic_link(selected, edition, "Xem chủ đề phổ biến: " + selected["topic_name"] if selected else None)
         if share_rows:
             st.download_button("Tải bảng phổ biến đã lọc", record_bytes("share.csv", list(share_rows[0]), share_rows), file_name=f"topic_share_{edition}.csv", mime="text/csv")

@@ -76,8 +76,6 @@ def apply_theme(title=None, section=None):
             ("pages/4_Hoi_dap.py", "Hỏi đáp", ":material/forum:"),
         ):
             st.page_link(path, label=label, icon=icon)
-        st.divider()
-        st.caption("Trên điện thoại: mở menu góc trên trái để chuyển trang. Bộ lọc nằm ngay trong nội dung từng trang.")
 
 
 def page_intro(title, description):

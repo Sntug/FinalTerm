@@ -52,7 +52,7 @@ class GraphDisplayTests(unittest.TestCase):
         assets.feed(html)
         self.assertFalse(any(url.startswith(("http://", "https://", "//")) for url in assets.urls), assets.urls)
         self.assertIn("new vis.Network", html)
-        self.assertIn("fitVisibleGraph", html)
+        self.assertIn("installFullGraphView", html)
 
     def test_full_graph_keeps_every_node_and_parallel_edge(self):
         from app.lib.full_graph import build_full_network
