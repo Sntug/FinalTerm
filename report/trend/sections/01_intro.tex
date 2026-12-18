@@ -1,0 +1,16 @@
+\section{Giới thiệu}
+\label{sec:intro}
+
+Số lượng công trình công bố tại các hội nghị đầu ngành về Thị giác máy tính như CVPR và ICCV tăng nhanh qua từng năm, khiến việc theo dõi các bài toán, phương pháp và bộ dữ liệu nào đang mở rộng hoặc thu hẹp trở nên tốn công sức. Các trang kỷ yếu cung cấp tiêu đề, tóm tắt và danh sách tác giả rời rạc, trong khi các chỉ mục thư mục như OpenAlex~\cite{priem2022openalex} lưu tốt thông tin đồng tác giả và tổ chức nhưng thiếu liên kết có bằng chứng tới từng kỹ thuật hay tập dữ liệu cụ thể trong từng bài báo. Người nghiên cứu vì vậy khó trả lời đồng thời ba câu hỏi thực tế: chủ đề nào đang tăng hay giảm trong cùng một hội nghị, nhóm tác giả nổi bật nào đang theo đuổi chủ đề đó, và tổ chức hoặc quốc gia nào tham gia hợp tác nhiều nhất.
+
+Các công cụ hỏi đáp trực tiếp bằng mô hình ngôn ngữ lớn dễ suy đoán số liệu hoặc gán nhãn chủ đề chỉ dựa trên việc nhắc tên trong phần nền tảng, không phân biệt được phương pháp do tác giả sử dụng với phương pháp chỉ được nhắc để so sánh. Khi thiếu cơ chế đối chiếu giữa đường đi trên đồ thị, câu bằng chứng trong văn bản gốc và bảng thống kê đã kiểm soát sai số đa kiểm định, người đọc không thể tự kiểm chứng các nhận định về xu hướng.
+
+Chúng tôi xây dựng hệ thống CV Trend Radar trên mẫu cố định 1.750 bài báo chính thức từ năm kỳ CVPR (2024, 2025, 2026) và ICCV (2023, 2025), mỗi kỳ 350 bài. Hệ thống trích xuất thực thể và quan hệ có ràng buộc bằng chứng vào một đồ thị tri thức hai tầng trong Neo4j, chạy các thuật toán phân tích mạng xã hội và thống kê xu hướng trên cùng một bản chụp đã khóa toàn vẹn, rồi cung cấp giao diện web tương tác kèm hỏi đáp GraphRAG cục bộ. Các đóng góp chính của báo cáo gồm:
+
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+\item Quy trình thu thập, làm sạch và hợp nhất siêu dữ liệu từ CVF Open Access~\cite{cvf_openaccess} và OpenAlex~\cite{priem2022openalex} cho 1.750 bài báo, bao gồm bước bổ sung định danh và tổ chức cho kỳ CVPR 2026, đóng gói thành đồ thị tri thức 10.014 nút và 45.818 cạnh đã kiểm chứng nạp lặp trên Neo4j.
+\item Pipeline làm giàu ngữ nghĩa kết hợp từ điển 221 khái niệm, luật ngữ cảnh spaCy và mô hình ngôn ngữ nhỏ Qwen3-4B~\cite{yang2025qwen3} chạy cục bộ với bộ nhớ đệm khóa băm và cơ chế chặn ngữ cảnh nền tảng, so sánh hoặc phủ định.
+\item Quy trình phân tích xu hướng trong cùng hội nghị kèm cổng kiểm tra độ phủ, khoảng tin cậy Wilson~\cite{wilson1927probable}, kiểm định Fisher, hiệu chỉnh Benjamini--Hochberg~\cite{benjamini1995controlling}, cùng nhúng đồ thị FastRP~\cite{chen2019fastrp} và UMAP~\cite{mcinnes2018umap} cho 205 chủ đề.
+\item Bộ kết quả phân tích mạng đồng tác giả và hợp tác tổ chức bằng PageRank~\cite{brin1998anatomy}, phân cụm Louvain~\cite{blondel2008fast}, phân rã $k$-core~\cite{seidman1983network} và kiểm tra tính chất thế giới nhỏ~\cite{watts1998collective,humphries2008network} trên thành phần liên thông lớn nhất lẫn toàn mạng.
+\item Ứng dụng web sáu trang và module GraphRAG cục bộ sử dụng đồng thời bảng số liệu tính sẵn và truy vấn Cypher~\cite{francis2018cypher} đa bước có hậu kiểm số liệu và mã định danh.
+\end{itemize}

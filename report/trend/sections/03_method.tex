@@ -1,0 +1,102 @@
+\section{Phương pháp đề xuất}
+\label{sec:method}
+
+Hệ thống xử lý dữ liệu theo một đường ống tái lập từ khâu lấy mẫu bài báo, chuẩn hóa định danh, làm giàu ngữ nghĩa bằng tập luật kết hợp mô hình ngôn ngữ nhỏ đến khóa bản chụp đồ thị tri thức và tính toán chỉ số phân tích (Hình~\ref{fig:arch}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{fig_architecture}
+\caption{Kiến trúc tổng thể của hệ thống CV Trend Radar từ nguồn dữ liệu tới ứng dụng web.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Thu thập dữ liệu}
+\label{sec:collect}
+
+Chúng tôi lấy mẫu cố định từ kỷ yếu chính thức (main track) của năm kỳ hội nghị Thị giác máy tính: CVPR các năm 2024, 2025, 2026 và ICCV các năm 2023, 2025. Để giữ mẫu số cân bằng giữa các kỳ và kiểm soát chi phí suy luận cục bộ, mỗi kỳ lấy đúng $n=350$ bài báo (tổng cộng $1.750$ bài). Danh sách bài được chọn xác định bằng cách băm SHA-256 chuỗi gồm hạt giống cố định \texttt{20261103} ghép với đường dẫn chuẩn của bài trên CVF Open Access~\cite{cvf_openaccess}, sắp tăng dần theo mã băm (nếu trùng thì sắp theo đường dẫn) và giữ 350 bài đầu tiên. Danh sách chọn mẫu được khóa trước khi làm sạch và phân tích.
+
+Mỗi bài báo thu thập hai nguồn song song. CVF Open Access cung cấp tiêu đề, danh sách tác giả theo thứ tự hiển thị (byline), tóm tắt và liên kết bài báo. OpenAlex~\cite{priem2022openalex} bổ sung mã định danh chuẩn cho tác giả, tổ chức công tác, mã quốc gia và liên kết trích dẫn giữa các bài trong mẫu. Toàn bộ phản hồi thô được nén lưu cục bộ để các bước kiểm thử chạy ngoại tuyến hoàn toàn. Riêng kỳ CVPR 2026 ban đầu có tỷ lệ khớp OpenAlex thấp, nên chúng tôi thực hiện thêm bước truy vấn bổ sung 345 lượt gọi OpenAlex và chọn 172 bản ghi công trình có bằng chứng (150 bản ghi khớp chính xác tiêu đề kèm toàn bộ danh sách tác giả và 22 bản ghi qua liên kết bản thảo arXiv từ CVF khớp duy nhất từng tác giả). Bước bổ sung này nâng số bài CVPR 2026 định danh được ít nhất một tác giả từ 178 lên 319 trên 350 bài (91,1\pct) và số bài có thông tin tổ chức từ 153 lên 285 trên 350 bài (81,4\pct).
+
+\subsection{Tiền xử lý và chuẩn hóa dữ liệu}
+\label{sec:preprocess}
+
+Dữ liệu văn bản và siêu dữ liệu đi qua ba bước làm sạch bảo thủ trước khi dựng đồ thị:
+
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+\item \textbf{Chuẩn hóa văn bản và tọa độ ký tự.} Tiêu đề và tóm tắt được giải mã ký tự HTML, loại bỏ ký tự BOM hoặc ký tự null, rồi chuẩn hóa về dạng Unicode NFC mà vẫn giữ nguyên dấu câu và chữ hoa thường gốc. Tác giả, tổ chức và câu bằng chứng đều gắn với mã phiên bản văn bản, mã băm SHA-256 nội dung và khoảng vị trí ký tự Unicode $[start, end)$ trên đúng phiên bản đó. Các câu trong tóm tắt được tách bằng bộ tách câu của spaCy 3.8.18.
+\item \textbf{Định danh thực thể xã hội và bảo toàn giá trị rỗng.} Mã tác giả và mã tổ chức chỉ được hợp nhất khi có định danh đối chiếu rõ ràng từ OpenAlex, ORCID hoặc ROR. Trường hợp thiếu hoặc mơ hồ được giữ nguyên giá trị rỗng và đưa vào nhật ký cần rà soát, không suy đoán mã từ tên trùng. Quan hệ công tác giữa tác giả và tổ chức được ràng buộc theo từng bài báo cụ thể, không gán tổ chức hiện tại trên hồ sơ tác giả cho các bài cũ hơn.
+\item \textbf{Đóng gói và khóa bản chụp đồ thị.} Dữ liệu hợp nhất tạo thành 12 bảng dữ liệu chuẩn với 248.273 bản ghi, 5.331 bản ghi nguồn thô và 3.500 phiên bản văn bản (tiêu đề và tóm tắt cho 1.750 bài). Lược đồ đồ thị gồm 8 loại nút và 10 loại quan hệ (Hình~\ref{fig:schema}). Khi nạp vào Neo4j Community trong một giao dịch duy nhất, hệ thống kiểm tra ba điều kiện khóa: toàn vẹn 12 bảng chuẩn, nạp lặp hai lần cho cùng mã băm nội dung SHA-256 và đối chiếu lại số lượng nút, cạnh, tổng trọng số giữa Neo4j với bản kê gốc.
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{fig_schema}
+\caption{Lược đồ đồ thị tri thức gồm 8 nhãn nút, 10 loại quan hệ và số lượng trên bản chụp đã khóa.}
+\label{fig:schema}
+\end{figure}
+
+\subsection{Làm giàu và phân tích dữ liệu}
+\label{sec:enrich}
+
+\subsubsection{Trích xuất thực thể và quan hệ có bằng chứng}
+Tầng ngôn ngữ nối nút bài báo (\texttt{Paper}) tới ba loại nút chủ đề là bài toán (\texttt{Task}), phương pháp (\texttt{Method}) và bộ dữ liệu (\texttt{Dataset}) qua ba loại quan hệ tương ứng: \texttt{STUDIES\_TASK}, \texttt{USES\_METHOD} và \texttt{EVALUATED\_ON}. Từ điển khái niệm hiện hành gồm 221 thực thể chuẩn hóa (87 bài toán, 66 phương pháp, 68 bộ dữ liệu), mở rộng từ bộ từ điển 155 khái niệm trước đó (61 bài toán, 56 phương pháp, 38 bộ dữ liệu). Các tên biến thể phổ biến như ImageNet-1K được quy về ImageNet, còn COCO-2014 và COCO-2017 được quy về COCO khi xuất hiện trong ngữ cảnh phát hiện vật thể hoặc sinh mô tả ảnh.
+
+Bộ trích xuất kết hợp luật từ điển spaCy theo mệnh đề với đầu ra từ mô hình ngôn ngữ nhỏ Qwen3-4B~\cite{yang2025qwen3} chạy cục bộ qua Ollama~\cite{ollama} (\texttt{temperature=0}, \texttt{think=false}, \texttt{seed=20261103}, giới hạn ngữ cảnh 4.096 token và tối đa 1.536 token sinh ra, cho phép thử lại một lần ở mức 8.192/3.072 nếu cắt ngắn). Phản hồi của mô hình được ép theo lược đồ JSON cố định và lưu đệm theo mã băm SHA-256 của khóa gọi, câu lệnh và digest mô hình. Mọi thực thể ứng viên đều phải đi qua tầng hậu kiểm ngữ cảnh:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+\item Loại bỏ thực thể ngắn lồng bên trong thực thể dài hơn cùng loại (ví dụ không nhận nhầm LLM khi cụm từ gốc là MLLM).
+\item Chặn các mệnh đề phủ định, câu hỏi giả định, kế hoạch tương lai, phần nền tảng của công trình trước, phương pháp đối chứng khi so sánh, đối tượng bị tấn công/kiểm thử và tập dữ liệu chỉ dùng để huấn luyện mà không đánh giá.
+\item Hợp thức hóa nhãn bài toán từ tiêu đề khi không có dấu hiệu phủ định, và cho phép nhận diện phương pháp do tác giả thiết kế trong tóm tắt theo dấu hiệu sở hữu ngữ cảnh hoặc câu nối liền sau khi giới thiệu tên hệ thống.
+\item Khử trùng lặp theo bộ ba duy nhất $(\text{mã bài}, \text{loại quan hệ}, \text{mã thực thể chuẩn})$ và chỉ giữ cạnh khi đoạn trích theo vị trí $[start, end)$ khớp chính xác với câu bằng chứng. Thực thể chưa ánh xạ được vào từ điển giữ mã rỗng và không nối cạnh đoán mò.
+\end{itemize}
+
+\subsubsection{Thống kê xu hướng và nhúng đồ thị chủ đề}
+Xu hướng nghiên cứu được đo trong phạm vi từng hội nghị trên ba cặp kỳ: CVPR 2024$\to$2025, CVPR 2025$\to$2026 và ICCV 2023$\to$2025. Với mỗi chủ đề $k$ trong kỳ có $n=350$ bài và $x$ bài gắn chủ đề đó, tỷ trọng mẫu $p = x/n$ đi kèm khoảng tin cậy Wilson 95\pct~\cite{wilson1927probable}:
+\begin{equation}
+\label{eq:wilson}
+\mathrm{CI}_{95\%}(x, n) = \frac{p + \frac{z^2}{2n} \pm z\sqrt{\frac{p(1-p)}{n} + \frac{z^2}{4n^2}}}{1 + \frac{z^2}{n}}, \qquad z \approx 1{,}96.
+\end{equation}
+Trước khi so sánh giữa hai kỳ $t_1$ và $t_2$, cặp kỳ phải vượt qua cổng kiểm tra khả năng so sánh: cả hai kỳ đã xác minh quy tắc chọn mẫu, tỷ lệ có văn bản sạch và tỷ lệ xử lý NLP hợp lệ đều đạt tối thiểu 95\pct, đồng thời chênh lệch độ phủ văn bản không vượt quá 5 điểm phần trăm. Khi qua cổng, mức biến động $\Delta = 100(p_2 - p_1)$ (đơn vị điểm phần trăm) được kiểm định bằng phép thử chính xác Fisher hai phía và hiệu chỉnh đa kiểm định theo thủ tục Benjamini--Hochberg~\cite{benjamini1995controlling} trên toàn bộ họ $m=205$ chủ đề có cạnh ở mức kiểm soát tỷ lệ phát hiện sai $\alpha=0{,}05$. Một chủ đề được gắn nhãn ứng viên mới nổi nếu tỷ trọng kỳ trước nhỏ hơn 1\pct, kỳ sau đạt ít nhất 3\pct{} và có tối thiểu 15 bài báo. Ngoài ra, chênh lệch mô tả giữa CVPR 2025 và ICCV 2025 được tính riêng để cho thấy khác biệt chủ đề giữa hai hội nghị cùng năm.
+
+Để tìm các chủ đề liên quan về mặt cấu trúc cộng tác và đồng xuất hiện, chúng tôi dựng đồ thị con gồm 9.256 nút (Bài báo, Tác giả, Bài toán, Phương pháp, Bộ dữ liệu) và 10.811 cạnh (\texttt{AUTHORED}, \texttt{STUDIES\_TASK}, \texttt{USES\_METHOD}, \texttt{EVALUATED\_ON}), rồi tính vector nhúng FastRP~\cite{chen2019fastrp} với số chiều $d=8.192$, hệ số chuẩn hóa bậc $\beta=-0{,}5$, trọng số bốn bước lặp $[0, 0, 1, 1]$ và kết hợp trên 8 hạt giống từ 42. Với mỗi chủ đề trong 205 nút chủ đề, hệ thống lấy tối đa 5 chủ đề gần nhất có độ tương đồng cosine $\ge 0{,}02$, đồng thời chiếu xuống không gian hai chiều bằng UMAP~\cite{mcinnes2018umap} (\texttt{n\_neighbors=15}, \texttt{min\_dist=0,1}) để quan sát trực quan.
+
+\subsection{Thuật toán phân tích mạng xã hội}
+\label{sec:sna}
+
+Từ đồ thị tri thức đã khóa, chúng tôi trích xuất đồ thị vô hướng có trọng số của tác giả $G_A = (V_A, E_A)$ thông qua cạnh đồng tác giả (\texttt{COAUTHORED\_WITH}, trọng số là số bài chung) và đồ thị hợp tác tổ chức $G_I = (V_I, E_I)$ (\texttt{COLLABORATED\_WITH}). Các thuật toán phân tích mạng được chạy bằng NetworkX 3.4.2~\cite{hagberg2008networkx} và SciPy~\cite{virtanen2020scipy} với hạt giống cố định 42:
+
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+\item \textbf{Khoảng cách ngắn nhất và tính chất thế giới nhỏ.} Khoảng cách đường đi ngắn nhất không trọng số giữa mọi cặp nút trong thành phần liên thông lớn nhất (LCC) và trên mọi cặp có đường nối toàn mạng được tính bằng thuật toán Dijkstra trên ma trận thưa theo lô 500 đỉnh. Để kiểm chứng giả thuyết thế giới nhỏ~\cite{watts1998collective,humphries2008network}, hệ thống sinh 5 mạng đối chứng ngẫu nhiên liên thông giữ nguyên phân bố bậc của LCC bằng phép tráo cạnh kép Maslov--Sneppen~\cite{maslov2002specificity} (10 lần tráo trên mỗi cạnh). Chỉ số thế giới nhỏ được định nghĩa là
+\begin{equation}
+\label{eq:sigma}
+\sigma = \frac{C_{\mathrm{LCC}} / C_{\mathrm{rand}}}{L_{\mathrm{LCC}} / L_{\mathrm{rand}}},
+\end{equation}
+trong đó $C_{\mathrm{LCC}}, L_{\mathrm{LCC}}$ là hệ số phân cụm trung bình và độ dài đường đi trung bình của LCC, còn $C_{\mathrm{rand}}, L_{\mathrm{rand}}$ là trung bình tương ứng trên 5 mạng ngẫu nhiên. Trên LCC, hệ thống áp dụng tiêu chí thế giới nhỏ theo Humphries và Gurney~\cite{humphries2008network}: LCC đạt tiêu chí khi $\sigma > 1$, đồng thời báo cáo tách riêng tỷ số phân cụm $C_{\mathrm{LCC}}/C_{\mathrm{rand}}$ và tỷ số đường đi $L_{\mathrm{LCC}}/L_{\mathrm{rand}}$ để diễn giải chi tiết. Đối với toàn mạng, kết quả chỉ được khái quát khi mạng liên thông đủ rộng; nếu mạng còn phân mảnh (khoảng cách giữa hai thành phần tách rời không hữu hạn), không suy rộng $\sigma$ của LCC cho toàn bộ mạng.
+
+\item \textbf{Xếp hạng nút bằng PageRank có trọng số.} Tầm ảnh hưởng cấu trúc của từng tác giả trên $G_A$ và từng tổ chức trên $G_I$ được tính bằng PageRank~\cite{brin1998anatomy} với hệ số suy giảm $\alpha = 0{,}85$ và ngưỡng hội tụ $10^{-12}$:
+\begin{equation}
+\label{eq:pagerank}
+\mathrm{PR}(u) = \frac{1-\alpha}{|V|} + \alpha \sum_{v \in \mathcal{N}(u)} \frac{w_{vu}}{\sum_{z \in \mathcal{N}(v)} w_{vz}} \mathrm{PR}(v).
+\end{equation}
+
+\item \textbf{Phát hiện cộng đồng Louvain và phân rã $k$-core.} Trên LCC, thuật toán Louvain~\cite{blondel2008fast} tối ưu hóa độ mô-đun có trọng số $Q$~\cite{newman2004finding} với độ phân giải $\gamma = 1{,}0$:
+\begin{equation}
+\label{eq:modularity}
+Q = \frac{1}{2m} \sum_{i,j} \left[ w_{ij} - \gamma \frac{s_i s_j}{2m} \right] \delta(c_i, c_j),
+\end{equation}
+trong đó $s_i = \sum_j w_{ij}$ là tổng trọng số bậc của nút $i$, $2m = \sum_i s_i$, và $\delta(c_i, c_j)=1$ nếu $i, j$ cùng cộng đồng. Các cộng đồng trong LCC được đánh mã theo quy mô giảm dần (\texttt{L001}, \texttt{L002}, \dots); các thành phần liên thông nhỏ ngoài LCC từ hai tác giả trở lên đánh mã \texttt{C} và tác giả đơn lẻ đánh mã \texttt{S}. Tác giả hạt nhân của mỗi nhóm là thành viên đạt PageRank nội bộ cao nhất trong đồ thị con của nhóm đó. Song song, phân rã $k$-core~\cite{seidman1983network} trên mạng không trọng số xác định chỉ số lõi cực đại $k_{\max}$ mà tại đó mỗi nút trong lõi đều có ít nhất $k_{\max}$ đồng tác giả thuộc cùng lõi.
+\end{enumerate}
+
+\subsection{Ứng dụng trực quan hóa và hỏi đáp GraphRAG}
+\label{sec:app}
+
+Chúng tôi triển khai ứng dụng web sáu trang bằng Streamlit:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+\item \textbf{Bắt đầu:} hiển thị toàn bộ đồ thị nghiên cứu 10.014 nút với bố cục tính sẵn theo cộng đồng tác giả và tắt mô phỏng vật lý để tránh giật khung hình; người dùng bấm từng nút để xem lân cận trực tiếp hoặc bật hiện toàn bộ cạnh, đồng thời lưu khung nhìn và tìm kiếm theo tên.
+\item \textbf{Xu hướng nghiên cứu:} tách hai thẻ cho chủ đề phổ biến và biến động giữa các kỳ trong cùng hội nghị, lọc theo hội nghị, cặp kỳ và loại chủ đề.
+\item \textbf{Khám phá chủ đề:} chọn một chủ đề để xem đồ thị con tương tác, danh sách 5 chủ đề tương tự từ FastRP, bảng tổ chức thực hiện, cặp quốc gia hợp tác và đường dẫn đến bài báo gốc kèm câu bằng chứng.
+\item \textbf{Nhóm nghiên cứu:} lọc theo kỳ hội nghị, chủ đề và mã nhóm để xem xếp hạng nhóm theo số bài riêng biệt, danh sách thành viên, tác giả hạt nhân và các chủ đề nhóm theo đuổi.
+\item \textbf{Phân tích mạng xã hội:} hiển thị xếp hạng PageRank tác giả và tổ chức, phân phối cộng đồng Louvain, lõi $k$-core, biểu đồ khoảng cách và đánh giá thế giới nhỏ trên LCC lẫn toàn mạng.
+\item \textbf{Hỏi đáp GraphRAG:} hỗ trợ câu hỏi tự nhiên tiếng Việt và tiếng Anh qua năm ý định (xu hướng, nhóm làm chủ đề, nhóm làm gì, tổ chức/quốc gia, ngoài phạm vi).
+\end{itemize}
+
+Về kiến trúc truy xuất, bộ máy hỏi đáp kết hợp cả \emph{bảng phân tích tính sẵn} lẫn \emph{cơ sở dữ liệu đồ thị Neo4j} vì hai nguồn bổ trợ nhau. Các bảng CSV tính sẵn lưu kết quả thống kê xu hướng và phân nhóm mạng xã hội (Louvain, PageRank, $k$-core) vốn không ghi sẵn dưới dạng thuộc tính nút trong Neo4j Community và sẽ mất gần 30 giây nếu tính lại theo từng câu hỏi. Đọc bảng giúp trả lời các câu xu hướng trong vài mili-giây và đảm bảo con số trùng khớp hoàn toàn với các trang phân tích. Ngược lại, Neo4j thực thi các mẫu truy vấn Cypher đa bước để truy xuất đường đi thật từ nhóm hoặc tổ chức tới từng bài báo và câu bằng chứng, đồng thời dựng đồ thị con trực quan. Do cả hai nguồn đều sinh từ cùng một bản chụp khóa SHA-256, hệ thống đối chiếu chéo kết quả giữa hai nguồn trước khi hiển thị và dùng bộ kiểm chứng thực thể để loại bỏ mọi mã định danh, tỷ số hoặc con số không có trong dữ liệu truy xuất, kể cả trong đoạn diễn giải tùy chọn do mô hình Qwen3-8B sinh ra.
