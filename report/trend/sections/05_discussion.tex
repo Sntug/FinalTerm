@@ -1,0 +1,16 @@
+\section{Thảo luận và Hạn chế}
+\label{sec:discussion}
+
+\subsection{Ý nghĩa các kết quả thu được}
+Kết quả thực nghiệm cho thấy hai điểm cần diễn giải cẩn trọng. Thứ nhất, việc LCC đạt tiêu chí thế giới nhỏ ($\sigma = 63{,}44 > 1$) chủ yếu đến từ hệ số phân cụm rất cao ($0{,}8994$, gấp khoảng 137 lần mạng ngẫu nhiên) sinh ra tự nhiên khi mỗi bài báo nhiều tác giả tạo thành một đồ thị đầy đủ (clique), trong khi độ dài đường đi trung bình vẫn dài gấp 2,16 lần mạng ngẫu nhiên. Do hơn 91\pct{} cặp tác giả trên toàn mạng nằm ở các thành phần tách rời nhau, chỉ số $\sigma$ trên LCC chưa đủ cơ sở để khái quát tính chất thế giới nhỏ cho toàn mạng. Tương tự, lõi $k_{\max}=35$ bắt nguồn từ một bài báo có 36 đồng tác giả cùng đứng tên, chứ không đại diện cho một nhóm hợp tác lâu dài qua nhiều kỳ hội nghị.
+
+Thứ hai, việc áp dụng cổng kiểm tra độ phủ cùng hiệu chỉnh đa kiểm định Benjamini--Hochberg trên toàn bộ 205 chủ đề giúp tránh báo động giả khi mẫu chỉ có 350 bài mỗi kỳ. Một số chủ đề biến động vừa phải nhưng có $n$ nhỏ bị giữ ở nhãn chưa đủ bằng chứng, nhường chỗ cho 5 dịch chuyển rõ ràng như sự vươn lên của \textit{Vision-Language Model}, \textit{3D Gaussian Splatting} và \textit{Large Language Model} đi cùng sự thu hẹp của \textit{Neural Radiance Field} tại ICCV 2025.
+
+\subsection{Hạn chế hiện tại}
+Kết quả trên chịu bốn giới hạn chính:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+\item \textbf{Phạm vi mẫu cố định:} mọi con số chỉ phản ánh 350 bài mỗi kỳ trong mẫu đã chọn, không đại diện cho toàn bộ kỷ yếu CVPR hoặc ICCV. Các cộng đồng Louvain là cụm hợp tác suy ra từ đồng tác giả trên mẫu 5 kỳ, không đồng nhất với phòng thí nghiệm hay nhóm nghiên cứu chính thức ngoài đời.
+\item \textbf{Độ chính xác và độ bao phủ trích xuất NLP:} độ chính xác bảo thủ 87,0\pct{} trên 50 bài kiểm định vẫn thấp hơn mục tiêu 90\pct, và lượt chấm do từng người chấm đơn lẻ thực hiện nên chưa phải chuẩn vàng độc lập hai người chấm chéo. Còn 431/1.750 bài (24,6\pct) chưa có cạnh chủ đề do từ điển 221 khái niệm chưa bao phủ hết thuật ngữ mới hoặc cách diễn đạt gián tiếp trong tóm tắt.
+\item \textbf{Thiếu khuyết siêu dữ liệu và độ thưa trích dẫn:} dù đã bổ sung cho CVPR 2026, vẫn còn 65/350 bài của kỳ này thiếu thông tin tổ chức và 31 bài thiếu tác giả định danh, làm thứ hạng tổ chức ở CVPR 2026 bị đánh giá thấp hơn thực tế. Mạng trích dẫn nội bộ chỉ có 693 cạnh (19,5\pct{} số bài được bài khác trong mẫu trích dẫn), chưa đủ dày để xếp hạng bài báo theo trích dẫn.
+\item \textbf{Phạm vi kiểm chứng hỏi đáp và mô hình ngôn ngữ:} kiểm tra tự động 19/20 câu trên GraphRAG được thực hiện ở chế độ tắt phần diễn giải SLM để đảm bảo kiểm tra định lượng không phụ thuộc mô hình sinh. Chất lượng diễn đạt tự nhiên của Qwen3-8B và luồng hỏi đáp toàn cục (tóm tắt cấp cộng đồng) chưa được chấm định lượng đầy đủ trên bản chụp hiện tại.
+\end{itemize}

@@ -1,0 +1,6 @@
+\section{Kết luận}
+\label{sec:conclusion}
+
+Chúng tôi đã xây dựng và kiểm chứng quy trình CV Trend Radar từ thu thập, chuẩn hóa siêu dữ liệu, làm giàu ngữ nghĩa bằng tập luật kết hợp mô hình ngôn ngữ nhỏ đến lưu trữ đồ thị tri thức Neo4j, phân tích mạng xã hội, thống kê xu hướng và triển khai ứng dụng web sáu trang tích hợp GraphRAG. Trên 1.750 bài báo từ CVPR 2024--2026 và ICCV 2023, 2025, đồ thị đạt 10.014 nút, 45.818 cạnh và 2.374 cạnh chủ đề có câu bằng chứng (độ phủ 75,4\pct{} số bài, độ chính xác bảo thủ 87,0\pct{} trên 50 bài kiểm tra). Báo cáo ghi nhận LCC đạt tiêu chí thế giới nhỏ ($\sigma = 63{,}44 > 1$) nhưng toàn mạng còn phân mảnh nên chưa khái quát cho toàn mạng, đồng thời nêu rõ các giới hạn về độ phủ của từ điển.
+
+Trong các bước phát triển tiếp theo, chúng tôi dự kiến triển khai bốn cải tiến: (1) thực hiện gán nhãn chuẩn vàng hai người chấm độc lập có hòa giải cho tầng NLP và đánh giá riêng chất lượng đoạn diễn giải của mô hình ngôn ngữ nhỏ; (2) sử dụng mạng đối chứng hai phía tác giả--bài báo và thuật toán Leiden~\cite{traag2019leiden} để kiểm chứng tính ổn định của cộng đồng đồng tác giả; (3) mở rộng sang GraphRAG toàn cục bằng tóm tắt cấp cộng đồng để trả lời các câu hỏi tổng hợp đa chủ đề; và (4) tích hợp toàn văn bài báo thay vì chỉ giới hạn ở tiêu đề và tóm tắt nhằm nâng độ phủ cho các bài toán và bộ dữ liệu đánh giá.

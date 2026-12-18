@@ -1,0 +1,136 @@
+\section{Thực nghiệm và Đánh giá}
+\label{sec:experiments}
+
+\subsection{Môi trường thực nghiệm và tổng quan đồ thị}
+Pipeline thu thập, chuẩn hóa, trích xuất NLP, phân tích mạng và ứng dụng chạy trên Python 3.12 với spaCy 3.8.18, NetworkX 3.4.2, SciPy, NumPy, Neo4j driver 5.28.8, Streamlit và Neo4j Community. Suy luận mô hình ngôn ngữ nhỏ Qwen3-4B trên 1.750 tóm tắt được chia đều trên hai máy (875 bài trên máy dùng GPU CUDA và 875 bài trên Apple M1 16~GB dùng Metal) qua Ollama~\cite{ollama}. Các phép kiểm thử GraphRAG, ứng dụng và đo hiệu năng cục bộ chạy trên cùng bản chụp khóa SHA-256.
+
+Bảng~\ref{tab:graph-stats} tổng hợp quy mô đồ thị tri thức sau khi bổ sung siêu dữ liệu CVPR 2026 và mở rộng từ điển lên 221 khái niệm. Đồ thị đạt 10.014 nút và 45.818 cạnh duy nhất (tổng trọng số 46.800), vượt ngưỡng tối thiểu 2.000 nút, 5.000 cạnh và 10 loại quan hệ của yêu cầu bài toán. Tầng ngôn ngữ chiếm 2.374 cạnh (5,18\pct{} tổng số cạnh), phần còn lại đến từ siêu dữ liệu gốc và cạnh suy diễn đồng tác giả, hợp tác tổ chức. Hình~\ref{fig:coverage} cho thấy độ phủ định danh tác giả, tổ chức và chủ đề đồng đều ở mức 255 đến 273 bài có chủ đề trên 350 bài mỗi kỳ, trong đó CVPR 2026 còn 65 bài chưa xác định được tổ chức.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Thống kê nút và cạnh trên bản chụp đồ thị tri thức đã khóa (1.750 bài báo).}
+\label{tab:graph-stats}
+\begin{tabular}{@{}lrllr@{}}
+\toprule
+Nhãn nút & Số nút & Loại quan hệ & Nguồn gốc & Số cạnh \\
+\midrule
+Author & 7.301 & \texttt{COAUTHORED\_WITH} & Suy diễn & 21.965 \\
+Paper & 1.750 & \texttt{AUTHORED} & Siêu dữ liệu & 8.437 \\
+Institution & 703 & \texttt{AFFILIATED\_WITH} & Siêu dữ liệu & 7.561 \\
+Task & 80 & \texttt{COLLABORATED\_WITH} & Suy diễn & 2.335 \\
+Method & 66 & \texttt{PUBLISHED\_IN} & Siêu dữ liệu & 1.750 \\
+Dataset & 59 & \texttt{USES\_METHOD} & NLP & 1.192 \\
+Country & 50 & \texttt{STUDIES\_TASK} & NLP & 932 \\
+VenueEdition & 5 & \texttt{BASED\_IN} & Siêu dữ liệu & 703 \\
+ & & \texttt{CITES} & Siêu dữ liệu & 693 \\
+ & & \texttt{EVALUATED\_ON} & NLP & 250 \\
+\midrule
+\textbf{Tổng nút} & \textbf{10.014} & \textbf{Tổng cạnh} & & \textbf{45.818} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_coverage}
+\caption{Độ phủ tác giả định danh, tổ chức và chủ đề NLP theo từng kỳ hội nghị (350 bài mỗi kỳ).}
+\label{fig:coverage}
+\end{figure}
+
+\subsection{Đánh giá làm giàu ngữ nghĩa và chất lượng trích xuất}
+Bảng~\ref{tab:nlp-compare} đối chiếu pipeline hiện hành (từ điển 221 khái niệm kèm luật ngữ cảnh mở rộng và bổ sung siêu dữ liệu CVPR 2026) với cấu hình tiền nhiệm (từ điển 155 khái niệm). Số bài có ít nhất một quan hệ chủ đề tăng từ 1.106 lên 1.319 trên 1.750 bài (từ 63,2\pct{} lên 75,4\pct), giúp giảm 213 bài chưa có nhãn (tương ứng 33,1\pct{} lượng bài thiếu nhãn trước đây). Số cạnh NLP tăng từ 1.693 lên 2.374 cạnh và số chủ đề có cạnh hoạt động tăng từ 144 lên 205.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{So sánh cấu hình làm giàu hiện hành với phiên bản trước trên toàn bộ 1.750 bài và các tập kiểm định.}
+\label{tab:nlp-compare}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Chỉ tiêu & Cấu hình trước (155 khái niệm) & Cấu hình hiện hành (221 khái niệm) \\
+\midrule
+Tổng nút / Tổng cạnh đồ thị & 9.164 / 40.146 & 10.014 / 45.818 \\
+Bài có quan hệ chủ đề (/ 1.750) & 1.106 (63,2\pct) & 1.319 (75,4\pct) \\
+Tổng cạnh NLP / Chủ đề có cạnh & 1.693 / 144 & 2.374 / 205 \\
+CVPR 2026 có tác giả / có tổ chức (/ 350) & 178 / 153 & 319 / 285 \\
+Tập phát triển 100 bài: Precision / Recall / F1 & 94,4\pct{} / 25,2\pct{} / 39,8\pct & 98,9\pct{} / 64,7\pct{} / 78,2\pct \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Trên tập kiểm thử giữ riêng gồm 50 bài báo (30 bài CVPR chấm theo tham chiếu hỗ trợ một người và 20 bài ICCV chấm đơn lẻ), hệ thống tạo ra 46 dự đoán: 40 dự đoán đúng, 4 sai và 2 chưa rõ. Độ chính xác (precision) bảo thủ khi tính cả 2 trường hợp chưa rõ vào lỗi là $40/46 = 87{,}0\pct$; nếu loại 2 trường hợp chưa rõ, độ chính xác đạt $40/44 = 90{,}9\pct$. Tính riêng theo phân nhóm, phần 30 bài CVPR đạt $21/23 = 91{,}3\pct$ (recall tham chiếu $21/64 = 32{,}8\pct$), còn phần 20 bài ICCV đạt $19/23 = 82{,}6\pct$ bảo thủ ($86{,}4\pct$ khi bỏ ca chưa rõ; cụ thể \texttt{EVALUATED\_ON} $6/6$, \texttt{USES\_METHOD} $7/9$ và \texttt{STUDIES\_TASK} $6/8$). Bộ dữ liệu 50 bài này dùng làm kiểm định một lượt sau khi đóng băng luật và chưa phải kiểm định độc lập hai người chấm chéo.
+
+\subsection{Kết quả xu hướng nghiên cứu và biểu diễn chủ đề}
+Cả ba cặp so sánh trong cùng hội nghị đều vượt qua cổng kiểm tra khả năng so sánh về độ phủ văn bản và tỷ lệ xử lý NLP. Trong 205 chủ đề được kiểm định bằng phép thử Fisher và hiệu chỉnh Benjamini--Hochberg, 5 cặp biến động có bằng chứng thống kê ở mức $q < 0{,}05$ (Bảng~\ref{tab:trends} và Hình~\ref{fig:trends}). Đáng chú ý nhất là sự dịch chuyển tại ICCV 2023$\to$2025: \textit{Vision-Language Model} tăng $+7{,}14$ điểm phần trăm, \textit{3D Gaussian Splatting} và \textit{Large Language Model} cùng tăng $+4{,}57$ điểm phần trăm (đồng thời đạt tiêu chuẩn ứng viên mới nổi), trong khi \textit{Neural Radiance Field} giảm $-3{,}43$ điểm phần trăm. Ở CVPR 2025$\to$2026, \textit{Latent Diffusion} giảm $-3{,}71$ điểm phần trăm. Xét khác biệt giữa hai hội nghị năm 2025, \textit{Diffusion Model} xuất hiện nhiều hơn ở CVPR 2025 so với ICCV 2025 (52 so với 24 bài, chênh lệch $+8{,}00$ điểm phần trăm), trong khi \textit{Attention Mechanism} xuất hiện nhiều hơn ở ICCV 2025 (17 so với 8 bài).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Các biến động chủ đề có ý nghĩa thống kê ($q < 0{,}05$ sau hiệu chỉnh Benjamini--Hochberg, $n=350$ bài/kỳ).}
+\label{tab:trends}
+\begin{tabularx}{\linewidth}{@{}Ylrrrrl@{}}
+\toprule
+Chủ đề & Cặp kỳ & Trước & Sau & $\Delta$ (đpt) & $q$ & Kết luận \\
+\midrule
+Vision-Language Model & ICCV 2023 $\to$ 2025 & 5 & 30 & $+7{,}14$ & 0,0026 & Tăng có bằng chứng \\
+3D Gaussian Splatting & ICCV 2023 $\to$ 2025 & 0 & 16 & $+4{,}57$ & 0,0026 & Tăng + Mới nổi \\
+Large Language Model & ICCV 2023 $\to$ 2025 & 3 & 19 & $+4{,}57$ & 0,0366 & Tăng + Mới nổi \\
+Neural Radiance Field & ICCV 2023 $\to$ 2025 & 12 & 0 & $-3{,}43$ & 0,0303 & Giảm có bằng chứng \\
+Latent Diffusion & CVPR 2025 $\to$ 2026 & 13 & 0 & $-3{,}71$ & 0,0447 & Giảm có bằng chứng \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_trends}
+\caption{Biến động chủ đề có bằng chứng thống kê (trái) và 8 khác biệt mô tả lớn nhất giữa CVPR 2025 với ICCV 2025 (phải).}
+\label{fig:trends}
+\end{figure}
+
+Nhúng FastRP trên 205 chủ đề sinh ra 959 liên kết chủ đề gần nhất (tối đa 5 lân cận/chủ đề ở ngưỡng cosine $\ge 0{,}02$). Hình~\ref{fig:umap} biểu diễn 205 chủ đề trên mặt phẳng UMAP hai chiều: các chủ đề sinh ảnh và mô hình khuếch tán (\textit{Diffusion Model}, \textit{Image Generation}, \textit{Latent Diffusion}) tập trung gần nhau, tách với cụm 3D (\textit{3D Gaussian Splatting}, \textit{Novel View Synthesis}, \textit{3D Reconstruction}) và cụm đa phương thức (\textit{Vision-Language Model}, \textit{Large Language Model}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{fig_umap}
+\caption{Bản đồ UMAP hai chiều của 205 chủ đề từ vector FastRP, kích thước điểm tỷ lệ với số bài gắn nhãn.}
+\label{fig:umap}
+\end{figure}
+
+\subsection{Kết quả phân tích mạng xã hội}
+Mạng đồng tác giả gồm 7.301 nút và 21.965 cạnh, phân tách thành 817 thành phần liên thông gồm thành phần lớn nhất (LCC) với 2.115 tác giả (28,97\pct{} số tác giả, 8.121 cạnh), 798 cụm nhỏ (5.168 tác giả) và 18 tác giả đứng riêng lẻ. Trong LCC, khoảng cách ngắn nhất trung bình là $L_{\mathrm{LCC}} = 8{,}25$ bước với đường kính 20, đạt cực đại 14,6\pct{} số cặp ở khoảng cách 8 bước và 79,8\pct{} số cặp nằm trong phạm vi $\le 10$ bước (Hình~\ref{fig:dist}). Tính trên toàn mạng, chỉ có 2.265.866 trên tổng số 26.648.650 cặp tác giả có đường nối (8,50\pct), với khoảng cách trung bình trên các cặp liên thông là 8,17 bước.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\linewidth]{fig_distance}
+\caption{Phân bố khoảng cách ngắn nhất giữa 2.235.555 cặp tác giả trong thành phần liên thông lớn nhất.}
+\label{fig:dist}
+\end{figure}
+
+So với 5 mạng liên thông ngẫu nhiên giữ nguyên bậc từ LCC (Hình~\ref{fig:sw}), hệ số phân cụm thực $C_{\mathrm{LCC}} = 0{,}8994$ cao gấp khoảng 137 lần mức ngẫu nhiên ($C_{\mathrm{rand}} = 0{,}00656$), còn độ dài đường đi trung bình dài hơn 2,16 lần ($L_{\mathrm{LCC}}/L_{\mathrm{rand}} = 8{,}25 / 3{,}82 = 2{,}16$). Với $\sigma = 63{,}44 > 1$, \emph{LCC đạt tiêu chí thế giới nhỏ theo Humphries và Gurney}~\cite{humphries2008network}. Tuy nhiên, do toàn mạng phân mảnh thành 817 thành phần và chỉ có 8,50\pct{} cặp tác giả liên thông, kết luận này \emph{chưa đủ cơ sở để khái quát cho toàn mạng}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.84\linewidth]{fig_small_world}
+\caption{Đối chiếu độ dài đường đi trung bình và hệ số phân cụm của LCC với 5 mạng ngẫu nhiên giữ nguyên bậc.}
+\label{fig:sw}
+\end{figure}
+
+Thuật toán PageRank xếp hạng cao nhất cho các tác giả có mạng lưới cộng tác rộng và lặp lại nhiều kỳ như Dahua Lin ($0{,}87 \times 10^{-3}$, 56 đối tác), Luc Van Gool ($0{,}84 \times 10^{-3}$) và Chen Change Loy ($0{,}71 \times 10^{-3}$). Ở cấp độ 703 tổ chức (2.335 cạnh hợp tác), ba vị trí dẫn đầu thuộc về Zhejiang University ($19{,}85 \times 10^{-3}$), Tsinghua University ($17{,}03 \times 10^{-3}$) và Shanghai Jiao Tong University ($16{,}08 \times 10^{-3}$) như minh họa ở Hình~\ref{fig:pagerank}. Thuật toán Louvain chia LCC thành 38 cộng đồng quy mô từ 22 đến 106 tác giả với độ mô-đun $Q = 0{,}928$ (Hình~\ref{fig:comm}). Phân rã $k$-core xác định lõi cực đại $k_{\max} = 35$ gồm đúng 36 tác giả nằm ngoài LCC (thuộc cụm \texttt{C001}), tạo thành từ một công trình có 36 đồng tác giả.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_pagerank}
+\caption{Top 10 tác giả (trái) và top 10 tổ chức (phải) theo chỉ số PageRank có trọng số ($\alpha = 0{,}85$).}
+\label{fig:pagerank}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.82\linewidth]{fig_communities}
+\caption{Phân bố kích thước 38 cộng đồng Louvain trong LCC (modularity $Q = 0{,}928$, tổng 2.115 tác giả).}
+\label{fig:comm}
+\end{figure}
+
+\subsection{Đánh giá GraphRAG và ứng dụng}
+Trên bộ 20 câu hỏi kiểm thử chạy trực tiếp trên Neo4j (tắt dữ liệu mẫu và tắt diễn giải SLM), hệ thống trả lời đúng tự động 19/20 câu: 4/4 câu 1 bước, 8/9 câu nhiều bước, 3/3 câu tổng hợp và 4/4 câu ngoài phạm vi hoặc rỗng, với 20/20 câu không vi phạm kiểm tra nguồn và không sinh mã giả. Độ trễ trung bình đạt 0,407 giây và lớn nhất 0,720 giây. Câu duy nhất không khớp đáp án chuẩn cũ hỏi về một nhóm nhỏ ở CVPR 2026: sau khi dựng lại mạng từ siêu dữ liệu bổ sung, nhóm này không còn bài ở CVPR 2026 nên hệ thống báo rõ 0 bài thay vì suy đoán. Rà soát bằng chứng ghi nhận toàn bộ mã bài báo và đường dẫn CVF được trích xuất đều tồn tại trong bản chụp.
+
+Về kiểm thử phần mềm của ứng dụng Streamlit, cả 6 trang giao diện cùng một lượt gửi câu hỏi thật đều vượt qua kiểm tra khởi chạy tự động (AppTest) với 0 lỗi. Bộ kiểm thử hồi quy ghi nhận 130/138 ca đạt, 0 ca lỗi và 8 ca bỏ qua có chủ đích (7 ca đòi hỏi biến môi trường trỏ tới máy chủ Neo4j kiểm thử riêng và 1 ca kiểm tra liên kết tượng trưng trên Windows).
