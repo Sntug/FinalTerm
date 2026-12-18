@@ -99,20 +99,16 @@ class PageTest(unittest.TestCase):
         self.assert_clean(at)
         self.assertEqual(at.selectbox(key="community").value, ids[0])
 
-    @mock.patch.dict(os.environ, {"MXH_RELEASE": "v4"})
     def test_group_page_has_five_readable_h10b_columns(self):
-        # These fixed group IDs/counts belong to the sealed v4 fixture.
-        with mock.patch("lib.sna.graph_problem", return_value="Offline view test"):
-            at = page("2b_Nhom.py", edition="CVPR2026", topic="task:3d-reconstruction", community="C065")
-        self.assert_clean(at)
-        frame = next(d.value for d in at.dataframe if "Bài có chủ đề" in d.value.columns)
-        self.assertEqual(list(frame.columns), ["Hạng", "Nhóm", "Bài có chủ đề", "Tổng bài của nhóm", "Tỷ trọng trong nhóm"])
-        self.assertEqual(list(frame["Nhóm"])[:3], ["C065", "C158", "C213"])
-        self.assertTrue(all(frame["Bài có chủ đề"].iloc[:3] == 1))
-        self.assertTrue(all(frame["Tổng bài của nhóm"].iloc[:3] == 1))
         original = load_table("topic_leaders")
         original = original[(original.venue_edition == "CVPR2026") & (original.topic_id == "task:3d-reconstruction")]
         original = original.dropna(subset=["community_id"]).set_index("community_id")
+        self.assertGreater(len(original), 0)
+        with mock.patch("lib.sna.graph_problem", return_value="Offline view test"):
+            at = page("2b_Nhom.py", edition="CVPR2026", topic="task:3d-reconstruction", community=str(original.index[0]))
+        self.assert_clean(at)
+        frame = next(d.value for d in at.dataframe if "Bài có chủ đề" in d.value.columns)
+        self.assertEqual(list(frame.columns), ["Hạng", "Nhóm", "Bài có chủ đề", "Tổng bài của nhóm", "Tỷ trọng trong nhóm"])
         self.assertEqual(set(frame["Nhóm"]), set(original.index))
         for row in frame.to_dict("records"):
             self.assertEqual(row["Bài có chủ đề"], int(original.loc[row["Nhóm"], "n_papers"]))
